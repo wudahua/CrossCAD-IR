@@ -1,7 +1,7 @@
 {
   "evidence_schema": "crosscad-evidence/1",
   "fixture": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
-  "fixture_sha256": "1b9fb361ddc1a4fc4fcb7c7aa48d8143ec08dc187221ced12904962d223e756e",
+  "fixture_sha256": "6c563a31957c349ac65cdfb6236b0616c364e225c1691fb20030c44855186474",
   "link": {
     "source_cad": "creo",
     "target_cad": "solidworks"

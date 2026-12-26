@@ -15,11 +15,11 @@ from crosscad_ir.profiles import load_schema
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """Compute cross-platform SHA-256 (normalizes CRLF -> LF for JSON/text files)."""
+    raw = path.read_bytes()
+    if path.suffix.lower() in (".json", ".md", ".txt", ".yml", ".yaml", ".toml"):
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def verify_file(evidence_path: Path, *, repo_root: Path | None = None) -> list[str]:

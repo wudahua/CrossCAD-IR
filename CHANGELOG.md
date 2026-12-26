@@ -3,6 +3,11 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.1.1] - 2026-12-26
+
+### Fixed
+- Normalize CRLF to LF in `crosscad_ir.evidence.sha256_file` for text/JSON fixtures and enforce LF via `.gitattributes` so fixture SHA-256 hashes are identical across Windows and Linux CI runners.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

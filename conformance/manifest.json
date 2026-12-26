@@ -23,7 +23,7 @@
         }
       },
       "notes": "Appendix A.1 example verified offline against both SW and Creo.",
-      "sha256": "408cb95877682215d63aa9d26fa149119e57cccf02fbd86439714c54a32277d6"
+      "sha256": "19f62df3a13b5a3e2b2bcd8f105cf226c6bf440e7402e0c9308ab1ff745be339"
     },
     {
       "id": "core_assembly_fixed_v12",
@@ -37,7 +37,7 @@
         "L0": "valid"
       },
       "notes": "Profile 1.2 assembly component with declared non-required extension.",
-      "sha256": "1cda8a00b0350ec104d8da36296c7f58a83975dc519da85bf0b64dabde49ff31"
+      "sha256": "5539d3f5901a91e4d15a6f8a7264d8ad8feff47b2a2047c18ffa647b7d5c56d4"
     },
     {
       "id": "core_surface_1_1_revolve",
@@ -53,7 +53,7 @@
         }
       },
       "notes": "Profile 1.1 surface_revolve fixture.",
-      "sha256": "dfbaed52a8fd8ff222ec38fb539306aa76f47b2b9c96db54b547e028f8105387"
+      "sha256": "2710f895a2a91e32ab9e31833c92bcf0330ca794eefdfcfeda947e4064ddea28"
     },
     {
       "id": "sw08_f1",
@@ -74,7 +74,7 @@
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F1.",
-      "sha256": "6c02a1f7bd3307f6f5764f83e5994c2ceebcdf277169761ac7f07d24921d4aa7"
+      "sha256": "9b04bf5643eaccd47f55d473082469add03398a155a41ae980da4561e459448d"
     },
     {
       "id": "sw08_f2",
@@ -95,7 +95,7 @@
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F2.",
-      "sha256": "1b9fb361ddc1a4fc4fcb7c7aa48d8143ec08dc187221ced12904962d223e756e"
+      "sha256": "6c563a31957c349ac65cdfb6236b0616c364e225c1691fb20030c44855186474"
     },
     {
       "id": "sw08_f3",
@@ -116,7 +116,7 @@
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F3.",
-      "sha256": "ba731bbcb07c0cfdb02abc074a7af7f075d3617224f5d98d436e69733858d194"
+      "sha256": "447327d3c09c8ef62f8f823cb0f5fcb4b9ba37e848ac0f344653f3dc6e38d325"
     },
     {
       "id": "sw08_f4",
@@ -137,7 +137,7 @@
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F4.",
-      "sha256": "4db3402da8c374f233d21366c406b9875b7d40f7000fea5b9d8cf739d634a270"
+      "sha256": "0f09ce52a1fd91b5dcea6ce70062202caad574a3c113f17b322f66bd0de53181"
     },
     {
       "id": "sw08_f5",
@@ -158,7 +158,7 @@
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F5.",
-      "sha256": "08adc7b111bdd3438d19289b492b3d2b57e4f1c0e76d02b7cedfebe3f1e74a6a"
+      "sha256": "3ea726265d5ef031e2d25da4c1c52da8cc202f039cff5da237cea724fbb1f031"
     },
     {
       "id": "sw08_f6",
@@ -179,7 +179,7 @@
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F6.",
-      "sha256": "869fd10bc7eb95f803a9a564194ffa0bc1931782881ffb846a2bc08bd675a678"
+      "sha256": "45afde55e8e0bcc405055f16363cee4995cffa3038d1d0296c2c1c9d54614f93"
     },
     {
       "id": "invalid_unsupported_schema",
@@ -191,7 +191,7 @@
       "expect": {
         "L0": "invalid:UNSUPPORTED_SCHEMA_VERSION"
       },
-      "sha256": "f2f3953da8d295c2edeb665f6dad1225872c81dbedb85bd8929fea0e3530d4f9"
+      "sha256": "599d6d968594e5f39e75e453ca4f5888bceb991cc7fdb4f2aa9c3940cac77577"
     },
     {
       "id": "invalid_removed_creo_ir",
@@ -203,7 +203,7 @@
       "expect": {
         "L0": "invalid:IR_SCHEMA_VERSION_REMOVED"
       },
-      "sha256": "28fc07913cd9e3903c8dea2be6d7974521cfaaaf9ae022bdfddc6f8d077b6cba"
+      "sha256": "0904cabddd71b70fef899c337857c02585baf9964c1c2e8338a00bf27a535580"
     },
     {
       "id": "invalid_fake_zero_anchor",
@@ -215,7 +215,7 @@
       "expect": {
         "L0": "invalid:FAKE_ZERO_ANCHOR"
       },
-      "sha256": "83b9b9447bd6493905fe7d4540693609fcc6cfb9b262374b0274b679dfb6ef82"
+      "sha256": "c01fe62b1cd06dbac596f427229040ab3859a7fd3999702e4101e916cbe475fb"
     },
     {
       "id": "invalid_forward_ref",
@@ -227,7 +227,7 @@
       "expect": {
         "L0": "invalid:FORWARD_OR_UNKNOWN_REF"
       },
-      "sha256": "dbdc3dcfb86c636086fc2a2d531d11d4d6ae1bf97c8869816a106f2a264d5c87"
+      "sha256": "8ecdb9b2fe3d256b685d9c15c303a4ab53b62a88702c0712b6939d3e06c17e53"
     },
     {
       "id": "invalid_sketch_not_preceding",
@@ -239,7 +239,7 @@
       "expect": {
         "L0": "invalid:SKETCH_NOT_PRECEDING"
       },
-      "sha256": "91857ddd50215bc6af149a4d090c4a2249e7624a53ffc8899b765adba926ad2b"
+      "sha256": "33c3f2064c432f03c36426016419fbd7ea8fb6bfd563adfd4d593bd5504bcd4a"
     },
     {
       "id": "invalid_mixed_vocabulary",
@@ -251,7 +251,7 @@
       "expect": {
         "L0": "invalid:MIXED_VOCABULARY"
       },
-      "sha256": "508d7ed75978ae797cce906813907fa7b14febf76fa83f1e47a1f32cb3fb0294"
+      "sha256": "afe91545eb7459f947dc753b4274018ba04c2d597992866ce4dc6de2eff9690f"
     },
     {
       "id": "invalid_missing_sketch_frame",
@@ -263,7 +263,7 @@
       "expect": {
         "L0": "invalid:MISSING_SKETCH_FRAME"
       },
-      "sha256": "2184bdff2884ba4aaecfee59f6f0c1f06f3ae145542b245127d9de8e839a0599"
+      "sha256": "24929080cb8dc48aa566d111a46f7adb93ea89d069f9b29295688a49ccf228d7"
     },
     {
       "id": "invalid_non_orthonormal_frame",
@@ -275,7 +275,7 @@
       "expect": {
         "L0": "invalid:FRAME_NOT_ORTHONORMAL"
       },
-      "sha256": "c92170f90d485d72f7013de48b9b6b1c5d6c8feb08318ecac3f5b29fd5f4d04b"
+      "sha256": "4b9cd1fdcdb27e3942bb64bdbcd84e990a6c329f1e20c30a924396126eb978bb"
     },
     {
       "id": "invalid_chiral_mirror_transform",
@@ -287,7 +287,7 @@
       "expect": {
         "L0": "invalid:CHIRAL_MIRROR_TRANSFORM"
       },
-      "sha256": "d3184ec9ace4cb7fe500fe05b263eddf6503b5184501665d15ce6f07019ae24e"
+      "sha256": "7c1c09b5813b7e18fe6519b2ce4bc1996011efdf55bbe84778b94960a6f69625"
     },
     {
       "id": "invalid_topology_index_forbidden",
@@ -299,7 +299,7 @@
       "expect": {
         "L0": "invalid:TOPOLOGY_INDEX_IN_EXCHANGE"
       },
-      "sha256": "3a73a1deaeb6b993a9371d33f50fc22b412b3f489fd655bddeb40d670a65c39a"
+      "sha256": "9d8396235416981dbdae1a6d90fba6d50dfb774fcc5914c61e48f23b614d3074"
     },
     {
       "id": "invalid_v12_missing_direction_basis",
@@ -311,7 +311,7 @@
       "expect": {
         "L0": "invalid:MISSING_EXTRUDE_DIRECTION_BASIS"
       },
-      "sha256": "08b5b6516cf051dee6042c3d4299224b664328a3dcc6882dff20654ab480daa5"
+      "sha256": "1e7fbd87d09189d4a04df68b1f888916fe829238af40f081e621f351098b67a5"
     },
     {
       "id": "invalid_v12_undeclared_extension",
@@ -323,7 +323,7 @@
       "expect": {
         "L0": "invalid:EXTENSION_UNDECLARED"
       },
-      "sha256": "62acfff49fe5fc8f9bad937ac42360ff139aec7e2558ebce988804d0c13a50f6"
+      "sha256": "b8bfa6b29ed8eb595c8f76115c5afc24f75b160e7904504b16be2f744ebea94c"
     },
     {
       "id": "invalid_v10_rejects_v11_surface",
@@ -335,7 +335,7 @@
       "expect": {
         "L0": "invalid:UNKNOWN_NODE_TYPE"
       },
-      "sha256": "2616641be81f24edb428f5271a36f2ad681e6511e80f657342893f55c07e8b6c"
+      "sha256": "fd722fee9ce3926dee9295ac03367a69556e4db9ffd6fc2d93601f4d86786e42"
     },
     {
       "id": "invalid_component_after_mate",
@@ -347,7 +347,7 @@
       "expect": {
         "L0": "invalid:COMPONENT_AFTER_MATE"
       },
-      "sha256": "f7dc572825ba228215ec1a37ebeab706afb92fdccd6907879c27277a7a333ad1"
+      "sha256": "43b17a5306501105471b13be73cf76b982608afdae3011ce4fc96f74f03eaf12"
     }
   ]
 }

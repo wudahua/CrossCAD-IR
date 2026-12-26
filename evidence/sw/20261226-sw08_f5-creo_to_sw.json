@@ -1,7 +1,7 @@
 {
   "evidence_schema": "crosscad-evidence/1",
   "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
-  "fixture_sha256": "08adc7b111bdd3438d19289b492b3d2b57e4f1c0e76d02b7cedfebe3f1e74a6a",
+  "fixture_sha256": "3ea726265d5ef031e2d25da4c1c52da8cc202f039cff5da237cea724fbb1f031",
   "link": {
     "source_cad": "creo",
     "target_cad": "solidworks"
