@@ -1,0 +1,393 @@
+' ============================================================================
+' MechDog CATIA V5 assembly-constraint probe  v1  (2026-12-26)
+'
+' HOW TO RUN (inside CATIA V5, no Python needed):
+'   Tools > Macro > Macros... (Alt+F8) > Macro libraries... > add the folder
+'   that contains this file > select mechdog_asm_probe.catvbs > Run
+'
+' SAFETY: creates 2 NEW product documents, never saves anything, never touches
+' documents that are already open. Close the 2 new windows without saving
+' afterwards.
+'
+' OUTPUT: mechdog_asm_probe.txt on the Desktop (fallback: CATIA temp folder),
+' plus a PASS/FAIL summary box.
+'
+' Routes:
+'   R1 = exact replica of what MCP_CATIA_MechDog 0.3.204 sends today
+'        (Product objects passed as constraint elements, codes 0 / 2).
+'   R2 = macro-recorder style: Reference objects built with
+'        CreateReferenceFromName("Product1/Part1.1/!xy plane") and the
+'        CatConstraintType codes Reference=0, Distance=1, On=2, Angle=6.
+' ============================================================================
+
+Dim LOG, SUMMARY
+
+Sub W(s)
+    LOG = LOG & s & vbCrLf
+End Sub
+
+Function ErrStr()
+    ErrStr = "ERR " & Err.Number & " (0x" & Hex(Err.Number) & ") " & Err.Description
+End Function
+
+Sub Mark(name, ok)
+    If ok Then
+        SUMMARY = SUMMARY & "PASS  " & name & vbCrLf
+        W "RESULT PASS " & name
+    Else
+        SUMMARY = SUMMARY & "FAIL  " & name & vbCrLf
+        W "RESULT FAIL " & name
+    End If
+End Sub
+
+' ---------------------------------------------------------------- environment
+Sub EnvInfo()
+    On Error Resume Next
+    Dim sc, n, arr, i, s, codes, c, r
+    W "== ENV"
+    Err.Clear
+    Set sc = CATIA.SystemConfiguration
+    If Err.Number <> 0 Then
+        W "SystemConfiguration: " & ErrStr()
+        Exit Sub
+    End If
+    Err.Clear
+    W "Version=" & sc.Version & "  Release=" & sc.Release & "  ServicePack=" & sc.ServicePack
+    If Err.Number <> 0 Then W "version info: " & ErrStr()
+    Err.Clear
+    W "OperatingSystem=" & sc.OperatingSystem
+    If Err.Number <> 0 Then W "OperatingSystem: " & ErrStr()
+    Err.Clear
+    W "WorkbenchId=" & CATIA.GetWorkbenchId()
+    If Err.Number <> 0 Then W "GetWorkbenchId: " & ErrStr()
+
+    Err.Clear
+    n = sc.ProductCount
+    If Err.Number <> 0 Then
+        W "ProductCount: " & ErrStr()
+    Else
+        W "ProductCount=" & n
+        If n > 0 Then
+            ReDim arr(n - 1)
+            Err.Clear
+            sc.GetProductNames arr
+            If Err.Number <> 0 Then
+                W "GetProductNames: " & ErrStr()
+            Else
+                s = ""
+                For i = 0 To n - 1
+                    s = s & arr(i) & " "
+                Next
+                W "ProductNames=" & s
+            End If
+        End If
+    End If
+
+    codes = Array("ASD", "MD2", "HD2", "PDG", "PD2", "MD1", "HD1", "KIN", "CPD", "DMN", "ASM")
+    For Each c In codes
+        Err.Clear
+        r = sc.IsProductAuthorized(c)
+        If Err.Number <> 0 Then
+            W "IsProductAuthorized(" & c & "): " & ErrStr()
+        Else
+            W "IsProductAuthorized(" & c & ")=" & r
+        End If
+    Next
+End Sub
+
+' ---------------------------------------------------------------- helpers
+Function NewAsm(tag)
+    On Error Resume Next
+    Dim d
+    Set NewAsm = Nothing
+    Err.Clear
+    Set d = CATIA.Documents.Add("Product")
+    If Err.Number <> 0 Then
+        W tag & " Documents.Add(Product): " & ErrStr()
+        Exit Function
+    End If
+    Set NewAsm = d
+End Function
+
+Function AddPart(root, tag)
+    On Error Resume Next
+    Dim p
+    Set AddPart = Nothing
+    Err.Clear
+    Set p = root.Products.AddNewComponent("Part", "")
+    If Err.Number <> 0 Then
+        W tag & " AddNewComponent(Part): " & ErrStr()
+        Exit Function
+    End If
+    W tag & " instance=" & p.Name & "  partnumber=" & p.PartNumber
+    Set AddPart = p
+End Function
+
+Function PlaneName(p, which)
+    On Error Resume Next
+    Dim prt
+    PlaneName = ""
+    Err.Clear
+    Set prt = p.ReferenceProduct.Parent.Part
+    If which = "xy" Then PlaneName = prt.OriginElements.PlaneXY.Name
+    If which = "yz" Then PlaneName = prt.OriginElements.PlaneYZ.Name
+    If which = "zx" Then PlaneName = prt.OriginElements.PlaneZX.Name
+    If Err.Number <> 0 Then W "  PlaneName(" & p.Name & "," & which & "): " & ErrStr()
+End Function
+
+Function MkRef(root, s)
+    On Error Resume Next
+    Dim r
+    Set MkRef = Nothing
+    Err.Clear
+    Set r = root.CreateReferenceFromName(s)
+    If Err.Number <> 0 Then
+        W "  CreateReferenceFromName(""" & s & """): " & ErrStr()
+    Else
+        W "  ref ok: """ & s & """"
+        Set MkRef = r
+    End If
+End Function
+
+Function CstCount(csts)
+    On Error Resume Next
+    CstCount = -1
+    CstCount = csts.Count
+End Function
+
+Sub DescribeCst(c)
+    On Error Resume Next
+    Dim t, st, nm
+    t = "?"
+    st = "?"
+    nm = "?"
+    Err.Clear
+    nm = c.Name
+    Err.Clear
+    t = c.Type
+    Err.Clear
+    st = c.Status
+    W "    constraint name=" & nm & "  type=" & t & "  status=" & st
+End Sub
+
+Function TryMono(csts, code, elem, label)
+    On Error Resume Next
+    Dim before, c
+    TryMono = False
+    If elem Is Nothing Then
+        W "  " & label & ": element missing, skipped"
+        Mark label, False
+        Exit Function
+    End If
+    before = CstCount(csts)
+    Err.Clear
+    Set c = csts.AddMonoEltCst(code, elem)
+    If Err.Number <> 0 Then
+        W "  " & label & " AddMonoEltCst(" & code & "): " & ErrStr()
+    Else
+        W "  " & label & " AddMonoEltCst(" & code & ") ok, count " & before & " -> " & CstCount(csts)
+        DescribeCst c
+        TryMono = True
+    End If
+    Mark label, TryMono
+End Function
+
+Function TryBi(csts, code, e1, e2, dimVal, label)
+    On Error Resume Next
+    Dim before, c
+    TryBi = False
+    If (e1 Is Nothing) Or (e2 Is Nothing) Then
+        W "  " & label & ": element missing, skipped"
+        Mark label, False
+        Exit Function
+    End If
+    before = CstCount(csts)
+    Err.Clear
+    Set c = csts.AddBiEltCst(code, e1, e2)
+    If Err.Number <> 0 Then
+        W "  " & label & " AddBiEltCst(" & code & "): " & ErrStr()
+    Else
+        W "  " & label & " AddBiEltCst(" & code & ") ok, count " & before & " -> " & CstCount(csts)
+        If dimVal <> "" Then
+            Err.Clear
+            c.Dimension.Value = CDbl(dimVal)
+            If Err.Number <> 0 Then
+                W "    set Dimension.Value=" & dimVal & ": " & ErrStr()
+            Else
+                W "    Dimension.Value=" & c.Dimension.Value
+            End If
+        End If
+        DescribeCst c
+        TryBi = True
+    End If
+    Mark label, TryBi
+End Function
+
+Sub Pose(p, tag)
+    On Error Resume Next
+    Dim a(11), i, s
+    Err.Clear
+    p.Position.GetComponents a
+    If Err.Number <> 0 Then
+        W "  pose " & tag & ": " & ErrStr()
+        Exit Sub
+    End If
+    s = ""
+    For i = 0 To 11
+        s = s & FormatNumber(a(i), 4, -1, 0, 0)
+        If i < 11 Then s = s & ", "
+    Next
+    W "  pose " & tag & " [x-axis | y-axis | z-axis | origin_mm] = [" & s & "]"
+End Sub
+
+Sub DoUpdate(root, label)
+    On Error Resume Next
+    Err.Clear
+    root.Update
+    If Err.Number <> 0 Then
+        W "  Update: " & ErrStr()
+        Mark label, False
+    Else
+        W "  Update ok"
+        Mark label, True
+    End If
+End Sub
+
+' ---------------------------------------------------------------- route R1
+Sub RouteR1()
+    On Error Resume Next
+    Dim d, root, p1, p2, csts, sel
+    W ""
+    W "== R1 replica of MCP_CATIA_MechDog 0.3.204 (Product objects as elements)"
+    Set d = NewAsm("R1")
+    If d Is Nothing Then
+        Mark "R1 setup", False
+        Exit Sub
+    End If
+    Set root = d.Product
+    Set p1 = AddPart(root, "R1 p1")
+    Set p2 = AddPart(root, "R1 p2")
+    If (p1 Is Nothing) Or (p2 Is Nothing) Then
+        Mark "R1 setup", False
+        Exit Sub
+    End If
+    Err.Clear
+    Set csts = root.Connections("CATIAConstraints")
+    If Err.Number <> 0 Then
+        W "  Connections(CATIAConstraints): " & ErrStr()
+        Mark "R1 Connections", False
+        Exit Sub
+    End If
+    Set sel = d.Selection
+    sel.Clear
+    sel.Add p1
+    TryMono csts, 0, p1, "R1 fix (Product object, code 0)"
+    sel.Clear
+    TryBi csts, 0, p1, p2, "", "R1 'coincidence' as coded today (code 0, Product objects)"
+    TryBi csts, 2, p1, p2, "", "R1 code 2 with Product objects"
+End Sub
+
+' ---------------------------------------------------------------- route R2
+Sub RouteR2()
+    On Error Resume Next
+    Dim d, root, rn, p1, p2, p3, csts
+    Dim rFix, rA, rB, rC, rD, rE, rF, rG, rH
+    W ""
+    W "== R2 macro-recorder style (CreateReferenceFromName + CatConstraintType)"
+    Set d = NewAsm("R2")
+    If d Is Nothing Then
+        Mark "R2 setup", False
+        Exit Sub
+    End If
+    Set root = d.Product
+    rn = root.Name
+    W "  root.Name=" & rn & "  root.PartNumber=" & root.PartNumber
+    Set p1 = AddPart(root, "R2 p1")
+    Set p2 = AddPart(root, "R2 p2")
+    Set p3 = AddPart(root, "R2 p3")
+    If (p1 Is Nothing) Or (p2 Is Nothing) Or (p3 Is Nothing) Then
+        Mark "R2 setup", False
+        Exit Sub
+    End If
+    W "  plane names p1: xy=" & PlaneName(p1, "xy") & " | yz=" & PlaneName(p1, "yz")
+    Err.Clear
+    Set csts = root.Connections("CATIAConstraints")
+    If Err.Number <> 0 Then
+        W "  Connections(CATIAConstraints): " & ErrStr()
+        Mark "R2 Connections", False
+        Exit Sub
+    End If
+
+    ' Fix p1  (recorder form: "Product1/Part1.1/!Product1/Part1.1/")
+    Set rFix = MkRef(root, rn & "/" & p1.Name & "/!" & rn & "/" & p1.Name & "/")
+    TryMono csts, 0, rFix, "R2 fix p1 (Reference, code 0)"
+
+    ' Coincidence p1.xy - p2.xy
+    Set rA = MkRef(root, rn & "/" & p1.Name & "/!" & PlaneName(p1, "xy"))
+    Set rB = MkRef(root, rn & "/" & p2.Name & "/!" & PlaneName(p2, "xy"))
+    TryBi csts, 2, rA, rB, "", "R2 coincidence p1.xy-p2.xy (code 2)"
+
+    ' Offset p1.yz - p2.yz = 20 mm
+    Set rC = MkRef(root, rn & "/" & p1.Name & "/!" & PlaneName(p1, "yz"))
+    Set rD = MkRef(root, rn & "/" & p2.Name & "/!" & PlaneName(p2, "yz"))
+    TryBi csts, 1, rC, rD, "20", "R2 offset p1.yz-p2.yz 20mm (code 1)"
+
+    ' p3: coincidence on xy, then angle 30 deg between yz planes
+    Set rE = MkRef(root, rn & "/" & p1.Name & "/!" & PlaneName(p1, "xy"))
+    Set rF = MkRef(root, rn & "/" & p3.Name & "/!" & PlaneName(p3, "xy"))
+    TryBi csts, 2, rE, rF, "", "R2 coincidence p1.xy-p3.xy (code 2)"
+    Set rG = MkRef(root, rn & "/" & p1.Name & "/!" & PlaneName(p1, "yz"))
+    Set rH = MkRef(root, rn & "/" & p3.Name & "/!" & PlaneName(p3, "yz"))
+    TryBi csts, 6, rG, rH, "30", "R2 angle p1.yz-p3.yz 30deg (code 6)"
+
+    W "  constraints in collection: " & CstCount(csts)
+    DoUpdate root, "R2 update"
+    Pose p1, "p1"
+    Pose p2, "p2 (expect origin x or y = +-20 if offset solved)"
+    Pose p3, "p3 (expect rotated ~30deg about z if angle solved)"
+End Sub
+
+' ---------------------------------------------------------------- output
+Function SaveLog()
+    On Error Resume Next
+    Dim fso, sh, p, ts, f
+    Err.Clear
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set sh = CreateObject("WScript.Shell")
+    p = sh.SpecialFolders("Desktop") & "\mechdog_asm_probe.txt"
+    Err.Clear
+    Set ts = fso.CreateTextFile(p, True, True)
+    If Err.Number = 0 Then
+        ts.Write LOG
+        ts.Close
+        SaveLog = p
+        Exit Function
+    End If
+    Err.Clear
+    p = CATIA.FileSystem.TemporaryDirectory.Path & "\mechdog_asm_probe.txt"
+    Set f = CATIA.FileSystem.CreateFile(p, True)
+    Set ts = f.OpenAsTextStream("ForWriting")
+    ts.Write LOG
+    ts.Close
+    If Err.Number = 0 Then
+        SaveLog = p
+    Else
+        SaveLog = "SAVE FAILED " & ErrStr()
+    End If
+End Function
+
+Sub CATMain()
+    On Error Resume Next
+    Dim path
+    LOG = ""
+    SUMMARY = ""
+    W "MechDog CATIA assembly-constraint probe v1   " & Now
+    EnvInfo
+    RouteR1
+    RouteR2
+    W ""
+    W "== SUMMARY"
+    W SUMMARY
+    path = SaveLog()
+    MsgBox SUMMARY & vbCrLf & "Log file: " & path, 64, "MechDog assembly-constraint probe"
+End Sub

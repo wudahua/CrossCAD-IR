@@ -10,3 +10,6 @@ build/
 bridge.local.toml
 runs/
 *.tmp
+tools/probes/catia_asm/out/
+tools/probes/catia_asm/mechdog_asm_probe*_result.json
+tools/probes/sw08_flipped_frame/out/

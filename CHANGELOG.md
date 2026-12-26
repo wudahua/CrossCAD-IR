@@ -15,6 +15,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 - `tools/check_version_consistency.py` and `tests/test_version_consistency.py`, wired into `.github/workflows/contract-gate.yml` and `.github/workflows/release.yml`.
+- `tools/probes/catia_asm/`: archived CATIA V5 assembly constraint probes (v1, v2.1, VBScript), B32 SP6 results (`results/`), AI/manual guides, and `README.md`.
+- `tools/probes/sw08_flipped_frame/README.md`: repo-path rerun guide for SW-08 verification and SW-03 regression against `conformance/valid/frame/`.
+- `docs/tasks/任务卡_SW-03_拉伸方向基准与回执告警.md`: published SW-03 task card with graph-level warning bubbling and truncation details.
 
 ## [1.1.1] - 2026-12-26
 

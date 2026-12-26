@@ -14,4 +14,6 @@ This repository is a pure **contract, schema, validator, and conformance** repos
 | `profiles/profile-1.0.0.json`, `profile-1.1.0.json`, `profile-1.2.0.json` | Derived from `wudahua/MCP_CREO_MechDog` `src/creo_mechdog/contracts/mapping_matrix.json` | MIT | MechDog Project Contributors (clean-room node table) |
 | `crosscad_ir/units.py`, `crosscad_ir/baseline.py` | Clean-room pure-Python math adapted from `wudahua/MCP_CREO_MechDog` `src/creo_mechdog/crosscad/` | MIT | MechDog Project Contributors (zero CAD / numpy deps) |
 | `spec/MATE_MAPPING.md` | Synthesized from `MCP_CREO_MechDog` `docs/interop/MATE_ALIGNMENT_CALIBRATION.md` (MIT) and CATIA B32 empirical probe results (2026-12-26) | MIT | MechDog Project Contributors |
+| `tools/probes/` | Independent CATIA V5 COM/CATScript assembly probes, B32 SP6 probe results, and SW-08 flipped-frame rerun guide | MIT | MechDog Project Contributors (zero SolidWorks / AGPL code) |
+| `docs/tasks/` | Cross-repo implementation task cards (e.g. SW-03) distributed via `CrossCAD-IR` | MIT | MechDog Project Contributors (zero SolidWorks / AGPL code) |
 | All other files (`schema/`, `codes/`, `crosscad_ir/`, `conformance/`, `evidence/`, `spec/adr/`, `.github/`) | Authored directly for `CrossCAD-IR` | MIT | MechDog Project Contributors |
