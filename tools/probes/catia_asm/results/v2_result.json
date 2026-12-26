@@ -1,0 +1,888 @@
+{
+  "probe": "mechdog_asm_probe_v2.py v2.1",
+  "started": "2026-12-26T18:34:02",
+  "env": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "app_fullname": "D:\\Program Files\\Dassault Systemes\\B32\\win_b64\\code\\bin\\CNEXT.exe",
+    "workbench_id": "Assembly",
+    "sys_Version": 5,
+    "sys_Release": 32,
+    "sys_ServicePack": 6,
+    "documents_before": []
+  },
+  "documents_after": [],
+  "preexisting_documents_missing_after": [],
+  "created_documents_still_open": [],
+  "steps": [
+    {
+      "stage": "TRIAL",
+      "step": "Documents.Add('Product')",
+      "ok": true
+    },
+    {
+      "stage": "TRIAL",
+      "step": "AddNewComponent('Part','') BLOCK",
+      "ok": true,
+      "instance": "Part1.1",
+      "part_number": "Part1",
+      "part_document": "Part1.CATPart"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "build BLOCK (sketch + pad 20.0 mm)",
+      "ok": true
+    },
+    {
+      "stage": "TRIAL",
+      "step": "AddNewComponent('Part','') PIN",
+      "ok": true,
+      "instance": "Part2.1",
+      "part_number": "Part2",
+      "part_document": "Part2.CATPart"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "build PIN (sketch + pad 40.0 mm)",
+      "ok": true
+    },
+    {
+      "stage": "TRIAL",
+      "step": "faces of BLOCK",
+      "ok": true,
+      "search": "拓扑.面,sel",
+      "raw_count": 7,
+      "solid_faces": 7,
+      "faces": [
+        {
+          "index": 1,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 2321.4601836602556,
+          "area_raw": 0.0023214601836602554,
+          "cog": [
+            -3.0607577970162927e-18,
+            -1.224303118806517e-17,
+            20.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 2,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 2321.4601836602556,
+          "area_raw": 0.0023214601836602554,
+          "cog": [
+            -3.0607577970162927e-18,
+            -1.224303118806517e-17,
+            0.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 3,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 628.3185307179587,
+          "area_raw": 0.0006283185307179586,
+          "cog": [
+            5.428146656364401e-16,
+            0.0,
+            10.0
+          ],
+          "geometry_name": 4
+        },
+        {
+          "index": 4,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;6)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 800.0000000000001,
+          "area_raw": 0.0008000000000000001,
+          "cog": [
+            -30.0,
+            0.0,
+            10.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 5,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;5)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 1200.0000000000002,
+          "area_raw": 0.0012000000000000003,
+          "cog": [
+            3.5527136788005e-16,
+            20.0,
+            10.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 6,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;4)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 800.0000000000001,
+          "area_raw": 0.0008000000000000001,
+          "cog": [
+            30.0,
+            0.0,
+            10.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 7,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 1200.0000000000002,
+          "area_raw": 0.0012000000000000003,
+          "cog": [
+            -3.5527136788005e-16,
+            -20.0,
+            10.0
+          ],
+          "geometry_name": 7
+        }
+      ]
+    },
+    {
+      "stage": "TRIAL",
+      "step": "faces of PIN",
+      "ok": true,
+      "search": "拓扑.面,sel",
+      "raw_count": 3,
+      "solid_faces": 3,
+      "faces": [
+        {
+          "index": 1,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 78.53981633974485,
+          "area_raw": 7.853981633974484e-05,
+          "cog": [
+            2.7140733281822e-16,
+            0.0,
+            40.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 2,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 78.53981633974485,
+          "area_raw": 7.853981633974484e-05,
+          "cog": [
+            2.7140733281822e-16,
+            0.0,
+            0.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 3,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 1256.6370614359173,
+          "area_raw": 0.0012566370614359172,
+          "cog": [
+            5.428146656364401e-16,
+            0.0,
+            20.0
+          ],
+          "geometry_name": 4
+        }
+      ]
+    },
+    {
+      "stage": "TRIAL",
+      "step": "classify faces",
+      "ok": true,
+      "missing": [],
+      "picked": {
+        "block_top": "Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+        "block_hole": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+        "pin_side": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+        "pin_bottom": "Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+      },
+      "expected": {
+        "block_top_area": 2321.460183660255,
+        "hole_area_full": 628.3185307179587,
+        "pin_side_area_full": 1256.6370614359173,
+        "pin_end_area": 78.53981633974483
+      }
+    },
+    {
+      "stage": "TRIAL",
+      "step": "Connections('CATIAConstraints')",
+      "ok": true
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "coaxial_A: code 2 (On) on Axis:(face)",
+      "ok": true,
+      "call": "AddBiEltCst(2)",
+      "count_before": 0,
+      "count_after": 1,
+      "constraint": {
+        "Name": "相合.1",
+        "Type": 2,
+        "Status": 0,
+        "Mode": 0,
+        "Orientation": 2
+      }
+    },
+    {
+      "stage": "TRIAL",
+      "step": "remove trial constraint 相合.1",
+      "ok": true,
+      "count_before": 1,
+      "count_after": 0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "coaxial_B: code 2 (On) on faces",
+      "ok": true,
+      "call": "AddBiEltCst(2)",
+      "count_before": 0,
+      "count_after": 1,
+      "constraint": {
+        "Name": "相合.2",
+        "Type": 2,
+        "Status": 4,
+        "Mode": 0,
+        "Orientation": 2
+      }
+    },
+    {
+      "stage": "TRIAL",
+      "step": "remove trial constraint 相合.2",
+      "ok": true,
+      "count_before": 1,
+      "count_after": 0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "coaxial_C: code 3 (Concentricity) on faces",
+      "ok": false,
+      "call": "AddBiEltCst(3)",
+      "error": {
+        "type": "com_error",
+        "text": "(-2147352567, '发生意外。', (0, 'CATIAConstraints', '方法 AddBiEltCst 失败', None, 0, -2147467259), None)",
+        "hresult": "0x80020009",
+        "message": "发生意外。",
+        "source": "CATIAConstraints",
+        "description": "方法 AddBiEltCst 失败",
+        "scode": "0x80004005"
+      },
+      "count_before": 0,
+      "count_after": 0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "coaxial_D: code 3 (Concentricity) on Axis:(face)",
+      "ok": false,
+      "call": "AddBiEltCst(3)",
+      "error": {
+        "type": "com_error",
+        "text": "(-2147352567, '发生意外。', (0, 'CATIAConstraints', '方法 AddBiEltCst 失败', None, 0, -2147467259), None)",
+        "hresult": "0x80020009",
+        "message": "发生意外。",
+        "source": "CATIAConstraints",
+        "description": "方法 AddBiEltCst 失败",
+        "scode": "0x80004005"
+      },
+      "count_before": 0,
+      "count_after": 0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "contact_A: code 20 (SurfContact) top/bottom faces",
+      "ok": true,
+      "call": "AddBiEltCst(20)",
+      "count_before": 0,
+      "count_after": 1,
+      "constraint": {
+        "Name": "曲面接触.3",
+        "Type": 20,
+        "Status": 1,
+        "Mode": 0,
+        "Orientation": 1
+      }
+    },
+    {
+      "stage": "TRIAL",
+      "step": "remove trial constraint 曲面接触.3",
+      "ok": true,
+      "count_before": 1,
+      "count_after": 0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "contact_B: code 2 (On) top/bottom faces",
+      "ok": true,
+      "call": "AddBiEltCst(2)",
+      "count_before": 0,
+      "count_after": 1,
+      "constraint": {
+        "Name": "相合.4",
+        "Type": 2,
+        "Status": 1,
+        "Mode": 0,
+        "Orientation": 0
+      }
+    },
+    {
+      "stage": "TRIAL",
+      "step": "remove trial constraint 相合.4",
+      "ok": true,
+      "count_before": 1,
+      "count_after": 0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part1.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "CreateReferenceFromName('Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product1/Part2.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "TRIAL",
+      "step": "contact_C: code 1 (Distance) = 0 top/bottom faces",
+      "ok": true,
+      "call": "AddBiEltCst(1)",
+      "count_before": 0,
+      "count_after": 1,
+      "constraint": {
+        "Name": "偏移.5",
+        "Type": 1,
+        "Status": 2,
+        "Mode": 0,
+        "Orientation": 0
+      },
+      "dimension_value": 0.0
+    },
+    {
+      "stage": "TRIAL",
+      "step": "remove trial constraint 偏移.5",
+      "ok": true,
+      "count_before": 1,
+      "count_after": 0
+    },
+    {
+      "stage": "SOLVE",
+      "step": "choose conventions",
+      "ok": true,
+      "coaxial": "coaxial_A",
+      "contact": "contact_A"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "Documents.Add('Product')",
+      "ok": true
+    },
+    {
+      "stage": "SOLVE",
+      "step": "AddNewComponent('Part','') BLOCK",
+      "ok": true,
+      "instance": "Part3.1",
+      "part_number": "Part3",
+      "part_document": "Part3.CATPart"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "build BLOCK (sketch + pad 20.0 mm)",
+      "ok": true
+    },
+    {
+      "stage": "SOLVE",
+      "step": "AddNewComponent('Part','') PIN",
+      "ok": true,
+      "instance": "Part4.1",
+      "part_number": "Part4",
+      "part_document": "Part4.CATPart"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "build PIN (sketch + pad 40.0 mm)",
+      "ok": true
+    },
+    {
+      "stage": "SOLVE",
+      "step": "faces of BLOCK",
+      "ok": true,
+      "search": "拓扑.面,sel",
+      "raw_count": 7,
+      "solid_faces": 7,
+      "faces": [
+        {
+          "index": 1,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 2321.4601836602556,
+          "area_raw": 0.0023214601836602554,
+          "cog": [
+            -3.0607577970162927e-18,
+            -1.224303118806517e-17,
+            20.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 2,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 2321.4601836602556,
+          "area_raw": 0.0023214601836602554,
+          "cog": [
+            -3.0607577970162927e-18,
+            -1.224303118806517e-17,
+            0.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 3,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 628.3185307179587,
+          "area_raw": 0.0006283185307179586,
+          "cog": [
+            5.428146656364401e-16,
+            0.0,
+            10.0
+          ],
+          "geometry_name": 4
+        },
+        {
+          "index": 4,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;6)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 800.0000000000001,
+          "area_raw": 0.0008000000000000001,
+          "cog": [
+            -30.0,
+            0.0,
+            10.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 5,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;5)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 1200.0000000000002,
+          "area_raw": 0.0012000000000000003,
+          "cog": [
+            3.5527136788005e-16,
+            20.0,
+            10.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 6,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;4)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 800.0000000000001,
+          "area_raw": 0.0008000000000000001,
+          "cog": [
+            30.0,
+            0.0,
+            10.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 7,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 1200.0000000000002,
+          "area_raw": 0.0012000000000000003,
+          "cog": [
+            -3.5527136788005e-16,
+            -20.0,
+            10.0
+          ],
+          "geometry_name": 7
+        }
+      ]
+    },
+    {
+      "stage": "SOLVE",
+      "step": "faces of PIN",
+      "ok": true,
+      "search": "拓扑.面,sel",
+      "raw_count": 3,
+      "solid_faces": 3,
+      "faces": [
+        {
+          "index": 1,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 78.53981633974485,
+          "area_raw": 7.853981633974484e-05,
+          "cog": [
+            2.7140733281822e-16,
+            0.0,
+            40.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 2,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 78.53981633974485,
+          "area_raw": 7.853981633974484e-05,
+          "cog": [
+            2.7140733281822e-16,
+            0.0,
+            0.0
+          ],
+          "geometry_name": 7
+        },
+        {
+          "index": 3,
+          "nls": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+          "area": 1256.6370614359173,
+          "area_raw": 0.0012566370614359172,
+          "cog": [
+            5.428146656364401e-16,
+            0.0,
+            20.0
+          ],
+          "geometry_name": 4
+        }
+      ]
+    },
+    {
+      "stage": "SOLVE",
+      "step": "classify faces",
+      "ok": true,
+      "missing": [],
+      "picked": {
+        "block_top": "Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+        "block_hole": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+        "pin_side": "Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)",
+        "pin_bottom": "Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+      },
+      "expected": {
+        "block_top_area": 2321.460183660255,
+        "hole_area_full": 628.3185307179587,
+        "pin_side_area_full": 1256.6370614359173,
+        "pin_end_area": 78.53981633974483
+      }
+    },
+    {
+      "stage": "SOLVE",
+      "step": "Connections('CATIAConstraints')",
+      "ok": true
+    },
+    {
+      "stage": "SOLVE",
+      "step": "misplace PIN (Position.SetComponents)",
+      "ok": true
+    },
+    {
+      "stage": "SOLVE",
+      "step": "PIN pose before constraints",
+      "ok": true,
+      "pose": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9659258262890683,
+        0.25881904510252074,
+        0.0,
+        -0.25881904510252074,
+        0.9659258262890683,
+        17.0,
+        9.0,
+        31.0
+      ]
+    },
+    {
+      "stage": "SOLVE",
+      "step": "CreateReferenceFromName('Product2/Part3.1/!Product2/Part3.1/')",
+      "ok": true,
+      "ref_path": "Product2/Part3.1/!Product2/Part3.1/"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "fix BLOCK",
+      "ok": true,
+      "call": "AddMonoEltCst(0)",
+      "count_before": 0,
+      "count_after": 1,
+      "constraint": {
+        "Name": "固定.1",
+        "Type": 0,
+        "Status": 0,
+        "Mode": 0,
+        "Orientation": "unreadable: 0x8000FFFF"
+      }
+    },
+    {
+      "stage": "SOLVE",
+      "step": "CreateReferenceFromName('Product2/Part3.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))')",
+      "ok": true,
+      "ref_path": "Product2/Part3.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;7)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "CreateReferenceFromName('Product2/Part4.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))')",
+      "ok": true,
+      "ref_path": "Product2/Part4.1/!Axis:(Selection_RSur:(Face:(Brp:(Pad.1;0:(Brp:(Sketch.1;3)));None:();Cf14:());Pad.1_ResultOUT;Z0;G10454))"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "coaxial_A: code 2 (On) on Axis:(face)",
+      "ok": true,
+      "call": "AddBiEltCst(2)",
+      "count_before": 1,
+      "count_after": 2,
+      "constraint": {
+        "Name": "相合.2",
+        "Type": 2,
+        "Status": 1,
+        "Mode": 0,
+        "Orientation": 2
+      }
+    },
+    {
+      "stage": "SOLVE",
+      "step": "CreateReferenceFromName('Product2/Part3.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product2/Part3.1/!Selection_RSur:(Face:(Brp:(Pad.1;2);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "CreateReferenceFromName('Product2/Part4.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)')",
+      "ok": true,
+      "ref_path": "Product2/Part4.1/!Selection_RSur:(Face:(Brp:(Pad.1;1);None:();Cf14:());Pad.1_ResultOUT;Z0;G10454)"
+    },
+    {
+      "stage": "SOLVE",
+      "step": "contact_A: code 20 (SurfContact) top/bottom faces",
+      "ok": true,
+      "call": "AddBiEltCst(20)",
+      "count_before": 2,
+      "count_after": 3,
+      "constraint": {
+        "Name": "曲面接触.3",
+        "Type": 20,
+        "Status": 1,
+        "Mode": 0,
+        "Orientation": 1
+      }
+    },
+    {
+      "stage": "SOLVE",
+      "step": "root.Update()",
+      "ok": true
+    },
+    {
+      "stage": "SOLVE",
+      "step": "constraint status after Update",
+      "ok": true,
+      "constraints": [
+        {
+          "Name": "固定.1",
+          "Type": 0,
+          "Status": 0,
+          "Mode": 0,
+          "Orientation": "unreadable: 0x8000FFFF"
+        },
+        {
+          "Name": "相合.2",
+          "Type": 2,
+          "Status": 0,
+          "Mode": 0,
+          "Orientation": 2
+        },
+        {
+          "Name": "曲面接触.3",
+          "Type": 20,
+          "Status": 0,
+          "Mode": 0,
+          "Orientation": 1
+        }
+      ]
+    },
+    {
+      "stage": "SOLVE",
+      "step": "PIN pose after Update",
+      "ok": true,
+      "block_pose": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pin_pose": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        19.999999999999996
+      ],
+      "pin_z_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pin_origin_mm": [
+        0.0,
+        0.0,
+        19.999999999999996
+      ],
+      "moved_from_initial": true,
+      "coaxial_solved": true,
+      "contact_solved": true
+    },
+    {
+      "stage": "DIAG",
+      "step": "product-context face search on PIN",
+      "ok": true,
+      "raw_count": 0,
+      "first_items": []
+    }
+  ],
+  "trials": {
+    "coaxial_A": true,
+    "coaxial_A_type": 2,
+    "coaxial_B": true,
+    "coaxial_B_type": 2,
+    "coaxial_C": false,
+    "coaxial_D": false,
+    "contact_A": true,
+    "contact_A_type": 20,
+    "contact_B": true,
+    "contact_B_type": 2,
+    "contact_C": true,
+    "contact_C_type": 1
+  },
+  "solve": {
+    "block_pose": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pin_pose": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      19.999999999999996
+    ],
+    "pin_z_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "pin_origin_mm": [
+      0.0,
+      0.0,
+      19.999999999999996
+    ],
+    "moved_from_initial": true,
+    "coaxial_solved": true,
+    "contact_solved": true
+  },
+  "elapsed_s": 10.2,
+  "verdict": "BREP_MATES_WORK: coaxial=['coaxial_A', 'coaxial_B'] contact=['contact_A', 'contact_B', 'contact_C'], solver placed the pin correctly",
+  "finished": "2026-12-26T18:34:12"
+}
