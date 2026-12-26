@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crosscad-ir"
-version = "1.1.1"
+dynamic = ["version"]
 description = "CrossCAD-IR: MechDog cross-CAD feature-graph exchange profile — spec, JSON Schema, validator, baseline comparator, and conformance suite."
 readme = "README.md"
 license = { text = "MIT" }
@@ -38,6 +38,9 @@ crosscad-ir = "crosscad_ir.cli:main"
 [project.urls]
 Homepage = "https://github.com/wudahua/CrossCAD-IR"
 Issues = "https://github.com/wudahua/CrossCAD-IR/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "crosscad_ir.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["crosscad_ir*"]

@@ -6,10 +6,18 @@
 
 | 级别 | 含义 | 运行环境 | SW | Creo | CATIA |
 |---|---|---|---|---|---|
-| **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验 | 本仓 CI（Ubuntu） | ✅ | ✅ | ✅ |
-| **L1** | 通过目标端离线校验器 | 各仓 CI | ✅ `validate` | ✅ `validate_profile` | ✅ |
-| **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI | 不适用（边解析边执行） | ✅ C1 | ✅ |
-| **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | 证据 JSON | 证据 JSON | 证据 JSON |
+| **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验（导出端自检） | 本仓 CI（Ubuntu） / 导出端 | 🚧 `SW-04` (M2) | ◐ `CR-06` (M1) | 🚧 `CA-07` (M4) |
+| **L1** | 通过目标端离线校验器 | 各仓 CI（适配器报告） | ◐ `SW-06` (M1) | ◐ `CR-06` (M1) | 🚧 `CA-03`/`CA-08` (M3) |
+| **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI（适配器报告） | — 架构不适用（边解析边执行） | ◐ `CR-06` (M1) | 🚧 `CA-04`/`CA-05`/`CA-08` (M3) |
+| **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | 见 README 自动矩阵 | 见 README 自动矩阵 | 🚧 M3 起 |
+
+状态图例：
+- `✅`：已接入适配器并由 `crosscad-ir conformance run` 产出通过报告（附于对应 PR）。
+- `◐`：仓库内已存在部分离线校验/编译能力，但黑盒适配器或 `conformance run` 报告尚未接入验收。
+- `🚧`：待开发（括号内为对应任务 ID 与目标里程碑）。
+- `—`：架构不适用（SolidWorks 编译器边解析边执行，无独立离线原生计划阶段）。
+
+> **说明**：适配器协议与报告中的 `conformance_level` 字段**只允许填写 `L1` 或 `L2`**，不允许填写 `L3`（L3 仅通过 `crosscad-evidence/1` 证据 JSON 提交并经 `evidence verify` 校验）。
 
 ## 2. L1 / L2 黑盒适配器协议
 
@@ -36,6 +44,14 @@
 ```
 
 要求：`native_called` 必须为 `false`，超时上限 30 秒，进程退出码 0 表示适配器自身运行正常。
+
+### 2.1 状态变更与校验/归一化顺序契约
+
+1. **状态置为 `✅` 的门槛**：将上表任一 L1/L2 单元格从 `◐`/`🚧` 改为 `✅` 的 PR，必须在 PR 描述中粘贴对应 `crosscad-ir conformance run --level L1|L2` 的报告摘要。
+2. **`validate` 与 `normalize` 严格分离（零隐式归一化）**：`crosscad_ir.validate()`、`crosscad-ir validate` 及 L0 合规测试集**绝不**对输入做隐式归一化；如需先升级旧方言，必须显式执行两步：`crosscad-ir normalize input.ir.json --out normalized.ir.json --target <ver>`，再执行 `crosscad-ir validate normalized.ir.json`。
+3. **适配器 `accepted` 语义**：`result.json` 中的 `accepted` 始终表示**原始未归一化输入**是否被目标端离线校验器直接接受；L1 级别下 `compiled` 必须为 `false`。
+4. **可选诊断字段**：适配器可额外输出 `normalizations_applied`（字符串数组，记录若执行归一化会触发的步骤）与 `accepted_after_normalize`（布尔值）作为诊断信息；`conformance run` 判定器默认忽略这两个字段，不因归一化后可通过而将原始输入判为通过。
+5. **负样例期望语法**：合规测试集 `manifest.json` 中负样例使用 `"expect": "reject"`（可选配合 `expect_codes` 指定必须命中的错误码），适配器返回 `accepted: false` 且错误码匹配即视为符合预期。
 
 ## 3. L3 实机证据格式（`crosscad-evidence/1`）
 

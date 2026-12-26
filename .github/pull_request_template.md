@@ -13,4 +13,5 @@
 - [ ] Protocol identifiers remain lowercase (`crosscad-ir/1.x`, `crosscad-package/1`)
 - [ ] `NOTICE.md` updated for any migrated files (zero AGPL code copied)
 - [ ] `CHANGELOG.md` updated
+- [ ] 若修改了 L0~L3 能力状态，已同步更新 `spec/CONFORMANCE.md` 并附 `conformance run` 报告摘要
 - [ ] Checked whether SW / Creo / CATIA repos need a follow-up dependency upgrade PR

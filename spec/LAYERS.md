@@ -22,4 +22,4 @@
   4. 显式声明 `source_cad`、`extrude_direction_basis`（1.2 起统一推荐 `"sketch_frame"`）、`extensions_used` / `extensions_required`；
   5. 写盘前必须通过 `crosscad_ir.validate()` 自检。
 - **执行器（Layer 1 → 原生模型）**：只消费合法的 Layer 1 图；任一不满足本端前置条件的节点，在离线阶段返回确定性 GAP（`native_called=false`）。
-- **`0.8.0-mechdog-draft` 的定位**：仅作为 SolidWorks Layer 0 原生标识；各家执行器出于向后兼容可继续接受，但**所有新导出物一律写 `crosscad-ir/1.x`**。
+- **`0.8.0-mechdog-draft` 的定位**：仅作为 SolidWorks Layer 0 原生标识。`crosscad_ir` 为兼容历史文件接受该字符串，但**严格按 Layer 1（Profile 1.0：禁止拓扑索引、要求显式 `frame`）校验**，不设宽松模式（与 Creo 校验器行为一致）；**所有新导出物一律写 `crosscad-ir/1.x`**。另外，SolidWorks 内部使用的 `"1.0.0"` 属于 Layer 0 私有别名，不被 `crosscad_ir` 接受。

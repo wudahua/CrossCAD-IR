@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Install build tooling
         run: python -m pip install build
+      - name: Verify release tag and version consistency
+        run: python tools/check_version_consistency.py --release-tag "$GITHUB_REF_NAME"
       - name: Build sdist and wheel
         run: python -m build
       - name: Extract changelog section
@@ -24,9 +26,7 @@ jobs:
           mkdir -p build
           ver="${GITHUB_REF_NAME#v}"
           awk -v v="$ver" '$0 ~ "^## \\[?"v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > build/notes.md
-          if [ ! -s build/notes.md ]; then
-            echo "CrossCAD-IR $GITHUB_REF_NAME" > build/notes.md
-          fi
+          test -s build/notes.md || { echo "CHANGELOG.md has no non-empty section for $GITHUB_REF_NAME"; exit 1; }
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
