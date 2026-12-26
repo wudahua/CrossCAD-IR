@@ -1,0 +1,380 @@
+"""Two-stage Layer 1 CrossCAD-IR validator (MIT).
+
+Stage 1: Draft 2020-12 JSON Schema validation.
+Stage 2: Semantic & geometric checks that JSON Schema cannot express
+         (orthonormality, chiral determinant, node ordering, adjacent sketch
+          consumption, forward refs, zero-anchor guard, topology-index ban,
+          profile-version node gating, extension declaration consistency).
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
+from jsonschema import Draft202012Validator
+
+from crosscad_ir.profiles import load as load_profile
+from crosscad_ir.profiles import load_schema, resolve_profile_key
+from crosscad_ir.units import det3, is_finite_number, is_vec3, vec_dot, vec_norm
+
+NODE_ID_RE = re.compile(r"^[a-z][a-z0-9_]{0,27}$")
+NAMESPACE_RE = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
+
+ALLOWED_SCHEMA_VERSIONS = frozenset(
+    {"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}
+)
+REMOVED_SCHEMA_VERSIONS = frozenset({"creo-ir/1.0"})
+ASSEMBLY_NODE_TYPES = frozenset({"component", "mate"})
+ADJACENT_SKETCH_CONSUMERS = frozenset(
+    {"extrude", "revolve", "rib", "sweep", "sheet_metal", "sketched_bend", "surface_extrude", "surface_revolve"}
+)
+FORBIDDEN_TOPOLOGY_KEYS = ("face_index", "edge_indices", "edge_conditions", "select_all_edges")
+EXTRUDE_DIRECTION_BASES = frozenset({"canonical_datum", "sketch_frame"})
+
+
+@dataclass
+class Issue:
+    code: str
+    path: str
+    message: str
+    node_id: str | None = None
+    hint: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ValidationReport:
+    ok: bool
+    schema_version: str | None
+    profile_version: str
+    errors: list[dict[str, Any]] = field(default_factory=list)
+    gaps: list[dict[str, Any]] = field(default_factory=list)
+    warnings: list[dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def _add(
+    bucket: list[dict[str, Any]],
+    *,
+    code: str,
+    path: str,
+    message: str,
+    node_id: str | None = None,
+    hint: str | None = None,
+) -> None:
+    bucket.append(Issue(code=code, path=path, message=message, node_id=node_id, hint=hint).to_dict())
+
+
+def _check_frame(frame: Any, path: str, node_id: str | None, tol: float, errors: list[dict[str, Any]]) -> None:
+    if not isinstance(frame, dict):
+        _add(errors, code="MISSING_SKETCH_FRAME", path=path, node_id=node_id,
+             message="Sketch node requires an explicit frame {origin, xdir, ydir}.")
+        return
+    origin, xdir, ydir = frame.get("origin"), frame.get("xdir"), frame.get("ydir")
+    if not (is_vec3(origin) and is_vec3(xdir) and is_vec3(ydir)):
+        _add(errors, code="FRAME_NOT_ORTHONORMAL", path=path, node_id=node_id,
+             message="frame.origin, frame.xdir, and frame.ydir must be finite 3D vectors.")
+        return
+    nx, ny, dot_xy = vec_norm(xdir), vec_norm(ydir), vec_dot(xdir, ydir)
+    if abs(nx - 1.0) > tol or abs(ny - 1.0) > tol or abs(dot_xy) > tol:
+        _add(
+            errors,
+            code="FRAME_NOT_ORTHONORMAL",
+            path=path,
+            node_id=node_id,
+            message=f"Sketch frame not orthonormal (|x|={nx:.8f}, |y|={ny:.8f}, x·y={dot_xy:.8f}, tol={tol}).",
+        )
+
+
+def _check_anchor(
+    anchor: Any,
+    path: str,
+    node_id: str | None,
+    zero_tol: float,
+    errors: list[dict[str, Any]],
+    gaps: list[dict[str, Any]],
+) -> None:
+    if not isinstance(anchor, dict):
+        return
+    for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
+        if bad_key in anchor:
+            _add(
+                errors,
+                code="TOPOLOGY_INDEX_IN_EXCHANGE",
+                path=f"{path}.{bad_key}",
+                node_id=node_id,
+                message=f"Layer 1 exchange graph forbids topology selector '{bad_key}'.",
+            )
+    if anchor.get("anchor_unresolved") is True:
+        _add(
+            gaps,
+            code="ANCHOR_UNRESOLVED",
+            path=path,
+            node_id=node_id,
+            message="Anchor marked anchor_unresolved=true.",
+        )
+        return
+    near = anchor.get("near")
+    if is_vec3(near):
+        if vec_norm(near) <= zero_tol and anchor.get("origin_anchor_verified") is not True:
+            _add(
+                errors,
+                code="FAKE_ZERO_ANCHOR",
+                path=f"{path}.near",
+                node_id=node_id,
+                message="Anchor near=[0,0,0] rejected without origin_anchor_verified=true.",
+            )
+
+
+def _check_transform_13(
+    tf: Any, path: str, node_id: str | None, ortho_tol: float, errors: list[dict[str, Any]]
+) -> None:
+    if not (isinstance(tf, list) and len(tf) == 13 and all(is_finite_number(v) for v in tf)):
+        _add(errors, code="TRANSFORM_NOT_ORTHONORMAL", path=path, node_id=node_id,
+             message="component.transform must be a 13-element finite number array.")
+        return
+    r = [[float(tf[0]), float(tf[1]), float(tf[2])],
+         [float(tf[3]), float(tf[4]), float(tf[5])],
+         [float(tf[6]), float(tf[7]), float(tf[8])]]
+    scale = float(tf[12])
+    if abs(scale - 1.0) > 1e-6:
+        _add(errors, code="TRANSFORM_NOT_ORTHONORMAL", path=f"{path}[12]", node_id=node_id,
+             message=f"component.transform scale must be 1.0 (got {scale}).")
+    # Check R^T R ≈ I
+    max_err = 0.0
+    for i in range(3):
+        for j in range(3):
+            val = sum(r[k][i] * r[k][j] for k in range(3))
+            target = 1.0 if i == j else 0.0
+            max_err = max(max_err, abs(val - target))
+    if max_err > ortho_tol:
+        _add(errors, code="TRANSFORM_NOT_ORTHONORMAL", path=path, node_id=node_id,
+             message=f"Rotation matrix failed orthogonality check (max |R^T R - I| = {max_err:.2e} > {ortho_tol}).")
+        return
+    d = det3(r)
+    if abs(d + 1.0) <= ortho_tol:
+        _add(errors, code="CHIRAL_MIRROR_TRANSFORM", path=path, node_id=node_id,
+             message=f"Chiral mirror transform detected (det(R)={d:.6f}); author a dedicated mirrored part instead.")
+    elif abs(d - 1.0) > ortho_tol:
+        _add(errors, code="TRANSFORM_NOT_ORTHONORMAL", path=path, node_id=node_id,
+             message=f"Rotation matrix determinant must be +1 (got {d:.6f}).")
+
+
+def _collect_extension_namespaces(graph: dict[str, Any]) -> list[tuple[str, str, str | None]]:
+    found: list[tuple[str, str, str | None]] = []
+    if isinstance(graph.get("extensions"), dict):
+        for ns in graph["extensions"]:
+            found.append((str(ns), f"$.extensions.{ns}", None))
+    for idx, node in enumerate(graph.get("nodes") or []):
+        if isinstance(node, dict) and isinstance(node.get("extensions"), dict):
+            nid = node.get("id") if isinstance(node.get("id"), str) else None
+            for ns in node["extensions"]:
+                found.append((str(ns), f"$.nodes[{idx}].extensions.{ns}", nid))
+    return found
+
+
+def validate(
+    graph: Any,
+    profile: str | None = None,
+    *,
+    level: str = "L0",
+    allow_external_refs: bool = False,
+) -> ValidationReport:
+    """Validate a CrossCAD-IR Layer 1 graph against schema and Profile semantic rules."""
+    del level, allow_external_refs  # reserved for future L0 sub-modes
+    errors: list[dict[str, Any]] = []
+    gaps: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+
+    if not isinstance(graph, dict):
+        _add(errors, code="CROSSCAD_PROFILE_INVALID", path="$", message="Root document must be a JSON object.")
+        return ValidationReport(ok=False, schema_version=None, profile_version="1.1.0", errors=errors)
+
+    sv = graph.get("schema_version")
+    if sv in REMOVED_SCHEMA_VERSIONS:
+        _add(errors, code="IR_SCHEMA_VERSION_REMOVED", path="$.schema_version",
+             message=f"Legacy private schema_version {sv!r} has been removed; migrate to crosscad-ir/1.x.")
+        return ValidationReport(ok=False, schema_version=str(sv), profile_version="1.1.0", errors=errors)
+    if sv not in ALLOWED_SCHEMA_VERSIONS:
+        _add(errors, code="UNSUPPORTED_SCHEMA_VERSION", path="$.schema_version",
+             message=f"Unsupported schema_version {sv!r}; allowed: {sorted(ALLOWED_SCHEMA_VERSIONS)}.")
+        return ValidationReport(ok=False, schema_version=str(sv) if sv is not None else None,
+                                profile_version="1.1.0", errors=errors)
+
+    prof_key = resolve_profile_key(profile or str(sv))
+    prof = load_profile(prof_key)
+    prof_ver = prof["profile_version"]
+    by_type: dict[str, dict[str, Any]] = prof["by_type"]
+    tols = prof["tolerances"]
+    frame_tol = float(tols["frame_ortho_tol"])
+    tf_tol = float(tols["transform_ortho_tol"])
+    zero_tol = float(tols["zero_anchor_tol"])
+
+    # Units & direction basis
+    if graph.get("units") != "meters":
+        _add(errors, code="CROSSCAD_PROFILE_INVALID", path="$.units",
+             message=f"units must be 'meters' (got {graph.get('units')!r}).")
+
+    basis = graph.get("extrude_direction_basis")
+    if basis is not None and basis not in EXTRUDE_DIRECTION_BASES:
+        _add(errors, code="INVALID_ENUM", path="$.extrude_direction_basis",
+             message=f"extrude_direction_basis must be one of {sorted(EXTRUDE_DIRECTION_BASES)} (got {basis!r}).")
+    elif basis is None and "extrude_direction_basis" in prof.get("required_graph_fields", []):
+        _add(errors, code="MISSING_EXTRUDE_DIRECTION_BASIS", path="$.extrude_direction_basis",
+             message="Profile >= 1.2 requires explicit extrude_direction_basis ('sketch_frame' recommended).")
+
+    # Extension declaration consistency
+    used_raw = graph.get("extensions_used")
+    req_raw = graph.get("extensions_required")
+    used_set = set(used_raw) if isinstance(used_raw, list) else set()
+    req_set = set(req_raw) if isinstance(req_raw, list) else set()
+    for ns in sorted(req_set - used_set):
+        _add(errors, code="EXTENSION_UNDECLARED", path="$.extensions_required",
+             message=f"Namespace '{ns}' in extensions_required must also appear in extensions_used.")
+    for ns, epath, nid in _collect_extension_namespaces(graph):
+        if not NAMESPACE_RE.match(ns):
+            _add(errors, code="INVALID_ENUM", path=epath, node_id=nid,
+                 message=f"Extension namespace '{ns}' must match ^[a-z][a-z0-9_]{{1,31}}$.")
+        elif ns not in used_set:
+            if prof.get("require_extension_declaration"):
+                _add(errors, code="EXTENSION_UNDECLARED", path=epath, node_id=nid,
+                     message=f"Extension namespace '{ns}' used without declaring it in extensions_used.")
+            else:
+                _add(warnings, code="EXTENSION_UNDECLARED", path=epath, node_id=nid,
+                     message=f"Extension namespace '{ns}' not listed in extensions_used (required in Profile >= 1.2).")
+
+    # Nodes semantic pass
+    nodes = graph.get("nodes")
+    if not isinstance(nodes, list) or len(nodes) == 0:
+        _add(errors, code="CROSSCAD_PROFILE_INVALID", path="$.nodes",
+             message="nodes must be a non-empty array.")
+        return ValidationReport(ok=False, schema_version=str(sv), profile_version=prof_ver,
+                                errors=errors, gaps=gaps, warnings=warnings)
+
+    domains: set[str] = set()
+    seen_ids: dict[str, tuple[int, str]] = {}
+    seen_mate = False
+
+    for idx, node in enumerate(nodes):
+        npath = f"$.nodes[{idx}]"
+        if not isinstance(node, dict):
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=npath, message="Node must be a JSON object.")
+            continue
+
+        nid = node.get("id")
+        if not isinstance(nid, str) or not NODE_ID_RE.match(nid):
+            _add(errors, code="INVALID_NODE_ID", path=f"{npath}.id", node_id=str(nid) if nid else None,
+                 message=f"Node id {nid!r} must match ^[a-z][a-z0-9_]{{0,27}}$.")
+            nid_ok = None
+        elif nid in seen_ids:
+            _add(errors, code="INVALID_NODE_ID", path=f"{npath}.id", node_id=nid,
+                 message=f"Duplicate node id '{nid}'.")
+            nid_ok = nid
+        else:
+            nid_ok = nid
+
+        # Layer 1 ban on topology selectors
+        for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
+            if bad_key in node:
+                _add(errors, code="TOPOLOGY_INDEX_IN_EXCHANGE", path=f"{npath}.{bad_key}", node_id=nid_ok,
+                     message=f"Layer 1 exchange graph forbids topology selector '{bad_key}'.")
+
+        ntype = node.get("type")
+        if ntype not in by_type:
+            _add(errors, code="UNKNOWN_NODE_TYPE", path=f"{npath}.type", node_id=nid_ok,
+                 message=f"Node type {ntype!r} is not registered in Profile {prof_ver}.")
+            if nid_ok:
+                seen_ids[nid_ok] = (idx, str(ntype))
+            continue
+
+        domain = by_type[ntype]["domain"]
+        domains.add(domain)
+
+        # Assembly ordering: all components before mates
+        if ntype == "mate":
+            seen_mate = True
+        elif ntype == "component" and seen_mate:
+            _add(errors, code="COMPONENT_AFTER_MATE", path=npath, node_id=nid_ok,
+                 message="All component nodes must precede mate nodes.")
+
+        # Sketch frame check
+        if ntype == "sketch":
+            _check_frame(node.get("frame"), f"{npath}.frame", nid_ok, frame_tol, errors)
+
+        # Adjacent sketch consumption
+        if ntype in ADJACENT_SKETCH_CONSUMERS and node.get("sketch") is not None:
+            sk_ref = node.get("sketch")
+            if sk_ref not in seen_ids:
+                _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.sketch", node_id=nid_ok,
+                     message=f"Sketch reference '{sk_ref}' is unknown or appears later.")
+            else:
+                sk_idx, sk_type = seen_ids[sk_ref]
+                if sk_type != "sketch" or sk_idx != idx - 1:
+                    _add(errors, code="SKETCH_NOT_PRECEDING", path=f"{npath}.sketch", node_id=nid_ok,
+                         message=f"Node '{nid_ok}' ({ntype}) must immediately follow sketch '{sk_ref}' (at index {sk_idx}, expected {idx - 1}).")
+
+        # Backward-only node reference fields
+        for ref_field in ("path", "feature", "seed", "body"):
+            ref_val = node.get(ref_field)
+            if isinstance(ref_val, str) and ref_val not in seen_ids:
+                _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.{ref_field}", node_id=nid_ok,
+                     message=f"Reference '{ref_val}' in '{ref_field}' is unknown or appears later.")
+        for list_field in ("profiles", "features", "surfaces", "bodies"):
+            val = node.get(list_field)
+            if isinstance(val, list):
+                for j, item in enumerate(val):
+                    if isinstance(item, str) and item not in seen_ids:
+                        _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.{list_field}[{j}]",
+                             node_id=nid_ok, message=f"Reference '{item}' is unknown or appears later.")
+
+        # Anchors
+        for edge_list_key in ("edges", "faces"):
+            arr = node.get(edge_list_key)
+            if isinstance(arr, list):
+                for j, anc in enumerate(arr):
+                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps)
+        for single_anchor_key in ("face", "up_to_surface", "target_face"):
+            if isinstance(node.get(single_anchor_key), dict):
+                _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)
+        if isinstance(node.get("on"), dict) and isinstance(node["on"].get("face"), dict):
+            _check_anchor(node["on"]["face"], f"{npath}.on.face", nid_ok, zero_tol, errors, gaps)
+
+        # Component transform
+        if ntype == "component":
+            _check_transform_13(node.get("transform"), f"{npath}.transform", nid_ok, tf_tol, errors)
+
+        if nid_ok:
+            seen_ids[nid_ok] = (idx, str(ntype))
+
+    if len(domains) > 1:
+        _add(errors, code="MIXED_VOCABULARY", path="$.nodes",
+             message="Graph mixes part and assembly vocabulary nodes.")
+
+    # Stage 1 (Schema validation): run after semantic checks so specific codes come first;
+    # only append schema errors if no semantic error already covers the same path.
+    covered_paths = {e["path"] for e in errors}
+    schema_validator = Draft202012Validator(load_schema("crosscad-ir.schema.json"))
+    for err in sorted(schema_validator.iter_errors(graph), key=lambda e: list(e.absolute_path)):
+        epath = "$" + "".join(
+            f"[{p}]" if isinstance(p, int) else f".{p}" for p in err.absolute_path
+        )
+        if epath in covered_paths or any(epath.startswith(cp) or cp.startswith(epath) for cp in covered_paths if cp != "$"):
+            continue
+        code = "INVALID_ENUM" if err.validator == "enum" else "CROSSCAD_PROFILE_INVALID"
+        _add(errors, code=code, path=epath, message=err.message)
+
+    return ValidationReport(
+        ok=(len(errors) == 0 and len(gaps) == 0),
+        schema_version=str(sv),
+        profile_version=prof_ver,
+        errors=errors,
+        gaps=gaps,
+        warnings=warnings,
+    )

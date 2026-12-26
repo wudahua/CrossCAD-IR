@@ -1,0 +1,82 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "canonical_datum",
+  "nodes": [
+    {
+      "id": "base_sk",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.06
+        }
+      ]
+    },
+    {
+      "id": "base_pad",
+      "type": "extrude",
+      "sketch": "base_sk",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.02,
+      "reversed": false
+    },
+    {
+      "id": "mount_hole",
+      "type": "hole",
+      "diameter": 0.01,
+      "point": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "through": true
+    },
+    {
+      "id": "edge_round",
+      "type": "fillet",
+      "radius": 0.003,
+      "edges": [
+        {
+          "kind": "line",
+          "near": [
+            0.04,
+            0.03,
+            0.01
+          ],
+          "length": 0.02
+        }
+      ]
+    }
+  ]
+}

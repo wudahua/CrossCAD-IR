@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.1.0/schema/crosscad-evidence.schema.json",
+  "title": "CrossCAD-IR L3 Real-Machine Conformance Evidence",
+  "type": "object",
+  "required": [
+    "evidence_schema",
+    "fixture",
+    "fixture_sha256",
+    "link",
+    "target",
+    "level",
+    "verify_mode",
+    "transfer_tier",
+    "result",
+    "metrics",
+    "run_at",
+    "operator"
+  ],
+  "properties": {
+    "evidence_schema": { "const": "crosscad-evidence/1" },
+    "fixture": { "type": "string", "minLength": 1 },
+    "fixture_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "link": {
+      "type": "object",
+      "required": ["source_cad", "target_cad"],
+      "properties": {
+        "source_cad": { "type": "string", "enum": ["solidworks", "creo", "catia", "hand_authored"] },
+        "target_cad": { "type": "string", "enum": ["solidworks", "creo", "catia"] }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["cad_version", "server", "crosscad_ir_package"],
+      "properties": {
+        "cad_version": { "type": "string", "minLength": 1 },
+        "server": { "type": "string", "minLength": 1 },
+        "crosscad_ir_package": { "type": "string", "minLength": 1 }
+      }
+    },
+    "level": { "const": "L3" },
+    "verify_mode": { "type": "string", "enum": ["final_reload", "memory", "every_step_reload"] },
+    "transfer_tier": { "type": "string", "enum": ["feature", "hybrid", "brep"] },
+    "result": {
+      "type": "string",
+      "enum": ["PASS_CORE_STRICT", "PASS_APPROXIMATED", "GAP", "FAIL", "UNKNOWN"]
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "volume_rel": { "type": ["number", "null"], "minimum": 0 },
+        "surface_area_rel": { "type": ["number", "null"], "minimum": 0 },
+        "bbox_abs_m": { "type": ["number", "null"], "minimum": 0 },
+        "cg_dist_m": { "type": ["number", "null"], "minimum": 0 },
+        "principal_inertia_rel": { "type": ["number", "null"], "minimum": 0 },
+        "principal_axis_deg": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "baseline_sha256": { "type": ["string", "null"] },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" },
+    "run_at": { "type": "string", "minLength": 10 },
+    "operator": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "c1",
+      "type": "component",
+      "source": {
+        "path": "parts/a.ir.json"
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "m1",
+      "type": "mate",
+      "mate_type": "lock"
+    },
+    {
+      "id": "c2",
+      "type": "component",
+      "source": {
+        "path": "parts/b.ir.json"
+      },
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0.1,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

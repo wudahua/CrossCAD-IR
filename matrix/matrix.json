@@ -1,0 +1,76 @@
+{
+  "matrix_schema": "crosscad-matrix/1",
+  "evidence_records": 6,
+  "links": {
+    "creo -> solidworks": {
+      "source_cad": "creo",
+      "target_cad": "solidworks",
+      "total": 4,
+      "counts": {
+        "PASS_CORE_STRICT": 0,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 2,
+        "UNKNOWN": 2
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.26.13"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
+          "result": "FAIL",
+          "run_at": "2026-12-26T22:05:00+08:00",
+          "notes": "SW-08 live confirmation: silent flipped extrusion on SW v0.26.13 (Creo COG_z=-0.01, SW COG_z=0.01); tracked by SW-03."
+        },
+        {
+          "fixture": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
+          "result": "FAIL",
+          "run_at": "2026-12-26T22:05:00+08:00",
+          "notes": "SW-08 live confirmation: silent flipped extrusion on SW v0.26.13 (Creo COG_z=0.01, SW COG_z=-0.01); tracked by SW-03."
+        },
+        {
+          "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
+          "result": "UNKNOWN",
+          "run_at": "2026-12-26T22:05:00+08:00",
+          "notes": "SW-08 geometry matched Creo 10 in memory; marked UNKNOWN because SW-08 did not run Gate F save-reload."
+        },
+        {
+          "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
+          "result": "UNKNOWN",
+          "run_at": "2026-12-26T22:05:00+08:00",
+          "notes": "SW-08 geometry matched Creo 10 in memory; marked UNKNOWN because SW-08 did not run Gate F save-reload."
+        }
+      ]
+    },
+    "solidworks -> creo": {
+      "source_cad": "solidworks",
+      "target_cad": "creo",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CREO_MechDog 0.120.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-26T22:05:00+08:00",
+          "notes": "SW-08 F3 matched SW 2026 (+Z, COG_z=+0.010 m) after final_reload."
+        },
+        {
+          "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-26T22:05:00+08:00",
+          "notes": "SW-08 F6 matched SW 2026 (both buried boss inside base, vol=0.96e-4 m^3); Creo emitted zero_material_delta warning; led to ADR-003 recommending sketch_frame for all new exporters."
+        }
+      ]
+    }
+  }
+}

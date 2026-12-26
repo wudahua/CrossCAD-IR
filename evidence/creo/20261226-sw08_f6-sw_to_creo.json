@@ -1,0 +1,35 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
+  "fixture_sha256": "869fd10bc7eb95f803a9a564194ffa0bc1931782881ffb846a2bc08bd675a678",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0 (release 42)",
+    "server": "MCP_CREO_MechDog 0.120.0",
+    "crosscad_ir_package": "pre-integration"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": null,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [
+    "CROSSCAD_OFFSET_FACE_FLIPPED_FRAME_KEPT",
+    "zero_material_delta"
+  ],
+  "notes": "SW-08 F6 matched SW 2026 (both buried boss inside base, vol=0.96e-4 m^3); Creo emitted zero_material_delta warning; led to ADR-003 recommending sketch_frame for all new exporters.",
+  "run_at": "2026-12-26T22:05:00+08:00",
+  "operator": "agent:workbuddy@sw2026-creo10"
+}

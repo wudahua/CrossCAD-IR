@@ -1,0 +1,35 @@
+{
+  "schema_version": "creo-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "diameter": 0.01
+        }
+      ]
+    }
+  ]
+}

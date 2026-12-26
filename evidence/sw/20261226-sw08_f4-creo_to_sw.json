@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
+  "fixture_sha256": "4db3402da8c374f233d21366c406b9875b7d40f7000fea5b9d8cf739d634a270",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 2026 (34.0.0)",
+    "server": "MCP_Solidworks_Mechdog 0.26.13",
+    "crosscad_ir_package": "pre-integration"
+  },
+  "level": "L3",
+  "verify_mode": "memory",
+  "transfer_tier": "feature",
+  "result": "UNKNOWN",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": null,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [
+    "NOT_SAVED_RELOADED"
+  ],
+  "notes": "SW-08 geometry matched Creo 10 in memory; marked UNKNOWN because SW-08 did not run Gate F save-reload.",
+  "run_at": "2026-12-26T22:05:00+08:00",
+  "operator": "agent:workbuddy@sw2026-creo10"
+}

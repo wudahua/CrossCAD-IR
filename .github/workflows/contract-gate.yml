@@ -1,0 +1,42 @@
+name: contract-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and dev dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Schema self-check
+        run: crosscad-ir schema selfcheck
+      - name: L0 conformance suite
+        run: crosscad-ir conformance run --level L0 --report build/l0.json
+      - name: Profile breaking-change check
+        if: github.event_name == 'pull_request'
+        env:
+          HAS_B_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'change:B-major') }}
+        run: |
+          if ! crosscad-ir diff-profile --base "origin/${{ github.base_ref }}" --head HEAD; then
+            if [ "$HAS_B_LABEL" != "true" ]; then
+              echo "Breaking Profile change detected without label 'change:B-major'"
+              exit 1
+            fi
+          fi

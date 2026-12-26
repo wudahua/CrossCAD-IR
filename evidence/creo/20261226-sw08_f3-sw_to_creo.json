@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
+  "fixture_sha256": "ba731bbcb07c0cfdb02abc074a7af7f075d3617224f5d98d436e69733858d194",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0 (release 42)",
+    "server": "MCP_CREO_MechDog 0.120.0",
+    "crosscad_ir_package": "pre-integration"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": null,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [
+    "CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED"
+  ],
+  "notes": "SW-08 F3 matched SW 2026 (+Z, COG_z=+0.010 m) after final_reload.",
+  "run_at": "2026-12-26T22:05:00+08:00",
+  "operator": "agent:workbuddy@sw2026-creo10"
+}

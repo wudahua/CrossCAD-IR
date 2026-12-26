@@ -1,0 +1,22 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0,
+          "cy": 0,
+          "width": 0.04,
+          "height": 0.04
+        }
+      ]
+    }
+  ]
+}

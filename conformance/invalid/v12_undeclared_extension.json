@@ -1,0 +1,44 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "extensions": {
+    "creo": {
+      "omitted_features": [
+        "Draft.1"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0,
+          "cy": 0,
+          "width": 0.04,
+          "height": 0.04
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "extensions_used": [
+    "catia"
+  ],
+  "extensions_required": [],
+  "nodes": [
+    {
+      "id": "comp_bracket_1",
+      "type": "component",
+      "source": {
+        "path": "parts/bracket.ir.json"
+      },
+      "placement": "fixed",
+      "transform": [
+        0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.12,
+        0.05,
+        0.0,
+        1.0
+      ],
+      "extensions": {
+        "catia": {
+          "part_number_override": "BRK-001"
+        }
+      }
+    }
+  ]
+}

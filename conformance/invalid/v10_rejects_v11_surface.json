@@ -1,0 +1,42 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.02,
+          "y1": 0,
+          "x2": 0.02,
+          "y2": 0.04
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "surface_revolve",
+      "sketch": "s1",
+      "angle": 6.283185307
+    }
+  ]
+}

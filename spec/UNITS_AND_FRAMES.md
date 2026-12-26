@@ -1,0 +1,54 @@
+# 单位、坐标架、装配变换与拉伸方向基准
+
+> 对应决策：ADR-003；结合 2026-12-26 SW-08 双端实机验证（SW 2026 `v0.26.13` vs Creo 10 `v0.120.0`）定稿。
+
+## 1. SI 单位约定
+
+- **长度**：一律 **米（m）**。仅在调用底层 CAD API 边界换算毫米（×1000），避免多次舍入。
+- **角度**：除 `circular_pattern.angle_deg` 明确使用 **度 `(0, 360]`** 外，其余所有角度（`revolve.angle`、`extrude.draft_angle`、`chamfer.angle`、`mate` 角度等）一律使用 **弧度（rad）**。
+- **面积与质心**：跨内核测量须警惕 API 单位混用（如 CATIA `Measurable.Area` 返回 m² 而 `GetCOG` 返回 mm），进入 `baseline.json` 前统一归一为 SI（m³ / m² / m / kg·m²）。
+
+## 2. 标准基准面与草图坐标架 `frame`
+
+标准基准面采用 Y-up 右手系约定：
+
+| `ref.datum` | 单位 `xdir` | 单位 `ydir` | 正法向 `n_d = xdir × ydir` |
+|---|---|---|---|
+| `front` | `[1, 0, 0]` | `[0, 1, 0]` | `[0, 0, 1]`（+Z） |
+| `top` | `[1, 0, 0]` | `[0, 0, -1]` | `[0, 1, 0]`（+Y） |
+| `right` | `[0, 0, -1]` | `[0, 1, 0]` | `[1, 0, 0]`（+X） |
+
+- `sketch.frame = {"origin": [ox, oy, oz], "xdir": [...], "ydir": [...]}` 在 Layer 1 **必填且为唯一权威**。
+- 正交与单位长度容差：`||xdir|| - 1 <= 1e-6`、`||ydir|| - 1 <= 1e-6`、`|xdir · ydir| <= 1e-6`。
+- 草图法向由右手叉积派生：`n_f = xdir × ydir`。
+- **世界坐标朝上约定**：IR 不做 Z-up（CATIA）与 Y-up（SW）之间的旋转换算；模型在目标软件中视口朝向不同属正常现象。
+
+## 3. 拉伸方向基准 `extrude_direction_basis`（经 SW-08 实测澄清）
+
+合法枚举：`{"sketch_frame", "canonical_datum"}`（自 Profile 1.2 起必填）。
+
+| 取值 | `reversed = false` 时的世界拉伸方向 | 定位与实测依据 |
+|---|---|---|
+| **`sketch_frame`** | **一律沿 `n_f = xdir × ydir`**（`reversed = true` 沿 `−n_f`），零例外、无偏移面分叉 | **CrossCAD-IR 1.2 起三家新导出器的唯一推荐基准**（Creo、CATIA 与 SW-04 统一导出此值） |
+| `canonical_datum` | 零偏移基准面沿标准正法向 `n_d`（SW-08 F3 实测）；外偏移实面（`offset · (n_f · n_d) > 0`）沿外法向 `n_f`（SW-08 F6 实测确认 SW 原生与 Creo BUG-367 均按此行为） | **历史兼容模式**，仅用于承接旧版 SW 1.0/1.1 导出物；不建议新导出器再产出 |
+
+### 执行器通用解析算法（`sketch_frame` 模式）
+
+对任意 `extrude`（`end` 非 `mid_plane` / `through_all_both`）：
+
+1. 计算期望世界方向：`d = -n_f if reversed else +n_f`；
+2. 获取本家内核实际建立的草图法向 `n_native`（SW 为 `create_sketch` 回读的 `measured_frame` 法向；CATIA 为 `GetAbsoluteAxisData` 读回的 `H × V`；Creo 为解析平面法向）；
+3. 计算点积 `dot(d, n_native)`：**若 `< 0`，向底层传 `reverse = True`，否则传 `reverse = False`**。
+
+### SW-08 双端实测证据摘要（2026-12-26）
+
+- **F1 / F2**（零偏移翻转帧 `n_f = -Z`，`sketch_frame`）：Creo 10（`v0.120.0`）严格按 `n_f` 走 `−Z / +Z`，而未升级的 SW `v0.26.13` 按 `measured_frame (+Z)` 走 `+Z / −Z`——体积同为 `4.80e-5 m³` 但 `COG_z` 反号（静默拉反）。
+- **F5**（偏移背面 `offset = -0.01`, `n_f = -Z`, `sketch_frame`, `reversed = false`）：双端完全一致外凸 `−Z`（`1.02e-4 m³`, `z_min = -0.025 m`）。
+- **F6**（同偏移背面，`canonical_datum`, `reversed = true`）：双端均内埋（`0.96e-4 m³`），证实 `canonical_datum` 在偏移背面上具有分叉语义，因此新导出器应统一改用 `sketch_frame`。
+
+## 4. 装配变换矩阵 `component.transform`
+
+- 13 元组 `[r00, r01, r02, r10, r11, r12, r20, r21, r22, tx, ty, tz, scale]`，默认 `rotation_order = "row_major"`。
+- 映射公式：`P_parent = R · P_local + T`，平移 `[tx, ty, tz]` 单位为米。
+- 正交误差 `<= 1e-5`，`det(R)` 须满足 `|det(R) - 1| <= 1e-5`；遇 `det(R) ≈ -1` 报 `CHIRAL_MIRROR_TRANSFORM`（严禁改符号凑 `+1`，须新建镜像零件）。
+- 常规装配 `scale` 须为 `1.0`（`<= 0` 或非 1 缩放离线拒收）。

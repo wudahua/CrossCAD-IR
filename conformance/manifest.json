@@ -1,0 +1,353 @@
+{
+  "manifest_schema": "crosscad-manifest/1",
+  "generated_at": "2026-12-26",
+  "fixtures": [
+    {
+      "id": "core_dual_verified_plate",
+      "path": "conformance/valid/core/dual_verified_plate.json",
+      "profile": "1.0",
+      "tags": [
+        "sketch.rectangle",
+        "extrude.blind",
+        "hole.point_axis.through",
+        "fillet.line_edges"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "Appendix A.1 example verified offline against both SW and Creo.",
+      "sha256": "408cb95877682215d63aa9d26fa149119e57cccf02fbd86439714c54a32277d6"
+    },
+    {
+      "id": "core_assembly_fixed_v12",
+      "path": "conformance/valid/core/assembly_fixed_v12.json",
+      "profile": "1.2",
+      "tags": [
+        "component.fixed",
+        "extensions.used"
+      ],
+      "expect": {
+        "L0": "valid"
+      },
+      "notes": "Profile 1.2 assembly component with declared non-required extension.",
+      "sha256": "1cda8a00b0350ec104d8da36296c7f58a83975dc519da85bf0b64dabde49ff31"
+    },
+    {
+      "id": "core_surface_1_1_revolve",
+      "path": "conformance/valid/core/surface_1_1_revolve.json",
+      "profile": "1.1",
+      "tags": [
+        "surface_revolve.full_turn"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "creo": "accept"
+        }
+      },
+      "notes": "Profile 1.1 surface_revolve fixture.",
+      "sha256": "dfbaed52a8fd8ff222ec38fb539306aa76f47b2b9c96db54b547e028f8105387"
+    },
+    {
+      "id": "sw08_f1",
+      "path": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
+      "profile": "1.0",
+      "tags": [
+        "frame.flipped_normal",
+        "extrude.blind"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "SW-08 live flipped-frame probe fixture F1.",
+      "sha256": "6c02a1f7bd3307f6f5764f83e5994c2ceebcdf277169761ac7f07d24921d4aa7"
+    },
+    {
+      "id": "sw08_f2",
+      "path": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
+      "profile": "1.0",
+      "tags": [
+        "frame.flipped_normal",
+        "extrude.blind"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "SW-08 live flipped-frame probe fixture F2.",
+      "sha256": "1b9fb361ddc1a4fc4fcb7c7aa48d8143ec08dc187221ced12904962d223e756e"
+    },
+    {
+      "id": "sw08_f3",
+      "path": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
+      "profile": "1.0",
+      "tags": [
+        "frame.flipped_normal",
+        "extrude.blind"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "SW-08 live flipped-frame probe fixture F3.",
+      "sha256": "ba731bbcb07c0cfdb02abc074a7af7f075d3617224f5d98d436e69733858d194"
+    },
+    {
+      "id": "sw08_f4",
+      "path": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
+      "profile": "1.0",
+      "tags": [
+        "frame.control",
+        "extrude.blind"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "SW-08 live flipped-frame probe fixture F4.",
+      "sha256": "4db3402da8c374f233d21366c406b9875b7d40f7000fea5b9d8cf739d634a270"
+    },
+    {
+      "id": "sw08_f5",
+      "path": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
+      "profile": "1.0",
+      "tags": [
+        "frame.flipped_normal",
+        "extrude.blind"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "SW-08 live flipped-frame probe fixture F5.",
+      "sha256": "08adc7b111bdd3438d19289b492b3d2b57e4f1c0e76d02b7cedfebe3f1e74a6a"
+    },
+    {
+      "id": "sw08_f6",
+      "path": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
+      "profile": "1.0",
+      "tags": [
+        "frame.flipped_normal",
+        "extrude.blind"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "notes": "SW-08 live flipped-frame probe fixture F6.",
+      "sha256": "869fd10bc7eb95f803a9a564194ffa0bc1931782881ffb846a2bc08bd675a678"
+    },
+    {
+      "id": "invalid_unsupported_schema",
+      "path": "conformance/invalid/unsupported_schema.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:UNSUPPORTED_SCHEMA_VERSION"
+      },
+      "sha256": "f2f3953da8d295c2edeb665f6dad1225872c81dbedb85bd8929fea0e3530d4f9"
+    },
+    {
+      "id": "invalid_removed_creo_ir",
+      "path": "conformance/invalid/removed_creo_ir.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:IR_SCHEMA_VERSION_REMOVED"
+      },
+      "sha256": "28fc07913cd9e3903c8dea2be6d7974521cfaaaf9ae022bdfddc6f8d077b6cba"
+    },
+    {
+      "id": "invalid_fake_zero_anchor",
+      "path": "conformance/invalid/fake_zero_anchor.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:FAKE_ZERO_ANCHOR"
+      },
+      "sha256": "83b9b9447bd6493905fe7d4540693609fcc6cfb9b262374b0274b679dfb6ef82"
+    },
+    {
+      "id": "invalid_forward_ref",
+      "path": "conformance/invalid/forward_ref.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:FORWARD_OR_UNKNOWN_REF"
+      },
+      "sha256": "dbdc3dcfb86c636086fc2a2d531d11d4d6ae1bf97c8869816a106f2a264d5c87"
+    },
+    {
+      "id": "invalid_sketch_not_preceding",
+      "path": "conformance/invalid/sketch_not_preceding.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:SKETCH_NOT_PRECEDING"
+      },
+      "sha256": "91857ddd50215bc6af149a4d090c4a2249e7624a53ffc8899b765adba926ad2b"
+    },
+    {
+      "id": "invalid_mixed_vocabulary",
+      "path": "conformance/invalid/mixed_vocabulary.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:MIXED_VOCABULARY"
+      },
+      "sha256": "508d7ed75978ae797cce906813907fa7b14febf76fa83f1e47a1f32cb3fb0294"
+    },
+    {
+      "id": "invalid_missing_sketch_frame",
+      "path": "conformance/invalid/missing_sketch_frame.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:MISSING_SKETCH_FRAME"
+      },
+      "sha256": "2184bdff2884ba4aaecfee59f6f0c1f06f3ae145542b245127d9de8e839a0599"
+    },
+    {
+      "id": "invalid_non_orthonormal_frame",
+      "path": "conformance/invalid/non_orthonormal_frame.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:FRAME_NOT_ORTHONORMAL"
+      },
+      "sha256": "c92170f90d485d72f7013de48b9b6b1c5d6c8feb08318ecac3f5b29fd5f4d04b"
+    },
+    {
+      "id": "invalid_chiral_mirror_transform",
+      "path": "conformance/invalid/chiral_mirror_transform.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:CHIRAL_MIRROR_TRANSFORM"
+      },
+      "sha256": "d3184ec9ace4cb7fe500fe05b263eddf6503b5184501665d15ce6f07019ae24e"
+    },
+    {
+      "id": "invalid_topology_index_forbidden",
+      "path": "conformance/invalid/topology_index_forbidden.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:TOPOLOGY_INDEX_IN_EXCHANGE"
+      },
+      "sha256": "3a73a1deaeb6b993a9371d33f50fc22b412b3f489fd655bddeb40d670a65c39a"
+    },
+    {
+      "id": "invalid_v12_missing_direction_basis",
+      "path": "conformance/invalid/v12_missing_direction_basis.json",
+      "profile": "1.2",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:MISSING_EXTRUDE_DIRECTION_BASIS"
+      },
+      "sha256": "08b5b6516cf051dee6042c3d4299224b664328a3dcc6882dff20654ab480daa5"
+    },
+    {
+      "id": "invalid_v12_undeclared_extension",
+      "path": "conformance/invalid/v12_undeclared_extension.json",
+      "profile": "1.2",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:EXTENSION_UNDECLARED"
+      },
+      "sha256": "62acfff49fe5fc8f9bad937ac42360ff139aec7e2558ebce988804d0c13a50f6"
+    },
+    {
+      "id": "invalid_v10_rejects_v11_surface",
+      "path": "conformance/invalid/v10_rejects_v11_surface.json",
+      "profile": "1.0",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:UNKNOWN_NODE_TYPE"
+      },
+      "sha256": "2616641be81f24edb428f5271a36f2ad681e6511e80f657342893f55c07e8b6c"
+    },
+    {
+      "id": "invalid_component_after_mate",
+      "path": "conformance/invalid/component_after_mate.json",
+      "profile": "1.1",
+      "tags": [
+        "negative"
+      ],
+      "expect": {
+        "L0": "invalid:COMPONENT_AFTER_MATE"
+      },
+      "sha256": "f7dc572825ba228215ec1a37ebeab706afb92fdccd6907879c27277a7a333ad1"
+    }
+  ]
+}

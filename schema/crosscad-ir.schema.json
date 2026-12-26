@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.1.0/schema/crosscad-ir.schema.json",
+  "title": "CrossCAD-IR Exchange Feature Graph",
+  "description": "Layer 1 cross-CAD feature-graph exchange schema (MIT, MechDog Project Contributors).",
+  "type": "object",
+  "required": ["schema_version", "units", "nodes"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "crosscad-ir/1.0",
+        "crosscad-ir/1.1",
+        "crosscad-ir/1.2",
+        "0.8.0-mechdog-draft"
+      ]
+    },
+    "profile_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "units": {
+      "const": "meters"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": ["part", "assembly"]
+    },
+    "source_cad": {
+      "type": "string",
+      "enum": ["solidworks", "creo", "catia"]
+    },
+    "extrude_direction_basis": {
+      "type": "string",
+      "enum": ["canonical_datum", "sketch_frame"]
+    },
+    "extensions_used": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/namespace" },
+      "uniqueItems": true
+    },
+    "extensions_required": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/namespace" },
+      "uniqueItems": true
+    },
+    "extensions": { "$ref": "#/$defs/extensionsObject" },
+    "material": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "library": { "type": "string" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "schema_version": { "const": "crosscad-ir/1.2" } },
+        "required": ["schema_version"]
+      },
+      "then": {
+        "required": ["extrude_direction_basis"]
+      }
+    }
+  ],
+  "$defs": {
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,31}$"
+    },
+    "extensionsObject": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/namespace" },
+      "additionalProperties": { "type": "object" }
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "frame": {
+      "type": "object",
+      "required": ["origin", "xdir", "ydir"],
+      "properties": {
+        "origin": { "$ref": "#/$defs/vec3" },
+        "xdir": { "$ref": "#/$defs/vec3" },
+        "ydir": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "faceAnchor": {
+      "type": "object",
+      "required": ["near"],
+      "properties": {
+        "near": { "$ref": "#/$defs/vec3" },
+        "kind": { "type": "string", "minLength": 1 },
+        "dir": { "$ref": "#/$defs/vec3" },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "origin_anchor_verified": { "type": "boolean" },
+        "anchor_unresolved": { "type": "boolean" }
+      }
+    },
+    "edgeAnchor": {
+      "type": "object",
+      "required": ["near"],
+      "properties": {
+        "near": { "$ref": "#/$defs/vec3" },
+        "kind": { "type": "string", "minLength": 1 },
+        "dir": { "$ref": "#/$defs/vec3" },
+        "length": { "type": "number", "exclusiveMinimum": 0 },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "origin_anchor_verified": { "type": "boolean" },
+        "anchor_unresolved": { "type": "boolean" }
+      }
+    },
+    "transform13": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 13,
+      "maxItems": 13
+    },
+    "nodeBase": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,27}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "sketch", "extrude", "revolve", "fillet", "chamfer", "hole", "shell", "mirror",
+            "linear_pattern", "circular_pattern", "loft", "sweep", "rib", "curve_pattern",
+            "box", "sketch_3d", "helix", "sheet_metal", "sketched_bend", "edge_flange", "hem",
+            "surface_extrude", "surface_loft", "surface_planar", "knit_surface", "thicken",
+            "trim_surface", "mirror_body", "combine", "move_copy_body",
+            "component", "mate",
+            "surface_revolve", "surface_sweep", "surface_offset", "surface_fill"
+          ]
+        },
+        "extensions": { "$ref": "#/$defs/extensionsObject" }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["face_index"] },
+          { "required": ["edge_indices"] },
+          { "required": ["edge_conditions"] },
+          { "required": ["select_all_edges"] }
+        ]
+      }
+    },
+    "node": {
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "if": { "properties": { "type": { "const": "sketch" } } },
+          "then": {
+            "required": ["frame", "profile"],
+            "properties": {
+              "frame": { "$ref": "#/$defs/frame" },
+              "profile": { "type": "array", "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "extrude" } } },
+          "then": {
+            "required": ["sketch", "operation"],
+            "properties": {
+              "sketch": { "type": "string", "minLength": 1 },
+              "operation": { "type": "string", "enum": ["boss", "cut"] },
+              "end": {
+                "type": "string",
+                "enum": [
+                  "blind", "through_all", "mid_plane", "up_to_surface",
+                  "offset_from_surface", "up_to_body", "up_to_next", "through_all_both"
+                ]
+              },
+              "depth": { "type": "number", "exclusiveMinimum": 0 },
+              "reversed": { "type": "boolean" },
+              "merge_result": { "type": "boolean" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "revolve" } } },
+          "then": {
+            "required": ["sketch", "operation"],
+            "properties": {
+              "sketch": { "type": "string", "minLength": 1 },
+              "operation": { "type": "string", "enum": ["boss", "cut"] },
+              "angle": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "hole" } } },
+          "then": {
+            "required": ["diameter"],
+            "properties": {
+              "diameter": { "type": "number", "exclusiveMinimum": 0 },
+              "point": { "$ref": "#/$defs/vec3" },
+              "axis": { "$ref": "#/$defs/vec3" },
+              "through": { "type": "boolean" },
+              "depth": { "type": "number", "exclusiveMinimum": 0 }
+            },
+            "anyOf": [
+              { "required": ["point"] },
+              { "required": ["on"] },
+              { "required": ["ref"] }
+            ]
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "fillet" } } },
+          "then": {
+            "properties": {
+              "radius": { "type": "number", "exclusiveMinimum": 0 },
+              "edges": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/edgeAnchor" }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "chamfer" } } },
+          "then": {
+            "properties": {
+              "edges": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/edgeAnchor" }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "component" } } },
+          "then": {
+            "required": ["source", "transform"],
+            "properties": {
+              "source": { "type": "object" },
+              "transform": { "$ref": "#/$defs/transform13" },
+              "rotation_order": { "type": "string", "enum": ["row_major", "column_major"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "mate" } } },
+          "then": {
+            "required": ["mate_type"],
+            "properties": {
+              "mate_type": {
+                "type": "string",
+                "enum": [
+                  "coincident", "concentric", "distance", "parallel", "perpendicular",
+                  "tangent", "width", "angle", "gear", "lock"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

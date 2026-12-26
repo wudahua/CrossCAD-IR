@@ -1,0 +1,43 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0,
+          "cy": 0,
+          "width": 0.04,
+          "height": 0.04
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "type": "extrude",
+      "sketch": "s1",
+      "operation": "boss",
+      "depth": 0.01
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Profile Change Proposal (A/B Class)
+description: Propose a core schema, node vocabulary, or profile change
+labels: ["change:A-minor", "area:spec"]
+body:
+  - type: dropdown
+    id: change_class
+    attributes:
+      label: Change Class
+      options:
+        - "A-minor (non-breaking)"
+        - "B-major (breaking)"
+    validations:
+      required: true
+  - type: textarea
+    id: field_spec
+    attributes:
+      label: Proposed field / node specification
+      description: Name, type, SI unit (m/rad), default, allowed range.
+    validations:
+      required: true
+  - type: textarea
+    id: api_mapping
+    attributes:
+      label: Tri-CAD native API mapping (SW / Creo / CATIA)
+      description: List native API parameters for each CAD, or specify the GAP code where unsupported.
+    validations:
+      required: true
+  - type: textarea
+    id: equivalence
+    attributes:
+      label: Geometric equivalence argument
+      description: Explain why all supporting kernels produce equivalent geometry (or mark as approximated).
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Conformance fixtures & L3 evidence
+      description: Link to at least 1 valid fixture, 1 invalid fixture, and (if claiming C1/L2 compilation) L3 evidence.

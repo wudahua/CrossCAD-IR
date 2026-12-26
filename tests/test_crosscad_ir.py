@@ -1,0 +1,147 @@
+"""Comprehensive unit & integration tests for CrossCAD-IR (MIT).
+
+Runs with both `python -m unittest discover -s tests` (zero extra deps) and `pytest`.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+import crosscad_ir as cx
+from crosscad_ir.cli import main as cli_main
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+F_NORM = {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]}
+
+
+class TestProfilesAndCodes(unittest.TestCase):
+    def test_profile_counts_and_diff(self) -> None:
+        p10 = cx.profiles.load("1.0")
+        p11 = cx.profiles.load("1.1")
+        p12 = cx.profiles.load("1.2")
+        self.assertEqual(p10["node_count"], 32)
+        self.assertEqual(p11["node_count"], 36)
+        self.assertEqual(p12["node_count"], 36)
+
+        d10_11 = cx.profiles.diff_profile_dicts(p10, p11)
+        self.assertFalse(d10_11["is_breaking"])
+        self.assertEqual(d10_11["classification"], "A-minor")
+        self.assertEqual(len(d10_11["non_breaking"]), 4)
+
+        d11_10 = cx.profiles.diff_profile_dicts(p11, p10)
+        self.assertTrue(d11_10["is_breaking"])
+        self.assertEqual(d11_10["classification"], "B-major")
+
+    def test_code_registry_lookup(self) -> None:
+        info = cx.codes.lookup("FAKE_ZERO_ANCHOR")
+        self.assertIsNotNone(info)
+        self.assertEqual(info["layer"], "profile")
+        self.assertIsNotNone(cx.codes.lookup("EXTENSION_REQUIRED_UNSUPPORTED"))
+        self.assertIsNotNone(cx.codes.lookup("TOPOLOGY_INDEX_IN_EXCHANGE"))
+
+
+class TestNormalize(unittest.TestCase):
+    def test_transparent_normalizations(self) -> None:
+        g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "source_cad": "creo",
+            "nodes": [
+                {
+                    "id": "sk1",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "radius": 0.005}],
+                },
+                {"id": "h1", "type": "helix", "reverse": True},
+            ],
+        }
+        out, applied = cx.normalize(g, target_profile="1.2")
+        # Input must not be mutated
+        self.assertNotIn("diameter", g["nodes"][0]["profile"][0])
+        self.assertEqual(out["schema_version"], "crosscad-ir/1.2")
+        self.assertEqual(out["extrude_direction_basis"], "sketch_frame")
+        self.assertAlmostEqual(out["nodes"][0]["profile"][0]["diameter"], 0.01)
+        self.assertTrue(out["nodes"][1]["reverse_direction"])
+        rules = {a["rule"] for a in applied}
+        self.assertIn("circle.radius_to_diameter", rules)
+        self.assertIn("helix.reverse_alias", rules)
+        self.assertIn("extrude_direction_basis.infer", rules)
+
+
+class TestBaselineComparator(unittest.TestCase):
+    def test_strict_pass_and_eigen(self) -> None:
+        base = {
+            "volume_m3": 4.8e-5,
+            "surface_area_m2": 8.8e-3,
+            "tight_bbox_m": {"min": [-0.02, -0.02, 0.0], "max": [0.04, 0.02, 0.02]},
+            "center_of_mass_m": [0.01, 0.0, 0.01],
+            "inertia_com_kg_m2": {
+                "Ixx": 1.0e-5,
+                "Iyy": 2.0e-5,
+                "Izz": 3.0e-5,
+                "Ixy": 1.0e-6,
+                "Ixz": 0.0,
+                "Iyz": 0.0,
+                "inertia_product_sign": "solidworks_engineering",
+            },
+        }
+        same_physics = json.loads(json.dumps(base))
+        same_physics["inertia_com_kg_m2"]["Ixy"] = -1.0e-6
+        same_physics["inertia_com_kg_m2"]["inertia_product_sign"] = "physics_iso"
+        res = cx.baseline.compare(base, same_physics)
+        self.assertEqual(res["verdict"], "PASS_CORE_STRICT")
+        self.assertAlmostEqual(res["metrics"]["principal_axis_deg"], 0.0, places=6)
+
+        # Approximated capping
+        capped = cx.baseline.compare(base, same_physics, approximated=True)
+        self.assertEqual(capped["verdict"], "PASS_APPROXIMATED")
+        self.assertTrue(capped["capped"])
+
+        # Flipped Z (like SW-08 F1) must FAIL clearly
+        flipped = json.loads(json.dumps(base))
+        flipped["tight_bbox_m"] = {"min": [-0.02, -0.02, -0.02], "max": [0.04, 0.02, 0.0]}
+        flipped["center_of_mass_m"] = [0.01, 0.0, -0.01]
+        res_fail = cx.baseline.compare(base, flipped)
+        self.assertEqual(res_fail["verdict"], "FAIL")
+        self.assertAlmostEqual(res_fail["metrics"]["cg_dist_m"], 0.02, places=6)
+
+
+class TestConformanceEvidenceAndCLI(unittest.TestCase):
+    def test_schema_selfcheck(self) -> None:
+        self.assertEqual(cli_main(["schema", "selfcheck"]), 0)
+
+    def test_l0_conformance_all_pass(self) -> None:
+        rep = cx.conformance.run_conformance(level="L0")
+        self.assertTrue(rep["ok"], msg=json.dumps(rep, indent=2))
+        self.assertGreaterEqual(rep["passed"], 20)
+
+    def test_evidence_verify_and_matrix_build(self) -> None:
+        count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
+        self.assertEqual(count, 6)
+        self.assertEqual(errors, [])
+
+        with tempfile.TemporaryDirectory() as td:
+            m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
+            self.assertEqual(m["evidence_records"], 6)
+            self.assertIn("creo -> solidworks", m["links"])
+            self.assertIn("solidworks -> creo", m["links"])
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 2)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
+
+    def test_evidence_catches_fake_strict_memory(self) -> None:
+        ev = json.loads((REPO_ROOT / "evidence/creo/20261226-sw08_f3-sw_to_creo.json").read_text(encoding="utf-8"))
+        ev["verify_mode"] = "memory"
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad.json"
+            p.write_text(json.dumps(ev), encoding="utf-8")
+            errs = cx.evidence.verify_file(p, repo_root=REPO_ROOT)
+            self.assertTrue(any("verify_mode='memory'" in e for e in errs))
+
+
+if __name__ == "__main__":
+    unittest.main()

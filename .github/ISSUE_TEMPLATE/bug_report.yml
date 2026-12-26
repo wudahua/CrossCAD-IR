@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a schema, validator, baseline, or conformance defect
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: CrossCAD-IR version / commit
+      placeholder: v1.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Minimal IR fixture or command
+      description: Paste the minimal IR JSON or CLI command that reproduces the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs Actual error/GAP code
+    validations:
+      required: true
