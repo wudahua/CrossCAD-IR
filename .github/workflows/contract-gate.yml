@@ -29,6 +29,8 @@ jobs:
         run: crosscad-ir schema selfcheck
       - name: L0 conformance suite
         run: crosscad-ir conformance run --level L0 --report build/l0.json
+      - name: Version consistency check
+        run: python tools/check_version_consistency.py
       - name: Profile breaking-change check
         if: github.event_name == 'pull_request'
         env:

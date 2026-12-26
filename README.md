@@ -24,7 +24,7 @@
 ## 快速开始
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.0"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.1"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -54,6 +54,8 @@ crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme READ
 | CATIA V5 建模 MCP | [wudahua/MCP_CATIA_MechDog](https://github.com/wudahua/MCP_CATIA_MechDog) | MIT |
 
 ## 实机互通能力矩阵（由 `evidence/` 自动生成）
+
+> **证据来源与 CI 边界说明**：本矩阵由 `crosscad-ir matrix build` 根据 `evidence/` 目录自动汇总。本仓 CI **不运行任何实机 CAD**，仅校验每份证据的 JSON Schema、规范化（LF）后的 `fixture_sha256` 以及 `metrics` 与 `result` 的自洽性；实机执行真实性由提交者负责，并由维护者定期抽检复现。原始实测记录与环境元数据见 [`evidence/`](evidence/)。
 
 <!-- MATRIX:START -->
 | 链路（源 → 目标） | 夹具数 | 严格通过 | 近似通过 | GAP | 失败 | 未知 | 目标版本 |

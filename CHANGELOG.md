@@ -3,6 +3,19 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+- `README.md`: updated install command tag from `@v1.1.0` to `@v1.1.1` and added CI boundary disclaimer above the auto-generated L3 matrix block.
+- `spec/CONFORMANCE.md`: updated L0~L3 compliance table to honestly reflect current adapter status (`◐` / `🚧` / `—`), added legend and `conformance_level` restriction (L1/L2 only), and documented `validate`/`normalize` ordering contract and optional diagnostic fields.
+- `spec/LAYERS.md`: clarified that `0.8.0-mechdog-draft` is validated strictly as Layer 1 (Profile 1.0, no lenient mode) and `"1.0.0"` is a SW Layer 0 internal alias.
+- `.github/pull_request_template.md`: added checklist item for syncing `spec/CONFORMANCE.md` with `conformance run` summary.
+- `pyproject.toml`: switched to single-source dynamic version from `crosscad_ir.__version__`.
+- `.github/workflows/release.yml`: enforced version/tag consistency and non-empty `CHANGELOG.md` release notes (fail instead of fallback).
+
+### Added
+- `tools/check_version_consistency.py` and `tests/test_version_consistency.py`, wired into `.github/workflows/contract-gate.yml` and `.github/workflows/release.yml`.
+
 ## [1.1.1] - 2026-12-26
 
 ### Fixed
