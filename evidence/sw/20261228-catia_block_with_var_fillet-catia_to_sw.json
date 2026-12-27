@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
+  "fixture_sha256": "633f569407f2751965591877ff2806790733dba04423bb72d3ee6aec1394ada1",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.30.1",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.5857673509893764e-06,
+    "surface_area_rel": 4.341430054463316e-07,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.2040377225554564e-07,
+    "principal_inertia_rel": 9.804128449004493e-06,
+    "principal_axis_deg": 0.001018567878036989
+  },
+  "baseline_sha256": "91bc9ef3cafd8ff9a7d6edaf43d2ab337b1da868691511735849af8bd43837ce",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-27T17:21:00.226253+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

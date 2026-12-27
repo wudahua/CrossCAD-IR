@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 39,
+  "evidence_records": 43,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -28,6 +28,47 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:42:38.671911+00:00",
           "notes": "CATIA handoff package MCP_CATIA_MechDog v1.1.0 -> Creo job be41e060b674466f812f7151a913d827. External SI baseline from benchmarks/crosscad_exports/catia_stepped_flange_block/baseline.json."
+        }
+      ]
+    },
+    "catia -> solidworks": {
+      "source_cad": "catia",
+      "target_cad": "solidworks",
+      "total": 4,
+      "counts": {
+        "PASS_CORE_STRICT": 4,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.30.1"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T17:21:00.226253+00:00",
+          "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T17:21:09.403937+00:00",
+          "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T17:21:18.305608+00:00",
+          "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T17:21:29.470979+00:00",
+          "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
         }
       ]
     },

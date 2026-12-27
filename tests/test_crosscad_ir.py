@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 45)
+        self.assertEqual(count, 49)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 39)
+            self.assertEqual(m["evidence_records"], 43)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
@@ -369,7 +369,32 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertNotIn("creo -> creo", m["links"])
-            self.assertNotIn("catia -> solidworks", m["links"])
+            self.assertIn("catia -> solidworks", m["links"])
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 4)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["FAIL"], 0)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["UNKNOWN"], 0)
+            for fname, pkg_name in (
+                ("20261228-catia_block_with_var_fillet-catia_to_sw.json", "catia_block_with_var_fillet"),
+                ("20261228-catia_bolt_circle_flange-catia_to_sw.json", "catia_bolt_circle_flange"),
+                ("20261228-catia_plate_with_hole_fillet-catia_to_sw.json", "catia_plate_with_hole_fillet"),
+                ("20261228-catia_stepped_flange_block-catia_to_sw.json", "catia_stepped_flange_block"),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/sw" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_Solidworks_Mechdog 0.30.1")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in (
+                    "volume_rel",
+                    "surface_area_rel",
+                    "bbox_abs_m",
+                    "cg_dist_m",
+                    "principal_inertia_rel",
+                    "principal_axis_deg",
+                ):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
+                baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("hand_authored -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
@@ -378,7 +403,10 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
-            sw_v030_files = sorted((REPO_ROOT / "evidence/sw").glob("20261228-*.json"))
+            sw_v030_files = sorted(
+                p for p in (REPO_ROOT / "evidence/sw").glob("20261228-*.json")
+                if not p.name.endswith("-catia_to_sw.json")
+            )
             self.assertEqual(len(sw_v030_files), 12)
             for sf in sw_v030_files:
                 rec = json.loads(sf.read_text(encoding="utf-8"))
@@ -402,7 +430,9 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
     def test_handoff_packages_valid_and_baselines_match(self) -> None:
         handoff_root = REPO_ROOT / "handoff"
         ir_files = sorted(handoff_root.rglob("model.ir.json"))
-        self.assertGreaterEqual(len(ir_files), 4)
+        self.assertGreaterEqual(len(ir_files), 6)
+        sw_ir_files = sorted((handoff_root / "solidworks").rglob("model.ir.json"))
+        self.assertEqual(len(sw_ir_files), 2)
 
         evidence_by_fixture: dict[str, list[dict]] = {}
         for ev_path in sorted((REPO_ROOT / "evidence").rglob("*.json")):

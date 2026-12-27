@@ -26,6 +26,15 @@ handoff/
 | [`catia_block_with_var_fillet`](catia/catia_block_with_var_fillet/) | `crosscad-ir/1.2` | `633f569407f2751965591877ff2806790733dba04423bb72d3ee6aec1394ada1` | `91bc9ef3cafd8ff9a7d6edaf43d2ab337b1da868691511735849af8bd43837ce` |
 | [`catia_bolt_circle_flange`](catia/catia_bolt_circle_flange/) | `crosscad-ir/1.1` | `3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243` | `af7d2289a7037f347f0a77d400c6064905a2319c4af5297d49bb400765f6c51a` |
 
+### `handoff/solidworks/`
+
+- **原件来源**：`wudahua/MCP_Solidworks_Mechdog@v0.30.1`（SolidWorks 2024 SP4 `32.4.0` 原生构建并通过 `final_reload` 6 项全量基准采集与回环核验；经 `crosscad_export.tighten_ir_to_profile()` 导出并通过 `crosscad-ir validate` 0 错误 0 缺口）
+
+| 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
+| --- | --- | --- | --- |
+| [`sw_plate_with_hole_fillet`](solidworks/sw_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `52b9caacbe6a3456029ccf4ad7eb85614ad098605e600e2dd2fefe52a70fbe25` | `8e27bc1f0038cfc69aab5d90afc9db3e9ce61e6edb3aa1780609099bc68e4026` |
+| [`sw_stepped_block_with_var_fillet`](solidworks/sw_stepped_block_with_var_fillet/) | `crosscad-ir/1.2` | `7567588ed83eada2c2b6cf643bd77d9f061de9216b21935b88a7cdaafb33b933` | `48b773a7182b40a2e94cb38516baaea1682e73cefb8fdb2e89eeea1dc4ce15d3` |
+
 ## MIT Clean-Room 边界与冻结约束
 
 1. **纯数据声明隔离**：本目录仅存放只读声明式 `crosscad-package/1` 测试数据包（JSON 特征图、清单与 SI 几何基准），**严禁**包含任何 CAD 执行编译器、COM/Toolkit 胶水代码或 AGPL-3.0 实现源码。

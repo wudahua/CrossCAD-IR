@@ -38,7 +38,8 @@
       "expect": {
         "L0": "valid",
         "L1": {
-          "catia": "accept"
+          "catia": "accept",
+          "sw": "accept"
         },
         "L2": {
           "catia": "compiled"
@@ -58,7 +59,8 @@
         "L0": "valid",
         "L1": {
           "creo": "accept",
-          "catia": "accept"
+          "catia": "accept",
+          "sw": "accept"
         },
         "L2": {
           "catia": "compiled"
@@ -215,7 +217,8 @@
       "expect": {
         "L0": "invalid:UNSUPPORTED_SCHEMA_VERSION",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -233,7 +236,8 @@
       "expect": {
         "L0": "invalid:IR_SCHEMA_VERSION_REMOVED",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -251,7 +255,8 @@
       "expect": {
         "L0": "invalid:FAKE_ZERO_ANCHOR",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -269,7 +274,8 @@
       "expect": {
         "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -287,7 +293,8 @@
       "expect": {
         "L0": "invalid:SKETCH_NOT_PRECEDING",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -305,7 +312,8 @@
       "expect": {
         "L0": "invalid:MIXED_VOCABULARY",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -323,7 +331,8 @@
       "expect": {
         "L0": "invalid:MISSING_SKETCH_FRAME",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -341,7 +350,8 @@
       "expect": {
         "L0": "invalid:FRAME_NOT_ORTHONORMAL",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -359,7 +369,8 @@
       "expect": {
         "L0": "invalid:CHIRAL_MIRROR_TRANSFORM",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -377,7 +388,8 @@
       "expect": {
         "L0": "invalid:TOPOLOGY_INDEX_IN_EXCHANGE",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -395,7 +407,8 @@
       "expect": {
         "L0": "invalid:MISSING_EXTRUDE_DIRECTION_BASIS",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -413,7 +426,8 @@
       "expect": {
         "L0": "invalid:EXTENSION_UNDECLARED",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -431,7 +445,8 @@
       "expect": {
         "L0": "invalid:UNKNOWN_NODE_TYPE",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -449,7 +464,8 @@
       "expect": {
         "L0": "invalid:COMPONENT_AFTER_MATE",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -468,7 +484,8 @@
         "L0": "valid",
         "L1": {
           "creo": "accept",
-          "catia": "accept"
+          "catia": "accept",
+          "sw": "accept"
         },
         "L2": {
           "catia": "compiled"
@@ -488,7 +505,8 @@
       "expect": {
         "L0": "invalid:CROSSCAD_PROFILE_INVALID",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -507,7 +525,8 @@
       "expect": {
         "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -526,7 +545,8 @@
       "expect": {
         "L0": "invalid:SKETCH_NOT_PRECEDING",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -546,7 +566,8 @@
         "L0": "valid",
         "L1": {
           "creo": "accept",
-          "catia": "accept"
+          "catia": "accept",
+          "sw": "accept"
         },
         "L2": {
           "creo": "compiled",
@@ -567,7 +588,8 @@
         "L0": "invalid:UNKNOWN_NODE_TYPE",
         "L1": {
           "creo": "reject",
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "creo": "reject",
@@ -588,7 +610,8 @@
         "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
         "L1": {
           "creo": "reject",
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "creo": "reject",
@@ -704,7 +727,8 @@
       "expect": {
         "L0": "invalid:CROSSCAD_PROFILE_INVALID",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -723,7 +747,8 @@
       "expect": {
         "L0": "invalid:CROSSCAD_PROFILE_INVALID",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -742,7 +767,8 @@
       "expect": {
         "L0": "invalid:CROSSCAD_PROFILE_INVALID",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"
@@ -761,7 +787,8 @@
       "expect": {
         "L0": "invalid:CROSSCAD_PROFILE_INVALID",
         "L1": {
-          "catia": "reject"
+          "catia": "reject",
+          "sw": "reject"
         },
         "L2": {
           "catia": "reject"

@@ -1,0 +1,124 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.06
+        }
+      ]
+    },
+    {
+      "id": "boss_base",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end_condition": "blind",
+      "depth": 0.016
+    },
+    {
+      "id": "sk_step",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.016
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.04,
+          "height": 0.03
+        }
+      ]
+    },
+    {
+      "id": "boss_step",
+      "type": "extrude",
+      "sketch": "sk_step",
+      "operation": "boss",
+      "end_condition": "blind",
+      "depth": 0.012
+    },
+    {
+      "id": "chamfer_1",
+      "type": "chamfer",
+      "distance": 0.002,
+      "edges": [
+        {
+          "near": [
+            0.02,
+            0.0,
+            0.028
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var_fillet_1",
+      "type": "var_fillet",
+      "edges": [
+        {
+          "near": [
+            0.04,
+            0.03,
+            0.008
+          ]
+        }
+      ],
+      "control_points": [
+        {
+          "ratio": 0.0,
+          "radius": 0.001
+        },
+        {
+          "ratio": 1.0,
+          "radius": 0.003
+        }
+      ]
+    }
+  ],
+  "extensions_used": [],
+  "extensions_required": []
+}
