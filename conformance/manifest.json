@@ -1,6 +1,6 @@
 {
   "manifest_schema": "crosscad-manifest/1",
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "fixtures": [
     {
       "id": "core_dual_verified_plate",
@@ -403,6 +403,63 @@
         "L0": "invalid:SKETCH_NOT_PRECEDING"
       },
       "sha256": "48e039285ffbe96d269d45e6905abdee565c1fc6921d0ed97ba5ecd322773a38"
+    },
+    {
+      "id": "surface_cut_var_fillet",
+      "path": "conformance/valid/surface_cut_var_fillet.json",
+      "profile": "1.2",
+      "tags": [
+        "surface_cut",
+        "var_fillet"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "creo": "accept"
+        },
+        "L2": {
+          "creo": "compiled"
+        }
+      },
+      "sha256": "90d0abfbc84702c6ce9d65cc1380773a053c7757700b649618a4ae8889800b2c"
+    },
+    {
+      "id": "surface_cut_v11",
+      "path": "conformance/invalid/surface_cut_v11.json",
+      "profile": "1.1",
+      "tags": [
+        "negative",
+        "surface_cut"
+      ],
+      "expect": {
+        "L0": "invalid:UNKNOWN_NODE_TYPE",
+        "L1": {
+          "creo": "reject"
+        },
+        "L2": {
+          "creo": "reject"
+        }
+      },
+      "sha256": "ac2f681df4426438e740ac04ed4c0ce9015b3b15b15d7bdbbc30e26c14f28950"
+    },
+    {
+      "id": "surface_cut_forward",
+      "path": "conformance/invalid/surface_cut_forward.json",
+      "profile": "1.2",
+      "tags": [
+        "negative",
+        "surface_cut"
+      ],
+      "expect": {
+        "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
+        "L1": {
+          "creo": "reject"
+        },
+        "L2": {
+          "creo": "reject"
+        }
+      },
+      "sha256": "654a73117eb49e4fbdaae5b3387d56375f221d86af45b035c96792ff2ad0229a"
     }
   ]
 }

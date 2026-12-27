@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.1.0/schema/crosscad-ir.schema.json",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.2.0/schema/crosscad-ir.schema.json",
   "title": "CrossCAD-IR Exchange Feature Graph",
   "description": "Layer 1 cross-CAD feature-graph exchange schema (MIT, MechDog Project Contributors).",
   "type": "object",
@@ -67,6 +67,15 @@
       },
       "then": {
         "required": ["extrude_direction_basis"]
+      },
+      "else": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "properties": { "type": { "not": { "enum": ["surface_cut", "var_fillet"] } } }
+            }
+          }
+        }
       }
     }
   ],
@@ -85,6 +94,21 @@
       "items": { "type": "number" },
       "minItems": 3,
       "maxItems": 3
+    },
+    "positiveRadius": { "type": "number", "exclusiveMinimum": 0 },
+    "radiusControls": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["radius"],
+        "properties": {
+          "radius": { "$ref": "#/$defs/positiveRadius" },
+          "ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+          "point": { "$ref": "#/$defs/vec3" }
+        },
+        "oneOf": [{ "required": ["ratio"] }, { "required": ["point"] }]
+      }
     },
     "frame": {
       "type": "object",
@@ -143,7 +167,8 @@
             "surface_extrude", "surface_loft", "surface_planar", "knit_surface", "thicken",
             "trim_surface", "mirror_body", "combine", "move_copy_body",
             "component", "mate",
-            "surface_revolve", "surface_sweep", "surface_offset", "surface_fill"
+            "surface_revolve", "surface_sweep", "surface_offset", "surface_fill",
+            "surface_cut", "var_fillet"
           ]
         },
         "extensions": { "$ref": "#/$defs/extensionsObject" }
@@ -217,6 +242,45 @@
               { "required": ["on"] },
               { "required": ["ref"] }
             ]
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "surface_cut" } } },
+          "then": {
+            "required": ["surface"],
+            "not": { "required": ["edge_index"] },
+            "properties": {
+              "surface": { "type": "string", "minLength": 1 },
+              "flip_side": { "type": "boolean" },
+              "side": { "enum": ["positive", "negative", "flip", "side1", "side2"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "var_fillet" } } },
+          "then": {
+            "not": { "required": ["edge_index"] },
+            "anyOf": [
+              { "required": ["control_points"] },
+              { "required": ["radii"] },
+              { "required": ["start_radius", "end_radius", "edges"] }
+            ],
+            "properties": {
+              "control_points": { "$ref": "#/$defs/radiusControls" },
+              "radii": { "$ref": "#/$defs/radiusControls" },
+              "start_radius": { "$ref": "#/$defs/positiveRadius" },
+              "end_radius": { "$ref": "#/$defs/positiveRadius" },
+              "edges": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/edgeAnchor",
+                  "propertyNames": {
+                    "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges"] }
+                  }
+                }
+              }
+            }
           }
         },
         {

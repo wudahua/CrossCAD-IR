@@ -27,6 +27,10 @@ ALLOWED_SCHEMA_VERSIONS = frozenset(
     {"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}
 )
 REMOVED_SCHEMA_VERSIONS = frozenset({"creo-ir/1.0"})
+SURFACE_NODE_TYPES = frozenset({
+    "surface_extrude", "surface_loft", "surface_planar", "knit_surface", "trim_surface",
+    "surface_revolve", "surface_sweep", "surface_offset", "surface_fill",
+})
 ASSEMBLY_NODE_TYPES = frozenset({"component", "mate"})
 ADJACENT_SKETCH_CONSUMERS = frozenset(
     {"extrude", "revolve", "rib", "helix", "sheet_metal", "sketched_bend", "surface_extrude", "surface_revolve"}
@@ -100,10 +104,11 @@ def _check_anchor(
     zero_tol: float,
     errors: list[dict[str, Any]],
     gaps: list[dict[str, Any]],
+    forbidden: tuple[str, ...] = FORBIDDEN_TOPOLOGY_KEYS,
 ) -> None:
     if not isinstance(anchor, dict):
         return
-    for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
+    for bad_key in forbidden:
         if bad_key in anchor:
             _add(
                 errors,
@@ -281,12 +286,15 @@ def validate(
             nid_ok = nid
 
         # Layer 1 ban on topology selectors
-        for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
+        ntype = node.get("type")
+        forbidden = FORBIDDEN_TOPOLOGY_KEYS
+        if ntype in ("surface_cut", "var_fillet"):
+            forbidden += ("edge_index",)
+        for bad_key in forbidden:
             if bad_key in node:
                 _add(errors, code="TOPOLOGY_INDEX_IN_EXCHANGE", path=f"{npath}.{bad_key}", node_id=nid_ok,
                      message=f"Layer 1 exchange graph forbids topology selector '{bad_key}'.")
 
-        ntype = node.get("type")
         if ntype not in by_type:
             _add(errors, code="UNKNOWN_NODE_TYPE", path=f"{npath}.type", node_id=nid_ok,
                  message=f"Node type {ntype!r} is not registered in Profile {prof_ver}.")
@@ -345,6 +353,15 @@ def validate(
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.path", node_id=nid_ok,
                      message=f"Node '{nid_ok}' ({ntype}) requires 'sketch' and 'path' to reference distinct nodes (both '{path_ref}').")
 
+        if ntype == "surface_cut" and isinstance(node.get("surface"), str):
+            surface = node["surface"]
+            if surface not in seen_ids:
+                _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.surface", node_id=nid_ok,
+                     message=f"Surface '{surface}' must precede the cut.")
+            elif seen_ids[surface][1] not in SURFACE_NODE_TYPES:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.surface", node_id=nid_ok,
+                     message=f"Node '{surface}' does not produce a surface.")
+
         # Backward-only node reference fields
         for ref_field in ("path", "feature", "seed", "body"):
             ref_val = node.get(ref_field)
@@ -364,7 +381,7 @@ def validate(
             arr = node.get(edge_list_key)
             if isinstance(arr, list):
                 for j, anc in enumerate(arr):
-                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps)
+                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps, forbidden)
         for single_anchor_key in ("face", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
                 _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)

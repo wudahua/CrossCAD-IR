@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.1.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
+![version](https://img.shields.io/badge/version-1.2.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
 
-当前正式版 **`v1.1.2`**（2026-12-27）：提供 Profile `1.0.0`（32 节点）/ `1.1.0`（36 节点）/ `1.2.0` 草案（36 节点）、双份 Draft 2020-12 JSON Schema、33 项统一错误/GAP 码、纯 Python 离线校验/归一化/基线对比包 `crosscad-ir`、27 个 L0 合规夹具（10 正 / 17 反）及 6 份 SW-08 L3 实机证据。本版对齐 `ADJACENT_SKETCH_CONSUMERS`（移出 `sweep`、补齐 `helix`）并补全非紧邻 `sketch`/`path` 引用与类型校验，供 Creo 侧 CR-02 锁定升级。[更新日志](CHANGELOG.md) · [GitHub Release v1.1.2](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.1.2) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
+当前正式版 **`v1.2.0`**（2026-12-27）冻结 Profile `1.2.0`（38 节点），新增曲面切除 `surface_cut` 与变半径圆角 `var_fillet`。Profile `1.0.0`（32 节点）和 `1.1.0`（36 节点）保持兼容。30 个 L0 夹具覆盖正反例，13 份 L3 实机证据按链路和夹具保留最新结果。[更新日志](CHANGELOG.md) · [GitHub Release v1.2.0](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.2.0) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
 
 > 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -28,10 +28,10 @@
 | --- | --- |
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
 | [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`） |
-| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（36 节点预览草案） |
+| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点） |
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
-| [`conformance/`](conformance/) | L0/L1/L2 合规夹具（27 个：10 正 / 17 反，含 SW-08 F1~F6 与 `sweep`/`helix` 回归样例）及 `manifest.json` |
+| [`conformance/`](conformance/) | L0/L1/L2 合规夹具（30 个：11 正 / 19 反，含 SW-08 F1~F6 与 `sweep`/`helix` 回归样例）及 `manifest.json` |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 13 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `MATRIX.md` |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
@@ -57,7 +57,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.2"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.2.0"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -179,8 +179,8 @@ print(res["verdict"], res["metrics"])
 ## 已知边界
 
 - 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0~L3 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md) 与上方自动矩阵。
-- Profile `1.2.0`（含 `extrude_direction_basis` 必填、`extensions_used` / `extensions_required`）当前为预览草案，计划在 M2 里程碑正式冻结并发布 `v1.2.0`。
-- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.1.2`）锁定依赖；请勿锁定 `main` 分支。
+- Profile `1.2.0`（含 `extrude_direction_basis` 必填、`extensions_used` / `extensions_required`）已冻结。使用新增节点须显式声明 `crosscad-ir/1.2`。
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.2.0`）锁定依赖；请勿锁定 `main` 分支。
 - 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`）。
 
 ---

@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-27
+
+### Added
+- Pre-03 freezes Profile 1.2 with 38 nodes. The new part features are surface cuts and variable-radius fillets. Profiles 1.0 and 1.1 are unchanged.
+- Added schema constraints, surface reference checks and three conformance fixtures for L0 and the Creo offline adapter.
+- Archived seven Creo 10 final-reload results. The matrix now summarizes 13 evidence files as 11 distinct fixture and link pairs.
+
+### Fixed
+- Include profiles, schemas and error codes in the source distribution so wheels built from it carry the contract data.
+
 ### Changed
 - `README.md`: restructured in the MechDog community style (matching `MCP_CREO_MechDog`), adding current release summary, highlights, repo overview, 3-step quick start, Python API example, MechDog community & open-source matrix, documentation navigation, and known boundaries while keeping the auto-generated matrix and CI disclaimer intact.
 

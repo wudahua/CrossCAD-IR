@@ -7,7 +7,7 @@ from crosscad_ir.normalize import normalize
 from crosscad_ir.profiles import PROFILES_SUPPORTED
 from crosscad_ir.validate import ValidationReport, validate
 
-__version__ = "1.1.2"
+__version__ = "1.2.0"
 
 __all__ = [
     "PROFILES_SUPPORTED",

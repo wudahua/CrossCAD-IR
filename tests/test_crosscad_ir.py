@@ -25,7 +25,10 @@ class TestProfilesAndCodes(unittest.TestCase):
         p12 = cx.profiles.load("1.2")
         self.assertEqual(p10["node_count"], 32)
         self.assertEqual(p11["node_count"], 36)
-        self.assertEqual(p12["node_count"], 36)
+        self.assertEqual(p12["node_count"], 38)
+        self.assertEqual(p12["status"], "frozen")
+        self.assertEqual(set(p12["by_type"]) - set(p11["by_type"]), {"surface_cut", "var_fillet"})
+        self.assertEqual(len(p12["by_type"]), 38)
 
         d10_11 = cx.profiles.diff_profile_dicts(p10, p11)
         self.assertFalse(d10_11["is_breaking"])

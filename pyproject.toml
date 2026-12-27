@@ -45,8 +45,5 @@ version = {attr = "crosscad_ir.__version__"}
 [tool.setuptools.packages.find]
 include = ["crosscad_ir*"]
 
-[tool.setuptools.package-data]
-crosscad_ir = ["data/*.json", "data/schema/*.json", "data/profiles/*.json", "data/codes/*.json"]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
