@@ -122,12 +122,14 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 6)
+        self.assertEqual(count, 13)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 6)
+            self.assertEqual(m["evidence_records"], 11)
+            self.assertEqual(m["links"]["creo -> creo"]["counts"]["PASS_CORE_STRICT"], 4)
+            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 1)
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 2)

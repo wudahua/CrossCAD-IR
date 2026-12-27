@@ -32,8 +32,8 @@
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规夹具（27 个：10 正 / 17 反，含 SW-08 F1~F6 与 `sweep`/`helix` 回归样例）及 `manifest.json` |
-| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 6 份） |
-| [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
+| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 13 份） |
+| [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `MATRIX.md` |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
 
@@ -118,8 +118,10 @@ print(res["verdict"], res["metrics"])
 <!-- MATRIX:START -->
 | 链路（源 → 目标） | 夹具数 | 严格通过 | 近似通过 | GAP | 失败 | 未知 | 目标版本 |
 |---|---:|---:|---:|---:|---:|---:|---|
+| `catia -> creo` | 1 | 1 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0 |
+| `creo -> creo` | 4 | 4 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0 |
 | `creo -> solidworks` | 4 | 0 | 0 | 0 | 2 | 2 | MCP_Solidworks_Mechdog 0.26.13 |
-| `solidworks -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.120.0 |
+| `solidworks -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0 |
 <!-- MATRIX:END -->
 
 > L0 / L1 / L2 离线合规接入状态以 [`spec/CONFORMANCE.md`](spec/CONFORMANCE.md) 为准（当前各端黑盒适配器与报告尚在推进中，未把无报告支撑的能力标为 ✅）。
