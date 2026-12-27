@@ -23,6 +23,13 @@
 - 草图法向由右手叉积派生：`n_f = xdir × ydir`。
 - **世界坐标朝上约定**：IR 不做 Z-up（CATIA）与 Y-up（SW）之间的旋转换算；模型在目标软件中视口朝向不同属正常现象。
 
+### 2.1 `box` 节点缺省基准面约定（`front` / `+Z`）
+
+- **缺省语义**：Layer 1 `box` 节点省略 `ref` 或省略 `ref.datum` 时，默认等价于 `{"datum": "front", "offset": 0.0}`——即在 XY 平面（`xdir = [1, 0, 0]`, `ydir = [0, 1, 0]`）居中放置 `width × depth` 矩形，沿 `+Z` 正向拉伸 `height`。该约定与官方组合样例 [`conformance/valid/core/surface_cut_var_fillet.json`](../conformance/valid/core/surface_cut_var_fillet.json)、`MCP_CATIA_MechDog 1.1.0` 及 `MCP_CREO_MechDog 0.127.0` 实机行为一致。
+- **显式 `top` 基准面不变**：当 `box` 显式声明 `ref: {"datum": "top"}` 时，仍按上表 `top` 基准面（`n_d = [0, 1, 0]`）沿 `+Y` 正向拉伸 `height`，语义保持不变。
+- **SolidWorks Layer 0 历史差异**：`MCP_Solidworks_Mechdog` 内部 `lowering.py:_datum` 在缺省 `ref.datum` 时历史上默认解析为 `"top"`（沿 `+Y` 拉伸）。因此 SolidWorks Layer 1 适配器在导入 Layer 1 交换图时，须将省略 `ref` 或省略 `ref.datum` 的 `box` 显式按 `front`（`+Z`）展开，避免与 Layer 1 规范及 Creo / CATIA 实机产生 `+Y` / `+Z` 轴向漂移。
+- **编写建议**：建议新编写或导出的 Layer 1 IR 始终显式声明 `box.ref.datum`（如 `{"datum": "front", "offset": 0.0}`），或直接使用带显式 `frame` 的 `sketch` + `extrude` 节点以彻底消除缺省基准面歧义。
+
 ## 3. 拉伸方向基准 `extrude_direction_basis`（经 SW-08 实测澄清）
 
 合法枚举：`{"sketch_frame", "canonical_datum"}`（自 Profile 1.2 起必填）。

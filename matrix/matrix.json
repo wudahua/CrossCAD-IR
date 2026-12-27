@@ -1,7 +1,36 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 28,
+  "evidence_records": 30,
   "links": {
+    "catia -> creo": {
+      "source_cad": "catia",
+      "target_cad": "creo",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CREO_MechDog 0.127.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:42:28.659651+00:00",
+          "notes": "CATIA handoff package MCP_CATIA_MechDog v1.1.0 -> Creo job ec2d81eff1024cb4a32d1c4796e76920. External SI baseline from benchmarks/crosscad_exports/catia_plate_with_hole_fillet/baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:42:38.671911+00:00",
+          "notes": "CATIA handoff package MCP_CATIA_MechDog v1.1.0 -> Creo job be41e060b674466f812f7151a913d827. External SI baseline from benchmarks/crosscad_exports/catia_stepped_flange_block/baseline.json."
+        }
+      ]
+    },
     "creo -> solidworks": {
       "source_cad": "creo",
       "target_cad": "solidworks",

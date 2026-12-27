@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
+  "fixture_sha256": "239f5cf3a01ef1ac87ab4a56a7b45d7a513edc8046d55e733a49b367cb104e54",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.127.0",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.081249590476445e-10,
+    "surface_area_rel": 1.2507522426580422e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.277673903150557e-08,
+    "principal_inertia_rel": 2.9825646510899585e-06,
+    "principal_axis_deg": 5.438167066797166e-05
+  },
+  "gaps": [],
+  "baseline_sha256": "916e64b9974dcd10b39dfb5f89363b4f2bc199bcfbb8fdb53e4d02f18ac61a46",
+  "warnings": [],
+  "run_at": "2026-12-27T10:42:38.671911+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "CATIA handoff package MCP_CATIA_MechDog v1.1.0 -> Creo job be41e060b674466f812f7151a913d827. External SI baseline from benchmarks/crosscad_exports/catia_stepped_flange_block/baseline.json."
+}
