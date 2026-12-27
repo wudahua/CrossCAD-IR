@@ -214,14 +214,33 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 24)
+        self.assertEqual(count, 25)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 22)
-            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 9)
+            self.assertEqual(m["evidence_records"], 23)
+            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
+            catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
+            self.assertEqual(len(catia_files), 12)
+            for cf in catia_files:
+                rec = json.loads(cf.read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_CATIA_MechDog 1.1.0")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in (
+                    "volume_rel",
+                    "surface_area_rel",
+                    "bbox_abs_m",
+                    "cg_dist_m",
+                    "principal_inertia_rel",
+                    "principal_axis_deg",
+                ):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{cf.name} missing {mk}")
+            sc_catia = json.loads(
+                (REPO_ROOT / "evidence/catia/20261227-surface_cut_var_fillet-hand_authored-catia.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(sc_catia["result"], "PASS_CORE_STRICT")
             f6_catia = json.loads(
                 (REPO_ROOT / "evidence/catia/20261227-F6_backface_sw_canonical_revTrue.ir-solidworks-catia.json").read_text(encoding="utf-8")
             )
