@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 22,
+  "evidence_records": 23,
   "links": {
     "creo -> solidworks": {
       "source_cad": "creo",
@@ -46,70 +46,76 @@
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",
-      "total": 9,
+      "total": 10,
       "counts": {
-        "PASS_CORE_STRICT": 9,
+        "PASS_CORE_STRICT": 10,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CATIA_MechDog 1.0.1"
+        "MCP_CATIA_MechDog 1.1.0"
       ],
       "fixtures": [
         {
           "fixture": "conformance/valid/core/dual_verified_plate.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T06:57:39.223334+00:00",
+          "run_at": "2026-12-27T07:28:33.051839+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T08:41:32.551978+00:00",
+          "notes": "Analytic linear-variation reference baseline (SI meters, uniform 1000 kg/m³); final_reload verified on CATIA V5-6R2020 (B30 SP0) under Issue #11 Option A (side=positive -> keep=back, z in [0, 0.015]); both linear and cubic fillet variation laws agree within <7e-6."
         },
         {
           "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T06:58:06.161240+00:00",
+          "run_at": "2026-12-27T07:28:52.857817+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T06:58:32.823310+00:00",
+          "run_at": "2026-12-27T07:29:13.570089+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T06:59:26.419552+00:00",
+          "run_at": "2026-12-27T07:29:53.152811+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T06:59:54.599494+00:00",
+          "run_at": "2026-12-27T07:30:15.195935+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T07:00:49.151801+00:00",
+          "run_at": "2026-12-27T07:30:57.257688+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/N2_canonical_aligned_revFalse.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T07:01:08.699417+00:00",
+          "run_at": "2026-12-27T07:31:16.594294+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/N3_canonical_aligned_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T07:01:29.114964+00:00",
+          "run_at": "2026-12-27T07:31:36.094948+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T07:01:48.404059+00:00",
+          "run_at": "2026-12-27T07:31:55.512005+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         }
       ]
@@ -173,19 +179,19 @@
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CATIA_MechDog 1.0.1"
+        "MCP_CATIA_MechDog 1.1.0"
       ],
       "fixtures": [
         {
           "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T06:58:59.592334+00:00",
+          "run_at": "2026-12-27T07:29:33.480781+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T07:00:23.809094+00:00",
+          "run_at": "2026-12-27T07:30:37.637518+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         }
       ]
