@@ -214,12 +214,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 25)
+        self.assertEqual(count, 30)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 23)
+            self.assertEqual(m["evidence_records"], 28)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
@@ -247,7 +247,34 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(f6_catia["result"], "PASS_CORE_STRICT")
             self.assertIn("CROSSCAD_OFFSET_FACE_FLIPPED_FRAME_KEPT", f6_catia["warnings"])
             self.assertIn("zero_material_delta", f6_catia["warnings"])
-            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 5)
+            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 10)
+            for fname in (
+                "20261227-N1_sketchframe_aligned_revTrue.ir-hand_authored-creo.json",
+                "20261227-N2_canonical_aligned_revFalse.ir-hand_authored-creo.json",
+                "20261227-N3_canonical_aligned_revTrue.ir-hand_authored-creo.json",
+                "20261227-N4_canonical_flipped_revTrue.ir-hand_authored-creo.json",
+                "20261227-surface_cut_var_fillet-hand_authored-creo.json",
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_CREO_MechDog 0.127.0")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in (
+                    "volume_rel",
+                    "surface_area_rel",
+                    "bbox_abs_m",
+                    "cg_dist_m",
+                    "principal_inertia_rel",
+                    "principal_axis_deg",
+                ):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
+            n4_creo = json.loads(
+                (REPO_ROOT / "evidence/creo/20261227-N4_canonical_flipped_revTrue.ir-hand_authored-creo.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertIn("CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED", n4_creo["warnings"])
             self.assertNotIn("catia -> creo", m["links"])
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("creo -> solidworks", m["links"])

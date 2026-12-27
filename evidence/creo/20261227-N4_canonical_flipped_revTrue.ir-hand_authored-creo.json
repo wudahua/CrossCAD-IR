@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
+  "fixture_sha256": "ca79a2f910c5fa5f7371a322f96e6ea681243ceec95652527588831a0adddf0c",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.127.0",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": 1.6289095139505776e-16,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [
+    "CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED"
+  ],
+  "run_at": "2026-12-27T10:41:20.025147+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "Creo job b53eae4b4c1d4e13884058ea6fdb77c9. Analytic reference, uniform density 1000 kg/m³."
+}
