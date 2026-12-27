@@ -136,11 +136,16 @@ def normalize(
                             needs_rewrite = True
                     else:
                         resolved_values = []
-                for bk in ("flip_side", "flip"):
-                    if bk in node and isinstance(node[bk], bool):
-                        raw_from[bk] = node[bk]
-                        resolved_values.append("negative" if node[bk] else "positive")
-                        needs_rewrite = True
+                if "flip_side" in node and isinstance(node["flip_side"], bool):
+                    raw_from["flip_side"] = node["flip_side"]
+                    resolved_values.append("negative" if node["flip_side"] else "positive")
+                    needs_rewrite = True
+                if "flip" in node and isinstance(node["flip"], bool):
+                    # Calibrated on SW 2026 SP0.0 (34.0.0.5070): InsertCutSurface(flip=True)
+                    # removes +normal side (canonical side='positive'), flip=False removes -normal ('negative').
+                    raw_from["flip"] = node["flip"]
+                    resolved_values.append("positive" if node["flip"] else "negative")
+                    needs_rewrite = True
                 if needs_rewrite and resolved_values and len(set(resolved_values)) == 1:
                     # Only rewrite when all present direction indicators agree (never guess on conflict).
                     if "side" in node and node["side"] not in ("positive", "side1", "negative", "flip", "side2"):
