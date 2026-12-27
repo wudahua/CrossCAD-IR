@@ -31,35 +31,12 @@
         }
       ]
     },
-    "catia -> solidworks": {
-      "source_cad": "catia",
-      "target_cad": "solidworks",
-      "total": 1,
-      "counts": {
-        "PASS_CORE_STRICT": 1,
-        "PASS_APPROXIMATED": 0,
-        "GAP": 0,
-        "FAIL": 0,
-        "UNKNOWN": 0
-      },
-      "servers": [
-        "MCP_Solidworks_Mechdog 0.30.0"
-      ],
-      "fixtures": [
-        {
-          "fixture": "conformance/valid/core/dual_verified_plate.json",
-          "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T16:45:19.427559+00:00",
-          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
-        }
-      ]
-    },
     "creo -> solidworks": {
       "source_cad": "creo",
       "target_cad": "solidworks",
-      "total": 5,
+      "total": 4,
       "counts": {
-        "PASS_CORE_STRICT": 5,
+        "PASS_CORE_STRICT": 4,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -92,12 +69,6 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:44:31.434467+00:00",
           "notes": "Analytic SI baseline (density=999.9999999999999); final_reload verified on SolidWorks 32.4.0."
-        },
-        {
-          "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
-          "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T16:44:49.105640+00:00",
-          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         }
       ]
     },
@@ -266,9 +237,9 @@
     "hand_authored -> solidworks": {
       "source_cad": "hand_authored",
       "target_cad": "solidworks",
-      "total": 6,
+      "total": 8,
       "counts": {
-        "PASS_CORE_STRICT": 6,
+        "PASS_CORE_STRICT": 8,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -279,9 +250,15 @@
       ],
       "fixtures": [
         {
+          "fixture": "conformance/valid/core/dual_verified_plate.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:59:22.811962+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
           "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-27T16:45:30.188049+00:00",
+          "run_at": "2026-12-27T16:59:35.293718+00:00",
           "notes": "Cross-verified vs Creo 10 (v0.127.0) baseline; final_reload verified on SolidWorks 32.4.0."
         },
         {
@@ -294,6 +271,12 @@
           "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:44:40.732103+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:59:11.077888+00:00",
           "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {

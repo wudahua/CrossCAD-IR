@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 33)
+        self.assertEqual(count, 45)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 31)
+            self.assertEqual(m["evidence_records"], 39)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
@@ -369,10 +369,35 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertNotIn("creo -> creo", m["links"])
+            self.assertNotIn("catia -> solidworks", m["links"])
             self.assertIn("creo -> solidworks", m["links"])
+            self.assertIn("hand_authored -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
-            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 2)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 4)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
+            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
+            sw_v030_files = sorted((REPO_ROOT / "evidence/sw").glob("20261228-*.json"))
+            self.assertEqual(len(sw_v030_files), 12)
+            for sf in sw_v030_files:
+                rec = json.loads(sf.read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_Solidworks_Mechdog 0.30.0")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+            f6_sw = json.loads(
+                (REPO_ROOT / "evidence/sw/20261228-F6_backface_sw_canonical_revTrue.ir-hand_authored_to_sw.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertTrue(f6_sw["warnings"], "F6 SW receipt must surface node warning")
+            sc_sw = json.loads(
+                (REPO_ROOT / "evidence/sw/20261228-surface_cut_var_fillet-hand_authored_to_sw.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertLess(sc_sw["metrics"]["cg_dist_m"], 1.5e-7)
 
     def test_handoff_packages_valid_and_baselines_match(self) -> None:
         handoff_root = REPO_ROOT / "handoff"
