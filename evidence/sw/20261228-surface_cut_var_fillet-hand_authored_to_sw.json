@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
+  "fixture_sha256": "0d5144147336695ec01d667daba06ad6010a52f8849a7643a0c9b1ec3baccded",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.30.0",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.8716281544496318e-06,
+    "surface_area_rel": 4.860296401559501e-07,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 9.633208992028032e-08,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "notes": "Cross-verified vs Creo 10 (v0.127.0) baseline; final_reload verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-27T16:59:35.293718+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
