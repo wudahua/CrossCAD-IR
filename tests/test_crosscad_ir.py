@@ -214,12 +214,20 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 13)
+        self.assertEqual(count, 24)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 11)
+            self.assertEqual(m["evidence_records"], 22)
+            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 9)
+            self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
+            f6_catia = json.loads(
+                (REPO_ROOT / "evidence/catia/20261227-F6_backface_sw_canonical_revTrue.ir-solidworks-catia.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(f6_catia["result"], "PASS_CORE_STRICT")
+            self.assertIn("CROSSCAD_OFFSET_FACE_FLIPPED_FRAME_KEPT", f6_catia["warnings"])
+            self.assertIn("zero_material_delta", f6_catia["warnings"])
             self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 5)
             self.assertNotIn("catia -> creo", m["links"])
             self.assertNotIn("creo -> creo", m["links"])

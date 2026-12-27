@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 11,
+  "evidence_records": 22,
   "links": {
     "creo -> solidworks": {
       "source_cad": "creo",
@@ -40,6 +40,77 @@
           "result": "UNKNOWN",
           "run_at": "2026-12-26T22:05:00+08:00",
           "notes": "SW-08 geometry matched Creo 10 in memory; marked UNKNOWN because SW-08 did not run Gate F save-reload."
+        }
+      ]
+    },
+    "hand_authored -> catia": {
+      "source_cad": "hand_authored",
+      "target_cad": "catia",
+      "total": 9,
+      "counts": {
+        "PASS_CORE_STRICT": 9,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CATIA_MechDog 1.0.1"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/dual_verified_plate.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T06:57:39.223334+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T06:58:06.161240+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T06:58:32.823310+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T06:59:26.419552+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T06:59:54.599494+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T07:00:49.151801+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/N2_canonical_aligned_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T07:01:08.699417+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/N3_canonical_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T07:01:29.114964+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T07:01:48.404059+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         }
       ]
     },
@@ -87,6 +158,35 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:25:32.810367+00:00",
           "notes": "Creo job 60215d8098294dc89958b0d0e18b0756. Analytic reference, uniform density 1000 kg/m³."
+        }
+      ]
+    },
+    "solidworks -> catia": {
+      "source_cad": "solidworks",
+      "target_cad": "catia",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CATIA_MechDog 1.0.1"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T06:58:59.592334+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T07:00:23.809094+00:00",
+          "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         }
       ]
     },
