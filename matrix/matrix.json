@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 23,
+  "evidence_records": 28,
   "links": {
     "creo -> solidworks": {
       "source_cad": "creo",
@@ -123,16 +123,17 @@
     "hand_authored -> creo": {
       "source_cad": "hand_authored",
       "target_cad": "creo",
-      "total": 5,
+      "total": 10,
       "counts": {
-        "PASS_CORE_STRICT": 5,
+        "PASS_CORE_STRICT": 10,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CREO_MechDog 0.125.0"
+        "MCP_CREO_MechDog 0.125.0",
+        "MCP_CREO_MechDog 0.127.0"
       ],
       "fixtures": [
         {
@@ -140,6 +141,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:26:00.010021+00:00",
           "notes": "Creo job 9891d36246f14ca6b17ff652255945c5. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:45:25.431567+00:00",
+          "notes": "Creo job 06d0a877364b4b3fac7325b5c55f35de. Analytic reference, uniform density 1000 kg/m³."
         },
         {
           "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
@@ -164,6 +171,30 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:25:32.810367+00:00",
           "notes": "Creo job 60215d8098294dc89958b0d0e18b0756. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:40:38.256722+00:00",
+          "notes": "Creo job 2aec52d33f924706b3deac1a45c20af3. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/N2_canonical_aligned_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:40:52.289085+00:00",
+          "notes": "Creo job 0e34a090c9a54ee9b604bc6d78ee9836. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/N3_canonical_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:41:06.049356+00:00",
+          "notes": "Creo job f7ae328a26574a6baeee479fff07dd9e. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T10:41:20.025147+00:00",
+          "notes": "Creo job b53eae4b4c1d4e13884058ea6fdb77c9. Analytic reference, uniform density 1000 kg/m³."
         }
       ]
     },
