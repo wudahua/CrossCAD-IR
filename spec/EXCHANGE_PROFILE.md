@@ -71,7 +71,11 @@
 两个节点都要求 `id` 和 `type`，长度和坐标均以米表示。见[组合样例](../conformance/valid/core/surface_cut_var_fillet.json)。
 
 - `surface_cut` 用曲面切除实体的一侧。`surface` 必须指向先前的 `surface_extrude`、`surface_loft`、`surface_planar`、`knit_surface`、`trim_surface`、`surface_revolve`、`surface_sweep`、`surface_offset` 或 `surface_fill`。自引用、前向引用和未知引用报 `FORWARD_OR_UNKNOWN_REF`，引用非曲面报 `CROSSCAD_PROFILE_INVALID`。
-  - **方向字段唯一规范**：Layer 1 **只允许** `side ∈ {"positive", "negative"}`（可选，默认 `"positive"`，表示保留曲面默认法向一侧）；**禁止** `flip_side`、`flip` 及别名 `"flip"` / `"side1"` / `"side2"`（报错 `CROSSCAD_PROFILE_INVALID` / `INVALID_ENUM`）。映射约定：SW `flip = (side == "negative")`，Creo 直接透传 `side`，CATIA 按 `keep`（`"front"`/`"back"`，待实机标定法向符号）。历史方言或 SW `flip` 可先经 `crosscad-ir normalize` 转换（规则 `surface_cut.direction_to_side`；多字段互相矛盾时拒绝改写）。
+  - **方向字段唯一规范**：Layer 1 **只允许** `side ∈ {"positive", "negative"}`（可选，默认 `"positive"`，表示**切除**曲面默认法向 `+normal` 一侧、**保留** `-normal` 一侧；`"negative"` 表示切除 `-normal` 一侧、保留 `+normal` 一侧 —— 与官方组合样例及 Creo 10 / CATIA V5 实机行为一致，详见 [Issue #11](https://github.com/wudahua/CrossCAD-IR/issues/11)）；**禁止** `flip_side`、`flip` 及别名 `"flip"` / `"side1"` / `"side2"`（报错 `CROSSCAD_PROFILE_INVALID` / `INVALID_ENUM`）。映射约定：
+    - **Creo 10（已实机验证）**：直接透传 `side`（`PRO_FEAT_CUT` + `PRO_SOLIDIFY_SIDE_ONE` / `PRO_SOLIDIFY_SIDE_TWO`）。
+    - **CATIA V5-6R2020 B30 SP0（已实机标定，`MCP_CATIA_MechDog v1.1.0`）**：当切面草图法向与 CATIA 基准面同向时，`side="positive" → keep="back"`（`iSplitSide=1`，保留 `-normal`）、`side="negative" → keep="front"`（`iSplitSide=0`，保留 `+normal`）；法向相反时自动翻转 `keep`。
+    - **SolidWorks**：默认约定 `flip = (side == "negative")`，**待 SW 侧以 `surface_cut_var_fillet.json` 实机标定 `InsertCutSurface(flip)` 正负号后最终确认**。
+    - 历史方言或 SW `flip` 可先经 `crosscad-ir normalize` 转换（规则 `surface_cut.direction_to_side`；多字段互相矛盾时拒绝改写）。
   - `mirror_body` 和 `move_copy_body` 可能输出实体或片体，仅凭节点类型无法确定结果是曲面，因此暂不允许作为 `surface_cut.surface` 的引用目标。
 - `var_fillet` 沿边改变圆角半径（**选项 A 冻结契约**）：
   - **`edges` 必填且非空**，每项须以三维 `near` 几何锚点定位。禁止任何拓扑下标（含 `edge_index`），未经 `origin_anchor_verified=true` 确认的零锚点报 `FAKE_ZERO_ANCHOR`。
