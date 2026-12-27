@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 6,
+  "evidence_records": 11,
   "links": {
     "creo -> solidworks": {
       "source_cad": "creo",
@@ -43,6 +43,53 @@
         }
       ]
     },
+    "hand_authored -> creo": {
+      "source_cad": "hand_authored",
+      "target_cad": "creo",
+      "total": 5,
+      "counts": {
+        "PASS_CORE_STRICT": 5,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CREO_MechDog 0.125.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/dual_verified_plate.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T03:26:00.010021+00:00",
+          "notes": "Creo job 9891d36246f14ca6b17ff652255945c5. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T03:25:14.986076+00:00",
+          "notes": "Creo job 1f0d7a525b0a421d876506a7038862dc. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T03:25:19.244288+00:00",
+          "notes": "Creo job 7c662b5d65974d6cb5a51c096fdcdec5. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T03:25:27.842285+00:00",
+          "notes": "Creo job 544dfe3dec8341b5a593658373fcc52a. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T03:25:32.810367+00:00",
+          "notes": "Creo job 60215d8098294dc89958b0d0e18b0756. Analytic reference, uniform density 1000 kg/m³."
+        }
+      ]
+    },
     "solidworks -> creo": {
       "source_cad": "solidworks",
       "target_cad": "creo",
@@ -55,20 +102,20 @@
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CREO_MechDog 0.120.0"
+        "MCP_CREO_MechDog 0.125.0"
       ],
       "fixtures": [
         {
           "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-26T22:05:00+08:00",
-          "notes": "SW-08 F3 matched SW 2026 (+Z, COG_z=+0.010 m) after final_reload."
+          "run_at": "2026-12-27T03:25:23.642240+00:00",
+          "notes": "Creo job e6d138fd9d394e5c9a285a1d6f3869bd. Analytic reference, uniform density 1000 kg/m³."
         },
         {
           "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-26T22:05:00+08:00",
-          "notes": "SW-08 F6 matched SW 2026 (both buried boss inside base, vol=0.96e-4 m^3); Creo emitted zero_material_delta warning; led to ADR-003 recommending sketch_frame for all new exporters."
+          "run_at": "2026-12-27T03:25:37.607396+00:00",
+          "notes": "Creo job 6a7fb350976f4a33966616b96ebac0ec. Analytic reference, uniform density 1000 kg/m³."
         }
       ]
     }

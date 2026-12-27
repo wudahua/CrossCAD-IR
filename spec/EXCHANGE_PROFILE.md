@@ -4,9 +4,9 @@
 
 > **Copyright (c) 2026 MechDog Project Contributors**  
 > **License**: MIT  
-> **Profile Version**: `1.1.0`（FEAT-233 草案）
-> **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1"}`
-> **Status**: Creo 侧开发分支，未跨端认证。详见[扩词评审和逐项映射](FEAT-233_SURFACE_REVIEW.md)。
+> **Profile Version**: `1.2.0`（Pre-03）
+> **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}`
+> **Status**: `draft`（MIT）。待 BR-03 的 N1～N4 夹具入库，并与 SolidWorks、CATIA 对齐新增字段语义后再冻结。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
 
 ---
 
@@ -43,11 +43,12 @@
 
 | 字段 | 必填 | 约束 | 违例错误码 |
 | --- | --- | --- | --- |
-| `schema_version` | 是 | 非空字符串，允许 `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1"}` | `MISSING_SCHEMA_VERSION` / `UNSUPPORTED_SCHEMA_VERSION` |
+| `schema_version` | 是 | 非空字符串，允许 `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}` | `MISSING_SCHEMA_VERSION` / `UNSUPPORTED_SCHEMA_VERSION` |
 | `units` | 是 | 恒为字符串 `"meters"` | `INVALID_UNITS` |
 | `nodes` | 是 | 非空数组，按特征树顺序排列（顺序即建模时序） | `MISSING_OR_EMPTY_NODES` |
 | `require_sketch_frame` | 否 | 无论根对象是否填写或填何值，本 profile 下恒视为 `true` | — |
-| `profile_version` | 否 | `crosscad-ir/1.1` 只接受并默认 `1.1.0`，其余两个 schema 默认 `1.0.0`，可显式选择 `1.1.0` | `INVALID_PROFILE_VERSION` |
+| `profile_version` | 否 | 与 `schema_version` 对应，1.2 使用 `1.2.0` | `INVALID_PROFILE_VERSION` |
+| `extrude_direction_basis` | 1.2 必填 | 推荐 `sketch_frame`，也允许 `canonical_datum` | `MISSING_EXTRUDE_DIRECTION_BASIS` / `INVALID_ENUM` |
 | `auto_generated` | 否 | 审计字段（布尔），原样透传 | — |
 | `status` | 否 | 审计字段（如 `"verified"` / `"unverified"` / `"partial_graph"`）。`"unverified"` 允许执行，最终结论仅看几何对比；若含任一 `approximated` 节点，结论最高只能封顶为 `approximated_geometry` | — |
 | `material` | 否 | 仅零件图允许：`{"name": <非空字符串>, "library"?: <字符串>}`；装配图出现时拒收 | `INVALID_MATERIAL` / `MATERIAL_IN_ASSEMBLY` |
@@ -55,9 +56,9 @@
 
 ### 2.2 词表隔离与装配节点顺序
 
-1.1 共 36 种（1.0 仍为 32 种）合法节点类型划分为两个互斥词表（完整清单见 `src/creo_mechdog/contracts/mapping_matrix.json`）：
+[Profile 1.2](../profiles/profile-1.2.0.json) 共 38 种节点，分为两个互斥词表。1.0 和 1.1 分别保留 32 和 36 种。
 
-- **零件词表（34 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有仅 1.1 可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`。
+- **零件词表（36 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有1.1 起 可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`。1.2 新增 `surface_cut` 和 `var_fillet`。
 - **装配词表（2 种）**：`component`, `mate`。
 
 硬约束：
@@ -65,13 +66,22 @@
 1. 同一张图中不得混用零件词表与装配词表节点（`MIXED_VOCABULARY`）。装配体通过 `component` 引用独立零件文件或子装配件，不得内联混入零件特征。
 2. 装配图中所有 `component` 节点必须排在所有 `mate` 节点之前（`COMPONENT_AFTER_MATE`）。
 
+### 2.2.1 Profile 1.2 零件扩展（Pre-03，A 类）
+
+两个节点都要求 `id` 和 `type`，长度和坐标均以米表示。见[组合样例](../conformance/valid/core/surface_cut_var_fillet.json)。
+
+- `surface_cut` 用曲面切除实体的一侧。`surface` 必须指向先前的 `surface_extrude`、`surface_loft`、`surface_planar`、`knit_surface`、`trim_surface`、`surface_revolve`、`surface_sweep`、`surface_offset` 或 `surface_fill`。自引用、前向引用和未知引用报 `FORWARD_OR_UNKNOWN_REF`，引用非曲面报 `CROSSCAD_PROFILE_INVALID`。可选 `flip_side` 为布尔值，`side` 可取 `positive`、`negative`、`flip`、`side1`、`side2`。
+  `mirror_body` 和 `move_copy_body` 可能输出实体或片体，仅凭节点类型无法确定结果是曲面，因此暂不允许作为 `surface_cut.surface` 的引用目标。
+- `var_fillet` 沿边改变圆角半径。至少提供一种定义。可用 `control_points` 或 `radii` 数组，至少两项，每项须有正数 `radius`，并且在闭区间 [0, 1] 的 `ratio` 与三维坐标 `point` 中恰选一项定位。也可同时提供正数 `start_radius`、`end_radius` 和非空 `edges`。
+- 提供 `edges` 时，每项须以三维 `near` 几何锚点定位。禁止拓扑下标，未经 `origin_anchor_verified=true` 确认的零锚点报 `FAKE_ZERO_ANCHOR`。
+
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 
 当前源端结构校验器暂不校验 `schema_version` 字段值，因此**本 profile 校验器是 `schema_version` 的唯一权威守门人**。
 
-- **当前允许集合** `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1"}`。版本声明冲突或未知时拒收。旧输入使用新增节点报 `GAP_EXT_PRECONDITION_FAILED`，不会自动升级。
+- **当前允许集合** `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}`。版本声明冲突或未知时拒收。旧输入使用新增节点报 `UNKNOWN_NODE_TYPE`，不会自动升级。
 - **C4 导出默认版本**：`normalize_creo_ir_source` 默认输出 `schema_version="crosscad-ir/1.0"`，调用方可显式传 `schema_version="0.8.0-mechdog-draft"` 回退；CLI `python -m creo_mechdog.crosscad normalize-creo` 对应 `--schema-version` 参数。
-- **Minor 迁移** 本分支 36 项是 SW 49 项的子集。扩展输入需显式协商，旧接收端继续用旧 schema 及原词表。桥接契约和反向导出未随本次扩词通过验收。
+- **Minor 迁移** 扩展输入需显式协商，旧接收端继续用旧 schema 及原词表。
 - **递增规则（SemVer 风格，两仓同步）**：
   1. **主版本（Major）**：破坏性字段结构或语义变更（如重命名字段、改变单位、移除 `-mechdog-draft` 正式定稿至 `1.0.0`），目标端校验器必须在更新实现与契约样例后再把新版本加入白名单。
   2. **次版本（Minor）**：向后兼容的词表扩展（如未来按 D10 新增 `draft` 节点）或新增可选字段。
@@ -372,7 +382,7 @@
 | `INVALID_MATERIAL` / `MATERIAL_IN_ASSEMBLY` | `material` 结构非法或出现在装配图 |
 | `INVALID_NODE_ID` | `id` 不符合 `^[a-z][a-z0-9_]{0,27}$` |
 | `DUPLICATE_NODE_ID` | 节点 `id` 重复 |
-| `UNKNOWN_NODE_TYPE` | `type` 不在 36 节点注册表内 |
+| `UNKNOWN_NODE_TYPE` | `type` 不在所选版本的节点注册表内 |
 | `INVALID_FIELD_TYPE` / `INVALID_NUMBER` | 字段类型错误或非有限实数 / bool 冒充数字 |
 | `MISSING_REQUIRED_FIELD` | 节点或图元缺少必填字段 |
 | `INVALID_ENUM` | 枚举值非法 |

@@ -25,7 +25,10 @@ class TestProfilesAndCodes(unittest.TestCase):
         p12 = cx.profiles.load("1.2")
         self.assertEqual(p10["node_count"], 32)
         self.assertEqual(p11["node_count"], 36)
-        self.assertEqual(p12["node_count"], 36)
+        self.assertEqual(p12["node_count"], 38)
+        self.assertEqual(p12["status"], "draft")
+        self.assertEqual(set(p12["by_type"]) - set(p11["by_type"]), {"surface_cut", "var_fillet"})
+        self.assertEqual(len(p12["by_type"]), 38)
 
         d10_11 = cx.profiles.diff_profile_dicts(p10, p11)
         self.assertFalse(d10_11["is_breaking"])
@@ -122,12 +125,15 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 6)
+        self.assertEqual(count, 13)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 6)
+            self.assertEqual(m["evidence_records"], 11)
+            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 5)
+            self.assertNotIn("catia -> creo", m["links"])
+            self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 2)

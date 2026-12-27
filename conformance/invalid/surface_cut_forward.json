@@ -1,0 +1,60 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "block",
+      "type": "box",
+      "width": 0.08,
+      "depth": 0.06,
+      "height": 0.02
+    },
+    {
+      "id": "section",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.015
+      },
+      "frame": {
+        "origin": [
+          0,
+          0,
+          0.015
+        ],
+        "xdir": [
+          1,
+          0,
+          0
+        ],
+        "ydir": [
+          0,
+          1,
+          0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0,
+          "cy": 0,
+          "width": 0.1,
+          "height": 0.1
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "type": "surface_cut",
+      "surface": "plane",
+      "flip_side": false,
+      "side": "positive"
+    },
+    {
+      "id": "plane",
+      "type": "surface_planar",
+      "sketch": "section"
+    }
+  ]
+}

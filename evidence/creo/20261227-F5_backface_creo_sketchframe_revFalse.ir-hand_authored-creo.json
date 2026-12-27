@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
+  "fixture_sha256": "3ea726265d5ef031e2d25da4c1c52da8cc202f039cff5da237cea724fbb1f031",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0 (release 42)",
+    "server": "MCP_CREO_MechDog 0.125.0",
+    "crosscad_ir_package": "1.1.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.6573582658958437e-16,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 8.673617379884035e-19,
+    "principal_inertia_rel": 1.685637705978707e-16,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "run_at": "2026-12-27T03:25:32.810367+00:00",
+  "operator": "agent:codex@creo10",
+  "notes": "Creo job 60215d8098294dc89958b0d0e18b0756. Analytic reference, uniform density 1000 kg/m³."
+}
