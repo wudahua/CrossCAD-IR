@@ -176,6 +176,7 @@
       "not": {
         "anyOf": [
           { "required": ["face_index"] },
+          { "required": ["edge_index"] },
           { "required": ["edge_indices"] },
           { "required": ["edge_conditions"] },
           { "required": ["select_all_edges"] }
@@ -248,7 +249,6 @@
           "if": { "properties": { "type": { "const": "surface_cut" } } },
           "then": {
             "required": ["surface"],
-            "not": { "required": ["edge_index"] },
             "properties": {
               "surface": { "type": "string", "minLength": 1 },
               "flip_side": { "type": "boolean" },
@@ -259,7 +259,6 @@
         {
           "if": { "properties": { "type": { "const": "var_fillet" } } },
           "then": {
-            "not": { "required": ["edge_index"] },
             "anyOf": [
               { "required": ["control_points"] },
               { "required": ["radii"] },

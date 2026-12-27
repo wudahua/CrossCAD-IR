@@ -88,7 +88,7 @@ def build_matrix(
             )
     md_table = "\n".join(lines) + "\n"
     md_full = "# CrossCAD-IR 实机互通能力矩阵（L3）\n\n" + md_table
-    (out_dir / "MATRIX.md").write_text(md_full, encoding="utf-8")
+    (out_dir / "matrix.md").write_text(md_full, encoding="utf-8")
 
     if update_readme and update_readme.is_file():
         readme = update_readme.read_text(encoding="utf-8")

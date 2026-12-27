@@ -3,7 +3,7 @@
   "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
   "fixture_sha256": "9b04bf5643eaccd47f55d473082469add03398a155a41ae980da4561e459448d",
   "link": {
-    "source_cad": "creo",
+    "source_cad": "hand_authored",
     "target_cad": "creo"
   },
   "target": {

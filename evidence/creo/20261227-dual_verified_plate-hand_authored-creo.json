@@ -3,7 +3,7 @@
   "fixture": "conformance/valid/core/dual_verified_plate.json",
   "fixture_sha256": "19f62df3a13b5a3e2b2bcd8f105cf226c6bf440e7402e0c9308ab1ff745be339",
   "link": {
-    "source_cad": "catia",
+    "source_cad": "hand_authored",
     "target_cad": "creo"
   },
   "target": {

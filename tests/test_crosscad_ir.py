@@ -26,7 +26,7 @@ class TestProfilesAndCodes(unittest.TestCase):
         self.assertEqual(p10["node_count"], 32)
         self.assertEqual(p11["node_count"], 36)
         self.assertEqual(p12["node_count"], 38)
-        self.assertEqual(p12["status"], "frozen")
+        self.assertEqual(p12["status"], "draft")
         self.assertEqual(set(p12["by_type"]) - set(p11["by_type"]), {"surface_cut", "var_fillet"})
         self.assertEqual(len(p12["by_type"]), 38)
 
@@ -131,8 +131,9 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
             self.assertEqual(m["evidence_records"], 11)
-            self.assertEqual(m["links"]["creo -> creo"]["counts"]["PASS_CORE_STRICT"], 4)
-            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 1)
+            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 5)
+            self.assertNotIn("catia -> creo", m["links"])
+            self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 2)

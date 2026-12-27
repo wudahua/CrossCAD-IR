@@ -406,7 +406,7 @@
     },
     {
       "id": "surface_cut_var_fillet",
-      "path": "conformance/valid/surface_cut_var_fillet.json",
+      "path": "conformance/valid/core/surface_cut_var_fillet.json",
       "profile": "1.2",
       "tags": [
         "surface_cut",

@@ -6,7 +6,7 @@
 > **License**: MIT  
 > **Profile Version**: `1.2.0`（Pre-03）
 > **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}`
-> **Status**: `frozen`（MIT）。跨端实测范围见[能力矩阵](../matrix/MATRIX.md)。
+> **Status**: `draft`（MIT）。待 BR-03 的 N1～N4 夹具入库，并与 SolidWorks、CATIA 对齐新增字段语义后再冻结。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
 
 ---
 
@@ -68,9 +68,10 @@
 
 ### 2.2.1 Profile 1.2 零件扩展（Pre-03，A 类）
 
-两个节点都要求 `id` 和 `type`，长度和坐标均以米表示。见[组合样例](../conformance/valid/surface_cut_var_fillet.json)。
+两个节点都要求 `id` 和 `type`，长度和坐标均以米表示。见[组合样例](../conformance/valid/core/surface_cut_var_fillet.json)。
 
 - `surface_cut` 用曲面切除实体的一侧。`surface` 必须指向先前的 `surface_extrude`、`surface_loft`、`surface_planar`、`knit_surface`、`trim_surface`、`surface_revolve`、`surface_sweep`、`surface_offset` 或 `surface_fill`。自引用、前向引用和未知引用报 `FORWARD_OR_UNKNOWN_REF`，引用非曲面报 `CROSSCAD_PROFILE_INVALID`。可选 `flip_side` 为布尔值，`side` 可取 `positive`、`negative`、`flip`、`side1`、`side2`。
+  `mirror_body` 和 `move_copy_body` 可能输出实体或片体，仅凭节点类型无法确定结果是曲面，因此暂不允许作为 `surface_cut.surface` 的引用目标。
 - `var_fillet` 沿边改变圆角半径。至少提供一种定义。可用 `control_points` 或 `radii` 数组，至少两项，每项须有正数 `radius`，并且在闭区间 [0, 1] 的 `ratio` 与三维坐标 `point` 中恰选一项定位。也可同时提供正数 `start_radius`、`end_radius` 和非空 `edges`。
 - 提供 `edges` 时，每项须以三维 `near` 几何锚点定位。禁止拓扑下标，未经 `origin_anchor_verified=true` 确认的零锚点报 `FAKE_ZERO_ANCHOR`。
 

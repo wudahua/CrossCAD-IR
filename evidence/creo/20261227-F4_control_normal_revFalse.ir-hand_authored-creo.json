@@ -3,7 +3,7 @@
   "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
   "fixture_sha256": "0f09ce52a1fd91b5dcea6ce70062202caad574a3c113f17b322f66bd0de53181",
   "link": {
-    "source_cad": "creo",
+    "source_cad": "hand_authored",
     "target_cad": "creo"
   },
   "target": {

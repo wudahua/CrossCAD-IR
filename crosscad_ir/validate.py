@@ -35,7 +35,7 @@ ASSEMBLY_NODE_TYPES = frozenset({"component", "mate"})
 ADJACENT_SKETCH_CONSUMERS = frozenset(
     {"extrude", "revolve", "rib", "helix", "sheet_metal", "sketched_bend", "surface_extrude", "surface_revolve"}
 )
-FORBIDDEN_TOPOLOGY_KEYS = ("face_index", "edge_indices", "edge_conditions", "select_all_edges")
+FORBIDDEN_TOPOLOGY_KEYS = ("face_index", "edge_index", "edge_indices", "edge_conditions", "select_all_edges")
 EXTRUDE_DIRECTION_BASES = frozenset({"canonical_datum", "sketch_frame"})
 
 
@@ -104,11 +104,10 @@ def _check_anchor(
     zero_tol: float,
     errors: list[dict[str, Any]],
     gaps: list[dict[str, Any]],
-    forbidden: tuple[str, ...] = FORBIDDEN_TOPOLOGY_KEYS,
 ) -> None:
     if not isinstance(anchor, dict):
         return
-    for bad_key in forbidden:
+    for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
         if bad_key in anchor:
             _add(
                 errors,
@@ -287,10 +286,7 @@ def validate(
 
         # Layer 1 ban on topology selectors
         ntype = node.get("type")
-        forbidden = FORBIDDEN_TOPOLOGY_KEYS
-        if ntype in ("surface_cut", "var_fillet"):
-            forbidden += ("edge_index",)
-        for bad_key in forbidden:
+        for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
             if bad_key in node:
                 _add(errors, code="TOPOLOGY_INDEX_IN_EXCHANGE", path=f"{npath}.{bad_key}", node_id=nid_ok,
                      message=f"Layer 1 exchange graph forbids topology selector '{bad_key}'.")
@@ -381,7 +377,7 @@ def validate(
             arr = node.get(edge_list_key)
             if isinstance(arr, list):
                 for j, anc in enumerate(arr):
-                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps, forbidden)
+                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps)
         for single_anchor_key in ("face", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
                 _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)
