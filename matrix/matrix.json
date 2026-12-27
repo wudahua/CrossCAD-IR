@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 44,
+  "evidence_records": 46,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -350,16 +350,17 @@
     "solidworks -> catia": {
       "source_cad": "solidworks",
       "target_cad": "catia",
-      "total": 2,
+      "total": 4,
       "counts": {
-        "PASS_CORE_STRICT": 2,
+        "PASS_CORE_STRICT": 4,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CATIA_MechDog 1.1.0"
+        "MCP_CATIA_MechDog 1.1.0",
+        "MCP_CATIA_MechDog 1.4.1"
       ],
       "fixtures": [
         {
@@ -373,6 +374,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T07:30:37.637518+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T22:54:56.658409+00:00",
+          "notes": "final_reload replay against handoff/solidworks/sw_plate_with_hole_fillet/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_stepped_block_with_var_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T22:55:31.123062+00:00",
+          "notes": "final_reload replay against handoff/solidworks/sw_stepped_block_with_var_fillet/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
         }
       ]
     },
