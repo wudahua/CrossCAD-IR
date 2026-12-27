@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 46,
+  "evidence_records": 48,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -350,9 +350,9 @@
     "solidworks -> catia": {
       "source_cad": "solidworks",
       "target_cad": "catia",
-      "total": 4,
+      "total": 6,
       "counts": {
-        "PASS_CORE_STRICT": 4,
+        "PASS_CORE_STRICT": 6,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -360,7 +360,8 @@
       },
       "servers": [
         "MCP_CATIA_MechDog 1.1.0",
-        "MCP_CATIA_MechDog 1.4.1"
+        "MCP_CATIA_MechDog 1.4.1",
+        "MCP_CATIA_MechDog 1.4.2"
       ],
       "fixtures": [
         {
@@ -376,10 +377,22 @@
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
+          "fixture": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T23:34:29.269103+00:00",
+          "notes": "final_reload replay against handoff/solidworks/sw_bolt_circle_surface_cut_flange/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
+        },
+        {
           "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T22:54:56.658409+00:00",
           "notes": "final_reload replay against handoff/solidworks/sw_plate_with_hole_fillet/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_revolved_flanged_shaft/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T23:34:01.725012+00:00",
+          "notes": "final_reload replay against handoff/solidworks/sw_revolved_flanged_shaft/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
         },
         {
           "fixture": "handoff/solidworks/sw_stepped_block_with_var_fillet/model.ir.json",
