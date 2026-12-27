@@ -17,12 +17,14 @@ handoff/
 
 ### `handoff/catia/`
 
-- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（`benchmarks/crosscad_exports/` 原件无修改直迁，确保 LF 归一化 SHA-256 严格一致）
+- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）及 `v1.3.0`（后 2 件，`benchmarks/crosscad_exports/` 原件无修改直迁，确保 LF 归一化 SHA-256 严格一致）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
 | [`catia_plate_with_hole_fillet`](catia/catia_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `bcd37c3708e1e713f7c5bfa98f8a493dbad5b82e4485386656f6fc24121cd548` | `cd4334f46161562d46aa383c37bdbbb777bb99e03fea1c335f38e91cb1a273fc` |
 | [`catia_stepped_flange_block`](catia/catia_stepped_flange_block/) | `crosscad-ir/1.1` | `239f5cf3a01ef1ac87ab4a56a7b45d7a513edc8046d55e733a49b367cb104e54` | `916e64b9974dcd10b39dfb5f89363b4f2bc199bcfbb8fdb53e4d02f18ac61a46` |
+| [`catia_block_with_var_fillet`](catia/catia_block_with_var_fillet/) | `crosscad-ir/1.2` | `633f569407f2751965591877ff2806790733dba04423bb72d3ee6aec1394ada1` | `91bc9ef3cafd8ff9a7d6edaf43d2ab337b1da868691511735849af8bd43837ce` |
+| [`catia_bolt_circle_flange`](catia/catia_bolt_circle_flange/) | `crosscad-ir/1.1` | `3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243` | `af7d2289a7037f347f0a77d400c6064905a2319c4af5297d49bb400765f6c51a` |
 
 ## MIT Clean-Room 边界与冻结约束
 

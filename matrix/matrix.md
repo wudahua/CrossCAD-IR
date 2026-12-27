@@ -4,7 +4,7 @@
 |---|---:|---:|---:|---:|---:|---:|---|
 | `catia -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.127.0 |
 | `creo -> solidworks` | 4 | 0 | 0 | 0 | 2 | 2 | MCP_Solidworks_Mechdog 0.26.13 |
-| `hand_authored -> catia` | 10 | 10 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0 |
+| `hand_authored -> catia` | 11 | 11 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.3.0 |
 | `hand_authored -> creo` | 10 | 10 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.127.0 |
 | `solidworks -> catia` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0 |
 | `solidworks -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0 |

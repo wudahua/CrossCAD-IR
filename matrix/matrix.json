@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 30,
+  "evidence_records": 31,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -75,16 +75,17 @@
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",
-      "total": 10,
+      "total": 11,
       "counts": {
-        "PASS_CORE_STRICT": 10,
+        "PASS_CORE_STRICT": 11,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CATIA_MechDog 1.1.0"
+        "MCP_CATIA_MechDog 1.1.0",
+        "MCP_CATIA_MechDog 1.3.0"
       ],
       "fixtures": [
         {
@@ -98,6 +99,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T08:41:32.551978+00:00",
           "notes": "Analytic linear-variation reference baseline (SI meters, uniform 1000 kg/m³); final_reload verified on CATIA V5-6R2020 (B30 SP0) under Issue #11 Option A (side=positive -> keep=back, z in [0, 0.015]); both linear and cubic fillet variation laws agree within <7e-6."
+        },
+        {
+          "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T12:51:07.849734+00:00",
+          "notes": "Analytic cylinder reference baseline (SI meters, R=0.005 m, H=0.05 m, uniform 1000 kg/m³); Profile 1.1 non-adjacent sweep final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
           "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",

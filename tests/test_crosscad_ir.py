@@ -266,19 +266,22 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 32)
+        self.assertEqual(count, 33)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 30)
-            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
+            self.assertEqual(m["evidence_records"], 31)
+            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
-            self.assertEqual(len(catia_files), 12)
+            self.assertEqual(len(catia_files), 13)
             for cf in catia_files:
                 rec = json.loads(cf.read_text(encoding="utf-8"))
-                self.assertEqual(rec["target"]["server"], "MCP_CATIA_MechDog 1.1.0")
+                self.assertIn(
+                    rec["target"]["server"],
+                    {"MCP_CATIA_MechDog 1.1.0", "MCP_CATIA_MechDog 1.3.0"},
+                )
                 self.assertEqual(rec["result"], "PASS_CORE_STRICT")
                 for mk in (
                     "volume_rel",
@@ -289,6 +292,23 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                     "principal_axis_deg",
                 ):
                     self.assertIsNotNone(rec["metrics"].get(mk), f"{cf.name} missing {mk}")
+            sw_catia = json.loads(
+                (REPO_ROOT / "evidence/catia/20261227-sweep_non_adjacent_sketch-hand_authored-catia.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(sw_catia["target"]["server"], "MCP_CATIA_MechDog 1.3.0")
+            self.assertEqual(sw_catia["verify_mode"], "final_reload")
+            self.assertEqual(sw_catia["result"], "PASS_CORE_STRICT")
+            for mk in (
+                "volume_rel",
+                "surface_area_rel",
+                "bbox_abs_m",
+                "cg_dist_m",
+                "principal_inertia_rel",
+                "principal_axis_deg",
+            ):
+                self.assertIsNotNone(sw_catia["metrics"].get(mk), f"sweep missing {mk}")
             sc_catia = json.loads(
                 (REPO_ROOT / "evidence/catia/20261227-surface_cut_var_fillet-hand_authored-catia.json").read_text(encoding="utf-8")
             )
@@ -357,7 +377,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
     def test_handoff_packages_valid_and_baselines_match(self) -> None:
         handoff_root = REPO_ROOT / "handoff"
         ir_files = sorted(handoff_root.rglob("model.ir.json"))
-        self.assertGreaterEqual(len(ir_files), 2)
+        self.assertGreaterEqual(len(ir_files), 4)
 
         evidence_by_fixture: dict[str, list[dict]] = {}
         for ev_path in sorted((REPO_ROOT / "evidence").rglob("*.json")):
