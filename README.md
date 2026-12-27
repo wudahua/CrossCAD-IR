@@ -1,27 +1,60 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.1.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![version](https://img.shields.io/badge/version-1.1.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
 
-**CrossCAD-IR** 是机械狗社区（MechDog）的跨 CAD 特征图交换协议与合规治理仓，为 **SolidWorks / Creo / CATIA** 三个建模 MCP 提供中立、可离线校验、可量化验收的 Layer 1 交换契约。
+当前正式版 **`v1.1.2`**（2026-12-27）：提供 Profile `1.0.0`（32 节点）/ `1.1.0`（36 节点）/ `1.2.0` 草案（36 节点）、双份 Draft 2020-12 JSON Schema、33 项统一错误/GAP 码、纯 Python 离线校验/归一化/基线对比包 `crosscad-ir`、27 个 L0 合规夹具（10 正 / 17 反）及 6 份 SW-08 L3 实机证据。本版对齐 `ADJACENT_SKETCH_CONSUMERS`（移出 `sweep`、补齐 `helix`）并补全非紧邻 `sketch`/`path` 引用与类型校验，供 Creo 侧 CR-02 锁定升级。[更新日志](CHANGELOG.md) · [GitHub Release v1.1.2](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.1.2) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
 
-- 本仓库**只放契约**（规范、JSON Schema、Profile、错误码注册表、纯 Python 校验/归一化/基线对比包、合规测试集、实机 L3 证据与能力矩阵）。
-- 本仓库**不放各家 CAD 的执行编译器**，也不含任何 AGPL-3.0 源码（详见 [NOTICE.md](NOTICE.md)）。
+> 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
-## 命名约定（ADR-001）
+**CrossCAD-IR** 是由 **[机械狗社区](https://mechdog.cn/about.html)** 发起并开源的跨 CAD 特征图交换协议与合规治理仓。它为 **SolidWorks / Creo / CATIA** 三个建模 MCP 提供中立、可离线校验、可量化验收的 Layer 1 交换契约，并沉淀统一 JSON Schema、合规测试集、实机 L3 证据与自动生成的能力矩阵。
+
+- **适合**：跨 CAD 特征级互通规范制定、导出器/执行器离线强校验与归一化、几何基线防「静默拉反」验收、以实机证据驱动维护三方互通能力矩阵。
+- **不适合**：直接在本仓内寻找各家 CAD 的执行编译器或 COM/Toolkit 源码——本仓**只放契约与纯 Python 离线工具**，不含任何 AGPL-3.0 源码（详见 [NOTICE.md](NOTICE.md)）。
+
+---
+
+## 核心亮点
+
+- **两层 IR 解耦（ADR-002）**：把各仓自管的 Layer 0 原生特征图/计划与本仓治理的 Layer 1 交换 Profile 明确分层，既不束缚本家内核能力，又守住跨内核几何等价底线。
+- **零 CAD 依赖离线两段强校验**：纯 Python 实现（仅依赖 `jsonschema`），Windows/Linux 均可运行；`validate` 与 `normalize` 严格分离（零隐式归一化），一次性返回全量错误、GAP 与警告。
+- **量化几何基线防「静默出错」**：内置 `baseline.compare`（`core_strict` / `approximated` 两档容差），除体积与表面积外强制比对包围盒、质心与主惯量/主轴，精准拦截「体积相同但拉伸方向拉反」的静默错误（已在 SW-08 F1/F2 实测坐实）。
+- **实机证据驱动与 Clean-Room 隔离**：能力矩阵由 `evidence/` 下带 LF 归一化 `fixture_sha256` 的 JSON 证据自动重建；仓库采用 MIT 许可，与 AGPL-3.0 上游实现严格隔离。
+
+---
+
+## 仓库与能力一览
+
+| 目录 / 文件 | 说明 |
+| --- | --- |
+| [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
+| [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`） |
+| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（36 节点预览草案） |
+| [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
+| [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
+| [`conformance/`](conformance/) | L0/L1/L2 合规夹具（27 个：10 正 / 17 反，含 SW-08 F1~F6 与 `sweep`/`helix` 回归样例）及 `manifest.json` |
+| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 6 份） |
+| [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
+| [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
+| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
+
+### 命名约定（ADR-001）
 
 | 用途 | 规范写法 |
-|---|---|
+| --- | --- |
 | 项目名、规范名、GitHub 仓库名 | **CrossCAD-IR**（`wudahua/CrossCAD-IR`） |
 | IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`（保持小写） |
 | 跨机交换包结构标识 | `crosscad-package/1`（保持小写） |
+| L3 实机证据格式标识 | `crosscad-evidence/1`（保持小写） |
 | Python 包 | 发布名 `crosscad-ir`，导入名 `crosscad_ir` |
 
-## 两层 IR 模型（ADR-002）
-
-- **Layer 0（各仓自管）**：SolidWorks 原生 Feature Graph IR（49+3 节点）、Creo 原生 plan、CATIA 原生 plan。
-- **Layer 1（本仓治理）**：`crosscad-ir/1.x` 交换 Profile（34 零件 + 2 装配节点，米制/弧度、显式右手系 `frame`、几何锚点、禁止拓扑序号）。
+---
 
 ## 快速开始
+
+### 1. 环境要求与安装
+
+- **环境要求**：Python `3.10+`（纯 Python，仅依赖 `jsonschema>=4.20,<5`，无需安装任何 CAD 软件）。
+- **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
 pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.2"
@@ -29,29 +62,54 @@ pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.2"
 pip install -e ".[dev]"
 ```
 
+### 2. 常用 CLI 命令
+
 ```bash
-# 校验单份 IR 或 crosscad-package/1 目录
+# 校验单份 IR 或 crosscad-package/1 目录（零隐式归一化）
 crosscad-ir validate conformance/valid/core/dual_verified_plate.json
 
-# 透明归一化旧方言并输出变更清单
+# 透明归一化旧方言并输出变更清单（再单独 validate）
 crosscad-ir normalize input.ir.json --out normalized.ir.json --target 1.2
 
-# 运行 L0 合规测试全集
+# 量化对比几何基线（支持 core_strict / approximated）
+crosscad-ir baseline compare expected.baseline.json actual.baseline.json --tier core_strict
+
+# Schema 自检与 L0 合规测试全集
+crosscad-ir schema selfcheck
 crosscad-ir conformance run --level L0 --report build/l0.json
 
 # 校验 L3 实机证据并重建能力矩阵
 crosscad-ir evidence verify evidence/
 crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme README.md
+
+# 检测两个版本 Profile 是否存在破坏性变更
+crosscad-ir diff-profile --base origin/main --head HEAD
 ```
 
-## 参与方仓库
+### 3. Python API 示例
 
-| 角色 | 仓库 | 许可证 |
-|---|---|---|
-| 契约与合规治理（本仓） | [wudahua/CrossCAD-IR](https://github.com/wudahua/CrossCAD-IR) | MIT |
-| SolidWorks 建模 MCP | [wudahua/MCP_Solidworks_Mechdog](https://github.com/wudahua/MCP_Solidworks_Mechdog) | AGPL-3.0 |
-| Creo 建模 MCP | [wudahua/MCP_CREO_MechDog](https://github.com/wudahua/MCP_CREO_MechDog) | MIT |
-| CATIA V5 建模 MCP | [wudahua/MCP_CATIA_MechDog](https://github.com/wudahua/MCP_CATIA_MechDog) | MIT |
+<details>
+<summary>查看 <code>crosscad_ir</code> 常用 API 调用示例（点击展开）</summary>
+
+```python
+import crosscad_ir as cx
+
+# 1. 两段强校验（不修改入参，不隐式归一化）
+report = cx.validate(graph, profile="1.2")
+if not report.ok:
+    print(report.errors, report.gaps)
+
+# 2. 显式透明归一化旧方言
+graph_v12, applied = cx.normalize(graph, target_profile="1.2")
+
+# 3. 几何基线对比（体积 / 面积 / 包围盒 / 质心 / 主惯量与主轴）
+res = cx.baseline.compare(expected_baseline, actual_baseline, tier="core_strict")
+print(res["verdict"], res["metrics"])
+```
+
+</details>
+
+---
 
 ## 实机互通能力矩阵（由 `evidence/` 自动生成）
 
@@ -64,13 +122,77 @@ crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme READ
 | `solidworks -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.120.0 |
 <!-- MATRIX:END -->
 
-## 规范导航
+> L0 / L1 / L2 离线合规接入状态以 [`spec/CONFORMANCE.md`](spec/CONFORMANCE.md) 为准（当前各端黑盒适配器与报告尚在推进中，未把无报告支撑的能力标为 ✅）。
 
-- [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
-- [两层 IR 模型](spec/LAYERS.md)
-- [单位、坐标架与拉伸方向基准](spec/UNITS_AND_FRAMES.md)
-- [三方配合映射真值表](spec/MATE_MAPPING.md)
-- [扩展声明机制](spec/EXTENSIONS.md)
-- [合规分级与实机证据](spec/CONFORMANCE.md)
-- [治理、变更分级与发版流程](spec/GOVERNANCE.md)
-- [架构决策记录（ADR-001 ~ ADR-009）](spec/adr/)
+---
+
+## 关于我们 · 机械狗社区
+
+本项目由 **[机械狗社区](https://mechdog.cn/about.html)** 发起人 **David（[@wudahua](https://github.com/wudahua)）** 发起维护。
+
+**机械狗社区** 是一个专注于机械领域的互联网社群，通过分享「AI + 机械」工具与实践、设计图纸、技术文档、机械视频、招聘信息与采购/设计需求，已汇聚 **40 万+** 机械行业从业者。
+
+### 社区平台矩阵（扫码入口见 [mechdog.cn/about.html](https://mechdog.cn/about.html)）
+
+| 平台 | 名称 | 主要内容 |
+| --- | --- | --- |
+| **官网** | [机械狗社区（mechdog.cn）](https://mechdog.cn/) | 社区导航、AI+机械专题与官方扫码入口 |
+| **微信公众号** | `机械图纸狗` / `机械视频狗` | 每日免费分享机械设计图纸、精选机械视频 |
+| **微信小程序** | `极客共享` | 机械图纸搜索下载、视频学习、机械知识库 |
+| **视频号 / 抖音 / B 站** | `机械狗社区` | 机械设计图纸与 AI+CAD 实战演示视频 |
+| **微信交流群** | 社区微信群 | 每日图纸/视频分享与 AI 建模交流答疑 |
+| **知识星球** | `机械狗 VIP 社区` | 机械加工、设备采购、委托设计等需求对接与深度资源 |
+
+### 机械狗社区「AI + 机械」开源矩阵
+
+| 方向 | 项目仓库 | 简介 | 许可证 |
+| --- | --- | --- | --- |
+| **跨 CAD 协议治理** | [CrossCAD-IR](https://github.com/wudahua/CrossCAD-IR)（本项目） | 跨 CAD 特征图交换契约、Schema、校验包、合规测试集与能力矩阵 | MIT |
+| **Creo 建模** | [MCP_CREO_MechDog](https://github.com/wudahua/MCP_CREO_MechDog) | 一句话生成可编辑原生特征树（草图/实体/钣金/装配/工程图/曲面），官方 Toolkit 驱动 | MIT |
+| **SOLIDWORKS 建模** | [MCP_Solidworks_Mechdog](https://github.com/wudahua/MCP_Solidworks_Mechdog) | 逆向重建与三维建模：特征级 IR、确定性编译、装配与回环验证 | AGPL-3.0 |
+| **SOLIDWORKS 仿真** | [Solidworks_ClashMate_MechDog](https://github.com/wudahua/Solidworks_ClashMate_MechDog) | 本机自动运行 Motion Analysis 运动仿真与姿态核验 | MIT |
+| **SOLIDWORKS 工程图** | [Solidworks_AssetMate_MechDog](https://github.com/wudahua/Solidworks_AssetMate_MechDog) | 一条命令出工程图，覆盖出图、标注、自检与原生 BOM 明细表 | MIT |
+| **CATIA V5 建模** | [MCP_CATIA_MechDog](https://github.com/wudahua/MCP_CATIA_MechDog) | 一句话生成可编辑原生特征树，COM Automation 驱动 | MIT |
+
+---
+
+## 文档导航
+
+| 我想… | 查看文档 |
+| --- | --- |
+| 了解交换 Profile 节点定义与约束细则 | [spec/EXCHANGE_PROFILE.md](spec/EXCHANGE_PROFILE.md) |
+| 区分 Layer 0 原生 IR 与 Layer 1 交换契约 | [spec/LAYERS.md](spec/LAYERS.md) |
+| 查单位、右手系坐标架与 `extrude_direction_basis` 规则 | [spec/UNITS_AND_FRAMES.md](spec/UNITS_AND_FRAMES.md) |
+| 对照三方装配配合映射真值表（SW / Creo 10 / CATIA B32） | [spec/MATE_MAPPING.md](spec/MATE_MAPPING.md) |
+| 使用 `extensions_used` / `extensions_required` 扩展声明 | [spec/EXTENSIONS.md](spec/EXTENSIONS.md) |
+| 了解 L0~L3 合规分级、适配器协议与各端状态 | [spec/CONFORMANCE.md](spec/CONFORMANCE.md) |
+| 查看变更分级（A/B/C）、发版与分支治理规则 | [spec/GOVERNANCE.md](spec/GOVERNANCE.md) |
+| 查阅 9 条关键架构决策记录 | [spec/adr/](spec/adr/) |
+| 运行 CATIA 装配约束探针 / 复跑 SW-08 翻转帧验证 | [tools/probes/catia_asm/README.md](tools/probes/catia_asm/README.md)、[tools/probes/sw08_flipped_frame/README.md](tools/probes/sw08_flipped_frame/README.md) |
+| 查看待分发的跨仓任务卡（SW-03） | [docs/tasks/任务卡_SW-03_拉伸方向基准与回执告警.md](docs/tasks/任务卡_SW-03_拉伸方向基准与回执告警.md) |
+| 查看版本更新记录 / 安全策略 / 文件来源声明 | [CHANGELOG.md](CHANGELOG.md)、[SECURITY.md](SECURITY.md)、[NOTICE.md](NOTICE.md) |
+
+---
+
+## 已知边界
+
+- 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0~L3 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md) 与上方自动矩阵。
+- Profile `1.2.0`（含 `extrude_direction_basis` 必填、`extensions_used` / `extensions_required`）当前为预览草案，计划在 M2 里程碑正式冻结并发布 `v1.2.0`。
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.1.2`）锁定依赖；请勿锁定 `main` 分支。
+- 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`）。
+
+---
+
+## 参与开发与许可证
+
+- **提交 PR 前本地门禁**：
+  ```bash
+  python -m pytest -q
+  crosscad-ir schema selfcheck
+  crosscad-ir conformance run --level L0 --report build/l0.json
+  crosscad-ir evidence verify evidence/
+  python tools/check_version_consistency.py
+  crosscad-ir diff-profile --base origin/main --head HEAD
+  ```
+- **治理与分支规则**：`main` 受分支保护，所有变更须走 PR、通过 `gate (3.10)` / `gate (3.12)` 并在 [spec/GOVERNANCE.md](spec/GOVERNANCE.md) 规则下审批合并；问题与提案请提交至 [GitHub Issues](https://github.com/wudahua/CrossCAD-IR/issues)。
+- **许可证**：[MIT](LICENSE)。第三方与 Clean-Room 来源声明见 [NOTICE.md](NOTICE.md)。
