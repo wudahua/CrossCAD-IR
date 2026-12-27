@@ -160,6 +160,7 @@
   5. 法向由右手定则派生：`normal = xdir × ydir`（无需额外存储，确保与 `xdir`/`ydir` 严格正交）。
 - **D4 权威性决议**：`sketch.frame` 是草图平面与 2D `(u, v)` 坐标解释的**唯一权威来源**。`ref.datum` / `ref.offset` / `ref.face` 仅作审计与人类可读提示；若两者不一致，发出 warning，并以 `frame` 为准，不得靠 `"front"`/`"top"`/`"right"` 名称猜测轴向。
 - **边界映射**：映射至 Creo 时直接生成解析平面 `plane = {"origin": origin * 1000, "u_axis": xdir, "v_axis": ydir}`。
+- **`box` 节点缺省基准面**：Layer 1 `box` 节点省略 `ref` 或省略 `ref.datum` 时默认等价于 `{"datum": "front", "offset": 0.0}`（在 XY 平面居中放置 `width × depth` 矩形并沿 `+Z` 拉伸 `height`）；显式声明 `ref: {"datum": "top"}` 时保持沿 `+Y` 拉伸不变。SolidWorks Layer 0 历史差异（`lowering.py:_datum` 默认 `"top"`）与显式声明建议详见 [`UNITS_AND_FRAMES.md` §2.1](UNITS_AND_FRAMES.md#21-box-节点缺省基准面约定front--z)。
 
 ### 3.4 装配实例位姿 `component.transform`（D5）
 

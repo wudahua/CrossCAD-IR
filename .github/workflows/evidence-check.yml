@@ -2,10 +2,10 @@ name: evidence-check
 
 on:
   pull_request:
-    paths: ["evidence/**", "conformance/**"]
+    paths: ["evidence/**", "conformance/**", "handoff/**"]
   push:
     branches: [main]
-    paths: ["evidence/**", "conformance/**"]
+    paths: ["evidence/**", "conformance/**", "handoff/**"]
 
 permissions:
   contents: write

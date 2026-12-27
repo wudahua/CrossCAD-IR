@@ -1,0 +1,31 @@
+# CrossCAD-IR 外部交接包归档（`handoff/`）
+
+本目录按来源 CAD 归档来自各上游建模 MCP 仓库的跨仓只读外部测试交接包（`crosscad-package/1`），用于支撑跨软件 L3 实机互转证据（`crosscad-evidence/1`）的仓内哈希核验与长期复现。
+
+## 目录结构
+
+```text
+handoff/
+  <source_cad>/
+    <package_name>/
+      manifest.json    # crosscad-package/1 清单
+      model.ir.json    # Layer 1 声明式特征图（crosscad-ir/1.x）
+      baseline.json    # SI 几何基准（体积 / 表面积 / 紧包围盒 / 质心 / 惯性张量）
+```
+
+## 当前归档清单
+
+### `handoff/catia/`
+
+- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（`benchmarks/crosscad_exports/` 原件无修改直迁，确保 LF 归一化 SHA-256 严格一致）
+
+| 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
+| --- | --- | --- | --- |
+| [`catia_plate_with_hole_fillet`](catia/catia_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `bcd37c3708e1e713f7c5bfa98f8a493dbad5b82e4485386656f6fc24121cd548` | `cd4334f46161562d46aa383c37bdbbb777bb99e03fea1c335f38e91cb1a273fc` |
+| [`catia_stepped_flange_block`](catia/catia_stepped_flange_block/) | `crosscad-ir/1.1` | `239f5cf3a01ef1ac87ab4a56a7b45d7a513edc8046d55e733a49b367cb104e54` | `916e64b9974dcd10b39dfb5f89363b4f2bc199bcfbb8fdb53e4d02f18ac61a46` |
+
+## MIT Clean-Room 边界与冻结约束
+
+1. **纯数据声明隔离**：本目录仅存放只读声明式 `crosscad-package/1` 测试数据包（JSON 特征图、清单与 SI 几何基准），**严禁**包含任何 CAD 执行编译器、COM/Toolkit 胶水代码或 AGPL-3.0 实现源码。
+2. **不影响已冻结的 L0 夹具集**：本目录归档的外部交接包**不计入**已冻结的 `conformance/manifest.json` L0 夹具集（38 个），也不改动 `profiles/*.json` 与 `schema/*.json`。
+3. **只读核验**：每份 `handoff/**/model.ir.json` 必须通过 `crosscad-ir validate` 离线强校验；若 `evidence/` 中的 `crosscad-evidence/1` 记录引用了本目录文件，其 `fixture_sha256` 与 `baseline_sha256` 必须与对应文件的 LF 归一化 SHA-256 严格一致。

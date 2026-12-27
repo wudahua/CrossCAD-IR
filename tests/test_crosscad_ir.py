@@ -214,12 +214,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 30)
+        self.assertEqual(count, 32)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 28)
+            self.assertEqual(m["evidence_records"], 30)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
@@ -275,12 +275,59 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 )
             )
             self.assertIn("CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED", n4_creo["warnings"])
-            self.assertNotIn("catia -> creo", m["links"])
+            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
+            for fname, pkg_name in (
+                ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet"),
+                ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block"),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_CREO_MechDog 0.127.0")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in (
+                    "volume_rel",
+                    "surface_area_rel",
+                    "bbox_abs_m",
+                    "cg_dist_m",
+                    "principal_inertia_rel",
+                    "principal_axis_deg",
+                ):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
+                baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 2)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
+
+    def test_handoff_packages_valid_and_baselines_match(self) -> None:
+        handoff_root = REPO_ROOT / "handoff"
+        ir_files = sorted(handoff_root.rglob("model.ir.json"))
+        self.assertGreaterEqual(len(ir_files), 2)
+
+        evidence_by_fixture: dict[str, list[dict]] = {}
+        for ev_path in sorted((REPO_ROOT / "evidence").rglob("*.json")):
+            ev = json.loads(ev_path.read_text(encoding="utf-8-sig"))
+            evidence_by_fixture.setdefault(ev["fixture"], []).append(ev)
+
+        for ir_path in ir_files:
+            doc = json.loads(ir_path.read_text(encoding="utf-8-sig"))
+            rep = cx.validate(doc)
+            self.assertTrue(rep.ok, msg=f"{ir_path}: {rep.to_dict()}")
+
+            baseline_path = ir_path.parent / "baseline.json"
+            if baseline_path.is_file():
+                rel_fixture = ir_path.relative_to(REPO_ROOT).as_posix()
+                expected_sha = cx.evidence.sha256_file(baseline_path)
+                for ev in evidence_by_fixture.get(rel_fixture, []):
+                    if ev.get("baseline_sha256"):
+                        self.assertEqual(
+                            ev["baseline_sha256"],
+                            expected_sha,
+                            msg=f"baseline_sha256 mismatch for {rel_fixture}",
+                        )
 
     def test_evidence_catches_fake_strict_memory(self) -> None:
         ev = json.loads((REPO_ROOT / "evidence/creo/20261226-sw08_f3-sw_to_creo.json").read_text(encoding="utf-8"))
