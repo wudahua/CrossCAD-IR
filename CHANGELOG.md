@@ -3,10 +3,15 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
-## [Unreleased]
+## [1.1.2] - 2026-12-27
+
+### Fixed
+- `crosscad_ir/validate.py`: aligned `ADJACENT_SKETCH_CONSUMERS` with Creo `profile.py` (exact 8 items: removed `sweep`, added `helix`). Added backward-ref and target-type checks for non-adjacent `sketch` consumers (`sweep`, `surface_sweep`, `surface_planar`), plus `path` type and `sketch != path` checks for `sweep` / `surface_sweep`.
+- `spec/EXCHANGE_PROFILE.md` and `profiles/profile-1.{0,1,2}.0.json`: synced adjacent-sketch consumer list (8 items including `helix` and `surface_revolve`, excluding `sweep`) and documented non-adjacent `sweep` / `surface_sweep` reference rules.
+- `tools/check_version_consistency.py`: allow README install tag to match `__version__` during pre-release bump PRs (before the new tag is pushed) while keeping `--release-tag` strict.
 
 ### Changed
-- `README.md`: updated install command tag from `@v1.1.0` to `@v1.1.1` and added CI boundary disclaimer above the auto-generated L3 matrix block.
+- `README.md`: updated version badge and install command tag to `1.1.2` / `@v1.1.2`, and added CI boundary disclaimer above the auto-generated L3 matrix block.
 - `spec/CONFORMANCE.md`: updated L0~L3 compliance table to honestly reflect current adapter status (`◐` / `🚧` / `—`), added legend and `conformance_level` restriction (L1/L2 only), and documented `validate`/`normalize` ordering contract and optional diagnostic fields.
 - `spec/LAYERS.md`: clarified that `0.8.0-mechdog-draft` is validated strictly as Layer 1 (Profile 1.0, no lenient mode) and `"1.0.0"` is a SW Layer 0 internal alias.
 - `.github/pull_request_template.md`: added checklist item for syncing `spec/CONFORMANCE.md` with `conformance run` summary.
@@ -14,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - `.github/workflows/release.yml`: enforced version/tag consistency and non-empty `CHANGELOG.md` release notes (fail instead of fallback).
 
 ### Added
+- Conformance fixtures & unit tests for non-adjacent `sweep` (`sketch != path`, forward `sketch` ref, `circular_diameter`, `surface_sweep`) and adjacent `helix` (`SKETCH_NOT_PRECEDING`).
 - `tools/check_version_consistency.py` and `tests/test_version_consistency.py`, wired into `.github/workflows/contract-gate.yml` and `.github/workflows/release.yml`.
 - `tools/probes/catia_asm/`: archived CATIA V5 assembly constraint probes (v1, v2.1, VBScript), B32 SP6 results (`results/`), AI/manual guides, and `README.md`.
 - `tools/probes/sw08_flipped_frame/README.md`: repo-path rerun guide for SW-08 verification and SW-03 regression against `conformance/valid/frame/`.

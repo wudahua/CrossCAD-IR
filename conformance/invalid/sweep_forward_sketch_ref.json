@@ -1,0 +1,48 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "path_sk",
+      "type": "sketch",
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 0.0, 1.0]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": 0.05
+        }
+      ]
+    },
+    {
+      "id": "sw1",
+      "type": "sweep",
+      "sketch": "future_sk",
+      "path": "path_sk",
+      "operation": "boss"
+    },
+    {
+      "id": "future_sk",
+      "type": "sketch",
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.01
+        }
+      ]
+    }
+  ]
+}

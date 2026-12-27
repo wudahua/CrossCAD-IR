@@ -143,5 +143,179 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertTrue(any("verify_mode='memory'" in e for e in errs))
 
 
+class TestAdjacentSketchConsumers(unittest.TestCase):
+    def test_exact_adjacent_sketch_consumers_set(self) -> None:
+        from crosscad_ir.validate import ADJACENT_SKETCH_CONSUMERS
+
+        self.assertEqual(
+            ADJACENT_SKETCH_CONSUMERS,
+            frozenset(
+                {
+                    "extrude",
+                    "revolve",
+                    "rib",
+                    "helix",
+                    "sheet_metal",
+                    "sketched_bend",
+                    "surface_extrude",
+                    "surface_revolve",
+                }
+            ),
+        )
+
+    def test_sweep_non_adjacent_sketch_valid(self) -> None:
+        g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "nodes": [
+                {
+                    "id": "profile_sk",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.01}],
+                },
+                {
+                    "id": "path_sk",
+                    "type": "sketch",
+                    "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 0.0, 1.0]},
+                    "profile": [{"kind": "line", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 0.05}],
+                },
+                {"id": "sw1", "type": "sweep", "sketch": "profile_sk", "path": "path_sk", "operation": "boss"},
+            ],
+        }
+        rep = cx.validate(g)
+        self.assertTrue(rep.ok, msg=rep.to_dict())
+
+    def test_sweep_circular_diameter_valid(self) -> None:
+        g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "nodes": [
+                {
+                    "id": "path_sk",
+                    "type": "sketch",
+                    "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 0.0, 1.0]},
+                    "profile": [{"kind": "line", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 0.05}],
+                },
+                {"id": "sw1", "type": "sweep", "circular_diameter": 0.006, "path": "path_sk", "operation": "boss"},
+            ],
+        }
+        rep = cx.validate(g)
+        self.assertTrue(rep.ok, msg=rep.to_dict())
+
+    def test_surface_sweep_non_adjacent_valid_and_invalid(self) -> None:
+        valid_g = {
+            "schema_version": "crosscad-ir/1.1",
+            "units": "meters",
+            "nodes": [
+                {
+                    "id": "profile_sk",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.01}],
+                },
+                {
+                    "id": "path_sk",
+                    "type": "sketch",
+                    "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 0.0, 1.0]},
+                    "profile": [{"kind": "line", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 0.05}],
+                },
+                {"id": "ss1", "type": "surface_sweep", "sketch": "profile_sk", "path": "path_sk"},
+            ],
+        }
+        self.assertTrue(cx.validate(valid_g).ok)
+
+        same_g = json.loads(json.dumps(valid_g))
+        same_g["nodes"][2]["path"] = "profile_sk"
+        rep_same = cx.validate(same_g)
+        self.assertFalse(rep_same.ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in rep_same.errors})
+
+        fwd_g = json.loads(json.dumps(valid_g))
+        fwd_g["nodes"] = [
+            valid_g["nodes"][1],
+            {"id": "ss1", "type": "surface_sweep", "sketch": "future_sk", "path": "path_sk"},
+            {"id": "future_sk", **valid_g["nodes"][0]},
+        ]
+        rep_fwd = cx.validate(fwd_g)
+        self.assertFalse(rep_fwd.ok)
+        self.assertIn("FORWARD_OR_UNKNOWN_REF", {e["code"] for e in rep_fwd.errors})
+
+    def test_sweep_forward_ref_and_same_path_rejected(self) -> None:
+        fwd_g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "nodes": [
+                {
+                    "id": "path_sk",
+                    "type": "sketch",
+                    "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 0.0, 1.0]},
+                    "profile": [{"kind": "line", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 0.05}],
+                },
+                {"id": "sw1", "type": "sweep", "sketch": "future_sk", "path": "path_sk", "operation": "boss"},
+                {
+                    "id": "future_sk",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.01}],
+                },
+            ],
+        }
+        rep_fwd = cx.validate(fwd_g)
+        self.assertFalse(rep_fwd.ok)
+        self.assertIn("FORWARD_OR_UNKNOWN_REF", {e["code"] for e in rep_fwd.errors})
+
+        same_g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "nodes": [
+                {
+                    "id": "sk1",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.01}],
+                },
+                {"id": "sw1", "type": "sweep", "sketch": "sk1", "path": "sk1", "operation": "boss"},
+            ],
+        }
+        rep_same = cx.validate(same_g)
+        self.assertFalse(rep_same.ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in rep_same.errors})
+
+    def test_helix_adjacency_enforced(self) -> None:
+        ok_g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "nodes": [
+                {
+                    "id": "helix_sk",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.02}],
+                },
+                {"id": "h1", "type": "helix", "sketch": "helix_sk", "pitch": 0.005, "revolutions": 4},
+            ],
+        }
+        self.assertTrue(cx.validate(ok_g).ok)
+
+        bad_g = {
+            "schema_version": "crosscad-ir/1.0",
+            "units": "meters",
+            "nodes": [
+                ok_g["nodes"][0],
+                {
+                    "id": "other_sk",
+                    "type": "sketch",
+                    "frame": F_NORM,
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.005}],
+                },
+                {"id": "h1", "type": "helix", "sketch": "helix_sk", "pitch": 0.005, "revolutions": 4},
+            ],
+        }
+        rep_bad = cx.validate(bad_g)
+        self.assertFalse(rep_bad.ok)
+        self.assertIn("SKETCH_NOT_PRECEDING", {e["code"] for e in rep_bad.errors})
+
+
 if __name__ == "__main__":
     unittest.main()

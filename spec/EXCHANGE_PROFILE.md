@@ -207,15 +207,16 @@
 - 任意节点引用其他节点时，目标 `id` **必须在当前节点之前已声明**（严格满足 `target_index < current_index`），从结构上天然杜绝前向引用与循环引用。
   - 未出现或出现在当前节点之后：报 `FORWARD_OR_UNKNOWN_REF`。
   - 目标节点类型不符合引用角色：报 `INVALID_REF_TYPE`。
-- **紧邻草图消费约束**（错误码 `SKETCH_NOT_PRECEDING`）：以下节点消费“当前活跃草图”，其 `sketch` 引用的节点必须就是紧邻的前一个节点（`nodes[pos - 1]`）：
+- **紧邻草图消费约束**（错误码 `SKETCH_NOT_PRECEDING`）：以下 8 类节点消费“当前活跃草图”，其 `sketch` 引用的节点必须就是紧邻的前一个节点（`nodes[pos - 1]`）：
   - `extrude`
   - `revolve`
   - `rib`
   - `helix`
-  - `sweep`（未提供 `circular_diameter` 时）
   - `sheet_metal`
   - `sketched_bend`
   - `surface_extrude`
+  - `surface_revolve`
+- **`sweep` / `surface_sweep` 非紧邻约束**：`sweep`（含带 `sketch` 与带 `circular_diameter` 两种写法）与 `surface_sweep` **不强制** `sketch` 紧邻当前节点；仅要求 `sketch`（如有）与 `path` 均指向更早的合法节点（前向/未知引用报 `FORWARD_OR_UNKNOWN_REF`）且彼此不同（`sketch != path`）。
 - **常见引用字段生产者约束**：
   - `sweep.path`: 必须指向更早的 `sketch` / `sketch_3d` / `helix`，且不得与 `sweep.sketch` 相同。
   - `loft.profiles` / `surface_loft.profiles`: ≥2 个更早的 `sketch`。

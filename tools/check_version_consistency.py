@@ -68,7 +68,8 @@ def check(
                         f"README.md install tag '{install_tag}' != release tag '{release_tag}'"
                     )
         else:
-            if install_tag not in existing_tags:
+            current_tag = f"v{init_ver}"
+            if install_tag != current_tag and install_tag not in existing_tags:
                 errors.append(
                     f"README.md install tag '{install_tag}' does not exist in git tags"
                 )

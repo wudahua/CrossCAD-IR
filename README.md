@@ -1,6 +1,6 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.1.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![version](https://img.shields.io/badge/version-1.1.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 **CrossCAD-IR** 是机械狗社区（MechDog）的跨 CAD 特征图交换协议与合规治理仓，为 **SolidWorks / Creo / CATIA** 三个建模 MCP 提供中立、可离线校验、可量化验收的 Layer 1 交换契约。
 
@@ -24,7 +24,7 @@
 ## 快速开始
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.1"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.2"
 # 本地开发：
 pip install -e ".[dev]"
 ```

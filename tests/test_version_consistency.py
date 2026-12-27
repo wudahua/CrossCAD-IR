@@ -45,8 +45,20 @@ class TestVersionConsistency(unittest.TestCase):
         errors = check(_BASE_PYPROJECT, _BASE_INIT, readme, {"v1.1.1"})
         self.assertTrue(any("badge version" in e for e in errors))
 
+    def test_pre_release_current_tag_passes(self) -> None:
+        readme = (
+            "![version](https://img.shields.io/badge/version-1.1.2-blue)\n"
+            'pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.2"\n'
+        )
+        errors = check(_BASE_PYPROJECT, '__version__ = "1.1.2"\n', readme, {"v1.1.0", "v1.1.1"})
+        self.assertEqual(errors, [])
+
     def test_nonexistent_install_tag(self) -> None:
-        errors = check(_BASE_PYPROJECT, _BASE_INIT, _BASE_README, {"v1.1.0"})
+        readme = (
+            "![version](https://img.shields.io/badge/version-1.1.2-blue)\n"
+            'pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.1.1"\n'
+        )
+        errors = check(_BASE_PYPROJECT, '__version__ = "1.1.2"\n', readme, {"v1.1.0"})
         self.assertTrue(any("does not exist" in e for e in errors))
 
     def test_install_tag_greater_than_init_version(self) -> None:
