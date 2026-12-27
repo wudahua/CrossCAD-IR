@@ -16,10 +16,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "Appendix A.1 example verified offline against both SW and Creo.",
@@ -34,7 +36,13 @@
         "extensions.used"
       ],
       "expect": {
-        "L0": "valid"
+        "L0": "valid",
+        "L1": {
+          "catia": "accept"
+        },
+        "L2": {
+          "catia": "compiled"
+        }
       },
       "notes": "Profile 1.2 assembly component with declared non-required extension.",
       "sha256": "5539d3f5901a91e4d15a6f8a7264d8ad8feff47b2a2047c18ffa647b7d5c56d4"
@@ -49,7 +57,11 @@
       "expect": {
         "L0": "valid",
         "L1": {
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "catia": "compiled"
         }
       },
       "notes": "Profile 1.1 surface_revolve fixture.",
@@ -67,10 +79,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F1.",
@@ -88,10 +102,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F2.",
@@ -109,10 +125,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F3.",
@@ -130,10 +148,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F4.",
@@ -151,10 +171,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F5.",
@@ -172,10 +194,12 @@
         "L0": "valid",
         "L1": {
           "sw": "accept",
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "notes": "SW-08 live flipped-frame probe fixture F6.",
@@ -189,7 +213,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:UNSUPPORTED_SCHEMA_VERSION"
+        "L0": "invalid:UNSUPPORTED_SCHEMA_VERSION",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "599d6d968594e5f39e75e453ca4f5888bceb991cc7fdb4f2aa9c3940cac77577"
     },
@@ -201,7 +231,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:IR_SCHEMA_VERSION_REMOVED"
+        "L0": "invalid:IR_SCHEMA_VERSION_REMOVED",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "0904cabddd71b70fef899c337857c02585baf9964c1c2e8338a00bf27a535580"
     },
@@ -213,7 +249,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:FAKE_ZERO_ANCHOR"
+        "L0": "invalid:FAKE_ZERO_ANCHOR",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "c01fe62b1cd06dbac596f427229040ab3859a7fd3999702e4101e916cbe475fb"
     },
@@ -225,7 +267,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:FORWARD_OR_UNKNOWN_REF"
+        "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "8ecdb9b2fe3d256b685d9c15c303a4ab53b62a88702c0712b6939d3e06c17e53"
     },
@@ -237,7 +285,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:SKETCH_NOT_PRECEDING"
+        "L0": "invalid:SKETCH_NOT_PRECEDING",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "33c3f2064c432f03c36426016419fbd7ea8fb6bfd563adfd4d593bd5504bcd4a"
     },
@@ -249,7 +303,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:MIXED_VOCABULARY"
+        "L0": "invalid:MIXED_VOCABULARY",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "afe91545eb7459f947dc753b4274018ba04c2d597992866ce4dc6de2eff9690f"
     },
@@ -261,7 +321,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:MISSING_SKETCH_FRAME"
+        "L0": "invalid:MISSING_SKETCH_FRAME",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "24929080cb8dc48aa566d111a46f7adb93ea89d069f9b29295688a49ccf228d7"
     },
@@ -273,7 +339,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:FRAME_NOT_ORTHONORMAL"
+        "L0": "invalid:FRAME_NOT_ORTHONORMAL",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "4b9cd1fdcdb27e3942bb64bdbcd84e990a6c329f1e20c30a924396126eb978bb"
     },
@@ -285,7 +357,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:CHIRAL_MIRROR_TRANSFORM"
+        "L0": "invalid:CHIRAL_MIRROR_TRANSFORM",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "7c1c09b5813b7e18fe6519b2ce4bc1996011efdf55bbe84778b94960a6f69625"
     },
@@ -297,7 +375,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:TOPOLOGY_INDEX_IN_EXCHANGE"
+        "L0": "invalid:TOPOLOGY_INDEX_IN_EXCHANGE",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "9d8396235416981dbdae1a6d90fba6d50dfb774fcc5914c61e48f23b614d3074"
     },
@@ -309,7 +393,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:MISSING_EXTRUDE_DIRECTION_BASIS"
+        "L0": "invalid:MISSING_EXTRUDE_DIRECTION_BASIS",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "1e7fbd87d09189d4a04df68b1f888916fe829238af40f081e621f351098b67a5"
     },
@@ -321,7 +411,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:EXTENSION_UNDECLARED"
+        "L0": "invalid:EXTENSION_UNDECLARED",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "b8bfa6b29ed8eb595c8f76115c5afc24f75b160e7904504b16be2f744ebea94c"
     },
@@ -333,7 +429,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:UNKNOWN_NODE_TYPE"
+        "L0": "invalid:UNKNOWN_NODE_TYPE",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "fd722fee9ce3926dee9295ac03367a69556e4db9ffd6fc2d93601f4d86786e42"
     },
@@ -345,7 +447,13 @@
         "negative"
       ],
       "expect": {
-        "L0": "invalid:COMPONENT_AFTER_MATE"
+        "L0": "invalid:COMPONENT_AFTER_MATE",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "43b17a5306501105471b13be73cf76b982608afdae3011ce4fc96f74f03eaf12"
     },
@@ -359,7 +467,11 @@
       "expect": {
         "L0": "valid",
         "L1": {
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "catia": "compiled"
         }
       },
       "notes": "sweep.sketch precedes sweep.path (at idx - 2); must be accepted without SKETCH_NOT_PRECEDING.",
@@ -374,7 +486,13 @@
         "sweep.same_sketch_path"
       ],
       "expect": {
-        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "83629b282147b5c04794f39be23e5bbaa6195cf4b0ab621b69bb8daa4d72744f"
     },
@@ -387,7 +505,13 @@
         "sweep.forward_sketch_ref"
       ],
       "expect": {
-        "L0": "invalid:FORWARD_OR_UNKNOWN_REF"
+        "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "dc22c686b8604720b80371ab7f7d26af7669a48772b857d6f7860d0798fad3c0"
     },
@@ -400,7 +524,13 @@
         "helix.adjacent_sketch"
       ],
       "expect": {
-        "L0": "invalid:SKETCH_NOT_PRECEDING"
+        "L0": "invalid:SKETCH_NOT_PRECEDING",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "48e039285ffbe96d269d45e6905abdee565c1fc6921d0ed97ba5ecd322773a38"
     },
@@ -415,10 +545,12 @@
       "expect": {
         "L0": "valid",
         "L1": {
-          "creo": "accept"
+          "creo": "accept",
+          "catia": "accept"
         },
         "L2": {
-          "creo": "compiled"
+          "creo": "compiled",
+          "catia": "compiled"
         }
       },
       "sha256": "0d5144147336695ec01d667daba06ad6010a52f8849a7643a0c9b1ec3baccded"
@@ -434,10 +566,12 @@
       "expect": {
         "L0": "invalid:UNKNOWN_NODE_TYPE",
         "L1": {
-          "creo": "reject"
+          "creo": "reject",
+          "catia": "reject"
         },
         "L2": {
-          "creo": "reject"
+          "creo": "reject",
+          "catia": "reject"
         }
       },
       "sha256": "845dde944a4a79f8714497e2ca28efed45be183aa53b02401c69b2b7e5d747fb"
@@ -453,10 +587,12 @@
       "expect": {
         "L0": "invalid:FORWARD_OR_UNKNOWN_REF",
         "L1": {
-          "creo": "reject"
+          "creo": "reject",
+          "catia": "reject"
         },
         "L2": {
-          "creo": "reject"
+          "creo": "reject",
+          "catia": "reject"
         }
       },
       "sha256": "16949285ab2754a63caf7e6559477e95f389c536fc8c07c265950aa3348de466"
@@ -566,7 +702,13 @@
         "surface_cut"
       ],
       "expect": {
-        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "8d87bf6a58b304898fe6c3335a0d60e53ac8c9c901b7435606a3cc7a4b76c21b"
     },
@@ -579,7 +721,13 @@
         "var_fillet"
       ],
       "expect": {
-        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "a6a25b3cebcdacd9abf4da039d9ba1076c81c968b0eef64a291f43f11330f89b"
     },
@@ -592,7 +740,13 @@
         "var_fillet"
       ],
       "expect": {
-        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "5e934b5df222bb879c57146ab8fdae59c5b4f2db6ac5507f9a03f8eab75adb3f"
     },
@@ -605,7 +759,13 @@
         "var_fillet"
       ],
       "expect": {
-        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "catia": "reject"
+        },
+        "L2": {
+          "catia": "reject"
+        }
       },
       "sha256": "dcbe4b102ff93dc780f2dd182b4bf55c709e5816f64e02bba5a403abb57cc251"
     }
