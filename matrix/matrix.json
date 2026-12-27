@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 31,
+  "evidence_records": 39,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -31,44 +31,73 @@
         }
       ]
     },
+    "catia -> solidworks": {
+      "source_cad": "catia",
+      "target_cad": "solidworks",
+      "total": 1,
+      "counts": {
+        "PASS_CORE_STRICT": 1,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.30.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/dual_verified_plate.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:45:19.427559+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        }
+      ]
+    },
     "creo -> solidworks": {
       "source_cad": "creo",
       "target_cad": "solidworks",
-      "total": 4,
+      "total": 5,
       "counts": {
-        "PASS_CORE_STRICT": 0,
+        "PASS_CORE_STRICT": 5,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
-        "FAIL": 2,
-        "UNKNOWN": 2
+        "FAIL": 0,
+        "UNKNOWN": 0
       },
       "servers": [
-        "MCP_Solidworks_Mechdog 0.26.13"
+        "MCP_Solidworks_Mechdog 0.30.0"
       ],
       "fixtures": [
         {
           "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
-          "result": "FAIL",
-          "run_at": "2026-12-26T22:05:00+08:00",
-          "notes": "SW-08 live confirmation: silent flipped extrusion on SW v0.26.13 (Creo COG_z=-0.01, SW COG_z=0.01); tracked by SW-03."
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:43:56.608524+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {
           "fixture": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
-          "result": "FAIL",
-          "run_at": "2026-12-26T22:05:00+08:00",
-          "notes": "SW-08 live confirmation: silent flipped extrusion on SW v0.26.13 (Creo COG_z=0.01, SW COG_z=-0.01); tracked by SW-03."
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:05.665164+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {
           "fixture": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
-          "result": "UNKNOWN",
-          "run_at": "2026-12-26T22:05:00+08:00",
-          "notes": "SW-08 geometry matched Creo 10 in memory; marked UNKNOWN because SW-08 did not run Gate F save-reload."
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:21.562054+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {
           "fixture": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
-          "result": "UNKNOWN",
-          "run_at": "2026-12-26T22:05:00+08:00",
-          "notes": "SW-08 geometry matched Creo 10 in memory; marked UNKNOWN because SW-08 did not run Gate F save-reload."
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:31.434467+00:00",
+          "notes": "Analytic SI baseline (density=999.9999999999999); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:49.105640+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         }
       ]
     },
@@ -231,6 +260,59 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:41:20.025147+00:00",
           "notes": "Creo job b53eae4b4c1d4e13884058ea6fdb77c9. Analytic reference, uniform density 1000 kg/m³."
+        }
+      ]
+    },
+    "hand_authored -> solidworks": {
+      "source_cad": "hand_authored",
+      "target_cad": "solidworks",
+      "total": 6,
+      "counts": {
+        "PASS_CORE_STRICT": 6,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.30.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:45:30.188049+00:00",
+          "notes": "Cross-verified vs Creo 10 (v0.127.0) baseline; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:13.578187+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:40.732103+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/N2_canonical_aligned_revFalse.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:44:56.349406+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/N3_canonical_aligned_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:45:03.387808+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T16:45:10.593866+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         }
       ]
     },

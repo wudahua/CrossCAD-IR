@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+  "fixture_sha256": "c93229d30cc4d347b432ed9fd4c5dece17992a1b88f01adf2dc8dd3ec3451b63",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.30.0",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 1.9712766772463715e-16,
+    "bbox_abs_m": 3.469446951953614e-18,
+    "cg_dist_m": 1.939479807224432e-18,
+    "principal_inertia_rel": 3.257819027901156e-16,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-27T16:44:49.105640+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
