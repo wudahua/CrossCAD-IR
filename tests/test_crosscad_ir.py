@@ -106,7 +106,7 @@ class TestNormalize(unittest.TestCase):
         rules = {a["rule"] for a in applied}
         self.assertIn("surface_cut.direction_to_side", rules)
         self.assertIn("var_fillet.radii_to_control_points", rules)
-        self.assertEqual(out["nodes"][3]["side"], "negative")
+        self.assertEqual(out["nodes"][3]["side"], "positive")
         self.assertNotIn("flip", out["nodes"][3])
         self.assertEqual(
             out["nodes"][4]["control_points"],
@@ -114,6 +114,58 @@ class TestNormalize(unittest.TestCase):
         )
         self.assertNotIn("radii", out["nodes"][4])
         self.assertTrue(cx.validate(out).ok, msg=cx.validate(out).to_dict())
+
+        # SW flip=False maps to canonical side='negative'
+        g_sw_false = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {"id": "s1", "type": "sketch", "frame": F_NORM, "profile": [{"kind": "rectangle", "cx": 0, "cy": 0, "width": 0.1, "height": 0.1}]},
+                {"id": "p1", "type": "surface_planar", "sketch": "s1"},
+                {"id": "c1", "type": "surface_cut", "surface": "p1", "flip": False},
+            ],
+        }
+        out_sf, applied_sf = cx.normalize(g_sw_false)
+        self.assertEqual({a["rule"] for a in applied_sf}, {"surface_cut.direction_to_side"})
+        self.assertEqual(out_sf["nodes"][3]["side"], "negative")
+        self.assertNotIn("flip", out_sf["nodes"][3])
+        self.assertTrue(cx.validate(out_sf).ok, msg=cx.validate(out_sf).to_dict())
+
+        # Conflicting SW flip=True and side='negative' must NOT be rewritten
+        g_sw_conflict = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {"id": "s1", "type": "sketch", "frame": F_NORM, "profile": [{"kind": "rectangle", "cx": 0, "cy": 0, "width": 0.1, "height": 0.1}]},
+                {"id": "p1", "type": "surface_planar", "sketch": "s1"},
+                {"id": "c1", "type": "surface_cut", "surface": "p1", "flip": True, "side": "negative"},
+            ],
+        }
+        out_sc, applied_sc = cx.normalize(g_sw_conflict)
+        self.assertEqual(applied_sc, [])
+        self.assertFalse(cx.validate(out_sc).ok)
+
+        # Legacy flip_side=True alone maps to canonical side='negative'
+        g_fs = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {"id": "s1", "type": "sketch", "frame": F_NORM, "profile": [{"kind": "rectangle", "cx": 0, "cy": 0, "width": 0.1, "height": 0.1}]},
+                {"id": "p1", "type": "surface_planar", "sketch": "s1"},
+                {"id": "c1", "type": "surface_cut", "surface": "p1", "flip_side": True},
+            ],
+        }
+        out_fs, applied_fs = cx.normalize(g_fs)
+        self.assertEqual({a["rule"] for a in applied_fs}, {"surface_cut.direction_to_side"})
+        self.assertEqual(out_fs["nodes"][3]["side"], "negative")
+        self.assertNotIn("flip_side", out_fs["nodes"][3])
+        self.assertTrue(cx.validate(out_fs).ok, msg=cx.validate(out_fs).to_dict())
 
         # Conflicting surface_cut directions must NOT be rewritten
         g_conflict = {

@@ -772,7 +772,7 @@
         "optional side in {positive, negative} (default positive); flip_side and flip are forbidden in Layer 1"
       ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
-      "notes": "Canonical direction field is side ('positive'|'negative'): SW maps flip=(side=='negative'); Creo maps side directly; CATIA maps keep ('front'|'back') per cutter normal after calibration."
+      "notes": "Canonical direction field is side ('positive'|'negative'): SW maps flip=(side=='positive') when cutter normal aligns with +normal (calibrated on SW 2026 SP0.0); Creo maps side directly; CATIA maps keep='back'/'front' per cutter normal (calibrated on B30 SP0)."
     },
     {
       "node_type": "var_fillet",

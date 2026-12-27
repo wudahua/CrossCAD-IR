@@ -71,16 +71,17 @@
 两个节点都要求 `id` 和 `type`，长度和坐标均以米表示。见[组合样例](../conformance/valid/core/surface_cut_var_fillet.json)。
 
 - `surface_cut` 用曲面切除实体的一侧。`surface` 必须指向先前的 `surface_extrude`、`surface_loft`、`surface_planar`、`knit_surface`、`trim_surface`、`surface_revolve`、`surface_sweep`、`surface_offset` 或 `surface_fill`。自引用、前向引用和未知引用报 `FORWARD_OR_UNKNOWN_REF`，引用非曲面报 `CROSSCAD_PROFILE_INVALID`。
-  - **方向字段唯一规范**：Layer 1 **只允许** `side ∈ {"positive", "negative"}`（可选，默认 `"positive"`，表示**切除**曲面默认法向 `+normal` 一侧、**保留** `-normal` 一侧；`"negative"` 表示切除 `-normal` 一侧、保留 `+normal` 一侧 —— 与官方组合样例及 Creo 10 / CATIA V5 实机行为一致，详见 [Issue #11](https://github.com/wudahua/CrossCAD-IR/issues/11)）；**禁止** `flip_side`、`flip` 及别名 `"flip"` / `"side1"` / `"side2"`（报错 `CROSSCAD_PROFILE_INVALID` / `INVALID_ENUM`）。映射约定：
+  - **方向字段唯一规范**：Layer 1 **只允许** `side ∈ {"positive", "negative"}`（可选，默认 `"positive"`，表示**切除**曲面默认法向 `+normal` 一侧、**保留** `-normal` 一侧；`"negative"` 表示切除 `-normal` 一侧、保留 `+normal` 一侧 —— 与官方组合样例及 Creo 10 / CATIA V5 / SolidWorks 2026 实机行为一致，详见 [Issue #11](https://github.com/wudahua/CrossCAD-IR/issues/11)）；**禁止** `flip_side`、`flip` 及别名 `"flip"` / `"side1"` / `"side2"`（报错 `CROSSCAD_PROFILE_INVALID` / `INVALID_ENUM`）。映射约定：
     - **Creo 10（已实机验证）**：直接透传 `side`（`PRO_FEAT_CUT` + `PRO_SOLIDIFY_SIDE_ONE` / `PRO_SOLIDIFY_SIDE_TWO`）。
     - **CATIA V5-6R2020 B30 SP0（已实机标定，`MCP_CATIA_MechDog v1.1.0`）**：当切面草图法向与 CATIA 基准面同向时，`side="positive" → keep="back"`（`iSplitSide=1`，保留 `-normal`）、`side="negative" → keep="front"`（`iSplitSide=0`，保留 `+normal`）；法向相反时自动翻转 `keep`。
-    - **SolidWorks**：默认约定 `flip = (side == "negative")`，**待 SW 侧以 `surface_cut_var_fillet.json` 实机标定 `InsertCutSurface(flip)` 正负号后最终确认**。
+    - **SolidWorks 2026 SP0.0（已实机标定，`34.0.0.5070`）**：当切面法向与 `+Z` 同向时，`InsertCutSurface(flip=true)` 切除 `+Z` 侧并保留 `z∈[0, 0.015]`（对应 `side="positive"`），`flip=false` 切除 `-Z` 侧并保留 `z∈[0.015, 0.020]`（对应 `side="negative"`）；因此规范映射为 `flip = (side == "positive")`（切面法向反向时自动取反）。
     - 历史方言或 SW `flip` 可先经 `crosscad-ir normalize` 转换（规则 `surface_cut.direction_to_side`；多字段互相矛盾时拒绝改写）。
   - `mirror_body` 和 `move_copy_body` 可能输出实体或片体，仅凭节点类型无法确定结果是曲面，因此暂不允许作为 `surface_cut.surface` 的引用目标。
 - `var_fillet` 沿边改变圆角半径（**选项 A 冻结契约**）：
   - **`edges` 必填且非空**，每项须以三维 `near` 几何锚点定位。禁止任何拓扑下标（含 `edge_index`），未经 `origin_anchor_verified=true` 确认的零锚点报 `FAKE_ZERO_ANCHOR`。
   - 半径定义采用 **`oneOf` 严格互斥**（只能二选一，禁止混用）：① `control_points` 数组（≥2 项，每项须含正数 `radius`，并在闭区间 `[0, 1]` 的 `ratio` 与三维坐标 `point` 中恰选一项定位）；② 正数 `start_radius` + `end_radius`。
   - **禁止 `radii` 字段**（避免与 SW Layer 0 的 `float[]` 产生同名类型冲突）。SW 的 2 元素 `radii: [r0, r1]` 与 Creo 草案对象数组可先经 `crosscad-ir normalize` 透明转为 `control_points`（规则 `var_fillet.radii_to_control_points`；>2 元素纯浮点数组不猜中间 `ratio`，保留报错）。
+  - **跨内核 `ratio` 边向约定**：Parasolid / Granite / CGM 对同一条边的内部 `StartVertex → EndVertex` 拓扑方向未必一致（SW 2026 SP0.0 实测 `surface_cut_var_fillet.json` 边 `[0.04, 0.03, 0..0.015]` 相对 Creo 10 / CATIA B30 反向，互换端点半径后 `COG_z = 0.007499802 m`，与 Creo 10 / CATIA B30 4 项几何指标差均 `< 1.9e-6`）。规范规定：对任意非闭合边，`ratio=0 → ratio=1` 统一按两端点世界坐标字典序 `(x, y, z)` 升序定义（容差 `1e-9 m`）；若目标内核原生边起终点为降序，执行端须将 `ratio` 映射为 `1 - ratio`（等价地互换 `start_radius` / `end_radius`）。跨内核交换且对锥度方向敏感时，优先推荐使用 3D `control_points[].point` 显式锚定半径位置。
 
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 
@@ -287,6 +288,15 @@
 - `edge_flange.edge.near`、`edge_flange.edges[].near`
 - `hem.edges[].near`
 - `mate.sides[].anchor.near`
+
+### 5.5 多环草图选区锚点（`region_anchors`）2D 内点与排除点字段对齐
+
+在多环/交叠草图的跨端交换中，`region_anchors[]` 的 2D 选区字段存在跨端命名别名，约定以下等价语义：
+
+- **2D 内点**：`point_2d` 与 `interior_point` 等价，均表示位于目标选区内部的草图局部 2D 坐标 `[u, v]`（单位：米）。
+- **2D 排除点/排除区**：`excluded_regions` 与 `exclude_points` 等价，均表示须从选区中排除的 2D 点或内孔区域位置（单位：米）。
+
+消费端应同时兼容上述两对等价字段，并统一以 `sketch.frame` 为权威坐标系将 2D 坐标变换到原生草图局部坐标系，避免因漏读 2D 字段而退回易失配的 3D 质心（`center` / `near`）匹配。
 
 ---
 
