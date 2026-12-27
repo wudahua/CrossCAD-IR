@@ -3,6 +3,11 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+- `README.md`: restructured in the MechDog community style (matching `MCP_CREO_MechDog`), adding current release summary, highlights, repo overview, 3-step quick start, Python API example, MechDog community & open-source matrix, documentation navigation, and known boundaries while keeping the auto-generated matrix and CI disclaimer intact.
+
 ## [1.1.2] - 2026-12-27
 
 ### Fixed
