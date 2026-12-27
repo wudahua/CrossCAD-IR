@@ -28,12 +28,14 @@ handoff/
 
 ### `handoff/solidworks/`
 
-- **原件来源**：`wudahua/MCP_Solidworks_Mechdog@v0.30.1`（SolidWorks 2024 SP4 `32.4.0` 原生构建并通过 `final_reload` 6 项全量基准采集与回环核验；经 `crosscad_export.tighten_ir_to_profile()` 导出并通过 `crosscad-ir validate` 0 错误 0 缺口）
+- **原件来源**：`wudahua/MCP_Solidworks_Mechdog@v0.30.1`（前 2 件）及 `v0.31.0`（后 2 件，SolidWorks 2024 SP4 `32.4.0` 原生构建并通过 `final_reload` 6 项全量基准采集与回环核验；经 `crosscad_export.tighten_ir_to_profile()` 导出并通过 `crosscad-ir validate` 0 错误 0 缺口）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
 | [`sw_plate_with_hole_fillet`](solidworks/sw_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `52b9caacbe6a3456029ccf4ad7eb85614ad098605e600e2dd2fefe52a70fbe25` | `8e27bc1f0038cfc69aab5d90afc9db3e9ce61e6edb3aa1780609099bc68e4026` |
 | [`sw_stepped_block_with_var_fillet`](solidworks/sw_stepped_block_with_var_fillet/) | `crosscad-ir/1.2` | `7567588ed83eada2c2b6cf643bd77d9f061de9216b21935b88a7cdaafb33b933` | `48b773a7182b40a2e94cb38516baaea1682e73cefb8fdb2e89eeea1dc4ce15d3` |
+| [`sw_revolved_flanged_shaft`](solidworks/sw_revolved_flanged_shaft/) | `crosscad-ir/1.1` | `fcd3719a00a27d25b13e97257e4737fb75bed5286a2c5b8fa073691b2cf82178` | `7518afc03fc7cf1d4452ac9dcafcbbc78db1840e1c40d2574bda3d8e36335688` |
+| [`sw_bolt_circle_surface_cut_flange`](solidworks/sw_bolt_circle_surface_cut_flange/) | `crosscad-ir/1.2` | `54ebbb979039da92d3a38687c07746568290dbb13a3922e2f4db4fbdfa610bd1` | `b819a9282d5e5ab07a1753f00f7a3ae54dda997f590fc87f41ad364087d01cf1` |
 
 ## MIT Clean-Room 边界与冻结约束
 

@@ -1,0 +1,125 @@
+{
+  "schema_version": "crosscad-ir/1.1",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "sk_prof",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.0,
+          "y2": 0.05,
+          "construction": true
+        },
+        {
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.025,
+          "y2": 0.0
+        },
+        {
+          "kind": "line",
+          "x1": 0.025,
+          "y1": 0.0,
+          "x2": 0.025,
+          "y2": 0.012
+        },
+        {
+          "kind": "line",
+          "x1": 0.025,
+          "y1": 0.012,
+          "x2": 0.012,
+          "y2": 0.012
+        },
+        {
+          "kind": "line",
+          "x1": 0.012,
+          "y1": 0.012,
+          "x2": 0.012,
+          "y2": 0.045
+        },
+        {
+          "kind": "line",
+          "x1": 0.012,
+          "y1": 0.045,
+          "x2": 0.0,
+          "y2": 0.045
+        },
+        {
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.045,
+          "x2": 0.0,
+          "y2": 0.0
+        }
+      ]
+    },
+    {
+      "id": "rev_1",
+      "type": "revolve",
+      "sketch": "sk_prof",
+      "operation": "boss",
+      "angle": 6.283185307179586,
+      "axis": {
+        "x1": 0.0,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 0.05
+      }
+    },
+    {
+      "id": "chamfer_1",
+      "type": "chamfer",
+      "distance": 0.002,
+      "edges": [
+        {
+          "near": [
+            0.012,
+            0.0,
+            0.045
+          ],
+          "kind": "circle"
+        }
+      ]
+    },
+    {
+      "id": "fillet_1",
+      "type": "fillet",
+      "radius": 0.002,
+      "edges": [
+        {
+          "near": [
+            0.012,
+            0.0,
+            0.012
+          ],
+          "kind": "circle"
+        }
+      ]
+    }
+  ]
+}
