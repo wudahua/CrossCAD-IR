@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
+  "fixture_sha256": "239f5cf3a01ef1ac87ab4a56a7b45d7a513edc8046d55e733a49b367cb104e54",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.30.1",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.08124840525828e-10,
+    "surface_area_rel": 1.2507520715069384e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.2776739031800826e-08,
+    "principal_inertia_rel": 2.9825646701196802e-06,
+    "principal_axis_deg": 1.7783949834061674e-07
+  },
+  "baseline_sha256": "916e64b9974dcd10b39dfb5f89363b4f2bc199bcfbb8fdb53e4d02f18ac61a46",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-27T17:21:29.470979+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

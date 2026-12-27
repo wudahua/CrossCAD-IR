@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
+  "fixture_sha256": "bcd37c3708e1e713f7c5bfa98f8a493dbad5b82e4485386656f6fc24121cd548",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.30.1",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 4.5149238934313893e-10,
+    "surface_area_rel": 2.850555482470354e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.457609051104638e-08,
+    "principal_inertia_rel": 4.981930015730487e-07,
+    "principal_axis_deg": 1.596312017343685e-07
+  },
+  "baseline_sha256": "cd4334f46161562d46aa383c37bdbbb777bb99e03fea1c335f38e91cb1a273fc",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-27T17:21:18.305608+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
