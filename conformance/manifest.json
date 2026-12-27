@@ -348,6 +348,61 @@
         "L0": "invalid:COMPONENT_AFTER_MATE"
       },
       "sha256": "43b17a5306501105471b13be73cf76b982608afdae3011ce4fc96f74f03eaf12"
+    },
+    {
+      "id": "core_sweep_non_adjacent_sketch",
+      "path": "conformance/valid/core/sweep_non_adjacent_sketch.json",
+      "profile": "1.0",
+      "tags": [
+        "sweep.non_adjacent_sketch"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "creo": "accept"
+        }
+      },
+      "notes": "sweep.sketch precedes sweep.path (at idx - 2); must be accepted without SKETCH_NOT_PRECEDING.",
+      "sha256": "5c2a9fe5d8df883230f79de39c04d15b6ac4acf5e42e2c8ea7495b4c300c1c96"
+    },
+    {
+      "id": "invalid_sweep_same_sketch_and_path",
+      "path": "conformance/invalid/sweep_same_sketch_and_path.json",
+      "profile": "1.0",
+      "tags": [
+        "negative",
+        "sweep.same_sketch_path"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "sha256": "83629b282147b5c04794f39be23e5bbaa6195cf4b0ab621b69bb8daa4d72744f"
+    },
+    {
+      "id": "invalid_sweep_forward_sketch_ref",
+      "path": "conformance/invalid/sweep_forward_sketch_ref.json",
+      "profile": "1.0",
+      "tags": [
+        "negative",
+        "sweep.forward_sketch_ref"
+      ],
+      "expect": {
+        "L0": "invalid:FORWARD_OR_UNKNOWN_REF"
+      },
+      "sha256": "dc22c686b8604720b80371ab7f7d26af7669a48772b857d6f7860d0798fad3c0"
+    },
+    {
+      "id": "invalid_helix_sketch_not_preceding",
+      "path": "conformance/invalid/helix_sketch_not_preceding.json",
+      "profile": "1.0",
+      "tags": [
+        "negative",
+        "helix.adjacent_sketch"
+      ],
+      "expect": {
+        "L0": "invalid:SKETCH_NOT_PRECEDING"
+      },
+      "sha256": "48e039285ffbe96d269d45e6905abdee565c1fc6921d0ed97ba5ecd322773a38"
     }
   ]
 }

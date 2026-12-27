@@ -1,0 +1,47 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "helix_sk",
+      "type": "sketch",
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.02
+        }
+      ]
+    },
+    {
+      "id": "other_sk",
+      "type": "sketch",
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.005
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "type": "helix",
+      "sketch": "helix_sk",
+      "pitch": 0.005,
+      "revolutions": 4
+    }
+  ]
+}

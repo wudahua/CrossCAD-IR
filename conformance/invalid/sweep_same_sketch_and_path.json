@@ -1,0 +1,30 @@
+{
+  "schema_version": "crosscad-ir/1.0",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "sk1",
+      "type": "sketch",
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.01
+        }
+      ]
+    },
+    {
+      "id": "sw1",
+      "type": "sweep",
+      "sketch": "sk1",
+      "path": "sk1",
+      "operation": "boss"
+    }
+  ]
+}

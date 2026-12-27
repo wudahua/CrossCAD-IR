@@ -291,7 +291,7 @@
         "path"
       ],
       "preconditions": [
-        "when sketch is given it immediately precedes this node and differs from path",
+        "when sketch is given it references an earlier sketch node and differs from path (does not need to immediately precede this node)",
         "path references an earlier sketch, sketch_3d, or helix node",
         "MVP admission: constant normal / non-twisted simple trajectory"
       ],

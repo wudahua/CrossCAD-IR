@@ -29,7 +29,7 @@ ALLOWED_SCHEMA_VERSIONS = frozenset(
 REMOVED_SCHEMA_VERSIONS = frozenset({"creo-ir/1.0"})
 ASSEMBLY_NODE_TYPES = frozenset({"component", "mate"})
 ADJACENT_SKETCH_CONSUMERS = frozenset(
-    {"extrude", "revolve", "rib", "sweep", "sheet_metal", "sketched_bend", "surface_extrude", "surface_revolve"}
+    {"extrude", "revolve", "rib", "helix", "sheet_metal", "sketched_bend", "surface_extrude", "surface_revolve"}
 )
 FORBIDDEN_TOPOLOGY_KEYS = ("face_index", "edge_indices", "edge_conditions", "select_all_edges")
 EXTRUDE_DIRECTION_BASES = frozenset({"canonical_datum", "sketch_frame"})
@@ -319,6 +319,31 @@ def validate(
                 if sk_type != "sketch" or sk_idx != idx - 1:
                     _add(errors, code="SKETCH_NOT_PRECEDING", path=f"{npath}.sketch", node_id=nid_ok,
                          message=f"Node '{nid_ok}' ({ntype}) must immediately follow sketch '{sk_ref}' (at index {sk_idx}, expected {idx - 1}).")
+        elif isinstance(node.get("sketch"), str):
+            sk_ref = node["sketch"]
+            if sk_ref not in seen_ids:
+                _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.sketch", node_id=nid_ok,
+                     message=f"Sketch reference '{sk_ref}' is unknown or appears later.")
+            else:
+                _, sk_type = seen_ids[sk_ref]
+                if ntype in ("sweep", "surface_planar") and sk_type != "sketch":
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.sketch", node_id=nid_ok,
+                         message=f"Node '{nid_ok}' ({ntype}) requires 'sketch' to reference a sketch node (got '{sk_type}').")
+                elif ntype == "surface_sweep" and sk_type not in ("sketch", "sketch_3d"):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.sketch", node_id=nid_ok,
+                         message=f"Node '{nid_ok}' (surface_sweep) requires 'sketch' to reference a sketch or sketch_3d node (got '{sk_type}').")
+
+        # Sweep / surface_sweep path type and distinctness checks
+        if ntype in ("sweep", "surface_sweep"):
+            path_ref = node.get("path")
+            if isinstance(path_ref, str) and path_ref in seen_ids:
+                _, path_type = seen_ids[path_ref]
+                if path_type not in ("sketch", "sketch_3d", "helix"):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.path", node_id=nid_ok,
+                         message=f"Node '{nid_ok}' ({ntype}) requires 'path' to reference a sketch, sketch_3d, or helix node (got '{path_type}').")
+            if isinstance(node.get("sketch"), str) and isinstance(path_ref, str) and node["sketch"] == path_ref:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.path", node_id=nid_ok,
+                     message=f"Node '{nid_ok}' ({ntype}) requires 'sketch' and 'path' to reference distinct nodes (both '{path_ref}').")
 
         # Backward-only node reference fields
         for ref_field in ("path", "feature", "seed", "body"):
