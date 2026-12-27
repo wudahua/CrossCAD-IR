@@ -1,0 +1,118 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.06
+        }
+      ]
+    },
+    {
+      "id": "boss_1",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end_condition": "blind",
+      "depth": 0.014
+    },
+    {
+      "id": "hole_1",
+      "type": "hole",
+      "diameter": 0.006,
+      "point": [
+        0.02,
+        0.0,
+        0.014
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "through": true
+    },
+    {
+      "id": "pat_1",
+      "type": "circular_pattern",
+      "feature": "hole_1",
+      "axis": {
+        "datums": [
+          "top",
+          "right"
+        ]
+      },
+      "count": 4,
+      "angle_deg": 360.0
+    },
+    {
+      "id": "sk_cut_surf",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.08
+        }
+      ]
+    },
+    {
+      "id": "surf_1",
+      "type": "surface_planar",
+      "sketch": "sk_cut_surf"
+    },
+    {
+      "id": "cut_1",
+      "type": "surface_cut",
+      "surface": "surf_1",
+      "side": "positive"
+    }
+  ],
+  "extensions_used": [],
+  "extensions_required": []
+}

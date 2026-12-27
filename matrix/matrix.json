@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 45,
+  "evidence_records": 46,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -278,16 +278,17 @@
     "hand_authored -> solidworks": {
       "source_cad": "hand_authored",
       "target_cad": "solidworks",
-      "total": 8,
+      "total": 9,
       "counts": {
-        "PASS_CORE_STRICT": 8,
+        "PASS_CORE_STRICT": 9,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_Solidworks_Mechdog 0.30.0"
+        "MCP_Solidworks_Mechdog 0.30.0",
+        "MCP_Solidworks_Mechdog 0.31.0"
       ],
       "fixtures": [
         {
@@ -301,6 +302,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:59:35.293718+00:00",
           "notes": "Cross-verified vs Creo 10 (v0.127.0) baseline; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-27T23:04:20.215044+00:00",
+          "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {
           "fixture": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
