@@ -1,0 +1,38 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "creo",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.01,
+          "cy": 0.005,
+          "width": 0.06,
+          "height": 0.04
+        }
+      ]
+    },
+    {
+      "id": "pad1",
+      "type": "extrude",
+      "sketch": "sk1",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.02,
+      "reversed": true
+    }
+  ]
+}

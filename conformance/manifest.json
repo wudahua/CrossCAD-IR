@@ -421,7 +421,7 @@
           "creo": "compiled"
         }
       },
-      "sha256": "90d0abfbc84702c6ce9d65cc1380773a053c7757700b649618a4ae8889800b2c"
+      "sha256": "0d5144147336695ec01d667daba06ad6010a52f8849a7643a0c9b1ec3baccded"
     },
     {
       "id": "surface_cut_v11",
@@ -440,7 +440,7 @@
           "creo": "reject"
         }
       },
-      "sha256": "ac2f681df4426438e740ac04ed4c0ce9015b3b15b15d7bdbbc30e26c14f28950"
+      "sha256": "845dde944a4a79f8714497e2ca28efed45be183aa53b02401c69b2b7e5d747fb"
     },
     {
       "id": "surface_cut_forward",
@@ -459,7 +459,155 @@
           "creo": "reject"
         }
       },
-      "sha256": "654a73117eb49e4fbdaae5b3387d56375f221d86af45b035c96792ff2ad0229a"
+      "sha256": "16949285ab2754a63caf7e6559477e95f389c536fc8c07c265950aa3348de466"
+    },
+    {
+      "id": "br03_n1",
+      "path": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+      "profile": "1.2",
+      "tags": [
+        "frame.control",
+        "extrude.blind",
+        "extrude_direction_basis.sketch_frame"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "BR-03 N1: sketch_frame, aligned (+Z), reversed=true -> expect -Z (COG_z=-0.010 m).",
+      "sha256": "c93229d30cc4d347b432ed9fd4c5dece17992a1b88f01adf2dc8dd3ec3451b63"
+    },
+    {
+      "id": "br03_n2",
+      "path": "conformance/valid/frame/N2_canonical_aligned_revFalse.ir.json",
+      "profile": "1.2",
+      "tags": [
+        "frame.control",
+        "extrude.blind",
+        "extrude_direction_basis.canonical_datum"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "BR-03 N2: canonical_datum, aligned (+Z), reversed=false -> expect +Z (COG_z=+0.010 m).",
+      "sha256": "5f9968275b1df2939fc5870736306ee402c1b9aa0ccdba38f2a4d4db9d0ce668"
+    },
+    {
+      "id": "br03_n3",
+      "path": "conformance/valid/frame/N3_canonical_aligned_revTrue.ir.json",
+      "profile": "1.2",
+      "tags": [
+        "frame.control",
+        "extrude.blind",
+        "extrude_direction_basis.canonical_datum"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "BR-03 N3: canonical_datum, aligned (+Z), reversed=true -> expect -Z (COG_z=-0.010 m).",
+      "sha256": "960ca1b5454ef19b4f8e77227dae5bc66c1724bf4d0d84a7ca5a8cf7629e50d0"
+    },
+    {
+      "id": "br03_n4",
+      "path": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
+      "profile": "1.2",
+      "tags": [
+        "frame.flipped_normal",
+        "extrude.blind",
+        "extrude_direction_basis.canonical_datum"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "BR-03 N4: canonical_datum, flipped (-Z), reversed=true -> expect -Z (legacy SW compat).",
+      "sha256": "ca79a2f910c5fa5f7371a322f96e6ea681243ceec95652527588831a0adddf0c"
+    },
+    {
+      "id": "invalid_surface_cut_flip_side_forbidden",
+      "path": "conformance/invalid/surface_cut_flip_side_forbidden.json",
+      "profile": "1.2",
+      "tags": [
+        "negative",
+        "surface_cut"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "sha256": "8d87bf6a58b304898fe6c3335a0d60e53ac8c9c901b7435606a3cc7a4b76c21b"
+    },
+    {
+      "id": "invalid_var_fillet_radii_forbidden",
+      "path": "conformance/invalid/var_fillet_radii_forbidden.json",
+      "profile": "1.2",
+      "tags": [
+        "negative",
+        "var_fillet"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "sha256": "a6a25b3cebcdacd9abf4da039d9ba1076c81c968b0eef64a291f43f11330f89b"
+    },
+    {
+      "id": "invalid_var_fillet_missing_edges",
+      "path": "conformance/invalid/var_fillet_missing_edges.json",
+      "profile": "1.2",
+      "tags": [
+        "negative",
+        "var_fillet"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "sha256": "5e934b5df222bb879c57146ab8fdae59c5b4f2db6ac5507f9a03f8eab75adb3f"
+    },
+    {
+      "id": "invalid_var_fillet_mixed_radius_forms",
+      "path": "conformance/invalid/var_fillet_mixed_radius_forms.json",
+      "profile": "1.2",
+      "tags": [
+        "negative",
+        "var_fillet"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "sha256": "dcbe4b102ff93dc780f2dd182b4bf55c709e5816f64e02bba5a403abb57cc251"
     }
   ]
 }

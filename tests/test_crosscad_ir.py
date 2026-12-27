@@ -26,9 +26,23 @@ class TestProfilesAndCodes(unittest.TestCase):
         self.assertEqual(p10["node_count"], 32)
         self.assertEqual(p11["node_count"], 36)
         self.assertEqual(p12["node_count"], 38)
-        self.assertEqual(p12["status"], "draft")
+        self.assertEqual(p12["status"], "frozen")
         self.assertEqual(set(p12["by_type"]) - set(p11["by_type"]), {"surface_cut", "var_fillet"})
         self.assertEqual(len(p12["by_type"]), 38)
+
+        d_draft = cx.profiles.diff_profile_dicts(
+            {"status": "draft", "nodes": [{"node_type": "var_fillet", "domain": "part", "required_fields": ["id", "type"]}]},
+            {"status": "frozen", "nodes": [{"node_type": "var_fillet", "domain": "part", "required_fields": ["id", "type", "edges"]}]},
+        )
+        self.assertFalse(d_draft["is_breaking"])
+        self.assertEqual(d_draft["classification"], "A-minor")
+
+        d_frozen = cx.profiles.diff_profile_dicts(
+            {"status": "frozen", "nodes": [{"node_type": "var_fillet", "domain": "part", "required_fields": ["id", "type"]}]},
+            {"status": "frozen", "nodes": [{"node_type": "var_fillet", "domain": "part", "required_fields": ["id", "type", "edges"]}]},
+        )
+        self.assertTrue(d_frozen["is_breaking"])
+        self.assertEqual(d_frozen["classification"], "B-major")
 
         d10_11 = cx.profiles.diff_profile_dicts(p10, p11)
         self.assertFalse(d10_11["is_breaking"])
@@ -74,6 +88,81 @@ class TestNormalize(unittest.TestCase):
         self.assertIn("circle.radius_to_diameter", rules)
         self.assertIn("helix.reverse_alias", rules)
         self.assertIn("extrude_direction_basis.infer", rules)
+
+    def test_v12_surface_cut_and_var_fillet_normalizations(self) -> None:
+        g_sw = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {"id": "s1", "type": "sketch", "frame": F_NORM, "profile": [{"kind": "rectangle", "cx": 0, "cy": 0, "width": 0.1, "height": 0.1}]},
+                {"id": "p1", "type": "surface_planar", "sketch": "s1"},
+                {"id": "c1", "type": "surface_cut", "surface": "p1", "flip": True},
+                {"id": "f1", "type": "var_fillet", "edges": [{"near": [0.04, 0.03, 0.01]}], "radii": [0.001, 0.002]},
+            ],
+        }
+        out, applied = cx.normalize(g_sw)
+        rules = {a["rule"] for a in applied}
+        self.assertIn("surface_cut.direction_to_side", rules)
+        self.assertIn("var_fillet.radii_to_control_points", rules)
+        self.assertEqual(out["nodes"][3]["side"], "negative")
+        self.assertNotIn("flip", out["nodes"][3])
+        self.assertEqual(
+            out["nodes"][4]["control_points"],
+            [{"radius": 0.001, "ratio": 0.0}, {"radius": 0.002, "ratio": 1.0}],
+        )
+        self.assertNotIn("radii", out["nodes"][4])
+        self.assertTrue(cx.validate(out).ok, msg=cx.validate(out).to_dict())
+
+        # Conflicting surface_cut directions must NOT be rewritten
+        g_conflict = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {"id": "s1", "type": "sketch", "frame": F_NORM, "profile": [{"kind": "rectangle", "cx": 0, "cy": 0, "width": 0.1, "height": 0.1}]},
+                {"id": "p1", "type": "surface_planar", "sketch": "s1"},
+                {"id": "c1", "type": "surface_cut", "surface": "p1", "flip_side": True, "side": "positive"},
+            ],
+        }
+        out_c, applied_c = cx.normalize(g_conflict)
+        self.assertEqual(applied_c, [])
+        self.assertFalse(cx.validate(out_c).ok)
+
+        # >2 float radii must NOT guess intermediate ratios
+        g_3r = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {"id": "f1", "type": "var_fillet", "edges": [{"near": [0.04, 0.03, 0.01]}], "radii": [0.001, 0.002, 0.003]},
+            ],
+        }
+        out_3, applied_3 = cx.normalize(g_3r)
+        self.assertEqual(applied_3, [])
+        self.assertFalse(cx.validate(out_3).ok)
+
+        # Creo draft object[] radii converts cleanly to control_points
+        g_creo_r = {
+            "schema_version": "crosscad-ir/1.2",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "b1", "type": "box", "width": 0.08, "depth": 0.06, "height": 0.02},
+                {
+                    "id": "f1",
+                    "type": "var_fillet",
+                    "edges": [{"near": [0.04, 0.03, 0.01]}],
+                    "radii": [{"radius": 0.001, "ratio": 0.0}, {"radius": 0.002, "ratio": 1.0}],
+                },
+            ],
+        }
+        out_cr, applied_cr = cx.normalize(g_creo_r)
+        self.assertEqual({a["rule"] for a in applied_cr}, {"var_fillet.radii_to_control_points"})
+        self.assertTrue(cx.validate(out_cr).ok)
 
 
 class TestBaselineComparator(unittest.TestCase):

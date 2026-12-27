@@ -1,0 +1,20 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "block",
+      "type": "box",
+      "width": 0.08,
+      "depth": 0.06,
+      "height": 0.02
+    },
+    {
+      "id": "blend",
+      "type": "var_fillet",
+      "edges": [{ "near": [0.04, 0.03, 0.01] }],
+      "radii": [0.001, 0.002]
+    }
+  ]
+}

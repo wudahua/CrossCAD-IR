@@ -1,4 +1,4 @@
-"""Pre-03 Profile 1.2 contract regression cases (MIT)."""
+"""Profile 1.2 frozen contract regression cases (MIT)."""
 
 import json
 import unittest
@@ -28,8 +28,17 @@ class TestProfile12(unittest.TestCase):
 
     def test_bad_cut(self) -> None:
         for fields in (
-            {"surface": "cut"}, {"surface": "unknown"}, {"surface": "block"},
-            {"surface": []}, {"flip_side": 1}, {"side": "up"},
+            {"surface": "cut"},
+            {"surface": "unknown"},
+            {"surface": "block"},
+            {"surface": []},
+            {"flip_side": True},
+            {"flip_side": False},
+            {"flip": True},
+            {"side": "flip"},
+            {"side": "side1"},
+            {"side": "side2"},
+            {"side": "up"},
         ):
             with self.subTest(fields=fields):
                 graph = deepcopy(self.graph)
@@ -45,20 +54,41 @@ class TestProfile12(unittest.TestCase):
                 errors = validate(graph).errors
                 self.assertIn("$.nodes[4].surface", {e["path"] for e in errors})
 
-    def test_radius_forms(self) -> None:
-        blend = self.graph["nodes"][-1]
-        blend["radii"] = blend.pop("control_points")
-        blend["radii"][0] = {"point": [0.04, 0.03, 0], "radius": 0.001}
+    def test_radius_forms_option_a_mutex(self) -> None:
+        # Form 1: control_points + edges (valid)
         self.assertTrue(validate(self.graph).ok)
-        del blend["radii"]
-        self.assertFalse(validate(self.graph).ok)
+
+        # radii is strictly forbidden in Layer 1
+        g_radii = deepcopy(self.graph)
+        g_radii["nodes"][-1]["radii"] = g_radii["nodes"][-1].pop("control_points")
+        self.assertFalse(validate(g_radii).ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in validate(g_radii).errors})
+
+        # Form 2: start_radius + end_radius + edges (valid)
+        g_ends = deepcopy(self.graph)
+        blend = g_ends["nodes"][-1]
+        del blend["control_points"]
+        self.assertFalse(validate(g_ends).ok)
         blend.update(start_radius=0.001, end_radius=0.002)
-        self.assertTrue(validate(self.graph).ok)
+        self.assertTrue(validate(g_ends).ok)
         blend["start_radius"] = 0
-        self.assertFalse(validate(self.graph).ok)
-        blend["start_radius"] = 0.001
-        del blend["edges"]
-        self.assertFalse(validate(self.graph).ok)
+        self.assertFalse(validate(g_ends).ok)
+
+        # edges required for BOTH forms
+        g_no_edges_cp = deepcopy(self.graph)
+        del g_no_edges_cp["nodes"][-1]["edges"]
+        self.assertFalse(validate(g_no_edges_cp).ok)
+
+        g_no_edges_ends = deepcopy(g_ends)
+        g_no_edges_ends["nodes"][-1]["start_radius"] = 0.001
+        del g_no_edges_ends["nodes"][-1]["edges"]
+        self.assertFalse(validate(g_no_edges_ends).ok)
+
+        # Mixing control_points and start_radius/end_radius is forbidden (oneOf)
+        g_mixed = deepcopy(self.graph)
+        g_mixed["nodes"][-1].update(start_radius=0.001, end_radius=0.002)
+        self.assertFalse(validate(g_mixed).ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in validate(g_mixed).errors})
 
     def test_bad_control(self) -> None:
         for control in (

@@ -6,7 +6,7 @@
 > **License**: MIT  
 > **Profile Version**: `1.2.0`（Pre-03）
 > **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}`
-> **Status**: `draft`（MIT）。待 BR-03 的 N1～N4 夹具入库，并与 SolidWorks、CATIA 对齐新增字段语义后再冻结。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
+> **Status**: `frozen`（MIT，随 `v1.2.0` 正式冻结）。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
 
 ---
 
@@ -70,10 +70,13 @@
 
 两个节点都要求 `id` 和 `type`，长度和坐标均以米表示。见[组合样例](../conformance/valid/core/surface_cut_var_fillet.json)。
 
-- `surface_cut` 用曲面切除实体的一侧。`surface` 必须指向先前的 `surface_extrude`、`surface_loft`、`surface_planar`、`knit_surface`、`trim_surface`、`surface_revolve`、`surface_sweep`、`surface_offset` 或 `surface_fill`。自引用、前向引用和未知引用报 `FORWARD_OR_UNKNOWN_REF`，引用非曲面报 `CROSSCAD_PROFILE_INVALID`。可选 `flip_side` 为布尔值，`side` 可取 `positive`、`negative`、`flip`、`side1`、`side2`。
-  `mirror_body` 和 `move_copy_body` 可能输出实体或片体，仅凭节点类型无法确定结果是曲面，因此暂不允许作为 `surface_cut.surface` 的引用目标。
-- `var_fillet` 沿边改变圆角半径。至少提供一种定义。可用 `control_points` 或 `radii` 数组，至少两项，每项须有正数 `radius`，并且在闭区间 [0, 1] 的 `ratio` 与三维坐标 `point` 中恰选一项定位。也可同时提供正数 `start_radius`、`end_radius` 和非空 `edges`。
-- 提供 `edges` 时，每项须以三维 `near` 几何锚点定位。禁止拓扑下标，未经 `origin_anchor_verified=true` 确认的零锚点报 `FAKE_ZERO_ANCHOR`。
+- `surface_cut` 用曲面切除实体的一侧。`surface` 必须指向先前的 `surface_extrude`、`surface_loft`、`surface_planar`、`knit_surface`、`trim_surface`、`surface_revolve`、`surface_sweep`、`surface_offset` 或 `surface_fill`。自引用、前向引用和未知引用报 `FORWARD_OR_UNKNOWN_REF`，引用非曲面报 `CROSSCAD_PROFILE_INVALID`。
+  - **方向字段唯一规范**：Layer 1 **只允许** `side ∈ {"positive", "negative"}`（可选，默认 `"positive"`，表示保留曲面默认法向一侧）；**禁止** `flip_side`、`flip` 及别名 `"flip"` / `"side1"` / `"side2"`（报错 `CROSSCAD_PROFILE_INVALID` / `INVALID_ENUM`）。映射约定：SW `flip = (side == "negative")`，Creo 直接透传 `side`，CATIA 按 `keep`（`"front"`/`"back"`，待实机标定法向符号）。历史方言或 SW `flip` 可先经 `crosscad-ir normalize` 转换（规则 `surface_cut.direction_to_side`；多字段互相矛盾时拒绝改写）。
+  - `mirror_body` 和 `move_copy_body` 可能输出实体或片体，仅凭节点类型无法确定结果是曲面，因此暂不允许作为 `surface_cut.surface` 的引用目标。
+- `var_fillet` 沿边改变圆角半径（**选项 A 冻结契约**）：
+  - **`edges` 必填且非空**，每项须以三维 `near` 几何锚点定位。禁止任何拓扑下标（含 `edge_index`），未经 `origin_anchor_verified=true` 确认的零锚点报 `FAKE_ZERO_ANCHOR`。
+  - 半径定义采用 **`oneOf` 严格互斥**（只能二选一，禁止混用）：① `control_points` 数组（≥2 项，每项须含正数 `radius`，并在闭区间 `[0, 1]` 的 `ratio` 与三维坐标 `point` 中恰选一项定位）；② 正数 `start_radius` + `end_radius`。
+  - **禁止 `radii` 字段**（避免与 SW Layer 0 的 `float[]` 产生同名类型冲突）。SW 的 2 元素 `radii: [r0, r1]` 与 Creo 草案对象数组可先经 `crosscad-ir normalize` 透明转为 `control_points`（规则 `var_fillet.radii_to_control_points`；>2 元素纯浮点数组不猜中间 `ratio`，保留报错）。
 
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 
