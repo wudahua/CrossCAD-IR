@@ -85,6 +85,11 @@ def diff_profile_dicts(base: dict[str, Any], head: dict[str, Any]) -> dict[str, 
     for removed_req in sorted(b_greq - h_greq):
         non_breaking.append(f"Graph relaxed required field '{removed_req}'")
 
+    if base.get("status") == "draft" and breaking:
+        # Tightening an unfrozen draft before its first formal release is not a B-major break.
+        non_breaking.extend(f"[draft pre-freeze] {item}" for item in breaking)
+        breaking = []
+
     return {
         "breaking": breaking,
         "non_breaking": non_breaking,

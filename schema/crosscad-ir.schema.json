@@ -249,26 +249,43 @@
           "if": { "properties": { "type": { "const": "surface_cut" } } },
           "then": {
             "required": ["surface"],
+            "not": {
+              "anyOf": [
+                { "required": ["flip_side"] },
+                { "required": ["flip"] }
+              ]
+            },
             "properties": {
               "surface": { "type": "string", "minLength": 1 },
-              "flip_side": { "type": "boolean" },
-              "side": { "enum": ["positive", "negative", "flip", "side1", "side2"] }
+              "side": { "enum": ["positive", "negative"] }
             }
           }
         },
         {
           "if": { "properties": { "type": { "const": "var_fillet" } } },
           "then": {
-            "anyOf": [
-              { "required": ["control_points"] },
-              { "required": ["radii"] },
-              { "required": ["start_radius", "end_radius", "edges"] }
+            "required": ["edges"],
+            "not": { "required": ["radii"] },
+            "oneOf": [
+              {
+                "required": ["control_points"],
+                "not": {
+                  "anyOf": [
+                    { "required": ["start_radius"] },
+                    { "required": ["end_radius"] }
+                  ]
+                }
+              },
+              {
+                "required": ["start_radius", "end_radius"],
+                "not": { "required": ["control_points"] }
+              }
             ],
             "properties": {
               "control_points": { "$ref": "#/$defs/radiusControls" },
-              "radii": { "$ref": "#/$defs/radiusControls" },
               "start_radius": { "$ref": "#/$defs/positiveRadius" },
               "end_radius": { "$ref": "#/$defs/positiveRadius" },
+              "propagate_tangent": { "type": "boolean" },
               "edges": {
                 "type": "array",
                 "minItems": 1,

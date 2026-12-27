@@ -118,4 +118,89 @@ def normalize(
                     }
                 )
 
+            # surface_cut legacy direction aliases -> canonical side ('positive'|'negative')
+            if ntype == "surface_cut":
+                resolved_values: list[str] = []
+                raw_from: dict[str, Any] = {}
+                needs_rewrite = False
+                if "side" in node:
+                    raw_side = node["side"]
+                    raw_from["side"] = raw_side
+                    if raw_side in ("positive", "side1"):
+                        resolved_values.append("positive")
+                        if raw_side != "positive":
+                            needs_rewrite = True
+                    elif raw_side in ("negative", "flip", "side2"):
+                        resolved_values.append("negative")
+                        if raw_side != "negative":
+                            needs_rewrite = True
+                    else:
+                        resolved_values = []
+                for bk in ("flip_side", "flip"):
+                    if bk in node and isinstance(node[bk], bool):
+                        raw_from[bk] = node[bk]
+                        resolved_values.append("negative" if node[bk] else "positive")
+                        needs_rewrite = True
+                if needs_rewrite and resolved_values and len(set(resolved_values)) == 1:
+                    # Only rewrite when all present direction indicators agree (never guess on conflict).
+                    if "side" in node and node["side"] not in ("positive", "side1", "negative", "flip", "side2"):
+                        pass
+                    else:
+                        canon_side = resolved_values[0]
+                        node.pop("flip_side", None)
+                        node.pop("flip", None)
+                        node["side"] = canon_side
+                        applied.append(
+                            {
+                                "rule": "surface_cut.direction_to_side",
+                                "path": f"$.nodes[{idx}].side",
+                                "from": raw_from,
+                                "to": {"side": canon_side},
+                            }
+                        )
+
+            # var_fillet.radii -> control_points (SW 2-float list or Creo draft object list)
+            if (
+                ntype == "var_fillet"
+                and "radii" in node
+                and "control_points" not in node
+                and "start_radius" not in node
+                and "end_radius" not in node
+            ):
+                raw_radii = node["radii"]
+                if (
+                    isinstance(raw_radii, list)
+                    and len(raw_radii) == 2
+                    and all(is_positive_number(r) for r in raw_radii)
+                ):
+                    cps = [
+                        {"radius": float(raw_radii[0]), "ratio": 0.0},
+                        {"radius": float(raw_radii[1]), "ratio": 1.0},
+                    ]
+                    node.pop("radii")
+                    node["control_points"] = cps
+                    applied.append(
+                        {
+                            "rule": "var_fillet.radii_to_control_points",
+                            "path": f"$.nodes[{idx}].control_points",
+                            "from": {"radii": raw_radii},
+                            "to": {"control_points": cps},
+                        }
+                    )
+                elif (
+                    isinstance(raw_radii, list)
+                    and len(raw_radii) >= 2
+                    and all(isinstance(it, dict) and is_positive_number(it.get("radius")) for it in raw_radii)
+                ):
+                    cps = node.pop("radii")
+                    node["control_points"] = cps
+                    applied.append(
+                        {
+                            "rule": "var_fillet.radii_to_control_points",
+                            "path": f"$.nodes[{idx}].control_points",
+                            "from": {"radii": copy.deepcopy(cps)},
+                            "to": {"control_points": copy.deepcopy(cps)},
+                        }
+                    )
+
     return out, applied

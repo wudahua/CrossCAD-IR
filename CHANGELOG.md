@@ -3,19 +3,24 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
-## [Unreleased]
+## [1.2.0] - 2026-12-27
 
 ### Added
-- Pre-03 expands the Profile 1.2 draft to 38 nodes. The new part features are surface cuts and variable-radius fillets. Profiles 1.0 and 1.1 are unchanged.
-- Added schema constraints, surface reference checks and three conformance fixtures for L0 and the Creo offline adapter.
-- Archived seven Creo 10 final-reload results from five hand-authored fixtures and two SolidWorks exports. The matrix now summarizes 13 evidence files as 11 distinct fixture and link pairs.
+- **Frozen Profile 1.2.0 (38 nodes, A-minor)**: promoted `profiles/profile-1.2.0.json` from `draft` to `frozen` with `surface_cut` and `var_fillet` (Profiles 1.0 and 1.1 remain unchanged).
+- **BR-03 complete (10/10 flipped-frame fixtures)**: added `N1_sketchframe_aligned_revTrue`, `N2_canonical_aligned_revFalse`, `N3_canonical_aligned_revTrue`, and `N4_canonical_flipped_revTrue` on `crosscad-ir/1.2` under `conformance/valid/frame/`.
+- **Contract-tightening negative fixtures (4 new, 38 total)**: `surface_cut_flip_side_forbidden`, `var_fillet_radii_forbidden`, `var_fillet_missing_edges`, and `var_fillet_mixed_radius_forms`.
+- **Transparent normalizer rules**: `surface_cut.direction_to_side` (canonicalizes `flip` / `flip_side` / legacy `side` aliases to `side: "positive"|"negative"`, never guessing on conflicting fields) and `var_fillet.radii_to_control_points` (converts SW 2-element `radii: [r0, r1]` or Creo draft object array into `control_points`, refusing >2-element float arrays).
+- Archived seven Creo 10 final-reload L3 evidence records (from Pre-03 PR #7: five `hand_authored -> creo`, two `solidworks -> creo`); matrix now deduplicates 13 files into 11 link×fixture entries.
+
+### Changed
+- **`surface_cut` finalized**: single canonical Layer 1 field `side ∈ {"positive", "negative"}`; `flip_side`, `flip`, and ambiguous `side` aliases (`"flip"`, `"side1"`, `"side2"`) are forbidden in Layer 1.
+- **`var_fillet` finalized (Option A)**: `edges` is required and non-empty; `radii` is forbidden in Layer 1 (resolving type conflict with SW Layer 0 `float[]`); `control_points` and `start_radius`+`end_radius` are strictly mutually exclusive (`oneOf`).
+- `crosscad_ir/profiles.py`: `diff_profile_dicts` treats tightening against an unfrozen `status: "draft"` base profile as pre-freeze non-breaking (`A-minor`), keeping frozen profiles strictly guarded against B-major changes.
+- `README.md`: restructured in the MechDog community style and updated to `v1.2.0` (frozen 38-node Profile 1.2, 38 L0 fixtures, 13 L3 evidence records).
 
 ### Fixed
 - Reject topology selectors using `edge_index` on all nodes and checked anchors.
-- Include profiles, schemas and error codes in the source distribution so wheels built from it carry the contract data.
-
-### Changed
-- `README.md`: restructured in the MechDog community style (matching `MCP_CREO_MechDog`), adding current release summary, highlights, repo overview, 3-step quick start, Python API example, MechDog community & open-source matrix, documentation navigation, and known boundaries while keeping the auto-generated matrix and CI disclaimer intact.
+- Added `MANIFEST.in` to include profiles, schemas, and error codes in sdist/wheel builds (and removed unused `package-data` from `pyproject.toml`).
 
 ## [1.1.2] - 2026-12-27
 

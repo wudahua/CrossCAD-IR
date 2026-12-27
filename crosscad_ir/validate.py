@@ -349,14 +349,37 @@ def validate(
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.path", node_id=nid_ok,
                      message=f"Node '{nid_ok}' ({ntype}) requires 'sketch' and 'path' to reference distinct nodes (both '{path_ref}').")
 
-        if ntype == "surface_cut" and isinstance(node.get("surface"), str):
-            surface = node["surface"]
-            if surface not in seen_ids:
-                _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.surface", node_id=nid_ok,
-                     message=f"Surface '{surface}' must precede the cut.")
-            elif seen_ids[surface][1] not in SURFACE_NODE_TYPES:
-                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.surface", node_id=nid_ok,
-                     message=f"Node '{surface}' does not produce a surface.")
+        if ntype == "surface_cut":
+            if isinstance(node.get("surface"), str):
+                surface = node["surface"]
+                if surface not in seen_ids:
+                    _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.surface", node_id=nid_ok,
+                         message=f"Surface '{surface}' must precede the cut.")
+                elif seen_ids[surface][1] not in SURFACE_NODE_TYPES:
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.surface", node_id=nid_ok,
+                         message=f"Node '{surface}' does not produce a surface.")
+            for bad_dir in ("flip_side", "flip"):
+                if bad_dir in node:
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{bad_dir}", node_id=nid_ok,
+                         message=f"surface_cut forbids '{bad_dir}' in Layer 1; use canonical side ('positive'|'negative') or run crosscad-ir normalize first.")
+            side_val = node.get("side")
+            if side_val is not None and side_val not in ("positive", "negative"):
+                _add(errors, code="INVALID_ENUM", path=f"{npath}.side", node_id=nid_ok,
+                     message=f"surface_cut.side must be 'positive' or 'negative' (got {side_val!r}).")
+
+        if ntype == "var_fillet":
+            if "radii" in node:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.radii", node_id=nid_ok,
+                     message="var_fillet forbids 'radii' in Layer 1 (conflicts with SW Layer 0 float[]); use 'control_points' or 'start_radius'+'end_radius', or run crosscad-ir normalize first.")
+            edges_val = node.get("edges")
+            if not isinstance(edges_val, list) or len(edges_val) == 0:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.edges", node_id=nid_ok,
+                     message="var_fillet requires a non-empty 'edges' geometric anchor array.")
+            has_cp = "control_points" in node
+            has_ends = ("start_radius" in node) or ("end_radius" in node)
+            if has_cp and has_ends:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=npath, node_id=nid_ok,
+                     message="var_fillet forbids mixing 'control_points' with 'start_radius'/'end_radius'; pick exactly one form.")
 
         # Backward-only node reference fields
         for ref_field in ("path", "feature", "seed", "body"):

@@ -8,7 +8,7 @@
     "0.8.0-mechdog-draft"
   ],
   "license": "MIT",
-  "status": "draft",
+  "status": "frozen",
   "required_graph_fields": [
     "schema_version",
     "units",
@@ -768,10 +768,11 @@
         "surface"
       ],
       "preconditions": [
-        "surface names an earlier surface-producing node"
+        "surface names an earlier surface-producing node",
+        "optional side in {positive, negative} (default positive); flip_side and flip are forbidden in Layer 1"
       ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
-      "notes": "Optional flip_side is boolean. Optional side is positive, negative, flip, side1 or side2."
+      "notes": "Canonical direction field is side ('positive'|'negative'): SW maps flip=(side=='negative'); Creo maps side directly; CATIA maps keep ('front'|'back') per cutter normal after calibration."
     },
     {
       "node_type": "var_fillet",
@@ -781,14 +782,16 @@
       "since": "1.2",
       "required_fields": [
         "id",
-        "type"
+        "type",
+        "edges"
       ],
       "preconditions": [
-        "control_points or radii: at least two positive radii, each located by either ratio in [0,1] or a 3D point",
-        "alternatively, positive start_radius and end_radius with nonempty edges"
+        "edges is a non-empty array of geometric edge anchors (topology indices forbidden)",
+        "radius specification uses exactly one of: control_points (>=2 items, each with positive radius and ratio XOR point) OR positive start_radius + end_radius",
+        "radii is forbidden in Layer 1 (conflicts with SW Layer 0 float[])"
       ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
-      "notes": "Use geometric edge anchors. All lengths are in meters."
+      "notes": "Option A frozen contract (oneOf control_points vs start_radius+end_radius). All lengths are in meters."
     }
   ]
 }
