@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 72,
+  "evidence_records": 73,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -140,16 +140,17 @@
     "creo -> catia": {
       "source_cad": "creo",
       "target_cad": "catia",
-      "total": 2,
+      "total": 3,
       "counts": {
-        "PASS_CORE_STRICT": 2,
+        "PASS_CORE_STRICT": 3,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CATIA_MechDog 1.8.1"
+        "MCP_CATIA_MechDog 1.8.1",
+        "MCP_CATIA_MechDog 1.9.3"
       ],
       "fixtures": [
         {
@@ -163,6 +164,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T03:21:12.190478+00:00",
           "notes": "final_reload replay against handoff/creo/creo_revolved_flanged_shaft/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare()."
+        },
+        {
+          "fixture": "handoff/creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T10:05:02.141665+00:00",
+          "notes": "Pure Layer 1 Creo 10 assembly handoff package replay (crosscad-package/1, 2 components: mount_block + collared_pin, 3 mates: lock + concentric + coincident anti_aligned) vs creo baseline.json; constraints=3/3 solved, poses_mm={'MOUNT_BLOCK.1': [0.0, 0.0, 0.0], 'COLLARED_PIN.1': [0.0, 0.0, 20.0]}, 0.0 m / 0.0 deg pose error, final_reload verified on CATIA V5-6R2020 (B30 SP0) with PR #38 assembly_metrics."
         }
       ]
     },
