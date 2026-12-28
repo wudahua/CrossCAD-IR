@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 75,
+  "evidence_records": 79,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -250,9 +250,9 @@
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",
-      "total": 11,
+      "total": 15,
       "counts": {
-        "PASS_CORE_STRICT": 11,
+        "PASS_CORE_STRICT": 15,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -260,9 +260,16 @@
       },
       "servers": [
         "MCP_CATIA_MechDog 1.1.0",
+        "MCP_CATIA_MechDog 1.10.0",
         "MCP_CATIA_MechDog 1.3.0"
       ],
       "fixtures": [
+        {
+          "fixture": "conformance/valid/core/draft_neutral_block.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:37:40.829762+00:00",
+          "notes": "Profile 1.3 Stage-3 final_reload replay on CATIA V5-6R2020 (B30 SP0): 40x40x30 block with 4-face 5 deg inward draft; neutral_plane datum resolved automatically to coplanar BRep planar face (RFC-001 §2.4). Compared against exact analytic frustum baseline."
+        },
         {
           "fixture": "conformance/valid/core/dual_verified_plate.json",
           "result": "PASS_CORE_STRICT",
@@ -270,10 +277,28 @@
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
         },
         {
+          "fixture": "conformance/valid/core/rib_normal_single_side.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:37:40.829762+00:00",
+          "notes": "Profile 1.3 Stage-3 final_reload replay on CATIA V5-6R2020 (B30 SP0): tray + normal_to_sketch single-sided vertical rib thickened +4 mm along +X via deterministic line orientation (B30 AddNewStiffener IsFromTop=True ignores ReverseThickness and thickens to n_sketch x t_line). Compared against exact analytic baseline."
+        },
+        {
+          "fixture": "conformance/valid/core/rib_parallel_diagonal.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:37:40.829762+00:00",
+          "notes": "Profile 1.3 Stage-3 final_reload replay on CATIA V5-6R2020 (B30 SP0): L-bracket + parallel_to_sketch diagonal rib with explicit world material_direction and symmetric thickness_side='both'. Compared against exact analytic baseline."
+        },
+        {
           "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T08:41:32.551978+00:00",
           "notes": "Analytic linear-variation reference baseline (SI meters, uniform 1000 kg/m³); final_reload verified on CATIA V5-6R2020 (B30 SP0) under Issue #11 Option A (side=positive -> keep=back, z in [0, 0.015]); both linear and cubic fillet variation laws agree within <7e-6."
+        },
+        {
+          "fixture": "conformance/valid/core/surface_offset_open_v13.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:37:40.829762+00:00",
+          "notes": "Profile 1.3 Stage-3 final_reload replay on CATIA V5-6R2020 (B30 SP0): open planar sheet offset +5 mm along +Z (closed=false, true open sheet with volume=0). Measured directly on reloaded HybridShape via SPAWorkbench: Area=0.0016000000000000003 m2 (rel=1.35e-16), COG=[0.0, -2.22e-19, 0.005] m (dist=2.22e-19 m)."
         },
         {
           "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",

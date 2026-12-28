@@ -1,0 +1,31 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/rib_parallel_diagonal.json",
+  "fixture_sha256": "432257ffb0d3c0ffaddfad165f0d8abdf00194a29870285a54b012d8b90a436e",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.10.0",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.4117215787571674e-16,
+    "surface_area_rel": 1.1011961469485687e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 3.3599563447564605e-08,
+    "principal_inertia_rel": 1.5795700825842056e-06,
+    "principal_axis_deg": 3.137651819644678e-05
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-28T15:37:40.829762+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Profile 1.3 Stage-3 final_reload replay on CATIA V5-6R2020 (B30 SP0): L-bracket + parallel_to_sketch diagonal rib with explicit world material_direction and symmetric thickness_side='both'. Compared against exact analytic baseline."
+}
