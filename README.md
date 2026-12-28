@@ -172,6 +172,7 @@ print(res["verdict"], res["metrics"])
 | 区分 Layer 0 原生 IR 与 Layer 1 交换契约 | [spec/LAYERS.md](spec/LAYERS.md) |
 | 查单位、右手系坐标架与 `extrude_direction_basis` 规则 | [spec/UNITS_AND_FRAMES.md](spec/UNITS_AND_FRAMES.md) |
 | 对照三方装配配合映射真值表（SW / Creo 10 / CATIA B32/B30） | [spec/MATE_MAPPING.md](spec/MATE_MAPPING.md) |
+| 查阅 Profile 1.3 RFC 提案（`draft` / `rib` / 钣金曲面三方标定） | [spec/rfc/RFC-001-profile-1.3.md](spec/rfc/RFC-001-profile-1.3.md) |
 | 使用 `extensions_used` / `extensions_required` 扩展声明 | [spec/EXTENSIONS.md](spec/EXTENSIONS.md) |
 | 了解 L0~L3 合规分级、适配器协议与各端状态 | [spec/CONFORMANCE.md](spec/CONFORMANCE.md) |
 | 查看变更分级（A/B/C）、发版与分支治理规则 | [spec/GOVERNANCE.md](spec/GOVERNANCE.md) |
