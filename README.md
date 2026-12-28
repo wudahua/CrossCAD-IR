@@ -193,6 +193,7 @@ print(res["verdict"], res["metrics"])
 
 ## 参与开发与许可证
 
+- **提交 PR 前请先阅读 [`AGENTS.md`](AGENTS.md)**（沉淀了 9 条跨内核契约红线、防 `GH013` 矩阵同步规则、物理复算清单与本地 AI Agent 自检指引）。
 - **提交 PR 前本地门禁**：
   ```bash
   python -m pytest -q

@@ -2,7 +2,7 @@ name: evidence-check
 
 on:
   pull_request:
-    paths: ["evidence/**", "conformance/**", "handoff/**"]
+    paths: ["evidence/**", "conformance/**", "handoff/**", "matrix/**", ".github/workflows/evidence-check.yml"]
   push:
     branches: [main]
     paths: ["evidence/**", "conformance/**", "handoff/**"]
@@ -24,6 +24,14 @@ jobs:
         run: crosscad-ir evidence verify evidence/
       - name: Rebuild capability matrix
         run: crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme README.md
+      - name: Fail if matrix/ or README.md is out of sync (PR gate)
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -n "$(git status --porcelain matrix/ README.md)" ]; then
+            echo "::error::matrix/ or README.md is out of sync with evidence/. Run 'crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme README.md' and commit the updated files in this PR (prevents GH013 on main)."
+            git diff -- matrix/ README.md
+            exit 1
+          fi
       - name: Commit updated matrix (main only)
         if: github.event_name == 'push'
         run: |
