@@ -714,6 +714,54 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             )
             self.assertLess(sc_sw["metrics"]["cg_dist_m"], 1.5e-7)
 
+    def test_creo_stepped_bushing_assembly(self) -> None:
+        root = REPO_ROOT / "handoff/creo/creo_stepped_bushing_assembly"
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        for field in ("package_version", "package_schema"):
+            self.assertEqual(manifest[field], "crosscad-package/1")
+        self.assertEqual(manifest["kind"], "assembly")
+        self.assertEqual(manifest["source_cad"], "creo")
+        self.assertEqual(manifest["schema_version"], "crosscad-ir/1.2")
+        self.assertEqual(manifest["gaps"], [])
+        self.assertEqual(manifest["entry"], "assemblies/stepped_bushing.ir.json")
+        self.assertEqual(manifest["baseline_file"], "baseline.json")
+        self.assertEqual(manifest["baseline_sha256"], cx.evidence.sha256_file(root / "baseline.json"))
+        self.assertEqual(manifest["assemblies"], [{"path": manifest["entry"], "sha256": manifest["entry_sha256"]}])
+        paths = ["parts/mount_block.ir.json", "parts/collared_pin.ir.json"]
+        self.assertCountEqual([p["path"] for p in manifest["parts"]], paths)
+        for item in manifest["assemblies"] + manifest["parts"]:
+            path = root / item["path"]
+            self.assertEqual(item["sha256"], cx.evidence.sha256_file(path))
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            report = cx.validate(doc)
+            self.assertTrue(report.ok, report.to_dict())
+            self.assertEqual(report.gaps, [])
+            self.assertFalse(doc.get("extensions_required"))
+            self.assertEqual(doc["source_cad"], "creo")
+            self.assertEqual(doc["schema_version"], manifest["schema_version"])
+            self.assertEqual(doc["units"], "meters")
+            self.assertEqual(doc["extrude_direction_basis"], "sketch_frame")
+
+        graph = json.loads((root / manifest["entry"]).read_text(encoding="utf-8"))
+        self.assertEqual(graph["document_type"], "assembly")
+        nodes = graph["nodes"]
+        self.assertEqual([n["type"] for n in nodes], ["component"] * 2 + ["mate"] * 3)
+        self.assertEqual(manifest["component_count"], 2)
+        self.assertEqual(manifest["mate_count"], 3)
+        self.assertEqual([n["source"]["path"] for n in nodes[:2]], paths)
+        self.assertEqual([n["mate_type"] for n in nodes[2:]], ["lock", "concentric", "coincident"])
+        self.assertNotIn("alignment", nodes[3])
+        self.assertEqual([s["kind"] for s in nodes[3]["sides"]], ["axis", "axis"])
+        for side in nodes[3]["sides"]:
+            self.assertEqual(side["anchor"]["dir"], [0.0, 0.0, 1.0])
+        self.assertEqual(nodes[-1]["alignment"], "anti_aligned")
+        self.assertEqual([s["kind"] for s in nodes[-1]["sides"]], ["face", "face"])
+        self.assertEqual(nodes[-1]["sides"][0]["anchor"]["dir"], [0.0, 0.0, 1.0])
+        self.assertEqual(nodes[-1]["sides"][1]["anchor"]["dir"], [0.0, 0.0, -1.0])
+        for node, z in zip(nodes[:2], (0.0, 0.02)):
+            self.assertEqual(node["rotation_order"], "row_major")
+            self.assertEqual(node["transform"], [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, z, 1])
+
     def test_handoff_packages_valid_and_baselines_match(self) -> None:
         handoff_root = REPO_ROOT / "handoff"
         ir_files = sorted(handoff_root.rglob("model.ir.json"))

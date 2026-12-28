@@ -1,0 +1,154 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "profile_version": "1.2.0",
+  "source_cad": "creo",
+  "units": "meters",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "component",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fixed": true,
+      "source": {
+        "path": "parts/mount_block.ir.json"
+      },
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "n2",
+      "type": "component",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.02,
+        1.0
+      ],
+      "fixed": false,
+      "source": {
+        "path": "parts/collared_pin.ir.json"
+      },
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "mate_lock_1",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "n1",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "mate_concentric_2",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "n1",
+          "kind": "axis",
+          "anchor": {
+            "kind": "cylinder",
+            "near": [
+              0.0,
+              0.0,
+              0.01
+            ],
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.007
+          }
+        },
+        {
+          "component": "n2",
+          "kind": "axis",
+          "anchor": {
+            "kind": "cylinder",
+            "near": [
+              0.0,
+              0.0,
+              0.02
+            ],
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.007
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coincident_3",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "n1",
+          "kind": "face",
+          "anchor": {
+            "kind": "plane",
+            "near": [
+              0.0,
+              0.0,
+              0.02
+            ],
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "n2",
+          "kind": "face",
+          "anchor": {
+            "kind": "plane",
+            "near": [
+              0.0,
+              -0.001,
+              0.0
+            ],
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ],
+      "alignment": "anti_aligned"
+    }
+  ],
+  "document_type": "assembly",
+  "extrude_direction_basis": "sketch_frame"
+}
