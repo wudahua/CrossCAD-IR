@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 75,
+  "evidence_records": 80,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -419,9 +419,9 @@
     "hand_authored -> solidworks": {
       "source_cad": "hand_authored",
       "target_cad": "solidworks",
-      "total": 9,
+      "total": 14,
       "counts": {
-        "PASS_CORE_STRICT": 9,
+        "PASS_CORE_STRICT": 14,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -429,9 +429,16 @@
       },
       "servers": [
         "MCP_Solidworks_Mechdog 0.30.0",
-        "MCP_Solidworks_Mechdog 0.31.0"
+        "MCP_Solidworks_Mechdog 0.31.0",
+        "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)"
       ],
       "fixtures": [
+        {
+          "fixture": "conformance/valid/core/draft_neutral_block.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:32:00.769418+00:00",
+          "notes": "Profile 1.3 draft_neutral_block analytic SI baseline (V=4.1976369811e-05, A=7.3097827121e-03, cz=0.0142989087, density=1000.0); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (6 planar faces, 1 solid body)."
+        },
         {
           "fixture": "conformance/valid/core/dual_verified_plate.json",
           "result": "PASS_CORE_STRICT",
@@ -439,10 +446,34 @@
           "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {
+          "fixture": "conformance/valid/core/rib_normal_single_side.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:32:00.769418+00:00",
+          "notes": "Profile 1.3 rib_normal_single_side (+X single-side thickness, no double-flip) analytic SI baseline (V=2.7300000000e-05, A=1.1980000000e-02, COG=(0.0001318681, 0.0, 0.0081043956), density=1000.0); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (16 planar faces, 1 solid body)."
+        },
+        {
+          "fixture": "conformance/valid/core/rib_parallel_diagonal.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:32:00.769418+00:00",
+          "notes": "Profile 1.3 rib_parallel_diagonal analytic SI baseline (V=1.2000000000e-05, A=5.8862049935e-03, COG=(0.0128125, 0.0, 0.0104166667), density=1000.0); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (11 planar faces, 1 solid body)."
+        },
+        {
+          "fixture": "conformance/valid/core/sheet_metal_edge_flange_v13.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:32:00.769418+00:00",
+          "notes": "Profile 1.3 sheet_metal_edge_flange_v13 (material_outside, 82 mm total length, R=2 mm, t=2 mm, k=0.5) analytic SI baseline (V=1.0371238898e-05, A=1.0986088454e-02); SW consumer normalizes sketch_frame base flange reverse_thickness=true so thickness grows along +sketch_normal (z in [0, 0.002]); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (12 plane + 2 cylinder faces, 1 solid body)."
+        },
+        {
           "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:59:35.293718+00:00",
           "notes": "Cross-verified vs Creo 10 (v0.127.0) baseline; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/core/surface_offset_open_v13.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T15:32:00.769418+00:00",
+          "notes": "Profile 1.3 surface_offset_open_v13 (closed=false open sheet body): solid_bodies=0, surface_bodies=2 (sf_1 z=0.0 area=0.0016 m2, sf_off z=0.005 area=0.0016 m2, total=0.0032 m2, both normal [0,0,1]); final_reload verified on SolidWorks 2024 SP4 (32.4.0)."
         },
         {
           "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",
