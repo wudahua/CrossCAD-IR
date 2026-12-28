@@ -1,0 +1,101 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_tangent_angle_assembly/assemblies/tangent_angle.ir.json",
+  "fixture_sha256": "0e766a3c2f306ba4faffe95e281d9428cfb3feea6b40fae6672f89bafb71f79f",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.8",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.1763355739475623e-09,
+    "surface_area_rel": 7.63167968791702e-09,
+    "bbox_abs_m": 1.0280609130872143e-06,
+    "cg_dist_m": 3.599715406789064e-08,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "assembly_metrics": {
+    "component_pose_errors": [
+      {
+        "component": "base_block_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "actual_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "component": "roller_pin_1",
+        "translation_abs_m": 1.414213562373095e-23,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          0.04,
+          0.0,
+          0.0
+        ],
+        "actual_origin_m": [
+          0.04,
+          1e-23,
+          1e-23
+        ]
+      },
+      {
+        "component": "angled_arm_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.015,
+          0.0,
+          0.01
+        ],
+        "actual_origin_m": [
+          -0.015,
+          0.0,
+          0.01
+        ]
+      }
+    ],
+    "constraint_summary": {
+      "total": 7,
+      "solved": 7,
+      "failed": 0,
+      "gapped": 0,
+      "failed_ids": [],
+      "gap_ids": [],
+      "mate_types": [
+        "angle",
+        "coincident",
+        "concentric",
+        "lock",
+        "tangent"
+      ]
+    },
+    "part_sha256_map": {
+      "parts/angled_arm.ir.json": "658edb4bf8d1d7cdab8f6d6c6f6bf59a87e4f701a94b735c0b25bd73ab4999f8",
+      "parts/base_block.ir.json": "36b9744868dbbb3be9a1adee62ac61266c50eff14bcf70da32563443e1810fce",
+      "parts/roller_pin.ir.json": "a1b9815718927dcc1983a3b4ae42bc864d4d94e93b939077f63b9aa884eb32f4"
+    }
+  },
+  "baseline_sha256": "e3f7ba5c0b12d4ee206279eba8249b36b31cab1a7d41dae90daa5d3157864cc4",
+  "gaps": [],
+  "warnings": [],
+  "notes": "PR #40 Phase-2 advanced assembly replay on Creo Parametric 10.0.0.0 (3 comps, 7 mates incl. tangent wall-point enrichment, PRO_ASM_ALIGN_NODEP_ANGLE 30 deg, dir-inferred datum_plane, concentric, coincident, 1-side lock; model_id=e0c3a85537bf4d0f9f3d1f1faaf00ed2, part jobs ec3e3159b0e64ceca55ee3b91d7e1c98,57e8bc52bb4946789ab2da5a0d0a3688,fab2c22d6512412b9849ad0688f64cda, fixed job 9900c84ad66e42b09439fd701d0b50ce, final mates job 8e4bb0560a6e436b9b0727c8d4da41d8, mass job 29064837ad4f4b9cb1ea8e1abb618708) vs catia baseline.json; final_reload verified with PR #38 assembly_metrics.",
+  "run_at": "2026-12-28T11:11:36.460954+00:00",
+  "operator": "agent:antigravity@creo10"
+}
