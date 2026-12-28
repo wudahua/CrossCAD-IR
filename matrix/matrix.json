@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 55,
+  "evidence_records": 58,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -48,18 +48,25 @@
     "catia -> solidworks": {
       "source_cad": "catia",
       "target_cad": "solidworks",
-      "total": 4,
+      "total": 7,
       "counts": {
-        "PASS_CORE_STRICT": 4,
+        "PASS_CORE_STRICT": 7,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_Solidworks_Mechdog 0.30.1"
+        "MCP_Solidworks_Mechdog 0.30.1",
+        "MCP_Solidworks_Mechdog 0.33.0+dev"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:25:52.876232+00:00",
+          "notes": "PR #25 first tri-CAD pure Layer 1 assembly handoff package replay (crosscad-package/1 entry + parts/block.ir.json + parts/pin.ir.json + 1-side lock + concentric + coincident anti_aligned) vs catia baseline.json; 5/5 nodes COMPLETED in 23.77s, final_reload verified on SolidWorks 32.4.0."
+        },
         {
           "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -73,10 +80,22 @@
           "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
         },
         {
+          "fixture": "handoff/catia/catia_loft_combine_adapter/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:25:52.876232+00:00",
+          "notes": "PR #25 CATIA v1.5+ handoff package replay (ellipse/circle loft + arc_3point pad merge_result=false + combine subtract) vs catia baseline.json; final_reload verified on SolidWorks 32.4.0 with aligned EXTSKETCHSEGMENT/Select4 loft connectors."
+        },
+        {
           "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T17:21:18.305608+00:00",
           "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:25:52.876232+00:00",
+          "notes": "PR #25 CATIA v1.5+ handoff package replay (sketch/extrude/shell/rib/fillet x2) vs catia baseline.json; final_reload verified on SolidWorks 32.4.0. Note: SW normalizes CrossCAD-IR rib symmetric -> two_sided and defaults is_norm_to_sketch=true unless mode=from_side."
         },
         {
           "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
