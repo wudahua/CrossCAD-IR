@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+  "fixture_sha256": "51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.33.0+dev",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.5954378159996911e-09,
+    "surface_area_rel": 2.322289372947417e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.966628118014697e-08,
+    "principal_inertia_rel": 2.258167599061591e-06,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": "7b756937ba49d3dc54bead5956d43cbc22fb623fb3b76a5833efccb9a5d3790a",
+  "gaps": [],
+  "warnings": [],
+  "notes": "PR #25 CATIA v1.5+ handoff package replay (sketch/extrude/shell/rib/fillet x2) vs catia baseline.json; final_reload verified on SolidWorks 32.4.0. Note: SW normalizes CrossCAD-IR rib symmetric -> two_sided and defaults is_norm_to_sketch=true unless mode=from_side.",
+  "run_at": "2026-12-28T02:25:52.876232+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

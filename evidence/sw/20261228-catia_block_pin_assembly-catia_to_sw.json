@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
+  "fixture_sha256": "db1d1fbf217d3df840d764f8554486a65930d2697f0541405a3396b5fd31a3a7",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.33.0+dev",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.1806185179824807e-09,
+    "surface_area_rel": 9.47032601698014e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 3.3541052730373666e-08,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "d08db835d471bfad2220ea118b97ec927fa6bf89b6bee2cd6fc085fcfcdb20af",
+  "gaps": [],
+  "warnings": [],
+  "notes": "PR #25 first tri-CAD pure Layer 1 assembly handoff package replay (crosscad-package/1 entry + parts/block.ir.json + parts/pin.ir.json + 1-side lock + concentric + coincident anti_aligned) vs catia baseline.json; 5/5 nodes COMPLETED in 23.77s, final_reload verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-28T02:25:52.876232+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
