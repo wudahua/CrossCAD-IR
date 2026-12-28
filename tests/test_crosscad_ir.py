@@ -494,7 +494,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
     def test_handoff_packages_valid_and_baselines_match(self) -> None:
         handoff_root = REPO_ROOT / "handoff"
         ir_files = sorted(handoff_root.rglob("model.ir.json"))
-        self.assertGreaterEqual(len(ir_files), 8)
+        self.assertGreaterEqual(len(ir_files), 10)
         sw_ir_files = sorted((handoff_root / "solidworks").rglob("model.ir.json"))
         self.assertEqual(len(sw_ir_files), 4)
 
@@ -519,6 +519,34 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                             expected_sha,
                             msg=f"baseline_sha256 mismatch for {rel_fixture}",
                         )
+
+        # Validate crosscad-package/1 assembly packages (assemblies/*.ir.json + parts/*.ir.json)
+        asm_ir_files = sorted(handoff_root.rglob("assemblies/*.ir.json"))
+        part_ir_files = sorted(handoff_root.rglob("parts/*.ir.json"))
+        self.assertGreaterEqual(len(asm_ir_files), 1)
+        self.assertGreaterEqual(len(part_ir_files), 2)
+
+        for part_path in part_ir_files:
+            pdoc = json.loads(part_path.read_text(encoding="utf-8-sig"))
+            prep = cx.validate(pdoc)
+            self.assertTrue(prep.ok, msg=f"{part_path}: {prep.to_dict()}")
+            self.assertEqual(prep.gaps, [], msg=f"{part_path}: unexpected gaps {prep.gaps}")
+
+        for asm_path in asm_ir_files:
+            pkg_dir = asm_path.parent.parent
+            self.assertTrue((pkg_dir / "manifest.json").is_file(), msg=f"missing manifest.json in {pkg_dir}")
+            self.assertTrue((pkg_dir / "baseline.json").is_file(), msg=f"missing baseline.json in {pkg_dir}")
+            adoc = json.loads(asm_path.read_text(encoding="utf-8-sig"))
+            arep = cx.validate(adoc)
+            self.assertTrue(arep.ok, msg=f"{asm_path}: {arep.to_dict()}")
+            self.assertEqual(arep.gaps, [], msg=f"{asm_path}: unexpected gaps {arep.gaps}")
+            for node in adoc.get("nodes") or []:
+                if isinstance(node, dict) and node.get("type") == "component":
+                    src_rel = (node.get("source") or {}).get("path")
+                    self.assertTrue(
+                        src_rel and (pkg_dir / src_rel).is_file(),
+                        msg=f"{asm_path}: missing component source {src_rel!r}",
+                    )
 
     def test_evidence_catches_fake_strict_memory(self) -> None:
         ev = json.loads((REPO_ROOT / "evidence/creo/20261226-sw08_f3-sw_to_creo.json").read_text(encoding="utf-8"))
