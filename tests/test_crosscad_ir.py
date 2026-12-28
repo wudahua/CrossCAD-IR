@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 75)
+        self.assertEqual(count, 77)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 69)
+            self.assertEqual(m["evidence_records"], 71)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -510,9 +510,27 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 self.assertIsNotNone(creo_sweep["metrics"].get(mk), f"creo sweep missing {mk}")
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("catia -> solidworks", m["links"])
-            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["UNKNOWN"], 0)
+            for fname, pkg_name, exp_comps, exp_mates in (
+                ("20261228-catia_tangent_angle_assembly-catia_to_sw.json", "catia_tangent_angle_assembly", 3, 7),
+                ("20261228-catia_nested_subasm_datum_assembly-catia_to_sw.json", "catia_nested_subasm_datum_assembly", 2, 4),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/sw" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_Solidworks_Mechdog 0.33.3")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.1")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                am = rec.get("assembly_metrics")
+                self.assertIsInstance(am, dict)
+                self.assertEqual(len(am["component_pose_errors"]), exp_comps)
+                self.assertEqual(am["constraint_summary"]["total"], exp_mates)
+                self.assertEqual(am["constraint_summary"]["solved"], exp_mates)
+                self.assertEqual(am["constraint_summary"]["failed"], 0)
+                self.assertEqual(am["constraint_summary"]["gapped"], 0)
+                baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             for fname, pkg_name, need_inertia in (
                 ("20261228-catia_shelled_rib_bracket-catia_to_sw.json", "catia_shelled_rib_bracket", True),
                 ("20261228-catia_loft_combine_adapter-catia_to_sw.json", "catia_loft_combine_adapter", True),
