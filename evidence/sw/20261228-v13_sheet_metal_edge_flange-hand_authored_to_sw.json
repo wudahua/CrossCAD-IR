@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/sheet_metal_edge_flange_v13.json",
+  "fixture_sha256": "7dc6760ad41ab99df45a8ef22c92a9c6136cdcefab2794539e2c7fb59e63c10a",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 2024 SP4 (32.4.0)",
+    "server": "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)",
+    "crosscad_ir_package": "1.3.0-draft (8caf995)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.4831514801040154e-13,
+    "surface_area_rel": 1.4448017482934387e-13,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": null,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "notes": "Profile 1.3 sheet_metal_edge_flange_v13 (material_outside, 82 mm total length, R=2 mm, t=2 mm, k=0.5) analytic SI baseline (V=1.0371238898e-05, A=1.0986088454e-02); SW consumer normalizes sketch_frame base flange reverse_thickness=true so thickness grows along +sketch_normal (z in [0, 0.002]); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (12 plane + 2 cylinder faces, 1 solid body).",
+  "run_at": "2026-12-28T15:32:00.769418+00:00",
+  "operator": "wudahua"
+}
