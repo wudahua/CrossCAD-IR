@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+  "fixture_sha256": "d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.33.1",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.1153925729401217e-09,
+    "surface_area_rel": 8.364402945513492e-13,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.151647689323333e-09,
+    "principal_inertia_rel": 7.954761218090433e-08,
+    "principal_axis_deg": 1.571963993965638e-05
+  },
+  "baseline_sha256": "4d1a48ba96932e42c4675bf132c1402ab6f0dad4fd788b8e30c56daf968bfd78",
+  "gaps": [],
+  "warnings": [],
+  "notes": "PR #27 Creo handoff package replay (sketch + extrude + hole + fillet) vs creo baseline.json (inertia_product_sign=physics); final_reload verified on SolidWorks 32.4.0 (MCP_Solidworks_Mechdog 0.33.1, crosscad-ir 1.2.1).",
+  "run_at": "2026-12-28T03:07:16.601549+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

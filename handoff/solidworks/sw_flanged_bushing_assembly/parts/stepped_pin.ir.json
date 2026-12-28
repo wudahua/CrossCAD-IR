@@ -1,0 +1,92 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_flange",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "radius": 0.014
+        }
+      ]
+    },
+    {
+      "id": "pad_flange",
+      "type": "extrude",
+      "sketch": "sk_flange",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.008
+    },
+    {
+      "id": "sk_shaft",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.008
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.008
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "radius": 0.008
+        }
+      ]
+    },
+    {
+      "id": "pad_shaft",
+      "type": "extrude",
+      "sketch": "sk_shaft",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.024
+    }
+  ]
+}

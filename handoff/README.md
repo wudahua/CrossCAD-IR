@@ -50,6 +50,14 @@ handoff/
 | [`sw_revolved_flanged_shaft`](solidworks/sw_revolved_flanged_shaft/) | `crosscad-ir/1.1` | `fcd3719a00a27d25b13e97257e4737fb75bed5286a2c5b8fa073691b2cf82178` | `7518afc03fc7cf1d4452ac9dcafcbbc78db1840e1c40d2574bda3d8e36335688` |
 | [`sw_bolt_circle_surface_cut_flange`](solidworks/sw_bolt_circle_surface_cut_flange/) | `crosscad-ir/1.2` | `54ebbb979039da92d3a38687c07746568290dbb13a3922e2f4db4fbdfa610bd1` | `b819a9282d5e5ab07a1753f00f7a3ae54dda997f590fc87f41ad364087d01cf1` |
 
+#### 装配交接包（`crosscad-package/1`，纯 Layer 1）
+
+- **原件来源**：`wudahua/MCP_Solidworks_Mechdog@v0.33.1`（SolidWorks 2024 SP4 `32.4.0` 双轮 `final_reload` 闭环验证：`v_rel=0.0`, `a_rel=0.0`, `cg_d=0.0`, `bb_d=0.0`；解析体积误差 `2.652e-12`；3 份 IR 均通过 `crosscad-ir@1.2.1 validate` 0 错误 0 缺口）
+
+| 交接包 | 入口文件 | 入口 LF SHA-256 | `parts/` 子件 LF SHA-256 | `baseline.json` LF SHA-256 |
+| --- | --- | --- | --- | --- |
+| [`sw_flanged_bushing_assembly`](solidworks/sw_flanged_bushing_assembly/) | `assemblies/flanged_bushing.ir.json` | `839b94a7eab68d64ba7f29c7b9f635f6e00f369d5ec04639786077ded9467f52` | `housing_block`: `dc65a7a836adbb351d787379f6e84ade2f9433f58cf1323fc7fc1f1ac6b7dc54`<br>`stepped_pin`: `6e0553a58f332402ef12a6ee961d84ff7e0236d347eceabfa6f65cacdd103770` | `a82137f8ffb0e9fd97d9478e37ba83138f608f2cdc4b92b776045c49e0fd4c75` |
+
 ### `handoff/creo/`
 
 - **原件来源**：`wudahua/MCP_CREO_MechDog@v0.128.2`（Creo Parametric 10.0.0.0 原生构建并通过 `final_reload` 按密度 `1000 kg/m³` 采集 6/6 全指标、`inertia_product_sign="physics"`；经原生 `export_ir_source(include_history_anchors=true)` → `normalize_creo_ir_source()` 导出，并通过 `crosscad-ir validate` 0 错误 0 缺口、`extensions_required` 为空，确保 CATIA / SolidWorks 直接回放）
