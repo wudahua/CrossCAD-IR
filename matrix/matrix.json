@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 65,
+  "evidence_records": 66,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -451,9 +451,9 @@
     "solidworks -> catia": {
       "source_cad": "solidworks",
       "target_cad": "catia",
-      "total": 6,
+      "total": 7,
       "counts": {
-        "PASS_CORE_STRICT": 6,
+        "PASS_CORE_STRICT": 7,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -462,7 +462,8 @@
       "servers": [
         "MCP_CATIA_MechDog 1.1.0",
         "MCP_CATIA_MechDog 1.4.1",
-        "MCP_CATIA_MechDog 1.4.2"
+        "MCP_CATIA_MechDog 1.4.2",
+        "MCP_CATIA_MechDog 1.8.1"
       ],
       "fixtures": [
         {
@@ -482,6 +483,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T23:34:29.269103+00:00",
           "notes": "final_reload replay against handoff/solidworks/sw_bolt_circle_surface_cut_flange/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_flanged_bushing_assembly/assemblies/flanged_bushing.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T03:57:36.762616+00:00",
+          "notes": "Pure Layer 1 SW assembly handoff package replay (crosscad-package/1 entry + parts/housing_block.ir.json + parts/stepped_pin.ir.json + lock + concentric + coincident anti_aligned) vs solidworks baseline.json; 5/5 nodes completed in 81.27s, constraints=3, poses_mm={'HOUSING_BLOCK.1': [0.0, 0.0, 0.0], 'STEPPED_PIN.1': [0.0, 0.0, 20.0]}, final_reload verified on CATIA V5-6R2020 (B30 SP0), completing SW <-> CATIA bidirectional assembly L3."
         },
         {
           "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",

@@ -57,6 +57,7 @@ handoff/
 | 交接包 | 入口文件 | 入口 LF SHA-256 | `parts/` 子件 LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- | --- |
 | [`sw_flanged_bushing_assembly`](solidworks/sw_flanged_bushing_assembly/) | `assemblies/flanged_bushing.ir.json` | `839b94a7eab68d64ba7f29c7b9f635f6e00f369d5ec04639786077ded9467f52` | `housing_block`: `dc65a7a836adbb351d787379f6e84ade2f9433f58cf1323fc7fc1f1ac6b7dc54`<br>`stepped_pin`: `6e0553a58f332402ef12a6ee961d84ff7e0236d347eceabfa6f65cacdd103770` | `a82137f8ffb0e9fd97d9478e37ba83138f608f2cdc4b92b776045c49e0fd4c75` |
+| [`sw_multi_mate_bracket_assembly`](solidworks/sw_multi_mate_bracket_assembly/) | `assemblies/multi_mate_bracket.ir.json` | `9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902` | `base_plate`: `200b0d99961bd2ed7d236201d99db89bab0f31d0ab8eaba48b402fd8e56152b1`<br>`spacer_block`: `00cd0402eadc487c01e973ff6660a839e8091c697157c990f172fd79fc2ddfb2`<br>`stop_block`: `714663e3f3cae24e3a625fda85b6954b719fb7c83fb0b1d7da6b8db9edb37c0c` | `eff464f78774913274914c36efb249dd8e6fd122b15b2ad0d7f082215261c032` |
 
 ### `handoff/creo/`
 
