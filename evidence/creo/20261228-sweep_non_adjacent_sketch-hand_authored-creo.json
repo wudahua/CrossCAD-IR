@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",
+  "fixture_sha256": "5c2a9fe5d8df883230f79de39c04d15b6ac4acf5e42e2c8ea7495b4c300c1c96",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.2",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.1569516882754968e-16,
+    "surface_area_rel": 2.5099074190842145e-16,
+    "bbox_abs_m": 7.743835449217779e-07,
+    "cg_dist_m": 3.469446951953614e-18,
+    "principal_inertia_rel": 3.0782813093918797e-08,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "run_at": "2026-12-28T02:30:53.160542+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "Creo job 2d691b87da96401795dad262e2ca31b0. Analytic cylinder reference (r=0.005 m, L=0.05 m), uniform density 1000 kg/m³."
+}

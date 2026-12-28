@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
+  "fixture_sha256": "633f569407f2751965591877ff2806790733dba04423bb72d3ee6aec1394ada1",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.2",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.1055376872478368e-05,
+    "surface_area_rel": 1.4642900832896897e-06,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 5.986664035614582e-07,
+    "principal_inertia_rel": 3.076232206242879e-05,
+    "principal_axis_deg": 0.003206866692105046
+  },
+  "gaps": [],
+  "baseline_sha256": "91bc9ef3cafd8ff9a7d6edaf43d2ab337b1da868691511735849af8bd43837ce",
+  "warnings": [],
+  "run_at": "2026-12-28T02:30:27.152911+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "Creo job b31ef2c34ff84cc3b0a908d72c81c6b1. External SI baseline from handoff/catia/catia_block_with_var_fillet/baseline.json."
+}

@@ -1,0 +1,229 @@
+{
+  "schema_version": "crosscad-ir/1.1",
+  "profile_version": "1.2.0",
+  "source_cad": "creo",
+  "extrude_direction_basis": "sketch_frame",
+  "units": "meters",
+  "require_sketch_frame": true,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "ydir": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.03,
+          "y1": -0.04,
+          "x2": 0.03,
+          "y2": 0.04,
+          "eid": "e1"
+        },
+        {
+          "kind": "line",
+          "x1": 0.03,
+          "y1": 0.04,
+          "x2": -0.03,
+          "y2": 0.04,
+          "eid": "e2"
+        },
+        {
+          "kind": "line",
+          "x1": -0.03,
+          "y1": 0.04,
+          "x2": -0.03,
+          "y2": -0.04,
+          "eid": "e3"
+        },
+        {
+          "kind": "line",
+          "x1": -0.03,
+          "y1": -0.04,
+          "x2": 0.03,
+          "y2": -0.04,
+          "eid": "e4"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "start"
+            },
+            {
+              "eid": "e4",
+              "point": "end"
+            }
+          ],
+          "entity_index1": 0,
+          "entity_index2": 3
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "end"
+            },
+            {
+              "eid": "e2",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 0,
+          "entity_index2": 1
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "end"
+            },
+            {
+              "eid": "e3",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 1,
+          "entity_index2": 2
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "end"
+            },
+            {
+              "eid": "e4",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 2,
+          "entity_index2": 3
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 0
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 1
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 2
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e4",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 3
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "extrude",
+      "sketch": "n1",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.02,
+      "reversed": false
+    },
+    {
+      "id": "n3",
+      "type": "hole",
+      "diameter": 0.01,
+      "through": true,
+      "on": {
+        "datum": "front",
+        "offset": 0.02
+      },
+      "center": [
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "fillet",
+      "radius": 0.003,
+      "propagate_tangent": false,
+      "edges": [
+        {
+          "near": [
+            0.04,
+            0.03,
+            0.01
+          ],
+          "kind": "line",
+          "length": 0.02,
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "adjacent_normals": [
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "anchor_source": "history_sample"
+        }
+      ]
+    }
+  ]
+}
