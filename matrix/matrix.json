@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 67,
+  "evidence_records": 69,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -520,9 +520,9 @@
     "solidworks -> creo": {
       "source_cad": "solidworks",
       "target_cad": "creo",
-      "total": 6,
+      "total": 8,
       "counts": {
-        "PASS_CORE_STRICT": 6,
+        "PASS_CORE_STRICT": 8,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -531,7 +531,8 @@
       "servers": [
         "MCP_CREO_MechDog 0.125.0",
         "MCP_CREO_MechDog 0.128.1",
-        "MCP_CREO_MechDog 0.128.2"
+        "MCP_CREO_MechDog 0.128.2",
+        "MCP_CREO_MechDog 0.128.4"
       ],
       "fixtures": [
         {
@@ -551,6 +552,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T02:30:47.178588+00:00",
           "notes": "Creo job 40dad5748ba14d19819c58bc237594cd. External SI baseline from handoff/solidworks/sw_bolt_circle_surface_cut_flange/baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_flanged_bushing_assembly/assemblies/flanged_bushing.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T04:53:04.728562+00:00",
+          "notes": "Pure Layer 1 SW assembly handoff package replay on Creo Parametric 10.0.0.0 (2 components, 3 mates covering coincident, concentric, lock; part jobs 299d9176fd6b433d898fa1afe9bf663f,49e9d2be87d943ca906cec6a9ee1f1ac; fixed pose job 188fa98a3ba0439c91cdcd661255771c; 3 staged native constraint ops, final job 39672f3e5dab460682335b0b79173979, 34.73s) vs solidworks baseline.json; final_reload verified."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T04:53:52.092796+00:00",
+          "notes": "Pure Layer 1 SW assembly handoff package replay on Creo Parametric 10.0.0.0 (3 components, 7 mates covering coincident, concentric, distance, lock, parallel, perpendicular; part jobs f0d513eec53444c8a6c1cd8ed047f0f1,d4191d3e4a4b47b78ad1f9f0f98d0602,d972758723254d9980913de4fc989f5a; fixed pose job 5604f97ecae049649f52c0e2e4161818; 6 staged native constraint ops, final job 8479214d1cef4593b4e434712a7d06f7, 47.55s) vs solidworks baseline.json; final_reload verified."
         },
         {
           "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",

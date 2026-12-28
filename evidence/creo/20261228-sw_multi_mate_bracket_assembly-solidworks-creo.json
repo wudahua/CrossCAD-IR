@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+  "fixture_sha256": "9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.4",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.2540803078791896e-08,
+    "surface_area_rel": 1.708887248241911e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.4661352244366643e-10,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "gaps": [],
+  "baseline_sha256": "eff464f78774913274914c36efb249dd8e6fd122b15b2ad0d7f082215261c032",
+  "warnings": [],
+  "run_at": "2026-12-28T04:53:52.092796+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "Pure Layer 1 SW assembly handoff package replay on Creo Parametric 10.0.0.0 (3 components, 7 mates covering coincident, concentric, distance, lock, parallel, perpendicular; part jobs f0d513eec53444c8a6c1cd8ed047f0f1,d4191d3e4a4b47b78ad1f9f0f98d0602,d972758723254d9980913de4fc989f5a; fixed pose job 5604f97ecae049649f52c0e2e4161818; 6 staged native constraint ops, final job 8479214d1cef4593b4e434712a7d06f7, 47.55s) vs solidworks baseline.json; final_reload verified."
+}

@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 73)
+        self.assertEqual(count, 75)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 67)
+            self.assertEqual(m["evidence_records"], 69)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -629,7 +629,26 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
-            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 6)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 8)
+            for fname, pkg_name in (
+                (
+                    "20261228-sw_flanged_bushing_assembly-solidworks-creo.json",
+                    "sw_flanged_bushing_assembly",
+                ),
+                (
+                    "20261228-sw_multi_mate_bracket_assembly-solidworks-creo.json",
+                    "sw_multi_mate_bracket_assembly",
+                ),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_CREO_MechDog 0.128.4")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.1")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in ("volume_rel", "surface_area_rel", "bbox_abs_m", "cg_dist_m"):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
+                baseline_path = REPO_ROOT / "handoff/solidworks" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             sw_sweep = json.loads(
                 (REPO_ROOT / "evidence/sw/20261228-sweep_non_adjacent_sketch-hand_authored_to_sw.json").read_text(
                     encoding="utf-8"
