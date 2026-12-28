@@ -70,11 +70,11 @@ handoff/
 
 #### 装配交接包（纯 Layer 1）
 
-[`creo_stepped_bushing_assembly`](creo/creo_stepped_bushing_assembly/) 来自 [MCP_CREO_MechDog@v0.128.5](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.128.5)。Creo 10 保存重载后导出 `crosscad-ir/1.2`，底座固定，台阶销与孔同轴，法兰底面贴合底座顶面。按 1000 kg/m³ 采集 SI 基准，表面积为两件之和，接触面分别计入。
+[`creo_stepped_bushing_assembly`](creo/creo_stepped_bushing_assembly/) 来自 [MCP_CREO_MechDog@v0.128.6](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.128.6)。Creo 10 保存重载后导出 `crosscad-ir/1.2`，底座固定，台阶销与孔同轴，法兰底面贴合底座顶面。按 1000 kg/m³ 采集 SI 基准，表面积为两件之和，接触面分别计入。
 
 | 文件 | LF SHA-256 |
 | --- | --- |
-| [assemblies/stepped_bushing.ir.json](creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json) | `c6fc12a1a16f57c34a0f2e7d78d693d0c86c70b494d67c070c70d4b5220fbfc9` |
+| [assemblies/stepped_bushing.ir.json](creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json) | `d712e13504403c6cfa655e29c5f9b7fe113af1210ae7805a5fb984142e9f7f6a` |
 | [parts/mount_block.ir.json](creo/creo_stepped_bushing_assembly/parts/mount_block.ir.json) | `e626b8cf7315d5f1ed74a3ce8346c45cf1c72a592baf9536a778cb2fbe7abf4e` |
 | [parts/collared_pin.ir.json](creo/creo_stepped_bushing_assembly/parts/collared_pin.ir.json) | `94f13eb91f19445feacc2d4deafcb9c63e6e2bf9fd85d8cc40b6dd277f9d0eee` |
 | [baseline.json](creo/creo_stepped_bushing_assembly/baseline.json) | `8c3ad517e1d9de2362dbe359cd986d7352fdf8c24fd664b6019cbbb8f6d55e4d` |

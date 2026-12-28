@@ -70,6 +70,7 @@
       "sides": [
         {
           "component": "n1",
+          "kind": "axis",
           "anchor": {
             "kind": "cylinder",
             "near": [
@@ -80,13 +81,14 @@
             "dir": [
               0.0,
               0.0,
-              -1.0
+              1.0
             ],
             "radius": 0.007
           }
         },
         {
           "component": "n2",
+          "kind": "axis",
           "anchor": {
             "kind": "cylinder",
             "near": [
@@ -102,8 +104,7 @@
             "radius": 0.007
           }
         }
-      ],
-      "alignment": "aligned"
+      ]
     },
     {
       "id": "mate_coincident_3",
@@ -112,6 +113,7 @@
       "sides": [
         {
           "component": "n1",
+          "kind": "face",
           "anchor": {
             "kind": "plane",
             "near": [
@@ -128,6 +130,7 @@
         },
         {
           "component": "n2",
+          "kind": "face",
           "anchor": {
             "kind": "plane",
             "near": [
@@ -138,7 +141,7 @@
             "dir": [
               0.0,
               0.0,
-              1.0
+              -1.0
             ]
           }
         }

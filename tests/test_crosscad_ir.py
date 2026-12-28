@@ -732,7 +732,14 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
         self.assertEqual(manifest["mate_count"], 3)
         self.assertEqual([n["source"]["path"] for n in nodes[:2]], paths)
         self.assertEqual([n["mate_type"] for n in nodes[2:]], ["lock", "concentric", "coincident"])
+        self.assertNotIn("alignment", nodes[3])
+        self.assertEqual([s["kind"] for s in nodes[3]["sides"]], ["axis", "axis"])
+        for side in nodes[3]["sides"]:
+            self.assertEqual(side["anchor"]["dir"], [0.0, 0.0, 1.0])
         self.assertEqual(nodes[-1]["alignment"], "anti_aligned")
+        self.assertEqual([s["kind"] for s in nodes[-1]["sides"]], ["face", "face"])
+        self.assertEqual(nodes[-1]["sides"][0]["anchor"]["dir"], [0.0, 0.0, 1.0])
+        self.assertEqual(nodes[-1]["sides"][1]["anchor"]["dir"], [0.0, 0.0, -1.0])
         for node, z in zip(nodes[:2], (0.0, 0.02)):
             self.assertEqual(node["rotation_order"], "row_major")
             self.assertEqual(node["transform"], [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, z, 1])

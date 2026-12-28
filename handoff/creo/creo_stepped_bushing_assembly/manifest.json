@@ -5,11 +5,11 @@
   "schema_version": "crosscad-ir/1.2",
   "source_cad": "creo",
   "entry": "assemblies/stepped_bushing.ir.json",
-  "entry_sha256": "c6fc12a1a16f57c34a0f2e7d78d693d0c86c70b494d67c070c70d4b5220fbfc9",
+  "entry_sha256": "d712e13504403c6cfa655e29c5f9b7fe113af1210ae7805a5fb984142e9f7f6a",
   "assemblies": [
     {
       "path": "assemblies/stepped_bushing.ir.json",
-      "sha256": "c6fc12a1a16f57c34a0f2e7d78d693d0c86c70b494d67c070c70d4b5220fbfc9"
+      "sha256": "d712e13504403c6cfa655e29c5f9b7fe113af1210ae7805a5fb984142e9f7f6a"
     }
   ],
   "parts": [
