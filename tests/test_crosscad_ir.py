@@ -551,6 +551,33 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             ):
                 rep = cx.validate(json.loads((sw_asm_dir / rel).read_text(encoding="utf-8")))
                 self.assertTrue(rep.ok, msg=f"{rel}: {rep.errors}")
+            sw_mm_dir = REPO_ROOT / "handoff/solidworks/sw_multi_mate_bracket_assembly"
+            sw_mm_manifest = json.loads((sw_mm_dir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(sw_mm_manifest["package_schema"], "crosscad-package/1")
+            self.assertEqual(sw_mm_manifest["kind"], "assembly")
+            self.assertEqual(sw_mm_manifest["component_count"], 3)
+            self.assertEqual(sw_mm_manifest["mate_count"], 7)
+            self.assertEqual(
+                sw_mm_manifest["entry_sha256"],
+                cx.evidence.sha256_file(sw_mm_dir / sw_mm_manifest["entry"]),
+            )
+            self.assertEqual(
+                sw_mm_manifest["baseline_sha256"],
+                cx.evidence.sha256_file(sw_mm_dir / sw_mm_manifest["baseline_file"]),
+            )
+            for prec in sw_mm_manifest["parts"]:
+                self.assertEqual(
+                    prec["sha256"],
+                    cx.evidence.sha256_file(sw_mm_dir / prec["path"]),
+                )
+            for rel in (
+                "assemblies/multi_mate_bracket.ir.json",
+                "parts/base_plate.ir.json",
+                "parts/spacer_block.ir.json",
+                "parts/stop_block.ir.json",
+            ):
+                rep = cx.validate(json.loads((sw_mm_dir / rel).read_text(encoding="utf-8")))
+                self.assertTrue(rep.ok, msg=f"{rel}: {rep.errors}")
             for fname, pkg_name in (
                 ("20261228-catia_block_with_var_fillet-catia_to_sw.json", "catia_block_with_var_fillet"),
                 ("20261228-catia_bolt_circle_flange-catia_to_sw.json", "catia_bolt_circle_flange"),
