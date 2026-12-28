@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 69)
+        self.assertEqual(count, 72)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 63)
+            self.assertEqual(m["evidence_records"], 66)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 7)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -423,26 +423,34 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 )
             )
             self.assertIn("CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED", n4_creo["warnings"])
-            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 4)
-            for fname, pkg_name, want_server in (
-                ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet", "MCP_CREO_MechDog 0.127.0"),
-                ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block", "MCP_CREO_MechDog 0.127.0"),
-                ("20261228-catia_block_with_var_fillet-catia-creo.json", "catia_block_with_var_fillet", "MCP_CREO_MechDog 0.128.2"),
-                ("20261228-catia_bolt_circle_flange-catia-creo.json", "catia_bolt_circle_flange", "MCP_CREO_MechDog 0.128.1"),
+            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 7)
+            for fname, pkg_name, want_server, want_ir_pkg in (
+                ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet", "MCP_CREO_MechDog 0.127.0", "1.2.0"),
+                ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block", "MCP_CREO_MechDog 0.127.0", "1.2.0"),
+                ("20261228-catia_block_with_var_fillet-catia-creo.json", "catia_block_with_var_fillet", "MCP_CREO_MechDog 0.128.2", "1.2.0"),
+                ("20261228-catia_bolt_circle_flange-catia-creo.json", "catia_bolt_circle_flange", "MCP_CREO_MechDog 0.128.1", "1.2.0"),
+                ("20261228-catia_shelled_rib_bracket-catia-creo.json", "catia_shelled_rib_bracket", "MCP_CREO_MechDog 0.128.3", "1.2.1"),
+                ("20261228-catia_loft_combine_adapter-catia-creo.json", "catia_loft_combine_adapter", "MCP_CREO_MechDog 0.128.3", "1.2.1"),
+                ("20261228-catia_block_pin_assembly-catia-creo.json", "catia_block_pin_assembly", "MCP_CREO_MechDog 0.128.3", "1.2.1"),
             ):
                 rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
                 self.assertEqual(rec["target"]["server"], want_server)
-                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], want_ir_pkg)
                 self.assertEqual(rec["verify_mode"], "final_reload")
                 self.assertEqual(rec["result"], "PASS_CORE_STRICT")
-                for mk in (
-                    "volume_rel",
-                    "surface_area_rel",
-                    "bbox_abs_m",
-                    "cg_dist_m",
-                    "principal_inertia_rel",
-                    "principal_axis_deg",
-                ):
+                req_metrics = (
+                    ("volume_rel", "surface_area_rel", "bbox_abs_m", "cg_dist_m")
+                    if pkg_name == "catia_block_pin_assembly"
+                    else (
+                        "volume_rel",
+                        "surface_area_rel",
+                        "bbox_abs_m",
+                        "cg_dist_m",
+                        "principal_inertia_rel",
+                        "principal_axis_deg",
+                    )
+                )
+                for mk in req_metrics:
                     self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))

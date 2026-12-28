@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+  "fixture_sha256": "51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.3",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 6.565589326626502e-10,
+    "surface_area_rel": 2.3015954546040464e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.964780301009586e-08,
+    "principal_inertia_rel": 2.2547451793493616e-06,
+    "principal_axis_deg": 4.1826598940890675e-07
+  },
+  "gaps": [],
+  "baseline_sha256": "7b756937ba49d3dc54bead5956d43cbc22fb623fb3b76a5833efccb9a5d3790a",
+  "warnings": [],
+  "run_at": "2026-12-28T04:07:53.805784+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "PR #25 CATIA v1.5+ handoff package replay on Creo 10.0.0.0 (Creo job 081f84ec2a2148aaa15c69ee0920efb8). External SI baseline from handoff/catia/catia_shelled_rib_bracket/baseline.json."
+}

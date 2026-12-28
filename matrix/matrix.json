@@ -1,13 +1,13 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 63,
+  "evidence_records": 66,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
       "target_cad": "creo",
-      "total": 4,
+      "total": 7,
       "counts": {
-        "PASS_CORE_STRICT": 4,
+        "PASS_CORE_STRICT": 7,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -16,9 +16,16 @@
       "servers": [
         "MCP_CREO_MechDog 0.127.0",
         "MCP_CREO_MechDog 0.128.1",
-        "MCP_CREO_MechDog 0.128.2"
+        "MCP_CREO_MechDog 0.128.2",
+        "MCP_CREO_MechDog 0.128.3"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T04:08:34.216567+00:00",
+          "notes": "PR #25 first tri-CAD pure Layer 1 assembly handoff package replay (parts/block.ir.json job 0373879e96f24bb8b1cb181db77453f3 + parts/pin.ir.json job 51c74ed091c44951be5891012ac68c74 + fixed pose job 0539363ea06f4350bf6564471c445776 + 3 staged native constraint ops [lock + insert + mate anti_aligned], final job f965a57e6ae04c5688bd07b38b7cfe57, 23.86s) vs catia baseline.json; final_reload verified on Creo Parametric 10.0.0.0."
+        },
         {
           "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -32,10 +39,22 @@
           "notes": "Creo job a993461549e14d698fb12bf2a93ec14b. External SI baseline from handoff/catia/catia_bolt_circle_flange/baseline.json."
         },
         {
+          "fixture": "handoff/catia/catia_loft_combine_adapter/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T04:08:10.095040+00:00",
+          "notes": "PR #25 CATIA v1.5+ handoff package replay on Creo 10.0.0.0 (Callback-free route (resident callback not_loaded): creo_new_loft_part job ebb59d6f370e40cf983fc5d25088c814 (XY offset 0/30) + creo_execute_plan append job 4cee935ca7c34bab955965a4a414c9c0). External SI baseline from handoff/catia/catia_loft_combine_adapter/baseline.json."
+        },
+        {
           "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:42:28.659651+00:00",
           "notes": "CATIA handoff package MCP_CATIA_MechDog v1.1.0 -> Creo job ec2d81eff1024cb4a32d1c4796e76920. External SI baseline from benchmarks/crosscad_exports/catia_plate_with_hole_fillet/baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T04:07:53.805784+00:00",
+          "notes": "PR #25 CATIA v1.5+ handoff package replay on Creo 10.0.0.0 (Creo job 081f84ec2a2148aaa15c69ee0920efb8). External SI baseline from handoff/catia/catia_shelled_rib_bracket/baseline.json."
         },
         {
           "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
