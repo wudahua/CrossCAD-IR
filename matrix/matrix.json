@@ -1,22 +1,36 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 48,
+  "evidence_records": 55,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
       "target_cad": "creo",
-      "total": 2,
+      "total": 4,
       "counts": {
-        "PASS_CORE_STRICT": 2,
+        "PASS_CORE_STRICT": 4,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CREO_MechDog 0.127.0"
+        "MCP_CREO_MechDog 0.127.0",
+        "MCP_CREO_MechDog 0.128.1",
+        "MCP_CREO_MechDog 0.128.2"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:30:27.152911+00:00",
+          "notes": "Creo job b31ef2c34ff84cc3b0a908d72c81c6b1. External SI baseline from handoff/catia/catia_block_with_var_fillet/baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:05:20.090201+00:00",
+          "notes": "Creo job a993461549e14d698fb12bf2a93ec14b. External SI baseline from handoff/catia/catia_bolt_circle_flange/baseline.json."
+        },
         {
           "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -200,9 +214,9 @@
     "hand_authored -> creo": {
       "source_cad": "hand_authored",
       "target_cad": "creo",
-      "total": 10,
+      "total": 11,
       "counts": {
-        "PASS_CORE_STRICT": 10,
+        "PASS_CORE_STRICT": 11,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -210,7 +224,8 @@
       },
       "servers": [
         "MCP_CREO_MechDog 0.125.0",
-        "MCP_CREO_MechDog 0.127.0"
+        "MCP_CREO_MechDog 0.127.0",
+        "MCP_CREO_MechDog 0.128.2"
       ],
       "fixtures": [
         {
@@ -224,6 +239,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:45:25.431567+00:00",
           "notes": "Creo job 06d0a877364b4b3fac7325b5c55f35de. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:30:53.160542+00:00",
+          "notes": "Creo job 2d691b87da96401795dad262e2ca31b0. Analytic cylinder reference (r=0.005 m, L=0.05 m), uniform density 1000 kg/m³."
         },
         {
           "fixture": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
@@ -405,16 +426,18 @@
     "solidworks -> creo": {
       "source_cad": "solidworks",
       "target_cad": "creo",
-      "total": 2,
+      "total": 6,
       "counts": {
-        "PASS_CORE_STRICT": 2,
+        "PASS_CORE_STRICT": 6,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_CREO_MechDog 0.125.0"
+        "MCP_CREO_MechDog 0.125.0",
+        "MCP_CREO_MechDog 0.128.1",
+        "MCP_CREO_MechDog 0.128.2"
       ],
       "fixtures": [
         {
@@ -428,6 +451,30 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:25:37.607396+00:00",
           "notes": "Creo job 6a7fb350976f4a33966616b96ebac0ec. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:30:47.178588+00:00",
+          "notes": "Creo job 40dad5748ba14d19819c58bc237594cd. External SI baseline from handoff/solidworks/sw_bolt_circle_surface_cut_flange/baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:30:33.729380+00:00",
+          "notes": "Creo job 3b1a25e1e6e24e88ab3ae59151714df2. External SI baseline from handoff/solidworks/sw_plate_with_hole_fillet/baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_revolved_flanged_shaft/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:30:40.091844+00:00",
+          "notes": "Creo job 789762f298914e02a950a7bc8f66d73a. External SI baseline from handoff/solidworks/sw_revolved_flanged_shaft/baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_stepped_block_with_var_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T02:05:49.036792+00:00",
+          "notes": "Creo job 7f84b596d9c74a798c87a4bef66e03d8. External SI baseline from handoff/solidworks/sw_stepped_block_with_var_fillet/baseline.json."
         }
       ]
     }

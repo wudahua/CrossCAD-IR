@@ -50,6 +50,15 @@ handoff/
 | [`sw_revolved_flanged_shaft`](solidworks/sw_revolved_flanged_shaft/) | `crosscad-ir/1.1` | `fcd3719a00a27d25b13e97257e4737fb75bed5286a2c5b8fa073691b2cf82178` | `7518afc03fc7cf1d4452ac9dcafcbbc78db1840e1c40d2574bda3d8e36335688` |
 | [`sw_bolt_circle_surface_cut_flange`](solidworks/sw_bolt_circle_surface_cut_flange/) | `crosscad-ir/1.2` | `54ebbb979039da92d3a38687c07746568290dbb13a3922e2f4db4fbdfa610bd1` | `b819a9282d5e5ab07a1753f00f7a3ae54dda997f590fc87f41ad364087d01cf1` |
 
+### `handoff/creo/`
+
+- **原件来源**：`wudahua/MCP_CREO_MechDog@v0.128.2`（Creo Parametric 10.0.0.0 原生构建并通过 `final_reload` 按密度 `1000 kg/m³` 采集 6/6 全指标、`inertia_product_sign="physics"`；经原生 `export_ir_source(include_history_anchors=true)` → `normalize_creo_ir_source()` 导出，并通过 `crosscad-ir validate` 0 错误 0 缺口、`extensions_required` 为空，确保 CATIA / SolidWorks 直接回放）
+
+| 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
+| --- | --- | --- | --- |
+| [`creo_plate_with_hole_fillet`](creo/creo_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c` | `4d1a48ba96932e42c4675bf132c1402ab6f0dad4fd788b8e30c56daf968bfd78` |
+| [`creo_revolved_flanged_shaft`](creo/creo_revolved_flanged_shaft/) | `crosscad-ir/1.2` | `5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2` | `0ad96ffa0bfe71a1d8e2259550bc15149ffe6a61dd4c8524b3eb932146942860` |
+
 ## MIT Clean-Room 边界与冻结约束
 
 1. **纯数据声明隔离**：本目录仅存放只读声明式 `crosscad-package/1` 测试数据包（JSON 特征图、清单与 SI 几何基准），**严禁**包含任何 CAD 执行编译器、COM/Toolkit 胶水代码或 AGPL-3.0 实现源码。

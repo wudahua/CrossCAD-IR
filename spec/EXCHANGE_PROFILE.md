@@ -181,7 +181,7 @@
   - `axis`: `{"datums": [d1, d2]}`，两个**互异**的规范基准面名（取值自 `{"front", "top", "right"}`）；
   - `count`: 整数且 `>= 2`（含种子实例）；
   - `angle_deg`: **度数**，满足 `0 < angle_deg <= 360`；
-  - `equal_spacing`: 可选布尔。
+  - `equal_spacing`: 可选布尔，省略时默认 `true`（对齐 SolidWorks / CATIA / Creo 三端语义；显式传 `false` 时按步距角 `angle_deg` 递增）。
 - **边界映射至 Creo `axis_pattern`**：
   - `equal_spacing=true` 且 `angle_deg == 360` → `full_circle = true`（每步 `360 / count`）；
   - `equal_spacing=true` 且 `angle_deg < 360` → `total_angle_deg = angle_deg`（每步 `angle_deg / (count - 1)`）；

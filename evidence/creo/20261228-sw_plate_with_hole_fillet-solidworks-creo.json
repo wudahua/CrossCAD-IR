@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",
+  "fixture_sha256": "52b9caacbe6a3456029ccf4ad7eb85614ad098605e600e2dd2fefe52a70fbe25",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.2",
+    "crosscad_ir_package": "1.2.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.1153922760759695e-09,
+    "surface_area_rel": 8.362184859336912e-13,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.77512515540039e-09,
+    "principal_inertia_rel": 7.155829189959396e-08,
+    "principal_axis_deg": 2.0988310747826366e-05
+  },
+  "gaps": [],
+  "baseline_sha256": "8e27bc1f0038cfc69aab5d90afc9db3e9ce61e6edb3aa1780609099bc68e4026",
+  "warnings": [],
+  "run_at": "2026-12-28T02:30:33.729380+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "Creo job 3b1a25e1e6e24e88ab3ae59151714df2. External SI baseline from handoff/solidworks/sw_plate_with_hole_fillet/baseline.json."
+}

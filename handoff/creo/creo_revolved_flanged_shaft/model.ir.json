@@ -1,0 +1,372 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "profile_version": "1.2.0",
+  "source_cad": "creo",
+  "extrude_direction_basis": "sketch_frame",
+  "units": "meters",
+  "require_sketch_frame": true,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "sketch",
+      "ref": {
+        "datum": "top",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "ydir": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 3.0616169978683793e-18,
+          "y1": 0.0,
+          "x2": 0.05,
+          "y2": 0.0,
+          "construction": true,
+          "eid": "e1"
+        },
+        {
+          "kind": "line",
+          "x1": 3.0616169978683793e-18,
+          "y1": 0.0,
+          "x2": 3.0616169978683785e-18,
+          "y2": 0.025,
+          "eid": "e2"
+        },
+        {
+          "kind": "line",
+          "x1": 3.0616169978683785e-18,
+          "y1": 0.025,
+          "x2": 0.012,
+          "y2": 0.025,
+          "eid": "e3"
+        },
+        {
+          "kind": "line",
+          "x1": 0.012,
+          "y1": 0.025,
+          "x2": 0.012,
+          "y2": 0.012,
+          "eid": "e4"
+        },
+        {
+          "kind": "line",
+          "x1": 0.012,
+          "y1": 0.012,
+          "x2": 0.045,
+          "y2": 0.012,
+          "eid": "e5"
+        },
+        {
+          "kind": "line",
+          "x1": 0.045,
+          "y1": 0.012,
+          "x2": 0.045,
+          "y2": 0.0,
+          "eid": "e6"
+        },
+        {
+          "kind": "line",
+          "x1": 0.045,
+          "y1": 0.0,
+          "x2": 3.0616169978683793e-18,
+          "y2": 0.0,
+          "eid": "e7"
+        },
+        {
+          "kind": "line",
+          "x1": -0.0025,
+          "y1": 0.0,
+          "x2": 0.0525,
+          "y2": 0.0,
+          "construction": true,
+          "eid": "e8"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "start"
+            },
+            {
+              "eid": "e2",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 0,
+          "entity_index2": 1
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "start"
+            },
+            {
+              "eid": "e7",
+              "point": "end"
+            }
+          ],
+          "entity_index1": 0,
+          "entity_index2": 6
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "start"
+            },
+            {
+              "eid": "e7",
+              "point": "end"
+            }
+          ],
+          "entity_index1": 1,
+          "entity_index2": 6
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "end"
+            },
+            {
+              "eid": "e3",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 1,
+          "entity_index2": 2
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "end"
+            },
+            {
+              "eid": "e4",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 2,
+          "entity_index2": 3
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e4",
+              "point": "end"
+            },
+            {
+              "eid": "e5",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 3,
+          "entity_index2": 4
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e5",
+              "point": "end"
+            },
+            {
+              "eid": "e6",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 4,
+          "entity_index2": 5
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "e6",
+              "point": "end"
+            },
+            {
+              "eid": "e7",
+              "point": "start"
+            }
+          ],
+          "entity_index1": 5,
+          "entity_index2": 6
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 0
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 1
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 2
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e4",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 3
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e5",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 4
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e6",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 5
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e7",
+              "point": "whole"
+            }
+          ],
+          "entity_index1": 6
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "revolve",
+      "sketch": "n1",
+      "operation": "boss",
+      "axis": {
+        "x1": -0.0025,
+        "y1": 0.0,
+        "x2": 0.0525,
+        "y2": 0.0
+      },
+      "angle": 6.283185307179586
+    },
+    {
+      "id": "n3",
+      "type": "chamfer",
+      "distance": 0.002,
+      "propagate_tangent": false,
+      "edges": [
+        {
+          "near": [
+            7.771561172376096e-19,
+            0.01199946081302896,
+            0.045
+          ],
+          "kind": "arc",
+          "length": 0.037699111843077525,
+          "radius": 0.012,
+          "dir": [
+            -1.0,
+            -1.7605901875663873e-16,
+            0.0
+          ],
+          "adjacent_normals": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "anchor_source": "history_sample"
+        }
+      ],
+      "chamfer_type": "distance_angle",
+      "angle": 0.7853981633974483
+    },
+    {
+      "id": "n4",
+      "type": "fillet",
+      "radius": 0.002,
+      "propagate_tangent": false,
+      "edges": [
+        {
+          "near": [
+            7.771561172376096e-19,
+            0.01199946081302896,
+            0.012
+          ],
+          "kind": "arc",
+          "length": 0.037699111843077525,
+          "radius": 0.012,
+          "dir": [
+            -1.0,
+            -1.7605901875663873e-16,
+            0.0
+          ],
+          "adjacent_normals": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "anchor_source": "history_sample"
+        }
+      ]
+    }
+  ]
+}

@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 54)
+        self.assertEqual(count, 61)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 48)
+            self.assertEqual(m["evidence_records"], 55)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 6)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
@@ -364,7 +364,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(f6_catia["result"], "PASS_CORE_STRICT")
             self.assertIn("CROSSCAD_OFFSET_FACE_FLIPPED_FRAME_KEPT", f6_catia["warnings"])
             self.assertIn("zero_material_delta", f6_catia["warnings"])
-            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 10)
+            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             for fname in (
                 "20261227-N1_sketchframe_aligned_revTrue.ir-hand_authored-creo.json",
                 "20261227-N2_canonical_aligned_revFalse.ir-hand_authored-creo.json",
@@ -392,13 +392,15 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 )
             )
             self.assertIn("CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED", n4_creo["warnings"])
-            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
-            for fname, pkg_name in (
-                ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet"),
-                ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block"),
+            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 4)
+            for fname, pkg_name, want_server in (
+                ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet", "MCP_CREO_MechDog 0.127.0"),
+                ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block", "MCP_CREO_MechDog 0.127.0"),
+                ("20261228-catia_block_with_var_fillet-catia-creo.json", "catia_block_with_var_fillet", "MCP_CREO_MechDog 0.128.2"),
+                ("20261228-catia_bolt_circle_flange-catia-creo.json", "catia_bolt_circle_flange", "MCP_CREO_MechDog 0.128.1"),
             ):
                 rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
-                self.assertEqual(rec["target"]["server"], "MCP_CREO_MechDog 0.127.0")
+                self.assertEqual(rec["target"]["server"], want_server)
                 self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
                 self.assertEqual(rec["verify_mode"], "final_reload")
                 self.assertEqual(rec["result"], "PASS_CORE_STRICT")
@@ -413,6 +415,46 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                     self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
+            for fname, pkg_name, want_server in (
+                ("20261228-sw_plate_with_hole_fillet-solidworks-creo.json", "sw_plate_with_hole_fillet", "MCP_CREO_MechDog 0.128.2"),
+                ("20261228-sw_stepped_block_with_var_fillet-solidworks-creo.json", "sw_stepped_block_with_var_fillet", "MCP_CREO_MechDog 0.128.1"),
+                ("20261228-sw_revolved_flanged_shaft-solidworks-creo.json", "sw_revolved_flanged_shaft", "MCP_CREO_MechDog 0.128.2"),
+                ("20261228-sw_bolt_circle_surface_cut_flange-solidworks-creo.json", "sw_bolt_circle_surface_cut_flange", "MCP_CREO_MechDog 0.128.2"),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], want_server)
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.0")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in (
+                    "volume_rel",
+                    "surface_area_rel",
+                    "bbox_abs_m",
+                    "cg_dist_m",
+                    "principal_inertia_rel",
+                    "principal_axis_deg",
+                ):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
+                baseline_path = REPO_ROOT / "handoff/solidworks" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
+            creo_sweep = json.loads(
+                (REPO_ROOT / "evidence/creo/20261228-sweep_non_adjacent_sketch-hand_authored-creo.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(creo_sweep["target"]["server"], "MCP_CREO_MechDog 0.128.2")
+            self.assertEqual(creo_sweep["target"]["crosscad_ir_package"], "1.2.0")
+            self.assertEqual(creo_sweep["verify_mode"], "final_reload")
+            self.assertEqual(creo_sweep["result"], "PASS_CORE_STRICT")
+            for mk in (
+                "volume_rel",
+                "surface_area_rel",
+                "bbox_abs_m",
+                "cg_dist_m",
+                "principal_inertia_rel",
+                "principal_axis_deg",
+            ):
+                self.assertIsNotNone(creo_sweep["metrics"].get(mk), f"creo sweep missing {mk}")
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("catia -> solidworks", m["links"])
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 4)
@@ -447,7 +489,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
-            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 6)
             sw_sweep = json.loads(
                 (REPO_ROOT / "evidence/sw/20261228-sweep_non_adjacent_sketch-hand_authored_to_sw.json").read_text(
                     encoding="utf-8"
@@ -497,6 +539,14 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
         self.assertGreaterEqual(len(ir_files), 10)
         sw_ir_files = sorted((handoff_root / "solidworks").rglob("model.ir.json"))
         self.assertEqual(len(sw_ir_files), 4)
+        creo_ir_files = sorted((handoff_root / "creo").rglob("model.ir.json"))
+        self.assertEqual(len(creo_ir_files), 2)
+        for creo_ir in creo_ir_files:
+            creo_doc = json.loads(creo_ir.read_text(encoding="utf-8-sig"))
+            self.assertFalse(
+                creo_doc.get("extensions_required"),
+                msg=f"{creo_ir} must have empty/absent extensions_required",
+            )
 
         evidence_by_fixture: dict[str, list[dict]] = {}
         for ev_path in sorted((REPO_ROOT / "evidence").rglob("*.json")):
