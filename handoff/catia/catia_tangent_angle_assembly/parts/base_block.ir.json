@@ -1,0 +1,91 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.06,
+          "height": 0.04
+        }
+      ]
+    },
+    {
+      "id": "pad_1",
+      "type": "extrude",
+      "sketch": "sk_1",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.01
+    },
+    {
+      "id": "sk_2",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": -0.015,
+          "cy": 0.0,
+          "radius": 0.004
+        }
+      ]
+    },
+    {
+      "id": "pkt_2",
+      "type": "extrude",
+      "sketch": "sk_2",
+      "operation": "cut",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.01
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 69,
+  "evidence_records": 71,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -67,9 +67,9 @@
     "catia -> solidworks": {
       "source_cad": "catia",
       "target_cad": "solidworks",
-      "total": 7,
+      "total": 9,
       "counts": {
-        "PASS_CORE_STRICT": 7,
+        "PASS_CORE_STRICT": 9,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -77,7 +77,8 @@
       },
       "servers": [
         "MCP_Solidworks_Mechdog 0.30.1",
-        "MCP_Solidworks_Mechdog 0.33.0+dev"
+        "MCP_Solidworks_Mechdog 0.33.0+dev",
+        "MCP_Solidworks_Mechdog 0.33.3"
       ],
       "fixtures": [
         {
@@ -105,6 +106,12 @@
           "notes": "PR #25 CATIA v1.5+ handoff package replay (ellipse/circle loft + arc_3point pad merge_result=false + combine subtract) vs catia baseline.json; final_reload verified on SolidWorks 32.4.0 with aligned EXTSKETCHSEGMENT/Select4 loft connectors."
         },
         {
+          "fixture": "handoff/catia/catia_nested_subasm_datum_assembly/assemblies/nested_top.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T07:56:43.000711+00:00",
+          "notes": "PR #40 Phase-2 nested subassembly + datum_plane replay (base_plate + sub_module subassembly w/ 2x sub_block, cross-hierarchy datum_plane mates incl. 10mm distance + 1-side lock) vs catia baseline.json; 6/6 nodes COMPLETED in 21.07s, final_reload verified on SolidWorks 32.4.0 with PR #38 assembly_metrics (0.0 m / 0.0 deg pose error, 4/4 solved)."
+        },
+        {
           "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T17:21:18.305608+00:00",
@@ -121,6 +128,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T17:21:29.470979+00:00",
           "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "handoff/catia/catia_tangent_angle_assembly/assemblies/tangent_angle.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T07:56:42.998413+00:00",
+          "notes": "PR #40 Phase-2 advanced assembly replay (3 comps, 7 mates incl. tangent + angle + datum_plane dir-inferred + concentric + coincident + 1-side lock) vs catia baseline.json; 10/10 nodes COMPLETED in 24.58s, final_reload verified on SolidWorks 32.4.0 with PR #38 assembly_metrics (0.0 m / 0.0 deg pose error, 7/7 solved)."
         }
       ]
     },

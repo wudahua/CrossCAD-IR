@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 75)
+        self.assertEqual(count, 77)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 69)
+            self.assertEqual(m["evidence_records"], 71)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -510,9 +510,27 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 self.assertIsNotNone(creo_sweep["metrics"].get(mk), f"creo sweep missing {mk}")
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("catia -> solidworks", m["links"])
-            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["UNKNOWN"], 0)
+            for fname, pkg_name, exp_comps, exp_mates in (
+                ("20261228-catia_tangent_angle_assembly-catia_to_sw.json", "catia_tangent_angle_assembly", 3, 7),
+                ("20261228-catia_nested_subasm_datum_assembly-catia_to_sw.json", "catia_nested_subasm_datum_assembly", 2, 4),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/sw" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_Solidworks_Mechdog 0.33.3")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.1")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                am = rec.get("assembly_metrics")
+                self.assertIsInstance(am, dict)
+                self.assertEqual(len(am["component_pose_errors"]), exp_comps)
+                self.assertEqual(am["constraint_summary"]["total"], exp_mates)
+                self.assertEqual(am["constraint_summary"]["solved"], exp_mates)
+                self.assertEqual(am["constraint_summary"]["failed"], 0)
+                self.assertEqual(am["constraint_summary"]["gapped"], 0)
+                baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             for fname, pkg_name, need_inertia in (
                 ("20261228-catia_shelled_rib_bracket-catia_to_sw.json", "catia_shelled_rib_bracket", True),
                 ("20261228-catia_loft_combine_adapter-catia_to_sw.json", "catia_loft_combine_adapter", True),
@@ -809,6 +827,35 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                         msg=f"{asm_path}: missing component source {src_rel!r}",
                     )
 
+        # Verify manifest & LF SHA-256 integrity for CATIA Phase 2 advanced assembly handoffs
+        for pkg_name, exp_subasm, exp_comps, exp_mates in (
+            ("catia_tangent_angle_assembly", 0, 3, 7),
+            ("catia_nested_subasm_datum_assembly", 1, 2, 4),
+        ):
+            pdir = handoff_root / "catia" / pkg_name
+            manifest = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["package_version"], "crosscad-package/1")
+            self.assertEqual(manifest["kind"], "assembly")
+            self.assertEqual(manifest["source_cad"], "catia")
+            self.assertEqual(manifest["subassembly_count"], exp_subasm)
+            self.assertEqual(manifest["component_count"], exp_comps)
+            self.assertEqual(manifest["mate_count"], exp_mates)
+            self.assertEqual(manifest["gaps"], [])
+            self.assertEqual(
+                manifest["entry_sha256"],
+                cx.evidence.sha256_file(pdir / manifest["entry"]),
+            )
+            self.assertEqual(
+                manifest["baseline_sha256"],
+                cx.evidence.sha256_file(pdir / manifest["baseline_file"]),
+            )
+            for list_key in ("assemblies", "parts"):
+                for rec in manifest.get(list_key) or []:
+                    self.assertEqual(
+                        rec["sha256"],
+                        cx.evidence.sha256_file(pdir / rec["path"]),
+                    )
+
     def test_evidence_catches_fake_strict_memory(self) -> None:
         ev = json.loads((REPO_ROOT / "evidence/creo/20261226-sw08_f3-sw_to_creo.json").read_text(encoding="utf-8"))
         ev["verify_mode"] = "memory"
@@ -991,6 +1038,136 @@ class TestAdjacentSketchConsumers(unittest.TestCase):
         rep_bad = cx.validate(bad_g)
         self.assertFalse(rep_bad.ok)
         self.assertIn("SKETCH_NOT_PRECEDING", {e["code"] for e in rep_bad.errors})
+
+    def test_evidence_assembly_metrics_validation(self) -> None:
+        asm_fixture = "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json"
+        asm_pkg_dir = REPO_ROOT / "handoff/solidworks/sw_multi_mate_bracket_assembly"
+        base_ev = {
+            "evidence_schema": "crosscad-evidence/1",
+            "fixture": asm_fixture,
+            "fixture_sha256": cx.evidence.sha256_file(REPO_ROOT / asm_fixture),
+            "link": {"source_cad": "solidworks", "target_cad": "catia"},
+            "target": {
+                "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+                "server": "MCP_CATIA_MechDog 1.9.1",
+                "crosscad_ir_package": "1.2.1",
+            },
+            "level": "L3",
+            "verify_mode": "final_reload",
+            "transfer_tier": "feature",
+            "result": "PASS_CORE_STRICT",
+            "metrics": {
+                "volume_rel": 0.0,
+                "surface_area_rel": 1e-9,
+                "bbox_abs_m": 0.0,
+                "cg_dist_m": 1e-8,
+                "principal_inertia_rel": None,
+                "principal_axis_deg": None,
+            },
+            "assembly_metrics": {
+                "component_pose_errors": [
+                    {
+                        "component": "BASE_PLATE.1",
+                        "translation_abs_m": 0.0,
+                        "rotation_deg": 0.0,
+                        "expected_origin_m": [0.0, 0.0, 0.0],
+                        "actual_origin_m": [0.0, 0.0, 0.0],
+                    },
+                    {
+                        "component": "SPACER_BLOCK.1",
+                        "translation_abs_m": 1e-7,
+                        "rotation_deg": 0.001,
+                    },
+                    {
+                        "component": "STOP_BLOCK.1",
+                        "translation_abs_m": 2e-7,
+                        "rotation_deg": 0.002,
+                    },
+                ],
+                "constraint_summary": {
+                    "total": 7,
+                    "solved": 7,
+                    "failed": 0,
+                    "gapped": 0,
+                    "mate_types": [
+                        "lock",
+                        "concentric",
+                        "coincident",
+                        "distance",
+                        "parallel",
+                        "perpendicular",
+                    ],
+                },
+                "part_sha256_map": {
+                    "parts/base_plate.ir.json": cx.evidence.sha256_file(asm_pkg_dir / "parts/base_plate.ir.json"),
+                    "parts/spacer_block.ir.json": cx.evidence.sha256_file(asm_pkg_dir / "parts/spacer_block.ir.json"),
+                    "parts/stop_block.ir.json": cx.evidence.sha256_file(asm_pkg_dir / "parts/stop_block.ir.json"),
+                },
+            },
+            "gaps": [],
+            "warnings": [],
+            "run_at": "2026-12-28T06:00:00+00:00",
+            "operator": "test-suite",
+        }
+
+        def check(payload: dict) -> list[str]:
+            with tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "ev.json"
+                p.write_text(json.dumps(payload), encoding="utf-8")
+                return cx.evidence.verify_file(p, repo_root=REPO_ROOT)
+
+        # 1. Valid assembly_metrics passes cleanly
+        self.assertEqual(check(base_ev), [])
+
+        # 2. Explicit null assembly_metrics is backward-compatible
+        null_ev = json.loads(json.dumps(base_ev))
+        null_ev["assembly_metrics"] = None
+        self.assertEqual(check(null_ev), [])
+
+        # 3. Pose translation / rotation exceeding strict limit rejected
+        bad_trans = json.loads(json.dumps(base_ev))
+        bad_trans["assembly_metrics"]["component_pose_errors"][1]["translation_abs_m"] = 2e-5
+        self.assertTrue(any("translation_abs_m" in e for e in check(bad_trans)))
+
+        bad_rot = json.loads(json.dumps(base_ev))
+        bad_rot["assembly_metrics"]["component_pose_errors"][1]["rotation_deg"] = 0.05
+        self.assertTrue(any("rotation_deg" in e for e in check(bad_rot)))
+
+        # 4. PASS_APPROXIMATED accepts within approx bounds, rejects outside
+        approx_ok = json.loads(json.dumps(base_ev))
+        approx_ok["result"] = "PASS_APPROXIMATED"
+        approx_ok["assembly_metrics"]["component_pose_errors"][1]["translation_abs_m"] = 3e-5
+        approx_ok["assembly_metrics"]["component_pose_errors"][1]["rotation_deg"] = 0.2
+        self.assertEqual(check(approx_ok), [])
+
+        approx_bad = json.loads(json.dumps(approx_ok))
+        approx_bad["assembly_metrics"]["component_pose_errors"][1]["rotation_deg"] = 0.6
+        self.assertTrue(any("rotation_deg" in e for e in check(approx_bad)))
+
+        # 5. Unsolved / failed / inconsistent constraint_summary rejected
+        unsolved = json.loads(json.dumps(base_ev))
+        unsolved["assembly_metrics"]["constraint_summary"]["solved"] = 6
+        self.assertTrue(any("not fully solved" in e for e in check(unsolved)))
+
+        inconsistent_cs = json.loads(json.dumps(base_ev))
+        inconsistent_cs["assembly_metrics"]["constraint_summary"]["failed"] = 1
+        self.assertTrue(any("counts inconsistent" in e for e in check(inconsistent_cs)))
+
+        # 6. Duplicate component name rejected
+        dup_comp = json.loads(json.dumps(base_ev))
+        dup_comp["assembly_metrics"]["component_pose_errors"].append(
+            {"component": "BASE_PLATE.1", "translation_abs_m": 0.0, "rotation_deg": 0.0}
+        )
+        self.assertTrue(any("duplicate component" in e for e in check(dup_comp)))
+
+        # 7. Part SHA-256 mismatch and path traversal rejected
+        bad_sha = json.loads(json.dumps(base_ev))
+        bad_sha["assembly_metrics"]["part_sha256_map"]["parts/base_plate.ir.json"] = "0" * 64
+        self.assertTrue(any("sha256 mismatch" in e for e in check(bad_sha)))
+
+        traversal = json.loads(json.dumps(base_ev))
+        traversal["assembly_metrics"]["part_sha256_map"]["../../../../README.md"] = "0" * 64
+        self.assertTrue(any("not found" in e for e in check(traversal)))
 
 
 if __name__ == "__main__":
