@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/rib_normal_single_side.json",
+  "fixture_sha256": "7e2b59558578088284d274d82fa851fd50f9760db5fddca92a7cc149c28a9af1",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 2024 SP4 (32.4.0)",
+    "server": "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)",
+    "crosscad_ir_package": "1.3.0-draft (8caf995)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 1.4480162570757987e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.2634407079070065e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "notes": "Profile 1.3 rib_normal_single_side (+X single-side thickness, no double-flip) analytic SI baseline (V=2.7300000000e-05, A=1.1980000000e-02, COG=(0.0001318681, 0.0, 0.0081043956), density=1000.0); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (16 planar faces, 1 solid body).",
+  "run_at": "2026-12-28T15:32:00.769418+00:00",
+  "operator": "wudahua"
+}

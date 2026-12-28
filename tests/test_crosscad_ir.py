@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 85)
+        self.assertEqual(count, 90)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 79)
+            self.assertEqual(m["evidence_records"], 84)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 15)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
@@ -712,7 +712,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
-            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
+            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 14)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 8)
             for fname, pkg_name in (
                 (
@@ -760,8 +760,17 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                     "20261228-creo_stepped_bushing_assembly-creo_to_sw.json",
                 }
                 and "sweep_non_adjacent_sketch" not in p.name
+                and not p.name.startswith("20261228-v13_")
             )
             self.assertEqual(len(sw_v030_files), 12)
+            sw_v13_files = sorted((REPO_ROOT / "evidence/sw").glob("20261228-v13_*.json"))
+            self.assertEqual(len(sw_v13_files), 5)
+            for v13f in sw_v13_files:
+                rec = json.loads(v13f.read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.3.0-draft (8caf995)")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
             for sf in sw_v030_files:
                 rec = json.loads(sf.read_text(encoding="utf-8"))
                 self.assertEqual(rec["target"]["server"], "MCP_Solidworks_Mechdog 0.30.0")
