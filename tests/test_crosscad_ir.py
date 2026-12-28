@@ -761,6 +761,35 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                         msg=f"{asm_path}: missing component source {src_rel!r}",
                     )
 
+        # Verify manifest & LF SHA-256 integrity for CATIA Phase 2 advanced assembly handoffs
+        for pkg_name, exp_subasm, exp_comps, exp_mates in (
+            ("catia_tangent_angle_assembly", 0, 3, 7),
+            ("catia_nested_subasm_datum_assembly", 1, 2, 4),
+        ):
+            pdir = handoff_root / "catia" / pkg_name
+            manifest = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["package_version"], "crosscad-package/1")
+            self.assertEqual(manifest["kind"], "assembly")
+            self.assertEqual(manifest["source_cad"], "catia")
+            self.assertEqual(manifest["subassembly_count"], exp_subasm)
+            self.assertEqual(manifest["component_count"], exp_comps)
+            self.assertEqual(manifest["mate_count"], exp_mates)
+            self.assertEqual(manifest["gaps"], [])
+            self.assertEqual(
+                manifest["entry_sha256"],
+                cx.evidence.sha256_file(pdir / manifest["entry"]),
+            )
+            self.assertEqual(
+                manifest["baseline_sha256"],
+                cx.evidence.sha256_file(pdir / manifest["baseline_file"]),
+            )
+            for list_key in ("assemblies", "parts"):
+                for rec in manifest.get(list_key) or []:
+                    self.assertEqual(
+                        rec["sha256"],
+                        cx.evidence.sha256_file(pdir / rec["path"]),
+                    )
+
     def test_evidence_catches_fake_strict_memory(self) -> None:
         ev = json.loads((REPO_ROOT / "evidence/creo/20261226-sw08_f3-sw_to_creo.json").read_text(encoding="utf-8"))
         ev["verify_mode"] = "memory"

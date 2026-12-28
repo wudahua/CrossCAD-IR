@@ -22,7 +22,7 @@ handoff/
 
 ### `handoff/catia/`
 
-- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）、`v1.3.0`（第 3–4 件）及 `v1.6.2`（新增 2 件新特性零件包 + 1 套纯 Layer 1 装配包，`benchmarks/crosscad_exports/` 原件无修改直迁，确保 LF 归一化 SHA-256 严格一致）
+- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）、`v1.3.0`（第 3–4 件）、`v1.6.2`（第 5–6 件零件包 + `catia_block_pin_assembly`）及 `v1.9.3`（`catia_tangent_angle_assembly` + `catia_nested_subasm_datum_assembly` 两套纯 Layer 1 进阶装配样板，`distance`/`angle` 统一规范为 `"value"`，`final_reload` 自回放全 4 指标 `0.0` `PASS_CORE_STRICT`）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
@@ -38,6 +38,8 @@ handoff/
 | 交接包 | 入口文件 | 入口 LF SHA-256 | `parts/` 子件 LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- | --- |
 | [`catia_block_pin_assembly`](catia/catia_block_pin_assembly/) | `assemblies/block_pin.ir.json` | `db1d1fbf217d3df840d764f8554486a65930d2697f0541405a3396b5fd31a3a7` | `block`: `c0c206d838d145884912ea11362d3731885dfcc26cafce61a669c1f56be12f93`<br>`pin`: `7dbb8db784706abd899ac27b0e0d44eb7ce02c8114cb85890c1ec82f672cfeab` | `d08db835d471bfad2220ea118b97ec927fa6bf89b6bee2cd6fc085fcfcdb20af` |
+| [`catia_tangent_angle_assembly`](catia/catia_tangent_angle_assembly/) | `assemblies/tangent_angle.ir.json` | `0e766a3c2f306ba4faffe95e281d9428cfb3feea6b40fae6672f89bafb71f79f` | `angled_arm`: `658edb4bf8d1d7cdab8f6d6c6f6bf59a87e4f701a94b735c0b25bd73ab4999f8`<br>`base_block`: `36b9744868dbbb3be9a1adee62ac61266c50eff14bcf70da32563443e1810fce`<br>`roller_pin`: `a1b9815718927dcc1983a3b4ae42bc864d4d94e93b939077f63b9aa884eb32f4` | `e3f7ba5c0b12d4ee206279eba8249b36b31cab1a7d41dae90daa5d3157864cc4` |
+| [`catia_nested_subasm_datum_assembly`](catia/catia_nested_subasm_datum_assembly/) | `assemblies/nested_top.ir.json`<br>`assemblies/sub_module.ir.json`: `7f5d682a52baf78618c4319394600a524c4fda5922affa297f5a0ae5c38f0b17` | `a987a583ed387d7a3e99dc8d47680f1b95306334f761d5adf87ddc6299ef5b4f` | `base_plate`: `b20941607f0ebb0609ffd5b3b3bafcded28c3147744570aa22d0a3c94d8b1c28`<br>`sub_block`: `92644f88f9c0c26bbf801a7f2d486a66be8169a003d1b6451d0b8b167b63068f` | `a9e6a0d4c33b1a54889794286777706512206dc418bb13509e84f500bf5acce5` |
 
 ### `handoff/solidworks/`
 

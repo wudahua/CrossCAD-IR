@@ -1,0 +1,294 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "document_type": "assembly",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "base_block_1",
+      "type": "component",
+      "source": {
+        "path": "parts/base_block.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "roller_pin_1",
+      "type": "component",
+      "source": {
+        "path": "parts/roller_pin.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.04,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "angled_arm_1",
+      "type": "component",
+      "source": {
+        "path": "parts/angled_arm.ir.json"
+      },
+      "transform": [
+        0.866025404,
+        -0.5,
+        0.0,
+        0.5,
+        0.866025404,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.015,
+        0.0,
+        0.01,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "fix_base",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "coinc_rollerbot",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.00032088,
+              0.0,
+              0.0
+            ],
+            "kind": "plane"
+          }
+        },
+        {
+          "component": "roller_pin_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "plane",
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "coinc_rollerzx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "roller_pin_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "tan_rollerside",
+      "type": "mate",
+      "mate_type": "tangent",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.03,
+              0.0,
+              0.005
+            ],
+            "kind": "plane"
+          }
+        },
+        {
+          "component": "roller_pin_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.01
+            ],
+            "kind": "cylinder"
+          }
+        }
+      ],
+      "alignment": "anti_aligned"
+    },
+    {
+      "id": "conc_armpivot",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              -0.015,
+              0.0,
+              0.005
+            ],
+            "kind": "cylinder"
+          }
+        },
+        {
+          "component": "angled_arm_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "kind": "cylinder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coinc_armtop",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.00032088,
+              0.0,
+              0.01
+            ],
+            "kind": "plane"
+          }
+        },
+        {
+          "component": "angled_arm_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.010852341,
+              0.0,
+              0.0
+            ],
+            "kind": "plane"
+          }
+        }
+      ],
+      "alignment": "anti_aligned"
+    },
+    {
+      "id": "angle_arm30",
+      "type": "mate",
+      "mate_type": "angle",
+      "sides": [
+        {
+          "component": "base_block_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.02,
+              0.005
+            ],
+            "kind": "plane"
+          }
+        },
+        {
+          "component": "angled_arm_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.01,
+              0.008,
+              0.005
+            ],
+            "kind": "plane"
+          }
+        }
+      ],
+      "alignment": "aligned",
+      "value": 0.523598776
+    }
+  ]
+}
