@@ -9,7 +9,7 @@
 | **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验（导出端自检） | 本仓 CI（Ubuntu） / 导出端 | ✅（38/38；`handoff/solidworks/` 4/4 通过） | ◐ `CR-06` (M1) | ✅（38/38；`handoff/catia/` 4/4 通过） |
 | **L1** | 通过目标端离线校验器 | 各仓 CI（适配器报告） | ✅（`python -m adapters.claude.crosscad_adapter --level L1`，38/38） | ◐ `CR-06` (M1) | ✅（`python -m catia_mcp.crosscad.adapter --level L1`，38/38） |
 | **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI（适配器报告） | — 架构不适用（边解析边执行） | ◐ `CR-06` (M1) | ✅（`python -m catia_mcp.crosscad.adapter --level L2`，38/38） |
-| **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | ✅（见 README 自动矩阵，17/17 `PASS_CORE_STRICT`） | 见 README 自动矩阵 | ✅（见 README 自动矩阵，15/15 `PASS_CORE_STRICT`） |
+| **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | ✅（见 README 自动矩阵，17/17 `PASS_CORE_STRICT`） | 见 README 自动矩阵 | ✅（见 README 自动矩阵，17/17 `PASS_CORE_STRICT`） |
 
 状态图例：
 - `✅`：已接入适配器并由 `crosscad-ir conformance run` 产出通过报告（附于对应 PR）。
