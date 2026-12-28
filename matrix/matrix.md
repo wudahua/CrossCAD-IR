@@ -2,7 +2,7 @@
 
 | 链路（源 → 目标） | 夹具数 | 严格通过 | 近似通过 | GAP | 失败 | 未知 | 目标版本 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `catia -> creo` | 4 | 4 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.1, MCP_CREO_MechDog 0.128.2 |
+| `catia -> creo` | 7 | 7 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.1, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.3 |
 | `catia -> solidworks` | 7 | 7 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.1, MCP_Solidworks_Mechdog 0.33.0+dev |
 | `creo -> catia` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.8.1 |
 | `creo -> solidworks` | 6 | 6 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.0, MCP_Solidworks_Mechdog 0.33.1 |

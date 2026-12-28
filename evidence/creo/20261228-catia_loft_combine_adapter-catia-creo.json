@@ -1,0 +1,35 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_loft_combine_adapter/model.ir.json",
+  "fixture_sha256": "81245862ea1b359e0e632c01f5751e32ad320535ce805b879ce7c9240f726392",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.3",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.247615484473157e-06,
+    "surface_area_rel": 1.1837852505520032e-06,
+    "bbox_abs_m": 1.1730194091792712e-06,
+    "cg_dist_m": 4.5054042459043756e-08,
+    "principal_inertia_rel": 4.041049638123704e-06,
+    "principal_axis_deg": 6.296666800741549e-07
+  },
+  "gaps": [],
+  "baseline_sha256": "d819dd0ce7fc466542ec19e6cd7da4b7e800d3bb130c77ed510cff0bf0defbaf",
+  "warnings": [
+    "ARC_MAJOR_SWEEP",
+    "SKETCH_AREA_DRIFT_WARNING"
+  ],
+  "run_at": "2026-12-28T04:08:10.095040+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "PR #25 CATIA v1.5+ handoff package replay on Creo 10.0.0.0 (Callback-free route (resident callback not_loaded): creo_new_loft_part job ebb59d6f370e40cf983fc5d25088c814 (XY offset 0/30) + creo_execute_plan append job 4cee935ca7c34bab955965a4a414c9c0). External SI baseline from handoff/catia/catia_loft_combine_adapter/baseline.json."
+}
