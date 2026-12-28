@@ -105,10 +105,12 @@
         "id",
         "type",
         "sketch",
+        "operation",
         "axis|axis_ref"
       ],
       "preconditions": [
         "sketch immediately precedes this node",
+        "operation in {boss, cut}",
         "axis segment endpoints do not coincide",
         "angle and angle2 (when provided) are positive radians; omitted angle means full 2*pi"
       ],
@@ -125,12 +127,12 @@
         "id",
         "type",
         "radius|face_sets",
-        "edges|edge_indices|edge_conditions|select_all_edges|face_sets"
+        "edges|face_sets"
       ],
       "preconditions": [
         "constant-radius mode specifies positive radius (meters)",
         "all edge/face anchors are resolved (anchor_unresolved!=true) and non-zero (unless origin_anchor_verified=true)",
-        "edge selection mode is mutually exclusive"
+        "geometric edge/face anchors only (Layer 1 forbids edge_indices, edge_conditions, select_all_edges, edge_index, face_index); edges and face_sets are mutually exclusive"
       ],
       "default_gap_code": "GAP_ANCHOR_MATCH_FAILED",
       "notes": "maps to Creo round; propagate_tangent maps to chain propagation; cross-kernel face splitting may require multi-attribute selector or GAP fallback."
@@ -145,13 +147,13 @@
         "id",
         "type",
         "distance",
-        "edges|edge_indices|edge_conditions|select_all_edges"
+        "edges"
       ],
       "preconditions": [
         "distance > 0 (meters)",
         "distance_angle angle is positive radians (omitted means pi/4)",
         "distance_distance requires distance2 > 0 (Ext tier)",
-        "all edge anchors are resolved and non-zero (unless origin_anchor_verified=true)"
+        "all edge anchors are resolved geometric anchors and non-zero (unless origin_anchor_verified=true); Layer 1 forbids edge_indices, edge_conditions, select_all_edges, edge_index, face_index"
       ],
       "default_gap_code": "GAP_ANCHOR_MATCH_FAILED",
       "notes": "equal-setback distance_angle is Core; asymmetric distance_distance (d1_d2) is Ext."
@@ -569,7 +571,7 @@
         "side in {side1, side2, both}"
       ],
       "default_gap_code": null,
-      "notes": "side='both' symmetry semantics pending dual-CAD live calibration (D6)."
+      "notes": "D6 calibrated (spec/EXCHANGE_PROFILE.md §3.6): side='both' means T per side (2T total thickness); SW uses T directly, Creo maps side='both' -> side='symmetric' with thickness_mm = m_to_mm(T) * 2 (side1/side2 remain T)."
     },
     {
       "node_type": "trim_surface",
@@ -672,8 +674,8 @@
     {
       "node_type": "mate",
       "domain": "assembly",
-      "tier": "GAP-v1",
-      "secondary_tier": "Core/Ext (post-M3)",
+      "tier": "Core",
+      "secondary_tier": "Ext/GAP-v1",
       "since": "1.0",
       "required_fields": [
         "id",
@@ -682,12 +684,13 @@
         "sides"
       ],
       "preconditions": [
-        "deferred past v1 fixed-pose assembly milestone (M4)",
         "sides entries reference earlier component nodes, '<component_id>/<child>', or '@assembly'",
-        "non-datum/non-origin anchors must be resolved and non-zero (unless origin_anchor_verified=true)"
+        "non-datum/non-origin anchors must be resolved and non-zero (unless origin_anchor_verified=true); datum_plane origin anchors require kind='datum_plane', unit dir, and origin_anchor_verified=true",
+        "distance (meters) and angle (radians) use canonical numeric field 'value' (vendor-private 'distance'/'angle' keys are forbidden); concentric omits 'alignment'; plane anchors use outward solid normals",
+        "unsupported mate_type variants (gear; width on adapters without native support) fail closed with GAP_DEFERRED_ASSEMBLY_MATE or GAP_EXT_PRECONDITION_FAILED"
       ],
       "default_gap_code": "GAP_DEFERRED_ASSEMBLY_MATE",
-      "notes": "post-M3 milestone M4 adds concentric/coincident/distance/parallel subset; gear remains GAP-v1; angle value is radians; D8 alignment calibration pending."
+      "notes": "Historical v1.0-1.2 profile tables listed mate as GAP-v1 (deferred past M3). Tri-CAD final_reload PASS_CORE_STRICT now covers 8 mate_types (Core: lock, concentric, coincident, distance, parallel, perpendicular; Ext: tangent, angle; see spec/MATE_MAPPING.md for polarity and Creo PRO_ASM_ALIGN_NODEP_ANGLE / CATIA BRep vs datum angle readback rules). width is approximated/GAP; gear remains GAP-v1."
     },
     {
       "node_type": "surface_revolve",
@@ -702,11 +705,12 @@
         "axis"
       ],
       "preconditions": [
-        "adjacent XY sketch with a single vertical line",
-        "explicit vertical axis, full turn only"
+        "sketch immediately precedes this node",
+        "axis specifies non-degenerate 2D segment {x1, y1, x2, y2} in sketch local coordinates (enforced by L0 schema/validator in crosscad-ir/1.3; omitted axis tolerated only on legacy 1.1/1.2 graphs such as frozen surface_1_1_revolve.json)",
+        "angle (when provided) is positive radians; omitted means full 2*pi (Creo C1 currently limits to adjacent XY single vertical line, explicit vertical axis, full turn)"
       ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
-      "notes": "Surface mode only. Angle in radians."
+      "notes": "Surface mode only. Angle in radians; axis is required by L0 schema/validator in crosscad-ir/1.3 (legacy 1.1/1.2 fixtures omitting axis remain accepted at L0 and may trigger adapter GAP at L2)."
     },
     {
       "node_type": "surface_sweep",

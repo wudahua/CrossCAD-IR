@@ -100,6 +100,16 @@
   - `edge_flange` 新增可选 `bend_position ∈ {"material_inside", "material_outside", "bend_outside"}` 与 `length_type ∈ {"outer_virtual_sharp", "inner_virtual_sharp", "tangent_bend"}`：在 `80×50×2, R=2, 90°, L=25` 样件上，`"material_inside"` 折边外侧面齐平原边界（总长 `80 mm`、`10,171.2389 mm³`）、`"material_outside"` 折边内侧面齐平原边界（总长 `82 mm`、`10,371.2389 mm³`）、`"bend_outside"` 折弯起始切线在原边界外侧（总长 `84 mm`、`10,571.2389 mm³`）。`edge_flange` / `sketched_bend` 定位于 SW ↔ Creo 双端 C1（CATIA V5 COM 无对应创建 API，显式报 GAP）。
   - `surface_offset` 在 `1.3` 下明确为开放偏移片体（可选 `closed` 必须为 `false`，禁止静默输出封闭 6 面加厚盒）。
 
+### 2.2.3 Profile 1.3 契约表勘误与历史冻结表差异说明
+
+为严格遵守“已冻结的 `profiles/profile-1.{0,1,2}.0.json` 与既有 `conformance/` 夹具只读不动”的治理红线，以下 5 项经审计确认的 Profile 契约表与 Schema/校验器对齐勘误仅落地于未冻结的 [`profiles/profile-1.3.0.json`](../profiles/profile-1.3.0.json)（以及 `1.3` 门控的 Schema/校验器规则），不回写已冻结的历史文件：
+
+1. **`revolve.operation` 补列必填**：`crosscad-ir.schema.json` 自 `1.0` 起已将 `revolve.operation ∈ {"boss", "cut"}` 设为必填，但冻结的 `1.0–1.2` Profile 表漏列；`1.3.0` 已补齐 `"operation"` 至 `required_fields` 与 `preconditions`。
+2. **`fillet` / `chamfer` 清理禁用拓扑键**：`validate.py` 与 `crosscad-ir.schema.json` 自 `1.0` 起即在 Layer 1 严禁 `edge_indices`、`edge_conditions`、`select_all_edges`（报 `TOPOLOGY_INDEX_IN_EXCHANGE`）；`1.3.0` 已将 `fillet` 的 `required_fields` 修正为 `edges|face_sets`、将 `chamfer` 修正为 `edges`，仅保留几何锚点写法。
+3. **`surface_revolve.axis` 分版本强制**：冻结的 `1.1` 正例夹具 [`conformance/valid/core/surface_1_1_revolve.json`](../conformance/valid/core/surface_1_1_revolve.json) 历史上省略了 `axis`（L0 保持通过，Creo L2 报 `GAP_EXT_PRECONDITION_FAILED`）；为避免破坏冻结夹具与 `1.1`/`1.2` 向后兼容，`schema/crosscad-ir.schema.json` 与 `validate.py` 仅在 `crosscad-ir/1.3` 下强制要求显式非退化 2D `axis: {x1, y1, x2, y2}`（所有版本若提供了 `axis` 均校验其四坐标有限且端点不重合）。
+4. **`thicken` D6 注释同步**：删除历史“待双端标定”残留文字，改为引用 §3.6 已标定的 `side="both"` 两侧各 `T`（总厚 `2T`）映射口径。
+5. **`mate` 按配合类型分档**：保留 `1.0–1.2` 历史 `GAP-v1` 说明，在 `1.3.0` 中按三端 `final_reload` 实测分档列出已验证的 8 类配合（Core 6 类：`lock`/`concentric`/`coincident`/`distance`/`parallel`/`perpendicular`；Ext 2 类：`tangent`/`angle`，详见 [`MATE_MAPPING.md`](MATE_MAPPING.md)），同时明确 `width` 为近似/GAP、`gear` 仍为 `GAP-v1`，避免整类笼统升格。
+
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 
 当前源端结构校验器暂不校验 `schema_version` 字段值，因此**本 profile 校验器是 `schema_version` 的唯一权威守门人**。

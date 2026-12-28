@@ -522,6 +522,44 @@ def validate(
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.closed", node_id=nid_ok,
                      message="Profile 1.3 surface_offset represents an open offset surface sheet (closed must be false, not a closed thickened box).")
 
+        if ntype == "surface_revolve":
+            axis_val = node.get("axis")
+            if axis_val is None:
+                if prof_key == "1.3":
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.axis",
+                        node_id=nid_ok,
+                        message="Profile 1.3 surface_revolve requires explicit 2D 'axis' {x1, y1, x2, y2} (omitting axis is tolerated only on legacy 1.1/1.2 graphs).",
+                    )
+            elif isinstance(axis_val, dict):
+                coords = [axis_val.get(k) for k in ("x1", "y1", "x2", "y2")]
+                if not all(is_finite_number(c) for c in coords):
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.axis",
+                        node_id=nid_ok,
+                        message="surface_revolve.axis requires finite numbers {x1, y1, x2, y2} (meters).",
+                    )
+                elif math.hypot(float(coords[2]) - float(coords[0]), float(coords[3]) - float(coords[1])) <= zero_tol:
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.axis",
+                        node_id=nid_ok,
+                        message="surface_revolve.axis endpoints (x1,y1) and (x2,y2) must not coincide.",
+                    )
+            else:
+                _add(
+                    errors,
+                    code="CROSSCAD_PROFILE_INVALID",
+                    path=f"{npath}.axis",
+                    node_id=nid_ok,
+                    message="surface_revolve.axis must be an object {x1, y1, x2, y2}.",
+                )
+
         # Backward-only node reference fields
         for ref_field in ("path", "feature", "seed", "body"):
             ref_val = node.get(ref_field)
