@@ -7,17 +7,22 @@
 ```text
 handoff/
   <source_cad>/
-    <package_name>/
-      manifest.json    # crosscad-package/1 清单
-      model.ir.json    # Layer 1 声明式特征图（crosscad-ir/1.x）
-      baseline.json    # SI 几何基准（体积 / 表面积 / 紧包围盒 / 质心 / 惯性张量）
+    <part_package>/
+      manifest.json          # crosscad-package/1 清单
+      model.ir.json          # Layer 1 声明式零件特征图（crosscad-ir/1.x）
+      baseline.json          # SI 几何基准（体积 / 表面积 / 紧包围盒 / 质心 / 惯性张量）
+    <assembly_package>/
+      manifest.json          # crosscad-package/1 清单（kind="assembly"）
+      assemblies/<key>.ir.json  # Layer 1 装配图（component row_major + mate.sides[]）
+      parts/<part>.ir.json      # 去重子件 Layer 1 特征图
+      baseline.json          # 装配 SI 几何基准
 ```
 
 ## 当前归档清单
 
 ### `handoff/catia/`
 
-- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）及 `v1.3.0`（后 2 件，`benchmarks/crosscad_exports/` 原件无修改直迁，确保 LF 归一化 SHA-256 严格一致）
+- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）、`v1.3.0`（第 3–4 件）及 `v1.6.2`（新增 2 件新特性零件包 + 1 套纯 Layer 1 装配包，`benchmarks/crosscad_exports/` 原件无修改直迁，确保 LF 归一化 SHA-256 严格一致）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
@@ -25,6 +30,14 @@ handoff/
 | [`catia_stepped_flange_block`](catia/catia_stepped_flange_block/) | `crosscad-ir/1.1` | `239f5cf3a01ef1ac87ab4a56a7b45d7a513edc8046d55e733a49b367cb104e54` | `916e64b9974dcd10b39dfb5f89363b4f2bc199bcfbb8fdb53e4d02f18ac61a46` |
 | [`catia_block_with_var_fillet`](catia/catia_block_with_var_fillet/) | `crosscad-ir/1.2` | `633f569407f2751965591877ff2806790733dba04423bb72d3ee6aec1394ada1` | `91bc9ef3cafd8ff9a7d6edaf43d2ab337b1da868691511735849af8bd43837ce` |
 | [`catia_bolt_circle_flange`](catia/catia_bolt_circle_flange/) | `crosscad-ir/1.1` | `3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243` | `af7d2289a7037f347f0a77d400c6064905a2319c4af5297d49bb400765f6c51a` |
+| [`catia_shelled_rib_bracket`](catia/catia_shelled_rib_bracket/) | `crosscad-ir/1.2` | `51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96` | `7b756937ba49d3dc54bead5956d43cbc22fb623fb3b76a5833efccb9a5d3790a` |
+| [`catia_loft_combine_adapter`](catia/catia_loft_combine_adapter/) | `crosscad-ir/1.2` | `81245862ea1b359e0e632c01f5751e32ad320535ce805b879ce7c9240f726392` | `d819dd0ce7fc466542ec19e6cd7da4b7e800d3bb130c77ed510cff0bf0defbaf` |
+
+#### 装配交接包（`crosscad-package/1`，纯 Layer 1）
+
+| 交接包 | 入口文件 | 入口 LF SHA-256 | `parts/` 子件 LF SHA-256 | `baseline.json` LF SHA-256 |
+| --- | --- | --- | --- | --- |
+| [`catia_block_pin_assembly`](catia/catia_block_pin_assembly/) | `assemblies/block_pin.ir.json` | `db1d1fbf217d3df840d764f8554486a65930d2697f0541405a3396b5fd31a3a7` | `block`: `c0c206d838d145884912ea11362d3731885dfcc26cafce61a669c1f56be12f93`<br>`pin`: `7dbb8db784706abd899ac27b0e0d44eb7ce02c8114cb85890c1ec82f672cfeab` | `d08db835d471bfad2220ea118b97ec927fa6bf89b6bee2cd6fc085fcfcdb20af` |
 
 ### `handoff/solidworks/`
 
