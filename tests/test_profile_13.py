@@ -44,8 +44,100 @@ class TestProfile13(unittest.TestCase):
         self.assertEqual(len(p13["by_type"]), 39)
         self.assertEqual(set(p13["by_type"]) - set(p12["by_type"]), {"draft"})
         diff = profiles.diff_profile_dicts(p12, p13)
-        self.assertFalse(diff["is_breaking"])
-        self.assertEqual(diff["classification"], "A-minor")
+        # Frozen 1.2 -> 1.3 draft has zero wire-breaking changes; the only set-diff items on
+        # required_fields are the 3 documented errata alignments (revolve.operation was already
+        # required by schema since 1.0; fillet/chamfer topology keys were already forbidden).
+        self.assertEqual(
+            diff["breaking"],
+            [
+                "Node 'chamfer' added required_field 'edges'",
+                "Node 'fillet' added required_field 'edges|face_sets'",
+                "Node 'revolve' added required_field 'operation'",
+            ],
+        )
+        self.assertIn("Added node_type 'draft'", diff["non_breaking"])
+
+    def test_profile_13_contract_errata_alignment(self) -> None:
+        from crosscad_ir.validate import FORBIDDEN_TOPOLOGY_KEYS
+
+        p13 = profiles.load("1.3")
+        by_type = p13["by_type"]
+        schema = Draft202012Validator(profiles.load_schema())
+
+        # 1. revolve requires operation (aligned with schema)
+        self.assertIn("operation", by_type["revolve"]["required_fields"])
+        shaft = json.loads(
+            (REPO_ROOT / "handoff/creo/creo_revolved_flanged_shaft/model.ir.json").read_text(encoding="utf-8")
+        )
+        next(n for n in shaft["nodes"] if n["type"] == "revolve").pop("operation")
+        self.assertFalse(validate(shaft).ok)
+
+        # 2. Zero forbidden Layer 1 topology keys anywhere in profile-1.3.0 required_fields
+        for nt, spec in by_type.items():
+            for rf in spec["required_fields"]:
+                for bad_key in FORBIDDEN_TOPOLOGY_KEYS:
+                    self.assertNotIn(bad_key, rf, f"profile-1.3.0 {nt}.required_fields leaked forbidden key {bad_key}")
+        self.assertIn("edges|face_sets", by_type["fillet"]["required_fields"])
+        self.assertIn("edges", by_type["chamfer"]["required_fields"])
+        for ntype, bad_key, bad_val in (
+            ("fillet", "edge_indices", [0]),
+            ("fillet", "select_all_edges", True),
+            ("chamfer", "edge_conditions", {"near": [0.01, 0.01, 0.01]}),
+        ):
+            with self.subTest(ntype=ntype, bad_key=bad_key):
+                g_bad = {
+                    "schema_version": "crosscad-ir/1.3",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {"id": "b1", "type": "box", "width": 0.04, "depth": 0.04, "height": 0.02},
+                        {"id": "f1", "type": ntype, ("radius" if ntype == "fillet" else "distance"): 0.002, bad_key: bad_val},
+                    ],
+                }
+                rep = validate(g_bad)
+                self.assertFalse(rep.ok)
+                self.assertIn("TOPOLOGY_INDEX_IN_EXCHANGE", {e["code"] for e in rep.errors})
+
+        # 3. surface_revolve.axis: legacy 1.1 fixture stays valid; 1.3 requires explicit non-degenerate 2D axis
+        rev11 = json.loads(
+            (REPO_ROOT / "conformance/valid/core/surface_1_1_revolve.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue(validate(rev11).ok)
+        self.assertTrue(schema.is_valid(rev11))
+
+        rev13_no_axis = deepcopy(rev11)
+        rev13_no_axis["schema_version"] = "crosscad-ir/1.3"
+        rep_no_axis = validate(rev13_no_axis)
+        self.assertFalse(rep_no_axis.ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in rep_no_axis.errors})
+        self.assertFalse(schema.is_valid(rev13_no_axis))
+
+        rev13_ok = deepcopy(rev13_no_axis)
+        rev13_ok["nodes"][-1]["axis"] = {"x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 0.04}
+        self.assertTrue(validate(rev13_ok).ok)
+        self.assertTrue(schema.is_valid(rev13_ok))
+
+        rev13_degen = deepcopy(rev13_ok)
+        rev13_degen["nodes"][-1]["axis"] = {"x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 0.0}
+        rep_degen = validate(rev13_degen)
+        self.assertFalse(rep_degen.ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in rep_degen.errors})
+
+        # 4. thicken notes reflect calibrated D6 (2T) semantics
+        thicken_notes = by_type["thicken"]["notes"]
+        self.assertIn("D6 calibrated", thicken_notes)
+        self.assertIn("2T", thicken_notes)
+        self.assertNotIn("pending", thicken_notes.lower())
+
+        # 5. mate tier/notes distinguish 8 verified mate_types vs approximated width vs GAP-v1 gear
+        mate_spec = by_type["mate"]
+        self.assertEqual(mate_spec["tier"], "Core")
+        self.assertEqual(mate_spec["secondary_tier"], "Ext/GAP-v1")
+        for mtype in ("lock", "concentric", "coincident", "distance", "parallel", "perpendicular", "tangent", "angle"):
+            self.assertIn(mtype, mate_spec["notes"])
+        self.assertIn("MATE_MAPPING.md", mate_spec["notes"])
+        self.assertIn("gear remains GAP-v1", mate_spec["notes"])
+        self.assertNotIn("D8 alignment calibration pending", mate_spec["notes"])
 
     def test_draft_version_gate(self) -> None:
         self.assertTrue(validate(self.draft_graph).ok)
