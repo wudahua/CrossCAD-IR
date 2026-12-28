@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-1.2.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
 
-当前正式版 **`v1.2.1`**（2026-12-28）：交付 `surface_cut.direction_to_side` 归一化拆分修复（PR #16）及三方规范/实测对齐；维持已冻结 Profile `1.2.0`（38 节点）与 `1.0.0`/`1.1.0` 零破坏性变更，达成 **SolidWorks / Creo / CATIA 三端官方 L0–L3 合规全绿**、归档 **18 套 `handoff/` 只读交接包**（含 6 个纯 Layer 1 装配样板）及 **77 份 L3 实机证据 / 71 条去重矩阵记录（9/9 链路 100% `PASS_CORE_STRICT`）**。[更新日志](CHANGELOG.md) · [GitHub Release v1.2.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.2.1) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
+当前正式版 **`v1.2.1`**（2026-12-28）：交付 `surface_cut.direction_to_side` 归一化拆分修复（PR #16）及三方规范/实测对齐；维持已冻结 Profile `1.2.0`（38 节点）与 `1.0.0`/`1.1.0` 零破坏性变更，达成 **SolidWorks / Creo / CATIA 三端官方 L0–L3 合规全绿**、归档 **18 套 `handoff/` 只读交接包**（含 6 个纯 Layer 1 装配样板）及 **78 份 L3 实机证据 / 72 条去重矩阵记录（9/9 链路 100% `PASS_CORE_STRICT`）**。[更新日志](CHANGELOG.md) · [GitHub Release v1.2.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.2.1) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
 
 > 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -33,7 +33,7 @@
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规夹具（38 个：15 正 / 23 反，含 BR-03 全部 10 件翻转帧样例与 1.2 契约收口样例）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 18 套，含 6 个装配样板。其中 `handoff/catia/` 9 件（6 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 夹具集） |
-| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 77 份） |
+| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 78 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
@@ -121,7 +121,7 @@ print(res["verdict"], res["metrics"])
 |---|---:|---:|---:|---:|---:|---:|---|
 | `catia -> creo` | 7 | 7 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.1, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.3 |
 | `catia -> solidworks` | 9 | 9 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.1, MCP_Solidworks_Mechdog 0.33.0+dev, MCP_Solidworks_Mechdog 0.33.3 |
-| `creo -> catia` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.8.1 |
+| `creo -> catia` | 3 | 3 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.8.1, MCP_CATIA_MechDog 1.9.3 |
 | `creo -> solidworks` | 6 | 6 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.0, MCP_Solidworks_Mechdog 0.33.1 |
 | `hand_authored -> catia` | 11 | 11 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.3.0 |
 | `hand_authored -> creo` | 11 | 11 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.2 |
