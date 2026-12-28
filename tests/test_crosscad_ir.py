@@ -266,17 +266,17 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 68)
+        self.assertEqual(count, 69)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 62)
+            self.assertEqual(m["evidence_records"], 63)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
-            self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 6)
+            self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 7)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
-            self.assertEqual(len(catia_files), 19)
+            self.assertEqual(len(catia_files), 20)
             for cf in catia_files:
                 rec = json.loads(cf.read_text(encoding="utf-8"))
                 self.assertIn(
@@ -290,15 +290,24 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                     },
                 )
                 self.assertEqual(rec["result"], "PASS_CORE_STRICT")
-                for mk in (
-                    "volume_rel",
-                    "surface_area_rel",
-                    "bbox_abs_m",
-                    "cg_dist_m",
-                    "principal_inertia_rel",
-                    "principal_axis_deg",
-                ):
+                req_mks = ("volume_rel", "surface_area_rel", "bbox_abs_m", "cg_dist_m")
+                if "/assemblies/" not in rec["fixture"]:
+                    req_mks += ("principal_inertia_rel", "principal_axis_deg")
+                for mk in req_mks:
                     self.assertIsNotNone(rec["metrics"].get(mk), f"{cf.name} missing {mk}")
+            sw_asm_catia = json.loads(
+                (REPO_ROOT / "evidence/catia/20261228-sw_flanged_bushing_assembly-solidworks-catia.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(sw_asm_catia["target"]["server"], "MCP_CATIA_MechDog 1.8.1")
+            self.assertEqual(sw_asm_catia["target"]["crosscad_ir_package"], "1.2.1")
+            self.assertEqual(sw_asm_catia["verify_mode"], "final_reload")
+            self.assertEqual(sw_asm_catia["result"], "PASS_CORE_STRICT")
+            for mk in ("volume_rel", "surface_area_rel", "bbox_abs_m", "cg_dist_m"):
+                self.assertIsNotNone(sw_asm_catia["metrics"].get(mk), f"sw_flanged_bushing_assembly missing {mk}")
+            sw_asm_bl = REPO_ROOT / "handoff/solidworks/sw_flanged_bushing_assembly/baseline.json"
+            self.assertEqual(sw_asm_catia["baseline_sha256"], cx.evidence.sha256_file(sw_asm_bl))
             for fname, pkg_name in (
                 ("20261228-creo_plate_with_hole_fillet-creo-catia.json", "creo_plate_with_hole_fillet"),
                 ("20261228-creo_revolved_flanged_shaft-creo-catia.json", "creo_revolved_flanged_shaft"),

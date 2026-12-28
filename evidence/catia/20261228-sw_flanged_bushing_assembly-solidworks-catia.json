@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_flanged_bushing_assembly/assemblies/flanged_bushing.ir.json",
+  "fixture_sha256": "839b94a7eab68d64ba7f29c7b9f635f6e00f369d5ec04639786077ded9467f52",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.8.1",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 4.707810343092306e-09,
+    "bbox_abs_m": 6.938893903907228e-18,
+    "cg_dist_m": 4.140000000110722e-08,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "a82137f8ffb0e9fd97d9478e37ba83138f608f2cdc4b92b776045c49e0fd4c75",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-28T03:57:36.762616+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Pure Layer 1 SW assembly handoff package replay (crosscad-package/1 entry + parts/housing_block.ir.json + parts/stepped_pin.ir.json + lock + concentric + coincident anti_aligned) vs solidworks baseline.json; 5/5 nodes completed in 81.27s, constraints=3, poses_mm={'HOUSING_BLOCK.1': [0.0, 0.0, 0.0], 'STEPPED_PIN.1': [0.0, 0.0, 20.0]}, final_reload verified on CATIA V5-6R2020 (B30 SP0), completing SW <-> CATIA bidirectional assembly L3."
+}
