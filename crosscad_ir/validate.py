@@ -18,13 +18,13 @@ from jsonschema import Draft202012Validator
 
 from crosscad_ir.profiles import load as load_profile
 from crosscad_ir.profiles import load_schema, resolve_profile_key
-from crosscad_ir.units import det3, is_finite_number, is_vec3, vec_dot, vec_norm
+from crosscad_ir.units import det3, is_finite_number, is_vec3, vec_cross, vec_dot, vec_norm
 
 NODE_ID_RE = re.compile(r"^[a-z][a-z0-9_]{0,27}$")
 NAMESPACE_RE = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
 
 ALLOWED_SCHEMA_VERSIONS = frozenset(
-    {"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}
+    {"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}
 )
 REMOVED_SCHEMA_VERSIONS = frozenset({"creo-ir/1.0"})
 SURFACE_NODE_TYPES = frozenset({
@@ -76,16 +76,46 @@ def _add(
     bucket.append(Issue(code=code, path=path, message=message, node_id=node_id, hint=hint).to_dict())
 
 
-def _check_frame(frame: Any, path: str, node_id: str | None, tol: float, errors: list[dict[str, Any]]) -> None:
+def _check_unit_vec3(
+    vec: Any,
+    path: str,
+    node_id: str | None,
+    tol: float,
+    errors: list[dict[str, Any]],
+    label: str,
+) -> list[float] | None:
+    if not is_vec3(vec):
+        _add(
+            errors,
+            code="CROSSCAD_PROFILE_INVALID",
+            path=path,
+            node_id=node_id,
+            message=f"{label} must be a finite 3D unit vector [dx, dy, dz].",
+        )
+        return None
+    norm = vec_norm(vec)
+    if abs(norm - 1.0) > tol:
+        _add(
+            errors,
+            code="CROSSCAD_PROFILE_INVALID",
+            path=path,
+            node_id=node_id,
+            message=f"{label} must be a unit vector (|v|={norm:.8f}, tol={tol}).",
+        )
+        return None
+    return [float(vec[0]), float(vec[1]), float(vec[2])]
+
+
+def _check_frame(frame: Any, path: str, node_id: str | None, tol: float, errors: list[dict[str, Any]]) -> list[float] | None:
     if not isinstance(frame, dict):
         _add(errors, code="MISSING_SKETCH_FRAME", path=path, node_id=node_id,
              message="Sketch node requires an explicit frame {origin, xdir, ydir}.")
-        return
+        return None
     origin, xdir, ydir = frame.get("origin"), frame.get("xdir"), frame.get("ydir")
     if not (is_vec3(origin) and is_vec3(xdir) and is_vec3(ydir)):
         _add(errors, code="FRAME_NOT_ORTHONORMAL", path=path, node_id=node_id,
              message="frame.origin, frame.xdir, and frame.ydir must be finite 3D vectors.")
-        return
+        return None
     nx, ny, dot_xy = vec_norm(xdir), vec_norm(ydir), vec_dot(xdir, ydir)
     if abs(nx - 1.0) > tol or abs(ny - 1.0) > tol or abs(dot_xy) > tol:
         _add(
@@ -95,6 +125,8 @@ def _check_frame(frame: Any, path: str, node_id: str | None, tol: float, errors:
             node_id=node_id,
             message=f"Sketch frame not orthonormal (|x|={nx:.8f}, |y|={ny:.8f}, x·y={dot_xy:.8f}, tol={tol}).",
         )
+        return None
+    return vec_cross(xdir, ydir)
 
 
 def _check_anchor(
@@ -264,6 +296,7 @@ def validate(
 
     domains: set[str] = set()
     seen_ids: dict[str, tuple[int, str]] = {}
+    seen_sketch_normals: dict[str, list[float]] = {}
     seen_mate = False
 
     for idx, node in enumerate(nodes):
@@ -310,7 +343,9 @@ def validate(
 
         # Sketch frame check
         if ntype == "sketch":
-            _check_frame(node.get("frame"), f"{npath}.frame", nid_ok, frame_tol, errors)
+            sk_normal = _check_frame(node.get("frame"), f"{npath}.frame", nid_ok, frame_tol, errors)
+            if nid_ok and sk_normal is not None:
+                seen_sketch_normals[nid_ok] = sk_normal
 
         # Adjacent sketch consumption
         if ntype in ADJACENT_SKETCH_CONSUMERS and node.get("sketch") is not None:
@@ -381,6 +416,112 @@ def validate(
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=npath, node_id=nid_ok,
                      message="var_fillet forbids mixing 'control_points' with 'start_radius'/'end_radius'; pick exactly one form.")
 
+        if ntype == "draft":
+            np_val = node.get("neutral_plane")
+            if not isinstance(np_val, dict):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.neutral_plane", node_id=nid_ok,
+                     message="draft.neutral_plane must be a datum object or planar face anchor.")
+            elif "datum" in np_val and "near" in np_val:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.neutral_plane", node_id=nid_ok,
+                     message="draft.neutral_plane cannot mix 'datum' and face anchor 'near'.")
+            elif "datum" in np_val:
+                if np_val.get("datum") not in ("front", "top", "right"):
+                    _add(errors, code="INVALID_ENUM", path=f"{npath}.neutral_plane.datum", node_id=nid_ok,
+                         message=f"draft.neutral_plane.datum must be one of ['front', 'top', 'right'] (got {np_val.get('datum')!r}).")
+                if "offset" in np_val and not is_finite_number(np_val.get("offset")):
+                    _add(errors, code="INVALID_NUMBER", path=f"{npath}.neutral_plane.offset", node_id=nid_ok,
+                         message="draft.neutral_plane.offset must be a finite number (meters).")
+            else:
+                _check_anchor(np_val, f"{npath}.neutral_plane", nid_ok, zero_tol, errors, gaps)
+                if not is_vec3(np_val.get("near")):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.neutral_plane.near", node_id=nid_ok,
+                         message="draft.neutral_plane face anchor requires finite 3D 'near'.")
+                if np_val.get("kind") != "plane":
+                    _add(errors, code="INVALID_ENUM", path=f"{npath}.neutral_plane.kind", node_id=nid_ok,
+                         message=f"draft.neutral_plane face anchor requires kind='plane' (got {np_val.get('kind')!r}).")
+            _check_unit_vec3(node.get("pull_direction"), f"{npath}.pull_direction", nid_ok, frame_tol, errors, "draft.pull_direction")
+            ang = node.get("angle")
+            if not is_finite_number(ang) or not (0.0 < float(ang) < (math.pi / 2.0)):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.angle", node_id=nid_ok,
+                     message=f"draft.angle must be finite radians strictly in (0, pi/2) (got {ang!r}); negate pull_direction to reverse taper.")
+            faces_val = node.get("faces")
+            if not isinstance(faces_val, list) or len(faces_val) == 0:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.faces", node_id=nid_ok,
+                     message="draft requires a non-empty 'faces' geometric anchor array.")
+
+        if ntype == "rib":
+            tside = node.get("thickness_side")
+            if node.get("symmetric") is True and tside in ("side1", "side2"):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.thickness_side", node_id=nid_ok,
+                     message="rib cannot combine symmetric=true with single-sided thickness_side.")
+            if tside is not None and tside not in ("both", "side1", "side2"):
+                _add(errors, code="INVALID_ENUM", path=f"{npath}.thickness_side", node_id=nid_ok,
+                     message=f"rib.thickness_side must be one of ['both', 'side1', 'side2'] (got {tside!r}).")
+            if prof_key == "1.3":
+                for bad_rib_key in ("mode", "flip_material"):
+                    if bad_rib_key in node:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{bad_rib_key}", node_id=nid_ok,
+                             message=f"Profile 1.3 rib forbids '{bad_rib_key}'; use explicit direction + material_direction (or run crosscad-ir normalize --target 1.3).")
+                rdir = node.get("direction")
+                if rdir not in ("normal_to_sketch", "parallel_to_sketch"):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID" if rdir is None else "INVALID_ENUM",
+                         path=f"{npath}.direction", node_id=nid_ok,
+                         message=f"Profile 1.3 rib requires direction in ['normal_to_sketch', 'parallel_to_sketch'] (got {rdir!r}).")
+                eff_tside = tside if tside is not None else "both"
+                sk_ref = node.get("sketch")
+                sk_n = seen_sketch_normals.get(sk_ref) if isinstance(sk_ref, str) else None
+                mdir = None
+                if "material_direction" in node:
+                    mdir = _check_unit_vec3(
+                        node.get("material_direction"), f"{npath}.material_direction", nid_ok, frame_tol, errors, "rib.material_direction"
+                    )
+                tdir = None
+                if "thickness_direction" in node:
+                    tdir = _check_unit_vec3(
+                        node.get("thickness_direction"), f"{npath}.thickness_direction", nid_ok, frame_tol, errors, "rib.thickness_direction"
+                    )
+                    if eff_tside == "both":
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.thickness_direction", node_id=nid_ok,
+                             message="rib.thickness_direction is forbidden when thickness_side='both'.")
+                if rdir == "parallel_to_sketch":
+                    if "material_direction" not in node:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.material_direction", node_id=nid_ok,
+                             message="Profile 1.3 rib with direction='parallel_to_sketch' requires unit vector 'material_direction'.")
+                    elif mdir is not None and sk_n is not None and abs(vec_dot(mdir, sk_n)) > 1e-4:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.material_direction", node_id=nid_ok,
+                             message=f"parallel_to_sketch rib.material_direction must lie in sketch plane (|dot(v, n_sk)|={abs(vec_dot(mdir, sk_n)):.6f} > 1e-4).")
+                    if tdir is not None and sk_n is not None and eff_tside in ("side1", "side2"):
+                        want_n = sk_n if eff_tside == "side1" else [-c for c in sk_n]
+                        if vec_dot(tdir, want_n) < 1.0 - 1e-4:
+                            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.thickness_direction", node_id=nid_ok,
+                                 message=f"parallel_to_sketch rib.thickness_direction disagrees with {eff_tside} ({'+sketch_normal' if eff_tside == 'side1' else '-sketch_normal'}).")
+                elif rdir == "normal_to_sketch":
+                    if mdir is not None and sk_n is not None and abs(vec_dot(mdir, sk_n)) < 1.0 - 1e-4:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.material_direction", node_id=nid_ok,
+                             message=f"normal_to_sketch rib.material_direction must be collinear with +-sketch_normal (|dot(v, n_sk)|={abs(vec_dot(mdir, sk_n)):.6f}).")
+                    if eff_tside in ("side1", "side2"):
+                        if "thickness_direction" not in node:
+                            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.thickness_direction", node_id=nid_ok,
+                                 message="Profile 1.3 normal_to_sketch rib with single-sided thickness_side requires in-plane unit vector 'thickness_direction'.")
+                        elif tdir is not None and sk_n is not None and abs(vec_dot(tdir, sk_n)) > 1e-4:
+                            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.thickness_direction", node_id=nid_ok,
+                                 message=f"normal_to_sketch rib.thickness_direction must lie in sketch plane (|dot(v, n_sk)|={abs(vec_dot(tdir, sk_n)):.6f} > 1e-4).")
+
+        if ntype == "edge_flange":
+            bpos = node.get("bend_position")
+            if bpos is not None and bpos not in ("material_inside", "material_outside", "bend_outside"):
+                _add(errors, code="INVALID_ENUM", path=f"{npath}.bend_position", node_id=nid_ok,
+                     message=f"edge_flange.bend_position must be one of ['material_inside', 'material_outside', 'bend_outside'] (got {bpos!r}).")
+            ltype = node.get("length_type")
+            if ltype is not None and ltype not in ("outer_virtual_sharp", "inner_virtual_sharp", "tangent_bend"):
+                _add(errors, code="INVALID_ENUM", path=f"{npath}.length_type", node_id=nid_ok,
+                     message=f"edge_flange.length_type must be one of ['outer_virtual_sharp', 'inner_virtual_sharp', 'tangent_bend'] (got {ltype!r}).")
+
+        if ntype == "surface_offset" and prof_key == "1.3":
+            if node.get("closed") is True:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.closed", node_id=nid_ok,
+                     message="Profile 1.3 surface_offset represents an open offset surface sheet (closed must be false, not a closed thickened box).")
+
         # Backward-only node reference fields
         for ref_field in ("path", "feature", "seed", "body"):
             ref_val = node.get(ref_field)
@@ -401,7 +542,7 @@ def validate(
             if isinstance(arr, list):
                 for j, anc in enumerate(arr):
                     _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps)
-        for single_anchor_key in ("face", "up_to_surface", "target_face"):
+        for single_anchor_key in ("face", "edge", "fixed", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
                 _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)
         if isinstance(node.get("on"), dict) and isinstance(node["on"].get("face"), dict):

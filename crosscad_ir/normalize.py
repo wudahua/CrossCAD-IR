@@ -7,9 +7,14 @@ no rewrite is ever silent.
 from __future__ import annotations
 
 import copy
+import math
 from typing import Any
 
-from crosscad_ir.units import is_positive_number
+from crosscad_ir.units import is_finite_number, is_positive_number, is_vec3, vec_cross, vec_dot, vec_norm
+
+
+def _clean_vec3(v: list[float]) -> list[float]:
+    return [0.0 if abs(float(c)) == 0.0 else float(c) for c in v]
 
 _SOURCE_CAD_BASIS_DEFAULTS: dict[str, str] = {
     "solidworks": "canonical_datum",
@@ -48,19 +53,26 @@ def normalize(
         )
 
     # 2. Target profile upgrade / extrude_direction_basis inference for >= 1.2
-    eff_target = target_profile or (
-        "1.2" if out.get("schema_version") == "crosscad-ir/1.2" else None
-    )
-    if eff_target in ("1.2", "1.2.0", "crosscad-ir/1.2"):
-        if out.get("schema_version") in ("crosscad-ir/1.0", "crosscad-ir/1.1"):
+    eff_target = target_profile
+    if eff_target is None:
+        if out.get("schema_version") == "crosscad-ir/1.3":
+            eff_target = "1.3"
+        elif out.get("schema_version") == "crosscad-ir/1.2":
+            eff_target = "1.2"
+    target_v13 = eff_target in ("1.3", "1.3.0", "crosscad-ir/1.3")
+    target_v12 = eff_target in ("1.2", "1.2.0", "crosscad-ir/1.2")
+    if target_v12 or target_v13:
+        desired_sv = "crosscad-ir/1.3" if target_v13 else "crosscad-ir/1.2"
+        upgradable = ("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2") if target_v13 else ("crosscad-ir/1.0", "crosscad-ir/1.1")
+        if out.get("schema_version") in upgradable:
             old_sv = out["schema_version"]
-            out["schema_version"] = "crosscad-ir/1.2"
+            out["schema_version"] = desired_sv
             applied.append(
                 {
                     "rule": "schema.target_profile_upgrade",
                     "path": "$.schema_version",
                     "from": old_sv,
-                    "to": "crosscad-ir/1.2",
+                    "to": desired_sv,
                 }
             )
         if out.get("extrude_direction_basis") is None:
@@ -80,10 +92,18 @@ def normalize(
     # 3. Per-node transparent normalizations
     nodes = out.get("nodes")
     if isinstance(nodes, list):
+        sketch_normals: dict[str, list[float]] = {}
         for idx, node in enumerate(nodes):
             if not isinstance(node, dict):
                 continue
             ntype = node.get("type")
+
+            if ntype == "sketch" and isinstance(node.get("id"), str) and isinstance(node.get("frame"), dict):
+                fr = node["frame"]
+                xd, yd = fr.get("xdir"), fr.get("ydir")
+                if is_vec3(xd) and is_vec3(yd):
+                    if abs(vec_norm(xd) - 1.0) <= 1e-6 and abs(vec_norm(yd) - 1.0) <= 1e-6 and abs(vec_dot(xd, yd)) <= 1e-6:
+                        sketch_normals[node["id"]] = _clean_vec3(vec_cross(xd, yd))
 
             # circle.radius -> diameter (when diameter is absent)
             if ntype == "sketch" and isinstance(node.get("profile"), list):
@@ -205,6 +225,73 @@ def normalize(
                             "path": f"$.nodes[{idx}].control_points",
                             "from": {"radii": copy.deepcopy(cps)},
                             "to": {"control_points": copy.deepcopy(cps)},
+                        }
+                    )
+
+            # draft negative angle -> negate pull_direction and use positive angle
+            if ntype == "draft":
+                ang = node.get("angle")
+                pdir = node.get("pull_direction")
+                if (
+                    is_finite_number(ang)
+                    and -(math.pi / 2.0) < float(ang) < 0.0
+                    and is_vec3(pdir)
+                ):
+                    new_dir = _clean_vec3([-float(c) for c in pdir])
+                    new_ang = abs(float(ang))
+                    node["pull_direction"] = new_dir
+                    node["angle"] = new_ang
+                    applied.append(
+                        {
+                            "rule": "draft.negative_angle_to_pull_direction",
+                            "path": f"$.nodes[{idx}]",
+                            "from": {"pull_direction": pdir, "angle": ang},
+                            "to": {"pull_direction": new_dir, "angle": new_ang},
+                        }
+                    )
+
+            # rib transparent normalizations for Profile 1.3
+            if ntype == "rib":
+                if node.get("symmetric") is True and "thickness_side" not in node:
+                    node.pop("symmetric")
+                    node["thickness_side"] = "both"
+                    applied.append(
+                        {
+                            "rule": "rib.symmetric_to_thickness_side",
+                            "path": f"$.nodes[{idx}].thickness_side",
+                            "from": {"symmetric": True},
+                            "to": {"thickness_side": "both"},
+                        }
+                    )
+                if target_v13 and "direction" not in node and "mode" not in node:
+                    node["direction"] = "normal_to_sketch"
+                    applied.append(
+                        {
+                            "rule": "rib.default_direction_for_v13",
+                            "path": f"$.nodes[{idx}].direction",
+                            "from": None,
+                            "to": "normal_to_sketch",
+                        }
+                    )
+                if (
+                    "flip_material" in node
+                    and isinstance(node["flip_material"], bool)
+                    and node.get("direction", "normal_to_sketch") == "normal_to_sketch"
+                    and "material_direction" not in node
+                    and isinstance(node.get("sketch"), str)
+                    and node["sketch"] in sketch_normals
+                ):
+                    sk_n = sketch_normals[node["sketch"]]
+                    raw_flip = node.pop("flip_material")
+                    # SW calibration: flip_material=False -> -sketch_normal, True -> +sketch_normal
+                    mdir = _clean_vec3(sk_n if raw_flip else [-c for c in sk_n])
+                    node["material_direction"] = mdir
+                    applied.append(
+                        {
+                            "rule": "rib.flip_material_to_material_direction",
+                            "path": f"$.nodes[{idx}].material_direction",
+                            "from": {"flip_material": raw_flip},
+                            "to": {"material_direction": mdir},
                         }
                     )
 

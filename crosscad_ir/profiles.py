@@ -9,7 +9,7 @@ from typing import Any
 
 from crosscad_ir._paths import data_root
 
-PROFILES_SUPPORTED: tuple[str, ...] = ("1.0", "1.1", "1.2")
+PROFILES_SUPPORTED: tuple[str, ...] = ("1.0", "1.1", "1.2", "1.3")
 
 _VERSION_FILES: dict[str, str] = {
     "1.0": "profile-1.0.0.json",
@@ -22,6 +22,9 @@ _VERSION_FILES: dict[str, str] = {
     "1.2": "profile-1.2.0.json",
     "1.2.0": "profile-1.2.0.json",
     "crosscad-ir/1.2": "profile-1.2.0.json",
+    "1.3": "profile-1.3.0.json",
+    "1.3.0": "profile-1.3.0.json",
+    "crosscad-ir/1.3": "profile-1.3.0.json",
 }
 
 
@@ -35,6 +38,8 @@ def resolve_profile_key(version: str | None) -> str:
         return "1.1"
     if key in ("1.2", "1.2.0", "crosscad-ir/1.2"):
         return "1.2"
+    if key in ("1.3", "1.3.0", "crosscad-ir/1.3"):
+        return "1.3"
     raise ValueError(f"Unsupported profile/schema version: {version!r}")
 
 
