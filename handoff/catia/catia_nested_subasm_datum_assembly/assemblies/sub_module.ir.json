@@ -1,0 +1,199 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "document_type": "assembly",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sub_block_1",
+      "type": "component",
+      "source": {
+        "path": "parts/sub_block.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "sub_block_2",
+      "type": "component",
+      "source": {
+        "path": "parts/sub_block.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.015,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "fix_subblk1",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "sub_block_1",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "datum_subyz",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "sub_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "sub_block_2",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "datum_subzx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "sub_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "sub_block_2",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "datum_subxy15",
+      "type": "mate",
+      "mate_type": "distance",
+      "sides": [
+        {
+          "component": "sub_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "sub_block_2",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned",
+      "distance": 0.015
+    }
+  ]
+}

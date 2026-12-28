@@ -1,0 +1,35 @@
+{
+  "package_version": "crosscad-package/1",
+  "package_schema": "crosscad-package/1",
+  "kind": "assembly",
+  "schema_version": "crosscad-ir/1.2",
+  "source_cad": "catia",
+  "entry": "assemblies/tangent_angle.ir.json",
+  "entry_sha256": "a1eff62cff13c28f2cb8cda47bf60df47824a8b53084897512ac8190196a5dfd",
+  "assemblies": [
+    {
+      "path": "assemblies/tangent_angle.ir.json",
+      "sha256": "a1eff62cff13c28f2cb8cda47bf60df47824a8b53084897512ac8190196a5dfd"
+    }
+  ],
+  "parts": [
+    {
+      "path": "parts/angled_arm.ir.json",
+      "sha256": "658edb4bf8d1d7cdab8f6d6c6f6bf59a87e4f701a94b735c0b25bd73ab4999f8"
+    },
+    {
+      "path": "parts/base_block.ir.json",
+      "sha256": "36b9744868dbbb3be9a1adee62ac61266c50eff14bcf70da32563443e1810fce"
+    },
+    {
+      "path": "parts/roller_pin.ir.json",
+      "sha256": "a1b9815718927dcc1983a3b4ae42bc864d4d94e93b939077f63b9aa884eb32f4"
+    }
+  ],
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "e3f7ba5c0b12d4ee206279eba8249b36b31cab1a7d41dae90daa5d3157864cc4",
+  "subassembly_count": 0,
+  "component_count": 3,
+  "mate_count": 7,
+  "gaps": []
+}

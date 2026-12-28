@@ -1,0 +1,35 @@
+{
+  "package_version": "crosscad-package/1",
+  "package_schema": "crosscad-package/1",
+  "kind": "assembly",
+  "schema_version": "crosscad-ir/1.2",
+  "source_cad": "catia",
+  "entry": "assemblies/nested_top.ir.json",
+  "entry_sha256": "efa1249ac13e36ee4f04d744a1398364558ca42a8a69f71b059a06bf72807978",
+  "assemblies": [
+    {
+      "path": "assemblies/nested_top.ir.json",
+      "sha256": "efa1249ac13e36ee4f04d744a1398364558ca42a8a69f71b059a06bf72807978"
+    },
+    {
+      "path": "assemblies/sub_module.ir.json",
+      "sha256": "9da8069650b7f642b71f7bf328712c0a979cb7efc8b8efdc4f71e8e291ac6956"
+    }
+  ],
+  "parts": [
+    {
+      "path": "parts/base_plate.ir.json",
+      "sha256": "b20941607f0ebb0609ffd5b3b3bafcded28c3147744570aa22d0a3c94d8b1c28"
+    },
+    {
+      "path": "parts/sub_block.ir.json",
+      "sha256": "92644f88f9c0c26bbf801a7f2d486a66be8169a003d1b6451d0b8b167b63068f"
+    }
+  ],
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "a9e6a0d4c33b1a54889794286777706512206dc418bb13509e84f500bf5acce5",
+  "subassembly_count": 1,
+  "component_count": 2,
+  "mate_count": 4,
+  "gaps": []
+}

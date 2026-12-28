@@ -1,0 +1,199 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "document_type": "assembly",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "base_plate_1",
+      "type": "component",
+      "source": {
+        "path": "parts/base_plate.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "sub_module_1",
+      "type": "component",
+      "source": {
+        "path": "assemblies/sub_module.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.01,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "fix_baseplate",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "base_plate_1",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "cross_datumyz",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_plate_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "sub_module_1/sub_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "cross_datumzx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_plate_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "sub_module_1/sub_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "cross_datumxy10",
+      "type": "mate",
+      "mate_type": "distance",
+      "sides": [
+        {
+          "component": "base_plate_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "sub_module_1/sub_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ],
+      "alignment": "aligned",
+      "distance": 0.01
+    }
+  ]
+}
