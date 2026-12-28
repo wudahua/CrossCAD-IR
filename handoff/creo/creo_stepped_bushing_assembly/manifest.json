@@ -1,0 +1,30 @@
+{
+  "package_version": "crosscad-package/1",
+  "package_schema": "crosscad-package/1",
+  "kind": "assembly",
+  "schema_version": "crosscad-ir/1.2",
+  "source_cad": "creo",
+  "entry": "assemblies/stepped_bushing.ir.json",
+  "entry_sha256": "c6fc12a1a16f57c34a0f2e7d78d693d0c86c70b494d67c070c70d4b5220fbfc9",
+  "assemblies": [
+    {
+      "path": "assemblies/stepped_bushing.ir.json",
+      "sha256": "c6fc12a1a16f57c34a0f2e7d78d693d0c86c70b494d67c070c70d4b5220fbfc9"
+    }
+  ],
+  "parts": [
+    {
+      "path": "parts/mount_block.ir.json",
+      "sha256": "e626b8cf7315d5f1ed74a3ce8346c45cf1c72a592baf9536a778cb2fbe7abf4e"
+    },
+    {
+      "path": "parts/collared_pin.ir.json",
+      "sha256": "94f13eb91f19445feacc2d4deafcb9c63e6e2bf9fd85d8cc40b6dd277f9d0eee"
+    }
+  ],
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "8c3ad517e1d9de2362dbe359cd986d7352fdf8c24fd664b6019cbbb8f6d55e4d",
+  "component_count": 2,
+  "mate_count": 3,
+  "gaps": []
+}

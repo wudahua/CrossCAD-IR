@@ -68,6 +68,17 @@ handoff/
 | [`creo_plate_with_hole_fillet`](creo/creo_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c` | `4d1a48ba96932e42c4675bf132c1402ab6f0dad4fd788b8e30c56daf968bfd78` |
 | [`creo_revolved_flanged_shaft`](creo/creo_revolved_flanged_shaft/) | `crosscad-ir/1.2` | `5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2` | `0ad96ffa0bfe71a1d8e2259550bc15149ffe6a61dd4c8524b3eb932146942860` |
 
+#### 装配交接包（纯 Layer 1）
+
+[`creo_stepped_bushing_assembly`](creo/creo_stepped_bushing_assembly/) 来自 [MCP_CREO_MechDog@v0.128.5](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.128.5)。Creo 10 保存重载后导出 `crosscad-ir/1.2`，底座固定，台阶销与孔同轴，法兰底面贴合底座顶面。按 1000 kg/m³ 采集 SI 基准，表面积为两件之和，接触面分别计入。
+
+| 文件 | LF SHA-256 |
+| --- | --- |
+| [assemblies/stepped_bushing.ir.json](creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json) | `c6fc12a1a16f57c34a0f2e7d78d693d0c86c70b494d67c070c70d4b5220fbfc9` |
+| [parts/mount_block.ir.json](creo/creo_stepped_bushing_assembly/parts/mount_block.ir.json) | `e626b8cf7315d5f1ed74a3ce8346c45cf1c72a592baf9536a778cb2fbe7abf4e` |
+| [parts/collared_pin.ir.json](creo/creo_stepped_bushing_assembly/parts/collared_pin.ir.json) | `94f13eb91f19445feacc2d4deafcb9c63e6e2bf9fd85d8cc40b6dd277f9d0eee` |
+| [baseline.json](creo/creo_stepped_bushing_assembly/baseline.json) | `8c3ad517e1d9de2362dbe359cd986d7352fdf8c24fd664b6019cbbb8f6d55e4d` |
+
 ## MIT Clean-Room 边界与冻结约束
 
 1. **纯数据声明隔离**：本目录仅存放只读声明式 `crosscad-package/1` 测试数据包（JSON 特征图、清单与 SI 几何基准），**严禁**包含任何 CAD 执行编译器、COM/Toolkit 胶水代码或 AGPL-3.0 实现源码。

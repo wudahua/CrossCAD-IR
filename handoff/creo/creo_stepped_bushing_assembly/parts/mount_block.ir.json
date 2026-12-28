@@ -1,0 +1,88 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "profile_version": "1.2.0",
+  "source_cad": "creo",
+  "extrude_direction_basis": "sketch_frame",
+  "units": "meters",
+  "require_sketch_frame": true,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "ydir": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.025,
+          "y1": -0.03,
+          "x2": 0.025,
+          "y2": 0.03
+        },
+        {
+          "kind": "line",
+          "x1": 0.025,
+          "y1": 0.03,
+          "x2": -0.025,
+          "y2": 0.03
+        },
+        {
+          "kind": "line",
+          "x1": -0.025,
+          "y1": 0.03,
+          "x2": -0.025,
+          "y2": -0.03
+        },
+        {
+          "kind": "line",
+          "x1": -0.025,
+          "y1": -0.03,
+          "x2": 0.025,
+          "y2": -0.03
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "extrude",
+      "sketch": "n1",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.02,
+      "reversed": false
+    },
+    {
+      "id": "n3",
+      "type": "hole",
+      "diameter": 0.014,
+      "through": true,
+      "on": {
+        "datum": "front",
+        "offset": 0.02
+      },
+      "center": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
