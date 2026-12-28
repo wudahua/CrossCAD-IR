@@ -4,9 +4,9 @@
 
 > **Copyright (c) 2026 MechDog Project Contributors**  
 > **License**: MIT  
-> **Profile Version**: `1.2.0`（Pre-03）
-> **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}`
-> **Status**: `frozen`（MIT，随 `v1.2.0` 正式冻结）。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
+> **Profile Version**: `1.2.0`（frozen） / `1.3.0`（draft，RFC-001 已 3/3 签字通过）
+> **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}`
+> **Status**: `1.2.0` `frozen`（随 `v1.2.0` 正式冻结），`1.3.0` `draft`（待双端/三端实机 L3 验收后冻结）。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
 
 ---
 
@@ -43,12 +43,12 @@
 
 | 字段 | 必填 | 约束 | 违例错误码 |
 | --- | --- | --- | --- |
-| `schema_version` | 是 | 非空字符串，允许 `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}` | `MISSING_SCHEMA_VERSION` / `UNSUPPORTED_SCHEMA_VERSION` |
+| `schema_version` | 是 | 非空字符串，允许 `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}` | `MISSING_SCHEMA_VERSION` / `UNSUPPORTED_SCHEMA_VERSION` |
 | `units` | 是 | 恒为字符串 `"meters"` | `INVALID_UNITS` |
 | `nodes` | 是 | 非空数组，按特征树顺序排列（顺序即建模时序） | `MISSING_OR_EMPTY_NODES` |
 | `require_sketch_frame` | 否 | 无论根对象是否填写或填何值，本 profile 下恒视为 `true` | — |
-| `profile_version` | 否 | 与 `schema_version` 对应，1.2 使用 `1.2.0` | `INVALID_PROFILE_VERSION` |
-| `extrude_direction_basis` | 1.2 必填 | 推荐 `sketch_frame`，也允许 `canonical_datum` | `MISSING_EXTRUDE_DIRECTION_BASIS` / `INVALID_ENUM` |
+| `profile_version` | 否 | 与 `schema_version` 对应，1.2 使用 `1.2.0`，1.3 使用 `1.3.0` | `INVALID_PROFILE_VERSION` |
+| `extrude_direction_basis` | ≥1.2 必填 | 推荐 `sketch_frame`，也允许 `canonical_datum` | `MISSING_EXTRUDE_DIRECTION_BASIS` / `INVALID_ENUM` |
 | `auto_generated` | 否 | 审计字段（布尔），原样透传 | — |
 | `status` | 否 | 审计字段（如 `"verified"` / `"unverified"` / `"partial_graph"`）。`"unverified"` 允许执行，最终结论仅看几何对比；若含任一 `approximated` 节点，结论最高只能封顶为 `approximated_geometry` | — |
 | `material` | 否 | 仅零件图允许：`{"name": <非空字符串>, "library"?: <字符串>}`；装配图出现时拒收 | `INVALID_MATERIAL` / `MATERIAL_IN_ASSEMBLY` |
@@ -56,9 +56,9 @@
 
 ### 2.2 词表隔离与装配节点顺序
 
-[Profile 1.2](../profiles/profile-1.2.0.json) 共 38 种节点，分为两个互斥词表。1.0 和 1.1 分别保留 32 和 36 种。
+[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（draft）扩充至 **39 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
 
-- **零件词表（36 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有1.1 起 可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`。1.2 新增 `surface_cut` 和 `var_fillet`。
+- **零件词表（1.2 为 36 种，1.3 为 37 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（draft）新增独立拔模 `draft`。
 - **装配词表（2 种）**：`component`, `mate`。
 
 硬约束：
@@ -83,11 +83,28 @@
   - **禁止 `radii` 字段**（避免与 SW Layer 0 的 `float[]` 产生同名类型冲突）。SW 的 2 元素 `radii: [r0, r1]` 与 Creo 草案对象数组可先经 `crosscad-ir normalize` 透明转为 `control_points`（规则 `var_fillet.radii_to_control_points`；>2 元素纯浮点数组不猜中间 `ratio`，保留报错）。
   - **跨内核 `ratio` 边向约定**：Parasolid / Granite / CGM 对同一条边的内部 `StartVertex → EndVertex` 拓扑方向未必一致（SW 2026 SP0.0 实测 `surface_cut_var_fillet.json` 边 `[0.04, 0.03, 0..0.015]` 相对 Creo 10 / CATIA B30 反向，互换端点半径后 `COG_z = 0.007499802 m`，与 Creo 10 / CATIA B30 4 项几何指标差均 `< 1.9e-6`）。规范规定：对任意非闭合边，`ratio=0 → ratio=1` 统一按两端点世界坐标字典序 `(x, y, z)` 升序定义（容差 `1e-9 m`）；若目标内核原生边起终点为降序，执行端须将 `ratio` 映射为 `1 - ratio`（等价地互换 `start_radius` / `end_radius`）。跨内核交换且对锥度方向敏感时，优先推荐使用 3D `control_points[].point` 显式锚定半径位置。
 
+### 2.2.2 Profile 1.3 草案扩展与语义收口（[RFC-001](rfc/RFC-001-profile-1.3.md)，A 类）
+
+以下规则适用于 `schema_version = "crosscad-ir/1.3"`（所有 1.0–1.2 既有文档保持完全向后兼容）：
+
+- **新增核心节点 `draft`（独立中性面拔模）**：
+  - 必填字段：`neutral_plane`（`{"datum": "front"|"top"|"right", "offset"?: number}` 或平面面锚点 `{"kind": "plane", "near": [x,y,z], ...}`，禁止混写）、`pull_direction`（零件世界系单位向量，`|norm - 1| <= 1e-6`）、`angle`（严格正弧度 `0 < angle < pi/2`）、`faces`（非空面锚点数组，禁用拓扑下标）。
+  - **物理脱模不变量（三方一致）**：沿 `+pull_direction` 离开 `neutral_plane` 时，正拔模角始终向实体内部收缩（横截面递减）；反向统一通过取反 `pull_direction` 表达（旧负角可经 `crosscad-ir normalize` 透明折算）。
+  - 边界映射：SW `reverse = (dot(pull_direction, n_neutral) < 0)`；CATIA `AddNewDraft` 拒收基准面，消费端须反查共面实体面（找不到时显式报 `GAP_EXT_PRECONDITION_FAILED`）；Creo `PRO_FEAT_DRAFT` 默认沿 `PRO_DIRECTION_FLIP_ALONG` 外扩，消费端按 `flip = (dot(pull_direction, n_pull_ref) > 0)` 翻转对齐。
+- **加强筋 `rib` 显式双模式与世界系向量**：
+  - `1.3` 必填 `direction ∈ {"normal_to_sketch", "parallel_to_sketch"}`，禁用厂商私有 `"mode"` 与未消歧 `"flip_material"`（`normalize --target 1.3` 可透明推断/折算旧 `1.x` 竖筋）。
+  - `thickness_side ∈ {"both", "side1", "side2"}`（缺省 `"both"`，不得与 `symmetric: true` 冲突）。
+  - `parallel_to_sketch`（斜筋）：必填草图面内单位向量 `material_direction`（`|dot(v, n_sk)| <= 1e-4`）指向实体长肉侧；单侧厚固定按 `side1 = +sketch_normal`、`side2 = -sketch_normal` 定义（独立于草图画线起终点方向）。
+  - `normal_to_sketch`（竖筋）：可选 `material_direction` 共线于 `±sketch_normal`（缺省 `-sketch_normal`）；当 `thickness_side ∈ {"side1", "side2"}` 时必填草图面内单位向量 `thickness_direction`（`|dot(v, n_sk)| <= 1e-4`），且 **`thickness_direction` 始终直接指向实际增厚侧，不因 `thickness_side` 写作 `"side1"` 或 `"side2"` 而二次取反**（单侧厚推荐统一写作 `"side1"`）。
+- **钣金与曲面 `C1` 参数消歧**：
+  - `edge_flange` 新增可选 `bend_position ∈ {"material_inside", "material_outside", "bend_outside"}` 与 `length_type ∈ {"outer_virtual_sharp", "inner_virtual_sharp", "tangent_bend"}`：在 `80×50×2, R=2, 90°, L=25` 样件上，`"material_inside"` 折边外侧面齐平原边界（总长 `80 mm`、`10,171.2389 mm³`）、`"material_outside"` 折边内侧面齐平原边界（总长 `82 mm`、`10,371.2389 mm³`）、`"bend_outside"` 折弯起始切线在原边界外侧（总长 `84 mm`、`10,571.2389 mm³`）。`edge_flange` / `sketched_bend` 定位于 SW ↔ Creo 双端 C1（CATIA V5 COM 无对应创建 API，显式报 GAP）。
+  - `surface_offset` 在 `1.3` 下明确为开放偏移片体（可选 `closed` 必须为 `false`，禁止静默输出封闭 6 面加厚盒）。
+
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 
 当前源端结构校验器暂不校验 `schema_version` 字段值，因此**本 profile 校验器是 `schema_version` 的唯一权威守门人**。
 
-- **当前允许集合** `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2"}`。版本声明冲突或未知时拒收。旧输入使用新增节点报 `UNKNOWN_NODE_TYPE`，不会自动升级。
+- **当前允许集合** `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}`。版本声明冲突或未知时拒收。旧输入使用新增节点报 `UNKNOWN_NODE_TYPE`，不会自动升级。
 - **C4 导出默认版本**：`normalize_creo_ir_source` 默认输出 `schema_version="crosscad-ir/1.0"`，调用方可显式传 `schema_version="0.8.0-mechdog-draft"` 回退；CLI `python -m creo_mechdog.crosscad normalize-creo` 对应 `--schema-version` 参数。
 - **Minor 迁移** 扩展输入需显式协商，旧接收端继续用旧 schema 及原词表。
 - **递增规则（SemVer 风格，两仓同步）**：
@@ -119,6 +136,7 @@
 | `circular_pattern` | `angle_deg` | **度（deg）** | `0 < angle_deg <= 360` |
 | `revolve` | `angle`, `angle2` | 弧度（rad） | `> 0`（省略 `angle` 表示整圈 `2*pi`） |
 | `extrude` | `draft_angle` | 弧度（rad） | `0 <= draft_angle < pi/2` |
+| `draft` | `angle` | 弧度（rad） | `0 < angle < pi/2`（1.3 新增，反向取反 `pull_direction`） |
 | `chamfer` | `angle` | 弧度（rad） | `> 0`（`distance_angle` 省略表示 `pi/4`） |
 | `sketched_bend` | `angle` | 弧度（rad） | `> 0`（省略表示 `pi/2`） |
 | `edge_flange` | `angle` | 弧度（rad） | `> 0`（省略表示 `pi/2`） |

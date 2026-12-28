@@ -841,6 +841,157 @@
         }
       },
       "sha256": "dcbe4b102ff93dc780f2dd182b4bf55c709e5816f64e02bba5a403abb57cc251"
+    },
+    {
+      "id": "v13_draft_neutral_block",
+      "path": "conformance/valid/core/draft_neutral_block.json",
+      "profile": "1.3",
+      "tags": [
+        "core",
+        "draft",
+        "v13"
+      ],
+      "expect": {
+        "L0": "valid"
+      },
+      "notes": "Profile 1.3 RFC-001 P0-1: 40x40x30 neutral-plane 5deg draft (analytic V=41,976.369811 mm3).",
+      "sha256": "6e725483500da33c17cfe7a8e80565bb451ba5ccc70da5d6304d7e3119ea950f"
+    },
+    {
+      "id": "v13_rib_parallel_diagonal",
+      "path": "conformance/valid/core/rib_parallel_diagonal.json",
+      "profile": "1.3",
+      "tags": [
+        "core",
+        "rib",
+        "v13"
+      ],
+      "expect": {
+        "L0": "valid"
+      },
+      "notes": "Profile 1.3 RFC-001 P0-2: parallel_to_sketch diagonal rib with explicit world material_direction (analytic V=12,000.0 mm3).",
+      "sha256": "432257ffb0d3c0ffaddfad165f0d8abdf00194a29870285a54b012d8b90a436e"
+    },
+    {
+      "id": "v13_rib_normal_single_side",
+      "path": "conformance/valid/core/rib_normal_single_side.json",
+      "profile": "1.3",
+      "tags": [
+        "core",
+        "rib",
+        "v13"
+      ],
+      "expect": {
+        "L0": "valid"
+      },
+      "notes": "Profile 1.3 RFC-001 P0-2: normal_to_sketch single-side rib with explicit thickness_direction (analytic V=27,300.0 mm3).",
+      "sha256": "7e2b59558578088284d274d82fa851fd50f9760db5fddca92a7cc149c28a9af1"
+    },
+    {
+      "id": "v13_sheet_metal_edge_flange",
+      "path": "conformance/valid/core/sheet_metal_edge_flange_v13.json",
+      "profile": "1.3",
+      "tags": [
+        "ext",
+        "sheet_metal",
+        "edge_flange",
+        "v13"
+      ],
+      "expect": {
+        "L0": "valid"
+      },
+      "notes": "Profile 1.3 RFC-001 C1: SW<->Creo edge_flange with explicit bend_position=material_outside and length_type (CATIA COM GAP).",
+      "sha256": "7dc6760ad41ab99df45a8ef22c92a9c6136cdcefab2794539e2c7fb59e63c10a"
+    },
+    {
+      "id": "v13_surface_offset_open",
+      "path": "conformance/valid/core/surface_offset_open_v13.json",
+      "profile": "1.3",
+      "tags": [
+        "ext",
+        "surface_offset",
+        "v13"
+      ],
+      "expect": {
+        "L0": "valid"
+      },
+      "notes": "Profile 1.3 RFC-001 C1: open surface_offset sheet (closed=false).",
+      "sha256": "b17bbe3811474a63d79ba6bafe772574aa163fc242af94ee375cbcb5e5432e7b"
+    },
+    {
+      "id": "invalid_v13_draft_negative_angle",
+      "path": "conformance/invalid/v13_draft_negative_angle.json",
+      "profile": "1.3",
+      "tags": [
+        "negative",
+        "draft",
+        "v13"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "notes": "Profile 1.3 draft forbids negative angle (negate pull_direction instead).",
+      "sha256": "d46e494ca5775ad00a5cf641480fbabddd454447e0818eff04fd94ad1fabfce3"
+    },
+    {
+      "id": "invalid_v13_draft_non_unit_pull",
+      "path": "conformance/invalid/v13_draft_non_unit_pull.json",
+      "profile": "1.3",
+      "tags": [
+        "negative",
+        "draft",
+        "v13"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "notes": "Profile 1.3 draft requires unit-length pull_direction.",
+      "sha256": "500262d137d25f3adb7d1e4dc2b955b4be75d1ac4cbb276db1d86f71f97f78f7"
+    },
+    {
+      "id": "invalid_v13_rib_missing_direction",
+      "path": "conformance/invalid/v13_rib_missing_direction.json",
+      "profile": "1.3",
+      "tags": [
+        "negative",
+        "rib",
+        "v13"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "notes": "Profile 1.3 rib requires explicit direction (normal_to_sketch|parallel_to_sketch).",
+      "sha256": "6b5c959c72827ce2fbaff4106e72cbdb192e1ab29a5172756648e6f7758ea32d"
+    },
+    {
+      "id": "invalid_v13_rib_normal_missing_thickness_dir",
+      "path": "conformance/invalid/v13_rib_normal_missing_thickness_dir.json",
+      "profile": "1.3",
+      "tags": [
+        "negative",
+        "rib",
+        "v13"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "notes": "Profile 1.3 normal_to_sketch single-side rib requires explicit in-plane thickness_direction.",
+      "sha256": "18d98e8845e8e13dd93c6face0c84a960db84c9843617d1c793f5f1f2fde0a69"
+    },
+    {
+      "id": "invalid_v13_surface_offset_closed_forbidden",
+      "path": "conformance/invalid/v13_surface_offset_closed_forbidden.json",
+      "profile": "1.3",
+      "tags": [
+        "negative",
+        "surface_offset",
+        "v13"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID"
+      },
+      "notes": "Profile 1.3 surface_offset forbids closed=true (must be open offset sheet).",
+      "sha256": "6ebdf99a31176fe40829d75e4e19c641622fd3aff5098f0392cfcb9d67ba0d7d"
     }
   ]
 }

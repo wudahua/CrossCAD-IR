@@ -28,10 +28,10 @@
 | --- | --- |
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
 | [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`） |
-| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen） |
+| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，draft，RFC-001） |
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
-| [`conformance/`](conformance/) | L0/L1/L2 合规夹具（38 个：15 正 / 23 反，含 BR-03 全部 10 件翻转帧样例与 1.2 契约收口样例）及 `manifest.json` |
+| [`conformance/`](conformance/) | L0/L1/L2 合规夹具（48 个：38 件 1.0–1.2 冻结夹具 + 10 件 1.3 草案夹具，含 BR-03 全部 10 件翻转帧样例与 RFC-001 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 18 套，含 6 个装配样板。其中 `handoff/catia/` 9 件（6 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 夹具集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 81 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
@@ -43,7 +43,7 @@
 | 用途 | 规范写法 |
 | --- | --- |
 | 项目名、规范名、GitHub 仓库名 | **CrossCAD-IR**（`wudahua/CrossCAD-IR`） |
-| IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`（保持小写） |
+| IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`（保持小写） |
 | 跨机交换包结构标识 | `crosscad-package/1`（保持小写） |
 | L3 实机证据格式标识 | `crosscad-evidence/1`（保持小写） |
 | Python 包 | 发布名 `crosscad-ir`，导入名 `crosscad_ir` |

@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | **RFC 编号** | `RFC-001` |
-| **状态** | **Draft — 待三方（SW / Creo / CATIA）终审签字** |
+| **状态** | **Accepted（3/3 三方终审签字通过：SolidWorks ✅ [#8153023632](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153023632) ｜ CATIA ✅ [#8153067904](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153067904) ｜ Creo ✅ [#8153537318](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153537318)）** |
 | **变更分级** | **`change:A-minor`**（严格向后兼容，不改动已冻结的 `profile-1.{0,1,2}.0.json` 与既有 `L0` 夹具） |
 | **目标契约** | `schema_version: "crosscad-ir/1.3"` · `profiles/profile-1.3.0.json`（38 → **39 节点**） |
 | **关联议题** | [#37](https://github.com/wudahua/CrossCAD-IR/issues/37)（SW2024 SP4 / CATIA V5 B30 SP0 / Creo 10.0.0.0 三方实机标定齐备） |
@@ -97,7 +97,7 @@
 | `direction` | **必填** | `"normal_to_sketch" \| "parallel_to_sketch"` | `"normal_to_sketch"` = 竖筋（沿 `±sketch_normal` 拉伸至实体）；`"parallel_to_sketch"` = 斜筋（在草图平面内延伸至实体）。替代已禁用的厂商私有 `"mode"` |
 | `thickness_side` | 可选（默认 `"both"`） | `"both" \| "side1" \| "side2"` | 向后兼容旧 `symmetric` 布尔值（`symmetric: true` 等价于 `"both"`；`symmetric: true` 与 `"side1"`/`"side2"` 冲突时离线拒收） |
 | `material_direction` | `parallel_to_sketch` **必填**；`normal_to_sketch` 可选 | 零件世界系单位向量 `[dx, dy, dz]` | • `parallel_to_sketch`：须位于草图平面内（`\|dot(v, n_sk)\| <= 1e-4`），由开轮廓指向目标实体（长肉方向）。<br>• `normal_to_sketch`：缺省为 `-sketch_normal`（FromTop 向下至底面）；若显式给出，须与 `±sketch_normal` 共线（`\|dot(v, n_sk)\| >= 1 - 1e-4`） |
-| `thickness_direction` | `normal_to_sketch` 且 `thickness_side != "both"` **必填**；其余可选 | 零件世界系单位向量 `[dx, dy, dz]` | • `normal_to_sketch` 单侧厚：须位于草图平面内（`\|dot(v, n_sk)\| <= 1e-4`），显式指向增厚 `t` 所在侧。<br>• `parallel_to_sketch` 单侧厚：**固定按 `side1 = +sketch_normal`、`side2 = -sketch_normal` 定义**（若同时给出 `thickness_direction`，须与对应 `±sketch_normal` 一致） |
+| `thickness_direction` | `normal_to_sketch` 且 `thickness_side != "both"` **必填**；其余可选 | 零件世界系单位向量 `[dx, dy, dz]` | • `normal_to_sketch` 单侧厚：须位于草图平面内（`\|dot(v, n_sk)\| <= 1e-4`），**始终直接指向实际增厚 `t` 所在侧，绝不因 `thickness_side` 写作 `"side1"` 或 `"side2"` 而二次取反**（三方签字一致约定：单侧厚推荐统一写作 `"side1"`）。<br>• `parallel_to_sketch` 单侧厚：**固定按 `side1 = +sketch_normal`、`side2 = -sketch_normal` 定义**（若同时给出 `thickness_direction`，须与对应 `±sketch_normal` 一致） |
 
 ### 3.3 示例（两类加强筋标准写法）
 
@@ -143,7 +143,10 @@
   - SW2024 默认落位：`V = 10,371.2389 mm³`（总长 `82 mm`，差 `+t×W×t = +200 mm³`）；
   - Creo `bend_outside`：`V = 10,571.2389 mm³`（总长 `84 mm`，差 `+400 mm³`）。
 - **`edge_flange` 新增可选规范字段**（跨内核交换强烈建议显式写出）：
-  - `bend_position`: `"material_inside" | "material_outside" | "bend_outside"`
+  - `bend_position`: `"material_inside" | "material_outside" | "bend_outside"`（三档几何落位唯一定义，以 `80×50×2, R=2, 90°, L=25` 样件标定）：
+    - `"material_inside"`：折边**外侧面**与基板原边界齐平（总长 `80 mm`、`V = 10,171.2389 mm³`，对应 Creo `PRO_BEND_POSITION_PROF_ON_EDGE`）；
+    - `"material_outside"`：折边**内侧面**与基板原边界齐平（总长 `82 mm`、`V = 10,371.2389 mm³`，对应 SW 默认落位）；
+    - `"bend_outside"`：折弯起始切线位于基板原边界外侧（总长 `84 mm`、`V = 10,571.2389 mm³`，对应 Creo `PRO_BEND_POSITION_BEND_OUTSIDE`）。
   - `length_type`: `"outer_virtual_sharp" | "inner_virtual_sharp" | "tangent_bend"`（缺省 `"outer_virtual_sharp"`，对齐 `spec/EXCHANGE_PROFILE.md` 既有外表面至自由端总高口径）
   - 显式 `bend_radius`（米）与 `edges[]` 边锚点（排除顶点）。
 - **`sketched_bend`**：SW2024 与 Creo 10 对 `80×40×2, R=2, 90°` 已达成 **8 位有效数字精确一致**（`V = 6,400.0000 mm³`, `A = 6,880.0000 mm²`）；明确 `fixed` 锚点须为折弯前固定侧片面上的 3D 内部点 `{"near": [x, y, z]}`。
