@@ -5,15 +5,15 @@
   "schema_version": "crosscad-ir/1.2",
   "source_cad": "catia",
   "entry": "assemblies/nested_top.ir.json",
-  "entry_sha256": "efa1249ac13e36ee4f04d744a1398364558ca42a8a69f71b059a06bf72807978",
+  "entry_sha256": "a987a583ed387d7a3e99dc8d47680f1b95306334f761d5adf87ddc6299ef5b4f",
   "assemblies": [
     {
       "path": "assemblies/nested_top.ir.json",
-      "sha256": "efa1249ac13e36ee4f04d744a1398364558ca42a8a69f71b059a06bf72807978"
+      "sha256": "a987a583ed387d7a3e99dc8d47680f1b95306334f761d5adf87ddc6299ef5b4f"
     },
     {
       "path": "assemblies/sub_module.ir.json",
-      "sha256": "9da8069650b7f642b71f7bf328712c0a979cb7efc8b8efdc4f71e8e291ac6956"
+      "sha256": "7f5d682a52baf78618c4319394600a524c4fda5922affa297f5a0ae5c38f0b17"
     }
   ],
   "parts": [

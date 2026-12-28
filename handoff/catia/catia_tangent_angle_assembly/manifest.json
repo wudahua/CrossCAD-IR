@@ -5,11 +5,11 @@
   "schema_version": "crosscad-ir/1.2",
   "source_cad": "catia",
   "entry": "assemblies/tangent_angle.ir.json",
-  "entry_sha256": "a1eff62cff13c28f2cb8cda47bf60df47824a8b53084897512ac8190196a5dfd",
+  "entry_sha256": "0e766a3c2f306ba4faffe95e281d9428cfb3feea6b40fae6672f89bafb71f79f",
   "assemblies": [
     {
       "path": "assemblies/tangent_angle.ir.json",
-      "sha256": "a1eff62cff13c28f2cb8cda47bf60df47824a8b53084897512ac8190196a5dfd"
+      "sha256": "0e766a3c2f306ba4faffe95e281d9428cfb3feea6b40fae6672f89bafb71f79f"
     }
   ],
   "parts": [
