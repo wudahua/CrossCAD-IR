@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 77)
+        self.assertEqual(count, 78)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 71)
+            self.assertEqual(m["evidence_records"], 72)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -549,9 +549,25 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertIn("creo -> solidworks", m["links"])
-            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 6)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
+            creo_asm = json.loads(
+                (REPO_ROOT / "evidence/sw/20261228-creo_stepped_bushing_assembly-creo_to_sw.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(creo_asm["target"]["server"], "MCP_Solidworks_Mechdog 0.33.3")
+            self.assertEqual(creo_asm["target"]["crosscad_ir_package"], "1.2.1")
+            self.assertEqual(creo_asm["verify_mode"], "final_reload")
+            self.assertEqual(creo_asm["result"], "PASS_CORE_STRICT")
+            self.assertEqual(len(creo_asm["assembly_metrics"]["component_pose_errors"]), 2)
+            self.assertEqual(creo_asm["assembly_metrics"]["constraint_summary"]["total"], 3)
+            self.assertEqual(creo_asm["assembly_metrics"]["constraint_summary"]["solved"], 3)
+            self.assertEqual(creo_asm["assembly_metrics"]["constraint_summary"]["failed"], 0)
+            self.assertEqual(creo_asm["assembly_metrics"]["constraint_summary"]["gapped"], 0)
+            self.assertEqual(
+                creo_asm["baseline_sha256"],
+                cx.evidence.sha256_file(REPO_ROOT / "handoff/creo/creo_stepped_bushing_assembly/baseline.json"),
+            )
             for fname, pkg_name in (
                 ("20261228-creo_plate_with_hole_fillet-creo_to_sw.json", "creo_plate_with_hole_fillet"),
                 ("20261228-creo_revolved_flanged_shaft-creo_to_sw.json", "creo_revolved_flanged_shaft"),
@@ -643,7 +659,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("hand_authored -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
-            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 6)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
@@ -691,6 +707,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 and p.name not in {
                     "20261228-creo_plate_with_hole_fillet-creo_to_sw.json",
                     "20261228-creo_revolved_flanged_shaft-creo_to_sw.json",
+                    "20261228-creo_stepped_bushing_assembly-creo_to_sw.json",
                 }
                 and "sweep_non_adjacent_sketch" not in p.name
             )

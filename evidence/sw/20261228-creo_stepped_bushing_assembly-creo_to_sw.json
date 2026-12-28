@@ -1,0 +1,83 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json",
+  "fixture_sha256": "d712e13504403c6cfa655e29c5f9b7fe113af1210ae7805a5fb984142e9f7f6a",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.33.3",
+    "crosscad_ir_package": "1.2.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 4.2196793768692385e-16,
+    "surface_area_rel": 2.563256466417405e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.973766570574508e-18,
+    "principal_inertia_rel": 3.6296698328670206e-07,
+    "principal_axis_deg": 0.0
+  },
+  "assembly_metrics": {
+    "component_pose_errors": [
+      {
+        "component": "n1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "actual_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "component": "n2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "actual_origin_m": [
+          0.0,
+          0.0,
+          0.02
+        ]
+      }
+    ],
+    "constraint_summary": {
+      "total": 3,
+      "solved": 3,
+      "failed": 0,
+      "gapped": 0,
+      "failed_ids": [],
+      "gap_ids": [],
+      "mate_types": [
+        "coincident",
+        "concentric",
+        "lock"
+      ]
+    },
+    "part_sha256_map": {
+      "parts/mount_block.ir.json": "e626b8cf7315d5f1ed74a3ce8346c45cf1c72a592baf9536a778cb2fbe7abf4e",
+      "parts/collared_pin.ir.json": "94f13eb91f19445feacc2d4deafcb9c63e6e2bf9fd85d8cc40b6dd277f9d0eee"
+    }
+  },
+  "baseline_sha256": "8c3ad517e1d9de2362dbe359cd986d7352fdf8c24fd664b6019cbbb8f6d55e4d",
+  "gaps": [],
+  "warnings": [],
+  "notes": "PR #39 Creo 10 native stepped bushing assembly replay (2 comps: mount_block + collared_pin, 3 mates: lock + concentric + coincident anti_aligned) vs creo baseline.json; 5/5 nodes COMPLETED in 20.58s, final_reload verified on SolidWorks 32.4.0 with PR #38 assembly_metrics (0.0 m / 0.0 deg pose error, 3/3 solved, machine-precision geometry).",
+  "run_at": "2026-12-28T10:02:50.125834+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
