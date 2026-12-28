@@ -1,13 +1,13 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 73,
+  "evidence_records": 75,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
       "target_cad": "creo",
-      "total": 7,
+      "total": 9,
       "counts": {
-        "PASS_CORE_STRICT": 7,
+        "PASS_CORE_STRICT": 9,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -17,7 +17,8 @@
         "MCP_CREO_MechDog 0.127.0",
         "MCP_CREO_MechDog 0.128.1",
         "MCP_CREO_MechDog 0.128.2",
-        "MCP_CREO_MechDog 0.128.3"
+        "MCP_CREO_MechDog 0.128.3",
+        "MCP_CREO_MechDog 0.128.8"
       ],
       "fixtures": [
         {
@@ -45,6 +46,12 @@
           "notes": "PR #25 CATIA v1.5+ handoff package replay on Creo 10.0.0.0 (Callback-free route (resident callback not_loaded): creo_new_loft_part job ebb59d6f370e40cf983fc5d25088c814 (XY offset 0/30) + creo_execute_plan append job 4cee935ca7c34bab955965a4a414c9c0). External SI baseline from handoff/catia/catia_loft_combine_adapter/baseline.json."
         },
         {
+          "fixture": "handoff/catia/catia_nested_subasm_datum_assembly/assemblies/nested_top.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T11:10:49.584779+00:00",
+          "notes": "PR #40 Phase-2 nested subassembly + origin datum_plane replay on Creo Parametric 10.0.0.0 (base_plate + sub_module subassembly w/ 2x sub_block, cross-hierarchy dir-inferred datum_plane mates incl. 10mm align_offset + 1-side lock; model_id=1d542cfeaf5841a4ba576467b5be50d9, part jobs 72d402498710494c93768b04841d9b19,2db5da51955c4f45a5f1fef1b30fbc7f, sub jobs f2495ebfc5a840a99cdc26619b86eaf3,3ba50e0f5fc14496ba84f987683b0e88, top jobs c6014f7c330b4a50b1ad9558253bae89,2841b22e6915449381406d0805c055ac, mass job a681fc6e95e040ff925510d5fced724e) vs catia baseline.json; final_reload verified with PR #38 assembly_metrics."
+        },
+        {
           "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:42:28.659651+00:00",
@@ -61,6 +68,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:42:38.671911+00:00",
           "notes": "CATIA handoff package MCP_CATIA_MechDog v1.1.0 -> Creo job be41e060b674466f812f7151a913d827. External SI baseline from benchmarks/crosscad_exports/catia_stepped_flange_block/baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_tangent_angle_assembly/assemblies/tangent_angle.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T11:11:36.460954+00:00",
+          "notes": "PR #40 Phase-2 advanced assembly replay on Creo Parametric 10.0.0.0 (3 comps, 7 mates incl. tangent wall-point enrichment, PRO_ASM_ALIGN_NODEP_ANGLE 30 deg, dir-inferred datum_plane, concentric, coincident, 1-side lock; model_id=e0c3a85537bf4d0f9f3d1f1faaf00ed2, part jobs ec3e3159b0e64ceca55ee3b91d7e1c98,57e8bc52bb4946789ab2da5a0d0a3688,fab2c22d6512412b9849ad0688f64cda, fixed job 9900c84ad66e42b09439fd701d0b50ce, final mates job 8e4bb0560a6e436b9b0727c8d4da41d8, mass job 29064837ad4f4b9cb1ea8e1abb618708) vs catia baseline.json; final_reload verified with PR #38 assembly_metrics."
         }
       ]
     },

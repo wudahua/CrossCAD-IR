@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 79)
+        self.assertEqual(count, 81)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 73)
+            self.assertEqual(m["evidence_records"], 75)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
@@ -461,7 +461,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 )
             )
             self.assertIn("CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED", n4_creo["warnings"])
-            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 7)
+            self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 9)
             for fname, pkg_name, want_server, want_ir_pkg in (
                 ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet", "MCP_CREO_MechDog 0.127.0", "1.2.0"),
                 ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block", "MCP_CREO_MechDog 0.127.0", "1.2.0"),
@@ -492,6 +492,28 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                     self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
+            for fname, pkg_name, exp_comps, exp_mates in (
+                ("20261228-catia_nested_subasm_datum_assembly-catia-creo.json", "catia_nested_subasm_datum_assembly", 2, 4),
+                ("20261228-catia_tangent_angle_assembly-catia-creo.json", "catia_tangent_angle_assembly", 3, 7),
+            ):
+                rec = json.loads((REPO_ROOT / "evidence/creo" / fname).read_text(encoding="utf-8"))
+                self.assertEqual(rec["target"]["server"], "MCP_CREO_MechDog 0.128.8")
+                self.assertEqual(rec["target"]["crosscad_ir_package"], "1.2.1")
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                for mk in ("volume_rel", "surface_area_rel", "bbox_abs_m", "cg_dist_m"):
+                    self.assertIsNotNone(rec["metrics"].get(mk), f"{fname} missing {mk}")
+                baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
+                self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
+                am = rec["assembly_metrics"]
+                self.assertEqual(len(am["component_pose_errors"]), exp_comps)
+                for pe in am["component_pose_errors"]:
+                    self.assertLessEqual(pe["translation_abs_m"], 1e-6)
+                    self.assertEqual(pe["rotation_deg"], 0.0)
+                self.assertEqual(am["constraint_summary"]["total"], exp_mates)
+                self.assertEqual(am["constraint_summary"]["solved"], exp_mates)
+                self.assertEqual(am["constraint_summary"]["failed"], 0)
+                self.assertEqual(am["constraint_summary"]["gapped"], 0)
             for fname, pkg_name, want_server in (
                 ("20261228-sw_plate_with_hole_fillet-solidworks-creo.json", "sw_plate_with_hole_fillet", "MCP_CREO_MechDog 0.128.2"),
                 ("20261228-sw_stepped_block_with_var_fillet-solidworks-creo.json", "sw_stepped_block_with_var_fillet", "MCP_CREO_MechDog 0.128.1"),
