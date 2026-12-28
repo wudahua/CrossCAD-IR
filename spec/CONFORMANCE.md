@@ -66,7 +66,41 @@ JSON Schema 见 `schema/crosscad-evidence.schema.json`。每份证据必须绑�
 `crosscad-ir evidence verify evidence/` 会强制校验：
 1. 符合证据 JSON Schema；
 2. `fixture` 文件存在且 SHA-256 一致；
-3. `result` 与 `metrics` 自洽（例如 `PASS_CORE_STRICT` 不允许任一指标超严格阈值）。
+3. `result` 与 `metrics` 自洽（例如 `PASS_CORE_STRICT` 不允许任一指标超严格阈值）；
+4. 若给出了可选的 `assembly_metrics`，同时校验子件哈希、配合统计与逐实例位姿误差自洽。
+
+### 3.1 装配级实机证据可选扩展（`assembly_metrics`）
+
+为支撑二期多配合与嵌套子装配 L3 验收，`crosscad-evidence/1` 提供向后兼容的可选字段 `assembly_metrics`（可省略或置 `null`，不影响所有既有证据文件）：
+
+```json
+"assembly_metrics": {
+  "component_pose_errors": [
+    {
+      "component": "SPACER_BLOCK.1",
+      "translation_abs_m": 0.0,
+      "rotation_deg": 0.0,
+      "expected_origin_m": [0.0, 0.0, 0.025],
+      "actual_origin_m": [0.0, 0.0, 0.025]
+    }
+  ],
+  "constraint_summary": {
+    "total": 7,
+    "solved": 7,
+    "failed": 0,
+    "gapped": 0,
+    "mate_types": ["lock", "concentric", "coincident", "distance", "parallel", "perpendicular"]
+  },
+  "part_sha256_map": {
+    "parts/base_plate.ir.json": "200b0d99961bd2ed7d236201d99db89bab0f31d0ab8eaba48b402fd8e56152b1"
+  }
+}
+```
+
+`crosscad-ir evidence verify` 对 `assembly_metrics` 执行以下一致性检查：
+- **`part_sha256_map`**：支持仓内相对路径或相对装配包根目录的路径（例如 `parts/*.ir.json`），目标文件必须位于仓内且 LF 归一化 SHA-256 与记录一致；
+- **`constraint_summary`**：必须满足 `solved + failed + gapped <= total`；声明 `PASS_CORE_STRICT` / `PASS_APPROXIMATED` 时 `failed` 必须为 `0`（`failed_ids` 为空）；声明 `PASS_CORE_STRICT` 时还要求 `solved == total` 且 `gapped == 0`；
+- **`component_pose_errors`**：组件名不可重复；声明 `PASS_CORE_STRICT` 时每项须满足 `translation_abs_m <= 1e-5`（`0.01 mm`）且 `rotation_deg <= 0.01°`；声明 `PASS_APPROXIMATED` 时须满足 `translation_abs_m <= 5e-5`（`0.05 mm`）且 `rotation_deg <= 0.5°`。
 
 ## 4. 三档降级路径（ADR-007）
 

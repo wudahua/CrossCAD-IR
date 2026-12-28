@@ -944,6 +944,136 @@ class TestAdjacentSketchConsumers(unittest.TestCase):
         self.assertFalse(rep_bad.ok)
         self.assertIn("SKETCH_NOT_PRECEDING", {e["code"] for e in rep_bad.errors})
 
+    def test_evidence_assembly_metrics_validation(self) -> None:
+        asm_fixture = "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json"
+        asm_pkg_dir = REPO_ROOT / "handoff/solidworks/sw_multi_mate_bracket_assembly"
+        base_ev = {
+            "evidence_schema": "crosscad-evidence/1",
+            "fixture": asm_fixture,
+            "fixture_sha256": cx.evidence.sha256_file(REPO_ROOT / asm_fixture),
+            "link": {"source_cad": "solidworks", "target_cad": "catia"},
+            "target": {
+                "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+                "server": "MCP_CATIA_MechDog 1.9.1",
+                "crosscad_ir_package": "1.2.1",
+            },
+            "level": "L3",
+            "verify_mode": "final_reload",
+            "transfer_tier": "feature",
+            "result": "PASS_CORE_STRICT",
+            "metrics": {
+                "volume_rel": 0.0,
+                "surface_area_rel": 1e-9,
+                "bbox_abs_m": 0.0,
+                "cg_dist_m": 1e-8,
+                "principal_inertia_rel": None,
+                "principal_axis_deg": None,
+            },
+            "assembly_metrics": {
+                "component_pose_errors": [
+                    {
+                        "component": "BASE_PLATE.1",
+                        "translation_abs_m": 0.0,
+                        "rotation_deg": 0.0,
+                        "expected_origin_m": [0.0, 0.0, 0.0],
+                        "actual_origin_m": [0.0, 0.0, 0.0],
+                    },
+                    {
+                        "component": "SPACER_BLOCK.1",
+                        "translation_abs_m": 1e-7,
+                        "rotation_deg": 0.001,
+                    },
+                    {
+                        "component": "STOP_BLOCK.1",
+                        "translation_abs_m": 2e-7,
+                        "rotation_deg": 0.002,
+                    },
+                ],
+                "constraint_summary": {
+                    "total": 7,
+                    "solved": 7,
+                    "failed": 0,
+                    "gapped": 0,
+                    "mate_types": [
+                        "lock",
+                        "concentric",
+                        "coincident",
+                        "distance",
+                        "parallel",
+                        "perpendicular",
+                    ],
+                },
+                "part_sha256_map": {
+                    "parts/base_plate.ir.json": cx.evidence.sha256_file(asm_pkg_dir / "parts/base_plate.ir.json"),
+                    "parts/spacer_block.ir.json": cx.evidence.sha256_file(asm_pkg_dir / "parts/spacer_block.ir.json"),
+                    "parts/stop_block.ir.json": cx.evidence.sha256_file(asm_pkg_dir / "parts/stop_block.ir.json"),
+                },
+            },
+            "gaps": [],
+            "warnings": [],
+            "run_at": "2026-12-28T06:00:00+00:00",
+            "operator": "test-suite",
+        }
+
+        def check(payload: dict) -> list[str]:
+            with tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "ev.json"
+                p.write_text(json.dumps(payload), encoding="utf-8")
+                return cx.evidence.verify_file(p, repo_root=REPO_ROOT)
+
+        # 1. Valid assembly_metrics passes cleanly
+        self.assertEqual(check(base_ev), [])
+
+        # 2. Explicit null assembly_metrics is backward-compatible
+        null_ev = json.loads(json.dumps(base_ev))
+        null_ev["assembly_metrics"] = None
+        self.assertEqual(check(null_ev), [])
+
+        # 3. Pose translation / rotation exceeding strict limit rejected
+        bad_trans = json.loads(json.dumps(base_ev))
+        bad_trans["assembly_metrics"]["component_pose_errors"][1]["translation_abs_m"] = 2e-5
+        self.assertTrue(any("translation_abs_m" in e for e in check(bad_trans)))
+
+        bad_rot = json.loads(json.dumps(base_ev))
+        bad_rot["assembly_metrics"]["component_pose_errors"][1]["rotation_deg"] = 0.05
+        self.assertTrue(any("rotation_deg" in e for e in check(bad_rot)))
+
+        # 4. PASS_APPROXIMATED accepts within approx bounds, rejects outside
+        approx_ok = json.loads(json.dumps(base_ev))
+        approx_ok["result"] = "PASS_APPROXIMATED"
+        approx_ok["assembly_metrics"]["component_pose_errors"][1]["translation_abs_m"] = 3e-5
+        approx_ok["assembly_metrics"]["component_pose_errors"][1]["rotation_deg"] = 0.2
+        self.assertEqual(check(approx_ok), [])
+
+        approx_bad = json.loads(json.dumps(approx_ok))
+        approx_bad["assembly_metrics"]["component_pose_errors"][1]["rotation_deg"] = 0.6
+        self.assertTrue(any("rotation_deg" in e for e in check(approx_bad)))
+
+        # 5. Unsolved / failed / inconsistent constraint_summary rejected
+        unsolved = json.loads(json.dumps(base_ev))
+        unsolved["assembly_metrics"]["constraint_summary"]["solved"] = 6
+        self.assertTrue(any("not fully solved" in e for e in check(unsolved)))
+
+        inconsistent_cs = json.loads(json.dumps(base_ev))
+        inconsistent_cs["assembly_metrics"]["constraint_summary"]["failed"] = 1
+        self.assertTrue(any("counts inconsistent" in e for e in check(inconsistent_cs)))
+
+        # 6. Duplicate component name rejected
+        dup_comp = json.loads(json.dumps(base_ev))
+        dup_comp["assembly_metrics"]["component_pose_errors"].append(
+            {"component": "BASE_PLATE.1", "translation_abs_m": 0.0, "rotation_deg": 0.0}
+        )
+        self.assertTrue(any("duplicate component" in e for e in check(dup_comp)))
+
+        # 7. Part SHA-256 mismatch and path traversal rejected
+        bad_sha = json.loads(json.dumps(base_ev))
+        bad_sha["assembly_metrics"]["part_sha256_map"]["parts/base_plate.ir.json"] = "0" * 64
+        self.assertTrue(any("sha256 mismatch" in e for e in check(bad_sha)))
+
+        traversal = json.loads(json.dumps(base_ev))
+        traversal["assembly_metrics"]["part_sha256_map"]["../../../../README.md"] = "0" * 64
+        self.assertTrue(any("not found" in e for e in check(traversal)))
+
 
 if __name__ == "__main__":
     unittest.main()
