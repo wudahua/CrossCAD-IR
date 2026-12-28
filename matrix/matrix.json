@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 60,
+  "evidence_records": 62,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -102,6 +102,35 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T17:21:29.470979+00:00",
           "notes": "Cross-CAD handoff package replay vs catia baseline.json; final_reload verified on SolidWorks 32.4.0."
+        }
+      ]
+    },
+    "creo -> catia": {
+      "source_cad": "creo",
+      "target_cad": "catia",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CATIA_MechDog 1.8.1"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T03:20:43.999506+00:00",
+          "notes": "final_reload replay against handoff/creo/creo_plate_with_hole_fillet/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare()."
+        },
+        {
+          "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T03:21:12.190478+00:00",
+          "notes": "final_reload replay against handoff/creo/creo_revolved_flanged_shaft/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare()."
         }
       ]
     },
