@@ -3,6 +3,21 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.2.1] - 2026-12-28
+
+### Fixed
+- `crosscad_ir/normalize.py`: split `surface_cut.direction_to_side` handling between SW-calibrated `flip` (`True -> "positive"`, `False -> "negative"`) and legacy draft `flip_side` (`True -> "negative"`, `False -> "positive"`), preserving conflict refusal when multiple direction fields disagree (PR #16).
+
+### Changed
+- `spec/EXCHANGE_PROFILE.md`: recorded `surface_cut.side` Option A semantics and CATIA B30 / SW 2026 SP0.0 calibrations (PR #12, PR #16), `var_fillet` canonical world-space `(x, y, z)` ascending `ratio` edge-direction rule (PR #16), §5.5 `region_anchors` 2D alias alignment (`point_2d`/`interior_point`, `excluded_regions`/`exclude_points`, PR #16), and §3.5 `circular_pattern.equal_spacing` default `true` (PR #27).
+- `spec/UNITS_AND_FRAMES.md` §2.1: documented `box` omitted `ref` default datum as `front` (`+Z`), keeping explicit `top` (`+Y`) unchanged (PR #15).
+- `spec/MATE_MAPPING.md`: added CATIA V5-6R2020 (B30 SP0) calibrations across all 9 constraint types (`parallel`/`perpendicular`/`tangent`, `Orientation 0/1/2`, `offset(1)` signs, `angle(6)` deterministic negation, `ReferenceProduct.Connections` subassembly path, save-reopen persistence; PR #10).
+- `spec/CONFORMANCE.md` & `conformance/manifest.json`: certified all three modeling MCPs (`SolidWorks`, `Creo`, `CATIA`) L0–L3 officially green (PR #19, PR #21, PR #26, PR #27; SW L2 marked `—` as architecture N/A). No changes to frozen `profiles/*.json` node constraints or `schema/*.json`.
+
+### Added
+- `handoff/`: archived 13 read-only `crosscad-package/1` handoff packages (`handoff/catia/` 6 parts + 1st pure Layer 1 assembly `catia_block_pin_assembly`, `handoff/solidworks/` 4 parts, `handoff/creo/` 2 parts) with strict offline validation in `tests/test_crosscad_ir.py` (PR #15, #17, #21, #23, #25, #27).
+- `evidence/` & `matrix/`: added 51 `final_reload` L3 real-machine evidence records across SolidWorks, Creo, and CATIA (total **64 files / 58 deduplicated records**, **8/8 active links 100% `PASS_CORE_STRICT`**, including the first tri-CAD pure Layer 1 assembly L3 replay `catia_block_pin_assembly` on SolidWorks; PR #9, #13, #14, #15, #17, #20, #21, #22, #23, #24, #26, #27).
+
 ## [1.2.0] - 2026-12-27
 
 ### Added

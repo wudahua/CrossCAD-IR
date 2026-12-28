@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.2.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
+![version](https://img.shields.io/badge/version-1.2.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
 
-当前正式版 **`v1.2.0`**（2026-12-27）：正式冻结 Profile `1.2.0`（38 节点，新增曲面切除 `surface_cut` 与变半径圆角 `var_fillet`），保留 Profile `1.0.0`（32 节点）/ `1.1.0`（36 节点）完全向后兼容，提供双份 Draft 2020-12 JSON Schema、33 项统一错误/GAP 码、纯 Python 离线校验/归一化/基线对比包 `crosscad-ir`、38 个 L0 夹具（15 正 / 23 反，含 BR-03 全部 10 件翻转帧样例）及 64 份 L3 实机证据。[更新日志](CHANGELOG.md) · [GitHub Release v1.2.0](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.2.0) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
+当前正式版 **`v1.2.1`**（2026-12-28）：交付 `surface_cut.direction_to_side` 归一化拆分修复（PR #16）及三方规范/实测对齐；维持已冻结 Profile `1.2.0`（38 节点）与 `1.0.0`/`1.1.0` 零破坏性变更，达成 **SolidWorks / Creo / CATIA 三端官方 L0–L3 合规全绿**、归档 **13 套 `handoff/` 只读交接包**（含首个纯 Layer 1 装配样板）及 **64 份 L3 实机证据 / 58 条去重矩阵记录（8/8 链路 100% `PASS_CORE_STRICT`）**。[更新日志](CHANGELOG.md) · [GitHub Release v1.2.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.2.1) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md) · [合规分级与状态](spec/CONFORMANCE.md)
 
 > 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -58,7 +58,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.2.0"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.2.1"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -170,7 +170,7 @@ print(res["verdict"], res["metrics"])
 | 了解交换 Profile 节点定义与约束细则 | [spec/EXCHANGE_PROFILE.md](spec/EXCHANGE_PROFILE.md) |
 | 区分 Layer 0 原生 IR 与 Layer 1 交换契约 | [spec/LAYERS.md](spec/LAYERS.md) |
 | 查单位、右手系坐标架与 `extrude_direction_basis` 规则 | [spec/UNITS_AND_FRAMES.md](spec/UNITS_AND_FRAMES.md) |
-| 对照三方装配配合映射真值表（SW / Creo 10 / CATIA B32） | [spec/MATE_MAPPING.md](spec/MATE_MAPPING.md) |
+| 对照三方装配配合映射真值表（SW / Creo 10 / CATIA B32/B30） | [spec/MATE_MAPPING.md](spec/MATE_MAPPING.md) |
 | 使用 `extensions_used` / `extensions_required` 扩展声明 | [spec/EXTENSIONS.md](spec/EXTENSIONS.md) |
 | 了解 L0~L3 合规分级、适配器协议与各端状态 | [spec/CONFORMANCE.md](spec/CONFORMANCE.md) |
 | 查看变更分级（A/B/C）、发版与分支治理规则 | [spec/GOVERNANCE.md](spec/GOVERNANCE.md) |
@@ -184,8 +184,8 @@ print(res["verdict"], res["metrics"])
 ## 已知边界
 
 - 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0~L3 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md) 与上方自动矩阵。
-- Profile `1.2.0`（含 `extrude_direction_basis` 必填、`extensions_used` / `extensions_required`、`surface_cut`、`var_fillet`）已随 **`v1.2.0`** 正式冻结；新增节点 `surface_cut` 与 `var_fillet` 目前仅通过 L0 与 Creo 离线编译，尚未完成三方 L3 实机认证。
-- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.2.0`）锁定依赖；请勿锁定 `main` 分支。
+- Profile `1.2.0`（含 `extrude_direction_basis` 必填、`extensions_used` / `extensions_required`、`surface_cut`、`var_fillet`）已随 `v1.2.0` 正式冻结；`surface_cut` 与 `var_fillet` 已完成 SolidWorks / Creo / CATIA 三方 L3 `PASS_CORE_STRICT` 实机认证。
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.2.1`）锁定依赖；请勿锁定 `main` 分支。
 - 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`）。
 
 ---
