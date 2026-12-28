@@ -1,0 +1,30 @@
+{
+  "package_version": "crosscad-package/1",
+  "package_schema": "crosscad-package/1",
+  "kind": "assembly",
+  "schema_version": "crosscad-ir/1.2",
+  "source_cad": "solidworks",
+  "entry": "assemblies/flanged_bushing.ir.json",
+  "entry_sha256": "839b94a7eab68d64ba7f29c7b9f635f6e00f369d5ec04639786077ded9467f52",
+  "assemblies": [
+    {
+      "path": "assemblies/flanged_bushing.ir.json",
+      "sha256": "839b94a7eab68d64ba7f29c7b9f635f6e00f369d5ec04639786077ded9467f52"
+    }
+  ],
+  "parts": [
+    {
+      "path": "parts/housing_block.ir.json",
+      "sha256": "dc65a7a836adbb351d787379f6e84ade2f9433f58cf1323fc7fc1f1ac6b7dc54"
+    },
+    {
+      "path": "parts/stepped_pin.ir.json",
+      "sha256": "6e0553a58f332402ef12a6ee961d84ff7e0236d347eceabfa6f65cacdd103770"
+    }
+  ],
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "a82137f8ffb0e9fd97d9478e37ba83138f608f2cdc4b92b776045c49e0fd4c75",
+  "component_count": 2,
+  "mate_count": 3,
+  "gaps": []
+}

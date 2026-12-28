@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 58,
+  "evidence_records": 60,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -108,16 +108,17 @@
     "creo -> solidworks": {
       "source_cad": "creo",
       "target_cad": "solidworks",
-      "total": 4,
+      "total": 6,
       "counts": {
-        "PASS_CORE_STRICT": 4,
+        "PASS_CORE_STRICT": 6,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_Solidworks_Mechdog 0.30.0"
+        "MCP_Solidworks_Mechdog 0.30.0",
+        "MCP_Solidworks_Mechdog 0.33.1"
       ],
       "fixtures": [
         {
@@ -143,6 +144,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:44:31.434467+00:00",
           "notes": "Analytic SI baseline (density=999.9999999999999); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T03:07:16.601549+00:00",
+          "notes": "PR #27 Creo handoff package replay (sketch + extrude + hole + fillet) vs creo baseline.json (inertia_product_sign=physics); final_reload verified on SolidWorks 32.4.0 (MCP_Solidworks_Mechdog 0.33.1, crosscad-ir 1.2.1)."
+        },
+        {
+          "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-28T03:07:16.601549+00:00",
+          "notes": "PR #27 Creo handoff package replay (sketch + revolve + chamfer + fillet) vs creo baseline.json (inertia_product_sign=physics, double_root_12 symmetric axes); final_reload verified on SolidWorks 32.4.0 (MCP_Solidworks_Mechdog 0.33.1, crosscad-ir 1.2.1)."
         }
       ]
     },

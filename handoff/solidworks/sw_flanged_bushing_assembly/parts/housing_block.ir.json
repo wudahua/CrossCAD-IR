@@ -1,0 +1,65 @@
+{
+  "schema_version": "crosscad-ir/1.2",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_housing",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.05,
+          "height": 0.05
+        }
+      ]
+    },
+    {
+      "id": "pad_housing",
+      "type": "extrude",
+      "sketch": "sk_housing",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.02
+    },
+    {
+      "id": "bore_1",
+      "type": "hole",
+      "diameter": 0.016,
+      "through": true,
+      "on": {
+        "datum": "front",
+        "offset": 0.02
+      },
+      "center": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
