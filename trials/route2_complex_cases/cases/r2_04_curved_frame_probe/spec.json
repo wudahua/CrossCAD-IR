@@ -1,0 +1,117 @@
+{
+  "case_id": "r2_04_curved_frame_probe",
+  "tier": "bonus_freeform_surface_multibody",
+  "title": "Clean-Room 弧形曲面面罩框探针（A5 开放弧扫掠/修剪/双侧加厚/闭合样条/多体合并镜像）",
+  "license_clean_room": "MIT",
+  "deidentified_verified": true,
+  "receipt_schema_required": "crosscad-edit-trial/1",
+  "units": "SI (meters, radians, m3, m2)",
+  "fixture": {
+    "path": "trials/route2_complex_cases/cases/r2_04_curved_frame_probe/model.ir.json",
+    "sha256_lf": "400c415f31ca099a457c2f6f8ef637cc5ed5c26475318260362a84a712281523"
+  },
+  "applicable_targets": [
+    "solidworks",
+    "creo",
+    "catia"
+  ],
+  "suspected_profile14_needs": [
+    "A5_open_profile_arc_surface_sweep",
+    "A5_non_planar_trim_surface",
+    "A5_closed_periodic_spline"
+  ],
+  "stage_analytic_baselines": {
+    "step0_R80_t2": {
+      "r_vertical_arc_m": 0.057249999999999995,
+      "surf_visor_60deg_area_m2": 0.0025852887959513116,
+      "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+      "solid_visor_half_pre_cut_volume_m3": 7.758061387087885e-06,
+      "wall_thickness_m": 0.004
+    },
+    "step1_R80_t3": {
+      "r_vertical_arc_m": 0.057249999999999995,
+      "surf_visor_60deg_area_m2": 0.0025852887959513116,
+      "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+      "solid_visor_half_pre_cut_volume_m3": 1.1641207704195481e-05,
+      "wall_thickness_m": 0.006
+    },
+    "step2_R90_t3": {
+      "r_vertical_arc_m": 0.057249999999999995,
+      "surf_visor_60deg_area_m2": 0.002903158291616425,
+      "surf_visor_trimmed_45deg_area_m2": 0.0021773687187123187,
+      "solid_visor_half_pre_cut_volume_m3": 1.3071620434688493e-05,
+      "wall_thickness_m": 0.006
+    }
+  },
+  "edit_sequence": [
+    {
+      "step_index": 0,
+      "label": "initial_baseline",
+      "expected_metrics": {
+        "r_vertical_arc_m": 0.057249999999999995,
+        "surf_visor_60deg_area_m2": 0.0025852887959513116,
+        "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+        "solid_visor_half_pre_cut_volume_m3": 7.758061387087885e-06,
+        "wall_thickness_m": 0.004,
+        "body_count": 1,
+        "through_windows": 2,
+        "cg_y_m": 0.0
+      }
+    },
+    {
+      "step_index": 1,
+      "edit_track": "in_place_l4",
+      "label": "visor_half_thickness_2_to_3mm_total_4_to_6mm",
+      "target_node_id": "solid_visor_half",
+      "parameter": "thickness",
+      "expected_before": 0.002,
+      "requested_value": 0.003,
+      "unit": "meters",
+      "local_feature_invariants": [
+        "wall_thickness_m",
+        "body_count",
+        "through_windows",
+        "cg_y_m"
+      ],
+      "expected_metrics": {
+        "r_vertical_arc_m": 0.057249999999999995,
+        "surf_visor_60deg_area_m2": 0.0025852887959513116,
+        "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+        "solid_visor_half_pre_cut_volume_m3": 1.1641207704195481e-05,
+        "wall_thickness_m": 0.006,
+        "body_count": 1,
+        "through_windows": 2,
+        "cg_y_m": 0.0
+      }
+    },
+    {
+      "step_index": 2,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "sweep_path_radius_80_to_90mm",
+      "target_node_id": "sk_sweep_path",
+      "parameter": "profile[0].arc_radius",
+      "expected_before": 0.08,
+      "requested_value": 0.09,
+      "unit": "meters",
+      "notes": "Ensure sk_arm_boss anchor tracks outer visor end at R_p=0.090 m so combine stays single-body.",
+      "local_feature_invariants": [
+        "surf_visor_trimmed_45deg_area_m2",
+        "wall_thickness_m",
+        "body_count",
+        "through_windows",
+        "cg_y_m"
+      ],
+      "expected_metrics": {
+        "r_vertical_arc_m": 0.057249999999999995,
+        "surf_visor_60deg_area_m2": 0.002903158291616425,
+        "surf_visor_trimmed_45deg_area_m2": 0.0021773687187123187,
+        "solid_visor_half_pre_cut_volume_m3": 1.3071620434688493e-05,
+        "wall_thickness_m": 0.006,
+        "body_count": 1,
+        "through_windows": 2,
+        "cg_y_m": 0.0
+      }
+    }
+  ]
+}

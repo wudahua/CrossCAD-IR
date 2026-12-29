@@ -1,0 +1,359 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.12,
+          "height": 0.06
+        }
+      ]
+    },
+    {
+      "id": "wall_1",
+      "type": "sheet_metal",
+      "sketch": "sk_base",
+      "thickness": 0.002,
+      "bend_radius": 0.002,
+      "k_factor": 0.5
+    },
+    {
+      "id": "flange_pos_x",
+      "type": "edge_flange",
+      "edges": [
+        {
+          "kind": "line",
+          "near": [
+            0.06,
+            0.0,
+            0.002
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.06
+        }
+      ],
+      "length": 0.03,
+      "bend_radius": 0.002,
+      "angle": 1.5707963267948966,
+      "bend_position": "material_outside",
+      "length_type": "outer_virtual_sharp"
+    },
+    {
+      "id": "flange_neg_x",
+      "type": "edge_flange",
+      "edges": [
+        {
+          "kind": "line",
+          "near": [
+            -0.06,
+            0.0,
+            0.002
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.06
+        }
+      ],
+      "length": 0.025,
+      "bend_radius": 0.002,
+      "angle": 1.5707963267948966,
+      "bend_position": "material_outside",
+      "length_type": "outer_virtual_sharp"
+    },
+    {
+      "id": "flange_top_ret",
+      "type": "edge_flange",
+      "edges": [
+        {
+          "kind": "line",
+          "near": [
+            0.062,
+            0.0,
+            0.03
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.06
+        }
+      ],
+      "length": 0.018,
+      "bend_radius": 0.002,
+      "angle": 1.5707963267948966,
+      "bend_position": "material_outside",
+      "length_type": "outer_virtual_sharp"
+    },
+    {
+      "id": "sk_web_slot",
+      "type": "sketch",
+      "ref": {
+        "face": {
+          "near": [
+            0.0,
+            0.0,
+            0.002
+          ],
+          "kind": "plane",
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.002
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "slot",
+          "x1": -0.012,
+          "y1": 0.0,
+          "x2": 0.012,
+          "y2": 0.0,
+          "width": 0.01
+        }
+      ]
+    },
+    {
+      "id": "cut_web_slot",
+      "type": "extrude",
+      "sketch": "sk_web_slot",
+      "operation": "cut",
+      "end": "blind",
+      "depth": 0.006,
+      "reversed": true
+    },
+    {
+      "id": "sk_web_hole_seed",
+      "type": "sketch",
+      "ref": {
+        "face": {
+          "near": [
+            -0.038,
+            0.016,
+            0.002
+          ],
+          "kind": "plane",
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.002
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": -0.038,
+          "cy": 0.016,
+          "diameter": 0.008
+        }
+      ]
+    },
+    {
+      "id": "cut_web_hole_seed",
+      "type": "extrude",
+      "sketch": "sk_web_hole_seed",
+      "operation": "cut",
+      "end": "blind",
+      "depth": 0.006,
+      "reversed": true
+    },
+    {
+      "id": "pat_web_holes_x",
+      "type": "linear_pattern",
+      "feature": "cut_web_hole_seed",
+      "direction": "x",
+      "spacing": 0.076,
+      "count": 2
+    },
+    {
+      "id": "mir_web_holes_y",
+      "type": "mirror",
+      "plane": {
+        "datum": "top"
+      },
+      "features": [
+        "cut_web_hole_seed",
+        "pat_web_holes_x"
+      ]
+    },
+    {
+      "id": "sk_flange_hole",
+      "type": "sketch",
+      "ref": {
+        "face": {
+          "near": [
+            0.062,
+            0.0,
+            0.017
+          ],
+          "kind": "plane",
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "frame": {
+        "origin": [
+          0.062,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.017,
+          "diameter": 0.008
+        }
+      ]
+    },
+    {
+      "id": "cut_flange_hole",
+      "type": "extrude",
+      "sketch": "sk_flange_hole",
+      "operation": "cut",
+      "end": "blind",
+      "depth": 0.006,
+      "reversed": true
+    },
+    {
+      "id": "sk_flange_notch",
+      "type": "sketch",
+      "ref": {
+        "face": {
+          "near": [
+            -0.062,
+            0.0,
+            0.015
+          ],
+          "kind": "plane",
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "frame": {
+        "origin": [
+          -0.062,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.015,
+          "width": 0.016,
+          "height": 0.008
+        }
+      ]
+    },
+    {
+      "id": "cut_flange_notch",
+      "type": "extrude",
+      "sketch": "sk_flange_notch",
+      "operation": "cut",
+      "end": "blind",
+      "depth": 0.006,
+      "reversed": true
+    }
+  ]
+}

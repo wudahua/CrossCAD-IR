@@ -1,0 +1,236 @@
+{
+  "registry_schema": "crosscad-route2-cases/0",
+  "status": "frozen_batch_1",
+  "purpose": "Phase 4 Route 2 Batch 1: 4 MIT Clean-Room complex engineering stress-test packages (crosscad-ir/1.3) to empirically drive Profile 1.4 RFC selection via crosscad-edit-trial/1 receipts.",
+  "receipt_schema_required": "crosscad-edit-trial/1",
+  "tiers": [
+    "tier1_machined_housing_or_manifold",
+    "tier2_multi_bend_sheet_metal",
+    "tier3_multi_level_assembly_10plus",
+    "bonus_freeform_surface_multibody"
+  ],
+  "profile14_tri_cad_poll_summary": {
+    "issue_ref": "https://github.com/wudahua/CrossCAD-IR/issues/73",
+    "A1_multi_point_hole": "P1_candidate (SW native, CATIA formula-linked/pocket subset, Creo point-pattern subset)",
+    "A2_cosmetic_thread_metadata": "P0_candidate (SW native, Creo native ProHole/ProThread, CATIA internal Hole.ThreadingMode subset)",
+    "A3_width_and_gear_mates": "deferred (CATIA explicit GAP, Creo no native constraint tree)",
+    "A4_sheet_metal_hem_and_open_base_flange": "deferred (CATIA permanent GAP, Creo no native HEM enum / open profile split)",
+    "A5_freeform_surface_upgrades": "P0_candidate (SW native, CATIA B30 native, Creo Boehm periodic spline + coplanar arc sweep + ProTrim quilt)"
+  },
+  "cases": [
+    {
+      "case_id": "r2_01_twin_cavity_housing",
+      "tier": "tier1_machined_housing_or_manifold",
+      "source_cad": "hand_authored",
+      "applicable_targets": [
+        "solidworks",
+        "creo",
+        "catia"
+      ],
+      "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+      "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+      "spec": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/spec.json",
+      "spec_sha256": "525610f0e7c0527a95efc0dc5db2543a9e753c72a3f84bc13b7afba9fbd0ee76",
+      "deidentified_verified": true,
+      "license_clean_room": "MIT",
+      "chained_l4_edits": [
+        {
+          "step_index": 1,
+          "edit_description": "twin_cavity_depth_24_to_28mm",
+          "local_feature_invariants": [
+            "cavity_floor_z_m",
+            "counterbore_bottom_z_m",
+            "side_port_through",
+            "bolt_hole_count"
+          ]
+        },
+        {
+          "step_index": 2,
+          "edit_description": "drive_shaft_bore_16_to_20mm",
+          "local_feature_invariants": [
+            "drive_bore_diameter_m",
+            "idler_bore_diameter_m",
+            "cavity_floor_z_m"
+          ]
+        },
+        {
+          "step_index": 3,
+          "edit_description": "bolt_and_cbore_spacing_34_to_30mm",
+          "local_feature_invariants": [
+            "bolt_x_positions_m",
+            "counterbore_bottom_z_m",
+            "cg_x_m",
+            "bolt_hole_count"
+          ]
+        }
+      ],
+      "suspected_profile14_needs": [
+        "A1_multi_point_hole",
+        "A2_cosmetic_thread_metadata"
+      ]
+    },
+    {
+      "case_id": "r2_02_multi_bend_bracket",
+      "tier": "tier2_multi_bend_sheet_metal",
+      "source_cad": "hand_authored",
+      "applicable_targets": [
+        "solidworks",
+        "creo",
+        "catia"
+      ],
+      "expected_gaps": {
+        "catia": "GAP_NO_SHEET_METAL_GEOMETRY"
+      },
+      "fixture": "trials/route2_complex_cases/cases/r2_02_multi_bend_bracket/model.ir.json",
+      "fixture_sha256": "8de6c8896adc31bc8dc4f23b573435c104aacb32fe9d8357e402f0ee1f4f82cb",
+      "spec": "trials/route2_complex_cases/cases/r2_02_multi_bend_bracket/spec.json",
+      "spec_sha256": "a52720d2e88476afbaa890a957a44d98ba5f572a6666e97568680429807c62e0",
+      "deidentified_verified": true,
+      "license_clean_room": "MIT",
+      "chained_l4_edits": [
+        {
+          "step_index": 1,
+          "edit_description": "flange_pos_x_length_30_to_40mm",
+          "local_feature_invariants": [
+            "bbox_dz_m",
+            "web_slot_through",
+            "web_hole_count",
+            "flange_hole_z_m",
+            "flange_notch_through"
+          ]
+        },
+        {
+          "step_index": 2,
+          "edit_description": "sheet_thickness_2_to_3mm",
+          "local_feature_invariants": [
+            "bbox_dx_m",
+            "bbox_dz_m",
+            "web_slot_through",
+            "flange_hole_z_m",
+            "flange_notch_through"
+          ]
+        },
+        {
+          "step_index": 3,
+          "edit_description": "return_flange_length_18_to_26mm",
+          "local_feature_invariants": [
+            "bbox_dx_m",
+            "bbox_dz_m",
+            "web_hole_count",
+            "flange_hole_z_m"
+          ]
+        }
+      ],
+      "suspected_profile14_needs": [
+        "A4_sheet_metal_hem_deferred_probe"
+      ]
+    },
+    {
+      "case_id": "r2_03_floating_arm_subasm",
+      "tier": "tier3_multi_level_assembly_10plus",
+      "source_cad": "hand_authored",
+      "applicable_targets": [
+        "solidworks",
+        "creo",
+        "catia"
+      ],
+      "fixture": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/assemblies/floating_gripper_asm.ir.json",
+      "fixture_sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524",
+      "manifest": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/manifest.json",
+      "manifest_sha256": "b755c7f2fefc5628ce687a50ab8feab85e76e265ef5bdf158d308fb5b675ca97",
+      "spec": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/spec.json",
+      "spec_sha256": "a2172f4b618bf156aeb341a4412627f93b1a32a0deaa51741f67c213eb50f453",
+      "deidentified_verified": true,
+      "license_clean_room": "MIT",
+      "chained_l4_edits": [
+        {
+          "step_index": 1,
+          "edit_description": "carriage_z_distance_20_to_32mm_cascades_nested_jaws",
+          "local_feature_invariants": [
+            "carriage_origin_z_m",
+            "jaw_left_origin_m",
+            "jaw_right_origin_m",
+            "constraints_solved",
+            "interference"
+          ]
+        },
+        {
+          "step_index": 2,
+          "edit_description": "jaw_left_distance_39_to_29mm",
+          "local_feature_invariants": [
+            "jaw_left_origin_m",
+            "jaw_span_x_m",
+            "cg_m",
+            "interference"
+          ]
+        },
+        {
+          "step_index": 3,
+          "edit_description": "jaw_right_distance_26_to_36mm_restores_symmetry",
+          "local_feature_invariants": [
+            "jaw_right_origin_m",
+            "jaw_span_x_m",
+            "cg_m",
+            "interference"
+          ]
+        },
+        {
+          "step_index": 4,
+          "edit_description": "suppress_and_unsuppress_carriage_z_mate_on_copy",
+          "local_feature_invariants": [
+            "free_dofs",
+            "locked_dofs",
+            "reset_carriage_origin_z_m"
+          ]
+        }
+      ],
+      "suspected_profile14_needs": [
+        "A3_width_and_gear_mates_deferred_probe"
+      ]
+    },
+    {
+      "case_id": "r2_04_curved_frame_probe",
+      "tier": "bonus_freeform_surface_multibody",
+      "source_cad": "hand_authored",
+      "applicable_targets": [
+        "solidworks",
+        "creo",
+        "catia"
+      ],
+      "fixture": "trials/route2_complex_cases/cases/r2_04_curved_frame_probe/model.ir.json",
+      "fixture_sha256": "400c415f31ca099a457c2f6f8ef637cc5ed5c26475318260362a84a712281523",
+      "spec": "trials/route2_complex_cases/cases/r2_04_curved_frame_probe/spec.json",
+      "spec_sha256": "a5842c919f087737d5b4630eff4128b8c91d0db1d6520f4b9e23e6a49989bb54",
+      "deidentified_verified": true,
+      "license_clean_room": "MIT",
+      "chained_l4_edits": [
+        {
+          "step_index": 1,
+          "edit_description": "visor_half_thickness_2_to_3mm_total_4_to_6mm",
+          "local_feature_invariants": [
+            "wall_thickness_m",
+            "body_count",
+            "through_windows",
+            "cg_y_m"
+          ]
+        },
+        {
+          "step_index": 2,
+          "edit_description": "sweep_path_radius_80_to_90mm",
+          "local_feature_invariants": [
+            "surf_visor_trimmed_45deg_area_m2",
+            "wall_thickness_m",
+            "body_count",
+            "through_windows",
+            "cg_y_m"
+          ]
+        }
+      ],
+      "suspected_profile14_needs": [
+        "A5_open_profile_arc_surface_sweep",
+        "A5_non_planar_trim_surface",
+        "A5_closed_periodic_spline"
+      ]
+    }
+  ]
+}

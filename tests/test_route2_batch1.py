@@ -1,0 +1,213 @@
+"""Phase 4 Route 2 Batch 1 tests: Clean-Room cases r2_01..r2_04, registry, SHA-256 & analytic baselines (MIT)."""
+
+from __future__ import annotations
+
+import json
+import math
+import unittest
+from pathlib import Path
+
+import crosscad_ir as cx
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+R2_DIR = REPO_ROOT / "trials/route2_complex_cases"
+
+
+def _assert_utf8_lf(testcase: unittest.TestCase, path: Path) -> None:
+    raw = path.read_bytes()
+    testcase.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM found in {path}")
+    testcase.assertNotIn(b"\r\n", raw, f"CRLF found in {path}")
+    testcase.assertTrue(raw.endswith(b"\n"), f"Missing trailing LF in {path}")
+
+
+class TestRoute2Batch1(unittest.TestCase):
+    def test_registry_and_hashes_clean(self) -> None:
+        reg_path = R2_DIR / "registry.json"
+        _assert_utf8_lf(self, reg_path)
+        reg = json.loads(reg_path.read_text(encoding="utf-8"))
+        self.assertEqual(reg["registry_schema"], "crosscad-route2-cases/0")
+        self.assertEqual(reg["status"], "frozen_batch_1")
+        self.assertEqual(reg["receipt_schema_required"], "crosscad-edit-trial/1")
+        self.assertEqual(len(reg["cases"]), 4)
+        self.assertIn("profile14_tri_cad_poll_summary", reg)
+
+        ids = [c["case_id"] for c in reg["cases"]]
+        self.assertEqual(
+            ids,
+            [
+                "r2_01_twin_cavity_housing",
+                "r2_02_multi_bend_bracket",
+                "r2_03_floating_arm_subasm",
+                "r2_04_curved_frame_probe",
+            ],
+        )
+
+        for case in reg["cases"]:
+            self.assertTrue(case["deidentified_verified"])
+            self.assertEqual(case["license_clean_room"], "MIT")
+            self.assertGreaterEqual(len(case["chained_l4_edits"]), 2)
+            for key_path, key_sha in (("fixture", "fixture_sha256"), ("spec", "spec_sha256")):
+                fpath = REPO_ROOT / case[key_path]
+                self.assertTrue(fpath.is_file(), f"Missing {fpath}")
+                _assert_utf8_lf(self, fpath)
+                self.assertEqual(cx.evidence.sha256_file(fpath), case[key_sha], f"SHA mismatch {fpath}")
+            if "manifest" in case:
+                mpath = REPO_ROOT / case["manifest"]
+                _assert_utf8_lf(self, mpath)
+                self.assertEqual(cx.evidence.sha256_file(mpath), case["manifest_sha256"])
+
+        # Keep template untouched and valid
+        tpl = json.loads((R2_DIR / "registry.template.json").read_text(encoding="utf-8"))
+        self.assertEqual(tpl["registry_schema"], "crosscad-route2-cases/0")
+        self.assertEqual(tpl["status"], "intake_open")
+
+    def test_all_12_ir_files_strict_profile_13_valid(self) -> None:
+        ir_files = sorted((R2_DIR / "cases").rglob("*.ir.json"))
+        self.assertEqual(len(ir_files), 12)
+        for fpath in ir_files:
+            _assert_utf8_lf(self, fpath)
+            doc = json.loads(fpath.read_text(encoding="utf-8"))
+            self.assertEqual(doc["schema_version"], "crosscad-ir/1.3", msg=fpath)
+            self.assertEqual(doc["profile_version"], "1.3.0", msg=fpath)
+            self.assertEqual(doc["extrude_direction_basis"], "sketch_frame", msg=fpath)
+            rep = cx.validate(doc, profile="1.3")
+            self.assertTrue(rep.ok, msg=f"{fpath}: {rep.to_dict()}")
+            self.assertEqual(rep.errors, [], msg=fpath)
+            self.assertEqual(rep.gaps, [], msg=fpath)
+            self.assertEqual(rep.warnings, [], msg=fpath)
+            _, applied = cx.normalize(doc, target_profile="1.3")
+            self.assertEqual(applied, [], msg=f"{fpath}: {applied}")
+
+    def test_r2_01_twin_cavity_housing_analytic(self) -> None:
+        spec = json.loads((R2_DIR / "cases/r2_01_twin_cavity_housing/spec.json").read_text(encoding="utf-8"))
+        W, H, T = 0.100, 0.120, 0.040
+        R_boss, h_boss = 0.020, 0.012
+        R_cav, c_cc = 0.022, 0.018
+        d_idler = 0.014
+        r_bolt, h_bolt = 0.0035, 0.018
+        r_cbore, h_cbore = 0.006, 0.004
+        R_port = 0.006
+        R_f, d_ch = 0.006, 0.002
+
+        a_seg = R_cav * R_cav * math.acos(c_cc / R_cav) - c_cc * math.sqrt(R_cav * R_cav - c_cc * c_cc)
+        a_cav = 2.0 * math.pi * R_cav * R_cav - 2.0 * a_seg
+        v_fillet = (4.0 - math.pi) * R_f * R_f * T
+        p_str = 2.0 * (W - 2.0 * R_f) + 2.0 * (H - 2.0 * R_f)
+        v_ch = p_str * (0.5 * d_ch * d_ch) + math.pi * d_ch * d_ch * (R_f - d_ch / 3.0)
+        v_boss = math.pi * R_boss * R_boss * h_boss
+        v_bolt_1 = math.pi * r_bolt * r_bolt * h_bolt + math.pi * (r_cbore * r_cbore - r_bolt * r_bolt) * h_cbore
+
+        n_q = 4000
+        dy = (2.0 * R_port) / n_q
+        v_port = sum(
+            (W - 2.0 * math.sqrt(R_cav * R_cav - (abs(-R_port + (i + 0.5) * dy) - c_cc) ** 2))
+            * 2.0
+            * math.sqrt(max(0.0, R_port * R_port - (-R_port + (i + 0.5) * dy) ** 2))
+            * dy
+            for i in range(n_q)
+        )
+
+        for idx, (d_cav, d_drive, sp) in enumerate(((0.024, 0.016, 0.034), (0.028, 0.016, 0.034), (0.028, 0.020, 0.034), (0.028, 0.020, 0.030))):
+            st = spec["edit_sequence"][idx]["expected_metrics"]
+            fz = T - d_cav
+            v_exp = (
+                W * H * T - v_fillet - v_ch + v_boss
+                - a_cav * d_cav
+                - math.pi * (d_drive / 2.0) ** 2 * (h_boss + fz)
+                - math.pi * (d_idler / 2.0) ** 2 * fz
+                - 6.0 * v_bolt_1
+                - v_port
+            )
+            xs = [-0.034, -0.034 + sp, -0.034 + 2.0 * sp]
+            cg_x_exp = (-2.0 * v_bolt_1 * sum(xs)) / v_exp
+            self.assertAlmostEqual(st["volume_m3"], v_exp, delta=1e-12)
+            self.assertAlmostEqual(st["cavity_floor_z_m"], fz, delta=1e-12)
+            self.assertAlmostEqual(st["counterbore_bottom_z_m"], 0.036, delta=1e-12)
+            self.assertAlmostEqual(st["cg_x_m"], cg_x_exp, delta=1e-12)
+        self.assertNotAlmostEqual(spec["edit_sequence"][3]["expected_metrics"]["cg_x_m"], 0.0, delta=1e-7)
+
+    def test_r2_02_multi_bend_bracket_analytic(self) -> None:
+        spec = json.loads((R2_DIR / "cases/r2_02_multi_bend_bracket/spec.json").read_text(encoding="utf-8"))
+        self.assertEqual(spec["expected_gaps"]["catia"], "GAP_NO_SHEET_METAL_GEOMETRY")
+        L, W, R = 0.120, 0.060, 0.002
+        a_cut = (0.024 * 0.010 + math.pi * 0.005 ** 2) + 5.0 * (math.pi * 0.004 ** 2) + (0.016 * 0.008)
+        for idx, (t, hp, hn, hr) in enumerate(((0.002, 0.030, 0.025, 0.018), (0.002, 0.040, 0.025, 0.018), (0.003, 0.040, 0.025, 0.018), (0.003, 0.040, 0.025, 0.026))):
+            st = spec["edit_sequence"][idx]["expected_metrics"]
+            v_gross = (
+                (L - 2.0 * R) * W * t
+                + 3.0 * 0.25 * math.pi * ((R + t) ** 2 - R ** 2) * W
+                + (hn - (R + t)) * W * t
+                + (hp - (R + t) - R) * W * t
+                + (hr - (R + t)) * W * t
+            )
+            self.assertAlmostEqual(st["volume_m3"], v_gross - a_cut * t, delta=1e-12)
+            self.assertAlmostEqual(st["bbox_dx_m"], L + t + hr, delta=1e-12)
+            self.assertAlmostEqual(st["bbox_dz_m"], hp + t, delta=1e-12)
+
+    def test_r2_03_floating_arm_subasm_package_and_analytic(self) -> None:
+        cdir = R2_DIR / "cases/r2_03_floating_arm_subasm"
+        manifest = json.loads((cdir / "manifest.json").read_text(encoding="utf-8"))
+        spec = json.loads((cdir / "spec.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["package_schema"], "crosscad-package/1")
+        self.assertEqual(manifest["component_count"], 8)
+        self.assertEqual(manifest["leaf_component_count"], 10)
+        self.assertEqual(manifest["mate_count"], 22)
+        self.assertEqual(manifest["total_mate_count"], 26)
+        self.assertEqual(manifest["gaps"], [])
+
+        for item in manifest["assemblies"] + manifest["parts"]:
+            fpath = cdir / item["path"]
+            self.assertEqual(cx.evidence.sha256_file(fpath), item["sha256"])
+
+        # Ensure zero forbidden angle/width/gear mates in either assembly file
+        allowed_mates = {"lock", "concentric", "coincident", "parallel", "distance"}
+        for asm_entry in manifest["assemblies"]:
+            adoc = json.loads((cdir / asm_entry["path"]).read_text(encoding="utf-8"))
+            for node in adoc["nodes"]:
+                if node["type"] == "mate":
+                    self.assertIn(node["mate_type"], allowed_mates)
+                    if node["mate_type"] == "concentric":
+                        self.assertNotIn("alignment", node)
+                    if node["mate_type"] == "distance":
+                        self.assertIn("value", node)
+                        self.assertNotIn("distance", node)
+
+        # Symmetry check at steps 0, 1, 3 vs asymmetric shift at step 2
+        self.assertAlmostEqual(spec["edit_sequence"][0]["expected_metrics"]["cg_m"][0], 0.0, delta=1e-12)
+        self.assertAlmostEqual(spec["edit_sequence"][1]["expected_metrics"]["cg_m"][0], 0.0, delta=1e-12)
+        self.assertAlmostEqual(spec["edit_sequence"][1]["expected_metrics"]["jaw_left_origin_m"][2], 0.064, delta=1e-12)
+        self.assertLess(spec["edit_sequence"][2]["expected_metrics"]["cg_m"][0], -1e-4)
+        self.assertAlmostEqual(spec["edit_sequence"][3]["expected_metrics"]["cg_m"][0], 0.0, delta=1e-12)
+        self.assertAlmostEqual(spec["edit_sequence"][3]["expected_metrics"]["jaw_span_x_m"], 0.072, delta=1e-12)
+
+    def test_r2_04_curved_frame_probe_structure_and_analytic(self) -> None:
+        doc = json.loads((R2_DIR / "cases/r2_04_curved_frame_probe/model.ir.json").read_text(encoding="utf-8"))
+        spec = json.loads((R2_DIR / "cases/r2_04_curved_frame_probe/spec.json").read_text(encoding="utf-8"))
+        by_type = {}
+        for n in doc["nodes"]:
+            by_type.setdefault(n["type"], []).append(n)
+        for req in ("surface_sweep", "surface_planar", "trim_surface", "thicken", "combine", "mirror_body"):
+            self.assertIn(req, by_type)
+        sk_win = next(n for n in doc["nodes"] if n["id"] == "sk_window_cut")
+        self.assertEqual(sk_win["profile"][0]["kind"], "spline")
+        self.assertTrue(sk_win["profile"][0]["closed"])
+
+        # Cross-check toroidal visor area & symmetric thickened volume (2*T)
+        for idx, (r_p, t) in enumerate(((0.080, 0.002), (0.080, 0.003), (0.090, 0.003))):
+            st = spec["edit_sequence"][idx]["expected_metrics"]
+            r_v = (0.015 ** 2 + 0.002 ** 2) / (2.0 * 0.002)
+            x_c = r_p + 0.002 - r_v
+            alpha = math.asin(0.015 / r_v)
+            a_trim = (math.pi / 4.0) * r_v * (2.0 * alpha * x_c + 2.0 * r_v * math.sin(alpha))
+            v_half = (math.pi / 4.0) * (
+                2.0 * alpha * x_c * (2.0 * r_v * t)
+                + 2.0 * math.sin(alpha) * (2.0 * r_v * r_v * t + (2.0 / 3.0) * (t ** 3))
+            )
+            self.assertAlmostEqual(st["surf_visor_trimmed_45deg_area_m2"], a_trim, delta=1e-12)
+            self.assertAlmostEqual(st["solid_visor_half_pre_cut_volume_m3"], v_half, delta=1e-13)
+            self.assertAlmostEqual(st["wall_thickness_m"], 2.0 * t, delta=1e-12)
+            self.assertEqual(st["cg_y_m"], 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
