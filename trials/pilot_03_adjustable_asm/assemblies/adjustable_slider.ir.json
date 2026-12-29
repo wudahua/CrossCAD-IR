@@ -1,0 +1,199 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "document_type": "assembly",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "fixed_base_1",
+      "type": "component",
+      "source": {
+        "path": "parts/fixed_base.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "slider_block_1",
+      "type": "component",
+      "source": {
+        "path": "parts/slider_block.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.01,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "mate_lock_base",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "fixed_base_1",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_xy",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "fixed_base_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "slider_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_zx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "fixed_base_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "slider_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_dist_x",
+      "type": "mate",
+      "mate_type": "distance",
+      "value": 0.01,
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "fixed_base_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "slider_block_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

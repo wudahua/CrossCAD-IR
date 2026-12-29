@@ -1,0 +1,316 @@
+{
+  "pilot_id": "pilot_01_mounting_plate",
+  "title": "Composite Mounting Plate (linear_pattern + mirror + counterbore + fillet + chamfer)",
+  "status": "ready_for_tri_cad_trial",
+  "units": "SI (meters, radians, m3, m2)",
+  "geometry": {
+    "length_x_m": 0.16,
+    "width_y_m": 0.1,
+    "initial_thickness_z_m": 0.01,
+    "corner_fillet_radius_m": 0.003,
+    "bottom_chamfer_distance_m": 0.001,
+    "bottom_chamfer_angle_rad": 0.7853981633974483,
+    "seed_hole_xy_m": [
+      -0.045,
+      0.025
+    ],
+    "mirror_plane_datum": "top",
+    "mirror_explicitly_includes_seed_and_pattern": true,
+    "counterbore_reference": "top_face (z = plate_thickness)"
+  },
+  "fixtures": {
+    "step01_single_hole": {
+      "path": "trials/pilot_01_mounting_plate/step01_single_hole.ir.json",
+      "sha256_lf": "b103938ccb9943f5e1244938bb68fa45ef0bd6d84d3f6447d27d68f8bc3f6143",
+      "intent": "Checkpoint 1: 160x100x10 mm base plate with 1 through hole Ø6 mm at (-45, +25) mm"
+    },
+    "step02_linear_pattern": {
+      "path": "trials/pilot_01_mounting_plate/step02_linear_pattern.ir.json",
+      "sha256_lf": "72ccc13658ed91d8ca01b96eca06a8d5072e5db43012b12cdd6d080e09815fb9",
+      "intent": "Checkpoint 2: + 1D linear_pattern along +X (spacing 25 mm, count 3 -> 3 holes)"
+    },
+    "step03_mirror": {
+      "path": "trials/pilot_01_mounting_plate/step03_mirror.ir.json",
+      "sha256_lf": "ebdbd3273a223f817ff76c78417a18193f75c91ccce0f7289600a421579c73a7",
+      "intent": "Checkpoint 3: + mirror across y=0 ('top' datum) including seed + pattern -> 6 holes"
+    },
+    "mounting_plate_base": {
+      "path": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+      "sha256_lf": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+      "intent": "Full base variant: + outer vertical R3 fillets + bottom outer perimeter 1x45deg chamfer"
+    },
+    "mounting_plate_counterbore": {
+      "path": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+      "sha256_lf": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+      "intent": "Full counterbore variant: + top-face Ø12 mm depth 3 mm counterbores tracking top face (before outer fillet/chamfer)"
+    }
+  },
+  "checkpoint_baselines": {
+    "step01_single_hole": {
+      "hole_count": 1,
+      "volume_m3": 0.00015971725666117693,
+      "surface_area_m2": 0.03733194689145077,
+      "cg_x_m": 7.966233901719273e-05,
+      "cg_y_m": -4.4256855009551526e-05,
+      "cg_z_m": 0.005
+    },
+    "step02_linear_pattern": {
+      "hole_count": 3,
+      "volume_m3": 0.00015915176998353077,
+      "surface_area_m2": 0.03759584067435232,
+      "cg_x_m": 0.00010659385271769458,
+      "cg_y_m": -0.00013324231589711822,
+      "cg_z_m": 0.005
+    },
+    "step03_mirror": {
+      "hole_count": 6,
+      "volume_m3": 0.00015830353996706153,
+      "surface_area_m2": 0.03799168134870463,
+      "cg_x_m": 0.0002143300185569411,
+      "cg_y_m": 0.0,
+      "cg_z_m": 0.005
+    }
+  },
+  "edit_sequence": [
+    {
+      "step_index": 0,
+      "label": "initial_baseline",
+      "plate_thickness_m": 0.01,
+      "spacing_m": 0.025,
+      "count_per_row": 3,
+      "hole_diameter_m": 0.006,
+      "base": {
+        "plate_thickness_m": 0.01,
+        "hole_count": 6,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.02,
+          0.005
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.00015796990572547503,
+        "surface_area_m2": 0.037621832398122994,
+        "cg_x_m": 0.00021478268599927494
+      },
+      "counterbore": {
+        "plate_thickness_m": 0.01,
+        "hole_count": 6,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.02,
+          0.005
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.00015644309169583038,
+        "surface_area_m2": 0.037961124404710694,
+        "cg_x_m": 0.0004120698495079711,
+        "counterbore_diameter_m": 0.012,
+        "counterbore_depth_m": 0.003,
+        "counterbore_bottom_z_m": 0.007
+      }
+    },
+    {
+      "step_index": 1,
+      "edit_track": "in_place_l4",
+      "label": "thicken_10_to_20mm",
+      "target_node_id": "pad_base",
+      "parameter": "depth",
+      "expected_before_m": 0.01,
+      "requested_value_m": 0.02,
+      "base": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 6,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.02,
+          0.005
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.00031619618903135966,
+        "surface_area_m2": 0.0439013013126307,
+        "cg_x_m": 0.00021460853631860024
+      },
+      "counterbore": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 6,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.02,
+          0.005
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.000314669375001715,
+        "surface_area_m2": 0.0442405933192184,
+        "cg_x_m": 0.00031269227235696526,
+        "counterbore_diameter_m": 0.012,
+        "counterbore_depth_m": 0.003,
+        "counterbore_bottom_z_m": 0.017
+      }
+    },
+    {
+      "step_index": 2,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "spacing_25_to_30mm",
+      "target_node_ids": {
+        "base": [
+          "pat_row1"
+        ],
+        "counterbore": [
+          "pat_row1",
+          "pat_cbore_row1"
+        ]
+      },
+      "parameter": "spacing",
+      "expected_before_m": 0.025,
+      "requested_value_m": 0.03,
+      "base": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 6,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.015,
+          0.015
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.00031619618903135966,
+        "surface_area_m2": 0.0439013013126307,
+        "cg_x_m": 0.00016095640223895015
+      },
+      "counterbore": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 6,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.015,
+          0.015
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.000314669375001715,
+        "surface_area_m2": 0.0442405933192184,
+        "cg_x_m": 0.00023451920426772397,
+        "counterbore_diameter_m": 0.012,
+        "counterbore_depth_m": 0.003,
+        "counterbore_bottom_z_m": 0.017
+      }
+    },
+    {
+      "step_index": 3,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "count_3_to_4",
+      "target_node_ids": {
+        "base": [
+          "pat_row1"
+        ],
+        "counterbore": [
+          "pat_row1",
+          "pat_cbore_row1"
+        ]
+      },
+      "parameter": "count",
+      "expected_before": 3,
+      "requested_value": 4,
+      "base": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 8,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.015,
+          0.015,
+          0.045
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.00031506521567606734,
+        "surface_area_m2": 0.044542186213963025,
+        "cg_x_m": 0.0
+      },
+      "counterbore": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 8,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.015,
+          0.015,
+          0.045
+        ],
+        "hole_diameter_m": 0.006,
+        "through_holes": true,
+        "volume_m3": 0.00031302946363654115,
+        "surface_area_m2": 0.044994575556079955,
+        "cg_x_m": 0.0,
+        "counterbore_diameter_m": 0.012,
+        "counterbore_depth_m": 0.003,
+        "counterbore_bottom_z_m": 0.017
+      }
+    },
+    {
+      "step_index": 4,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "seed_diameter_6_to_8mm",
+      "target_node_id": "sk_hole_seed",
+      "parameter": "profile[0].diameter",
+      "expected_before_m": 0.006,
+      "requested_value_m": 0.008,
+      "base": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 8,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.015,
+          0.015,
+          0.045
+        ],
+        "hole_diameter_m": 0.008,
+        "through_holes": true,
+        "volume_m3": 0.0003115466319040468,
+        "surface_area_m2": 0.045195637485909705,
+        "cg_x_m": 0.0
+      },
+      "counterbore": {
+        "plate_thickness_m": 0.02,
+        "hole_count": 8,
+        "hole_x_positions_m": [
+          -0.045,
+          -0.015,
+          0.015,
+          0.045
+        ],
+        "hole_diameter_m": 0.008,
+        "through_holes": true,
+        "volume_m3": 0.00031003866743032363,
+        "surface_area_m2": 0.04549723038065432,
+        "cg_x_m": 0.0,
+        "counterbore_diameter_m": 0.012,
+        "counterbore_depth_m": 0.003,
+        "counterbore_bottom_z_m": 0.017
+      }
+    }
+  ],
+  "guard_negative_cases": [
+    {
+      "guard_id": "guard_01_ambiguous_mirror_plane",
+      "scenario": "Mirror plane reference is unresolved or ambiguous; refuse mutation before write",
+      "expected_unresolved_reason": [
+        "NotFound",
+        "MultipleCandidates",
+        "ConflictingIdentities"
+      ],
+      "expected_write_called": false
+    },
+    {
+      "guard_id": "guard_02_counterbore_missing_or_decoupled",
+      "scenario": "Missing required counterbore depth/diameter, or counterbore sketch stays pinned at z=0.01 m when plate thickens to 0.02 m",
+      "expected_silent_loss_detected": true,
+      "forbidden_verdict": "task_satisfied"
+    }
+  ]
+}

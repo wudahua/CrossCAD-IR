@@ -17,6 +17,6 @@
 | 编号 | 目录 | 目标 | 实机回执 |
 | --- | --- | --- | --- |
 | **0 号（探路）** | [`pilot_00_ab_hole_plate/`](pilot_00_ab_hole_plate/) | A/B 单变量孔板对照（贯穿 vs `10 mm` 定深）+ 4 项防错拒写反例 | [`receipts/catia/`](pilot_00_ab_hole_plate/receipts/catia/)（8/8，CATIA B30 SP0 / `MCP_CATIA_MechDog 1.13.0`） |
-| 1 号（规划） | `pilot_01_mounting_plate/` | 组合安装板（`linear_pattern` + `mirror` + 沉孔分阶 + 圆角/倒角） | 待提 |
-| 2 号（规划） | `pilot_02_bent_pipe/` | 弯管曲面工序（`surface_sweep` → `trim_surface` → `thicken`） | 待提 |
-| 3 号（规划） | `pilot_03_adjustable_asm/` | 可调距离装配与自由度验证 | 待提 |
+| **1 号** | [`pilot_01_mounting_plate/`](pilot_01_mounting_plate/) | 组合安装板（`linear_pattern` + `mirror` + 沉孔分阶 + 圆角/倒角） | 基准包已就绪（待三端实机回执） |
+| **2 号** | [`pilot_02_bent_pipe/`](pilot_02_bent_pipe/) | 弯管曲面工序（`surface_sweep` → `trim_surface` → `thicken`） | 基准包已就绪（待三端实机回执） |
+| **3 号** | [`pilot_03_adjustable_asm/`](pilot_03_adjustable_asm/) | 可调距离装配与自由度验证（`crosscad-package/1`） | 基准包已就绪（待三端实机回执） |

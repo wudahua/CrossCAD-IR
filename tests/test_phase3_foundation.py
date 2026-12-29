@@ -178,6 +178,131 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertTrue(g3["native_write"]["previous_file_preserved"])
         self.assertTrue(g4["silent_loss_detected"])
 
+    def test_pilot_01_mounting_plate_fixtures_and_analytic(self) -> None:
+        pilot_dir = REPO_ROOT / "trials/pilot_01_mounting_plate"
+        spec = json.loads((pilot_dir / "spec.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(spec["fixtures"]), 5)
+
+        for key, entry in spec["fixtures"].items():
+            fpath = REPO_ROOT / entry["path"]
+            self.assertEqual(cx.evidence.sha256_file(fpath), entry["sha256_lf"], msg=key)
+            doc = json.loads(fpath.read_text(encoding="utf-8"))
+            rep = cx.validate(doc, profile="1.3")
+            self.assertTrue(rep.ok, msg=f"{key}: {rep.to_dict()}")
+            self.assertEqual(rep.errors, [], msg=key)
+            self.assertEqual(rep.gaps, [], msg=key)
+            self.assertEqual(rep.warnings, [], msg=key)
+            _, applied = cx.normalize(doc, target_profile="1.3")
+            self.assertEqual(applied, [], msg=f"{key}: {applied}")
+            if key in ("step03_mirror", "mounting_plate_base", "mounting_plate_counterbore"):
+                by_id = {n["id"]: n for n in doc["nodes"]}
+                self.assertEqual(set(by_id["mir_row2"]["features"]), {"cut_hole_seed", "pat_row1"})
+                if key == "mounting_plate_counterbore":
+                    self.assertEqual(set(by_id["mir_cbore_row2"]["features"]), {"cut_cbore_seed", "pat_cbore_row1"})
+
+        # Analytic cross-check for base and counterbore variants
+        L, W, R, d = 0.160, 0.100, 0.003, 0.001
+        a_fp = L * W - (4.0 - math.pi) * R * R
+        p_straight = 2.0 * (L - 2.0 * R) + 2.0 * (W - 2.0 * R)
+        v_chamfer = p_straight * (0.5 * d * d) + math.pi * d * d * (R - d / 3.0)
+        for step in spec["edit_sequence"]:
+            T = step["plate_thickness_m"] if step["step_index"] == 0 else step["base"]["plate_thickness_m"]
+            for variant, has_cb in (("base", False), ("counterbore", True)):
+                st = step[variant]
+                n_row = len(st["hole_x_positions_m"])
+                N = 2 * n_row
+                r_h = st["hole_diameter_m"] / 2.0
+                v_hole_one = math.pi * r_h * r_h * T
+                v_cb_one = (math.pi * (0.006 ** 2 - r_h * r_h) * 0.003) if has_cb else 0.0
+                v_exp = a_fp * T - v_chamfer - N * (v_hole_one + v_cb_one)
+                cg_x_exp = (-2.0 * (v_hole_one + v_cb_one) * sum(st["hole_x_positions_m"])) / v_exp
+                self.assertAlmostEqual(st["volume_m3"], v_exp, delta=1e-12)
+                self.assertAlmostEqual(st["cg_x_m"], cg_x_exp, delta=1e-12)
+                if has_cb:
+                    self.assertAlmostEqual(st["counterbore_bottom_z_m"], T - 0.003, delta=1e-9)
+
+        self.assertEqual(len(spec["guard_negative_cases"]), 2)
+
+    def test_pilot_02_bent_pipe_fixtures_and_analytic(self) -> None:
+        pilot_dir = REPO_ROOT / "trials/pilot_02_bent_pipe"
+        spec = json.loads((pilot_dir / "spec.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(spec["fixtures"]), 3)
+
+        for key, entry in spec["fixtures"].items():
+            fpath = REPO_ROOT / entry["path"]
+            self.assertEqual(cx.evidence.sha256_file(fpath), entry["sha256_lf"], msg=key)
+            doc = json.loads(fpath.read_text(encoding="utf-8"))
+            rep = cx.validate(doc, profile="1.3")
+            self.assertTrue(rep.ok, msg=f"{key}: {rep.to_dict()}")
+            self.assertEqual(rep.errors, [], msg=key)
+            self.assertEqual(rep.gaps, [], msg=key)
+            self.assertEqual(rep.warnings, [], msg=key)
+            _, applied = cx.normalize(doc, target_profile="1.3")
+            self.assertEqual(applied, [], msg=f"{key}: {applied}")
+
+        pi2 = math.pi * math.pi
+        self.assertAlmostEqual(spec["stage_baselines"]["stage1_sweep"]["surface_area_m2"], 600.0 * pi2 * 1e-6, delta=1e-12)
+        self.assertAlmostEqual(spec["stage_baselines"]["stage2_trim"]["surface_area_m2"], 400.0 * pi2 * 1e-6, delta=1e-12)
+        self.assertAlmostEqual(spec["stage_baselines"]["stage3_thicken"]["volume_m3"], 880.0 * pi2 * 1e-9, delta=1e-13)
+        self.assertAlmostEqual(spec["stage_baselines"]["stage3_thicken"]["wrong_inward_volume_m3"], 720.0 * pi2 * 1e-9, delta=1e-13)
+        self.assertAlmostEqual(spec["edit_sequence"][0]["volume_m3"], 880.0 * pi2 * 1e-9, delta=1e-13)
+        self.assertAlmostEqual(spec["edit_sequence"][1]["volume_m3"], 1100.0 * pi2 * 1e-9, delta=1e-13)
+        self.assertAlmostEqual(spec["edit_sequence"][2]["volume_m3"], 1300.0 * pi2 * 1e-9, delta=1e-13)
+
+    def test_pilot_03_adjustable_asm_package_and_analytic(self) -> None:
+        pilot_dir = REPO_ROOT / "trials/pilot_03_adjustable_asm"
+        manifest = json.loads((pilot_dir / "manifest.json").read_text(encoding="utf-8"))
+        spec = json.loads((pilot_dir / "spec.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(manifest["package_schema"], "crosscad-package/1")
+        self.assertEqual(manifest["kind"], "assembly")
+        self.assertEqual(manifest["component_count"], 2)
+        self.assertEqual(manifest["mate_count"], 4)
+        self.assertEqual(manifest["gaps"], [])
+        self.assertEqual(cx.evidence.sha256_file(pilot_dir / "manifest.json"), spec["package_files"]["manifest"]["sha256_lf"])
+
+        ir_paths = [manifest["entry"]] + [p["path"] for p in manifest["parts"]]
+        for rel in ir_paths:
+            fpath = pilot_dir / rel
+            doc = json.loads(fpath.read_text(encoding="utf-8"))
+            rep = cx.validate(doc, profile="1.3")
+            self.assertTrue(rep.ok, msg=f"{rel}: {rep.to_dict()}")
+            self.assertEqual(rep.errors, [], msg=rel)
+            self.assertEqual(rep.gaps, [], msg=rel)
+            self.assertEqual(rep.warnings, [], msg=rel)
+            _, applied = cx.normalize(doc, target_profile="1.3")
+            self.assertEqual(applied, [], msg=f"{rel}: {applied}")
+
+        # Verify manifest & spec SHA-256s match files
+        self.assertEqual(cx.evidence.sha256_file(pilot_dir / manifest["entry"]), manifest["entry_sha256"])
+        self.assertEqual(cx.evidence.sha256_file(pilot_dir / manifest["entry"]), spec["package_files"]["entry"]["sha256_lf"])
+        for entry in manifest["parts"]:
+            self.assertEqual(cx.evidence.sha256_file(pilot_dir / entry["path"]), entry["sha256"])
+        for entry in spec["package_files"]["parts"]:
+            self.assertEqual(cx.evidence.sha256_file(REPO_ROOT / entry["path"]), entry["sha256_lf"])
+
+        # Check 2 components + 4 mates and origin_anchor_verified=True on datum planes
+        asm_doc = json.loads((pilot_dir / manifest["entry"]).read_text(encoding="utf-8"))
+        comps = [n for n in asm_doc["nodes"] if n["type"] == "component"]
+        mates = [n for n in asm_doc["nodes"] if n["type"] == "mate"]
+        self.assertEqual(len(comps), 2)
+        self.assertEqual(len(mates), 4)
+        for m in mates:
+            for side in m["sides"]:
+                if side.get("kind") == "datum_plane":
+                    self.assertTrue(side["anchor"]["origin_anchor_verified"])
+
+        # Analytic combined volume, surface area, and CGs at d = 10, 25, 5 mm
+        v1, a1, cg1x = 1.6e-5, 4.8e-3, -0.02
+        v2, a2, cg2x_loc = 6.0e-6, 2.2e-3, 0.015
+        for idx, dist in ((0, 0.010), (1, 0.025), (2, 0.005)):
+            st = spec["edit_sequence"][idx]
+            self.assertAlmostEqual(st["total_volume_m3"], v1 + v2, delta=1e-12)
+            self.assertAlmostEqual(st["total_surface_area_m2"], a1 + a2, delta=1e-12)
+            cgx_exp = (v1 * cg1x + v2 * (dist + cg2x_loc)) / (v1 + v2)
+            self.assertAlmostEqual(st["cg_m"][0], cgx_exp, delta=1e-12)
+            self.assertEqual(st["slider_origin_m"], [dist, 0.0, 0.0])
+
     def test_minimal_hello_plate_adapter_example(self) -> None:
         adapter = REPO_ROOT / "examples/minimal_adapter/hello_plate_adapter.py"
         with tempfile.TemporaryDirectory() as td:
