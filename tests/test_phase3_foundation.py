@@ -765,7 +765,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_semantic": 0, "B_adapter_codec": 9, "verification_gap": 2},
+            {"A_protocol_semantic": 0, "B_adapter_codec": 7, "verification_gap": 2},
         )
 
         mvp = summary["mvp_10_scoreboard"]
@@ -783,9 +783,9 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(mvp["by_cad"]["catia"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["applicable_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["creo"]["tested_tasks"], 8)
-        self.assertEqual(mvp["by_cad"]["creo"]["in_place_l4_passed"], 6)
-        self.assertEqual(mvp["by_cad"]["creo"]["ai_stateless_passed"], 6)
-        self.assertEqual(mvp["by_cad"]["creo"]["geometry_only"], 2)
+        self.assertEqual(mvp["by_cad"]["creo"]["in_place_l4_passed"], 8)
+        self.assertEqual(mvp["by_cad"]["creo"]["ai_stateless_passed"], 8)
+        self.assertEqual(mvp["by_cad"]["creo"]["geometry_only"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["explicitly_unsupported"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["solidworks"]["applicable_tasks"], 9)
@@ -926,12 +926,10 @@ class TestPhase3Foundation(unittest.TestCase):
             "mvp_05_diag_rib_bracket",
             "mvp_06_drafted_housing",
             "mvp_07_slotted_mount",
-        }
-        step2_geom_only = {
             "mvp_08_sheet_metal_flange",
             "mvp_09_surface_offset_assoc",
         }
-        self.assertEqual(full_pass | step2_geom_only, set(creo_tasks))
+        self.assertEqual(full_pass, set(creo_tasks))
 
         for tid, task in creo_tasks.items():
             kebab = tid.replace("_", "-")
@@ -953,14 +951,23 @@ class TestPhase3Foundation(unittest.TestCase):
                 s1["native_write"]["post_edit_target_file_sha256"],
             )
             self.assertTrue(s2["native_write"]["saved_reloaded"])
-            if tid in full_pass:
-                self.assertEqual(s2["verdict"], "task_satisfied")
-                self.assertFalse(s2["silent_loss_detected"])
-            else:
-                self.assertEqual(s2["verdict"], "geometry_only")
-                self.assertEqual(s2["dependency_audit"]["issue_class"], "B_adapter_codec")
-                self.assertTrue(len(s2["dependency_audit"]["feature_substitutions"]) >= 1)
-                self.assertTrue(len(s2["dependency_audit"]["lost_relations"]) >= 1)
+            self.assertEqual(s2["verdict"], "task_satisfied")
+            self.assertFalse(s2["silent_loss_detected"])
+            if tid.startswith(("mvp_08_", "mvp_09_")):
+                for rec in (s1, s2):
+                    self.assertEqual(rec["target"]["cad_adapter_version"], "0.134.0")
+                    self.assertFalse(rec["dependency_audit"]["lost_relations"])
+                metrics = s2["metrics"]
+                if tid.startswith("mvp_08_"):
+                    self.assertAlmostEqual(metrics["volume_m3"] * 1e9, 17024.6681, delta=0.01)
+                    self.assertAlmostEqual(metrics["bbox_dx_m"], 0.083)
+                else:
+                    self.assertTrue(metrics["open_sheet"])
+                    self.assertAlmostEqual(metrics["offset_z_m"], 0.012)
+                    for key in ("source_surface_area_m2", "offset_surface_area_m2"):
+                        self.assertAlmostEqual(metrics[key], 0.0024)
+                    subs = s2["dependency_audit"]["feature_substitutions"]
+                    self.assertTrue(any("RELATION_LINKED_PLANAR_OFFSET" in sub["target_op"] for sub in subs))
 
     def test_minimal_hello_plate_adapter_example(self) -> None:
         adapter = REPO_ROOT / "examples/minimal_adapter/hello_plate_adapter.py"
