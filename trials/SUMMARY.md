@@ -5,7 +5,7 @@
 - **总回执数**：`118`（合法 `118` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
 - **去重特征替代声明**：`18`
-- **三分类待证条目**：`11`（`A_protocol_semantic`: `0` / `B_adapter_codec`: `9` / `verification_gap`: `2`）
+- **三分类待证条目**：`9`（`A_protocol_semantic`: `0` / `B_adapter_codec`: `7` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -33,7 +33,7 @@
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 32 | 26 | 25 | 6 | 6 | 2 |
-| `hand_authored -> creo` | 33 | 27 | 25 | 6 | 6 | 2 |
+| `hand_authored -> creo` | 33 | 27 | 27 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 33 | 27 | 27 | 6 | 6 | 2 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
 | `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
@@ -44,10 +44,10 @@
 | --- | --- | --- | --- | --- | --- |
 | `mvp_10_tasks` | `catia` | `sf_1` (`surface_planar`) | sf_1_edge_sk (1-line constrained sketch) + HybridShapeExtrude | width > 0 and offset_distance > 0; preserves full parametric associativity to downstream HybridShapeOffset (sf_off). | Non-rectangular sketch profiles (CATIA B30 AddNewFill rejects raw sketches). |
 | `mvp_10_tasks` | `creo` | `base_box` (`box`) | sketch+extrude(add) | Axis-aligned rectangular solids; width/length/height edits keep extrude geometry equivalent. | Replacing primitive box with non-rectangular profile or asymmetric draft/taper semantics. |
-| `mvp_10_tasks` | `creo` | `flange_1` (`edge_flange`) | sheetmetal_flange(bend_position=offset_bend_apex, literal offset=t) | Editing flange height/length at constant sheet thickness (Creo ProBendPosition has no material_outside enum; adapter passes literal offset=t). | Editing wall_1.thickness without updating flange_1's literal offset_bend_apex (no SMT_THICKNESS relation bound to bend_position_offset_mm). |
+| `mvp_10_tasks` | `creo` | `flange_1` (`edge_flange`) | sheetmetal_flange(offset_bend_apex=SMT_THICKNESS) | Flange height and uniform sheet thickness edits. | Removing the thickness relation or changing bend positioning mode. |
 | `mvp_10_tasks` | `creo` | `hole_2` (`hole`) | sketch+extrude(cut) | Simple cylindrical drilled holes with fixed axis/origin; diameter and blind depth edits remain equivalent. | Adding counterbore, countersink, standard thread, or hole-callout semantics; moving placement face without re-anchoring sketch plane. |
 | `mvp_10_tasks` | `creo` | `rib_3` (`rib`) | extrude(add, thin, both_sides) | Symmetric interior web rib thickness edits within the shelled cavity. | Changing rib profile to sloped/open trajectory requiring Creo native profile rib. |
-| `mvp_10_tasks` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(INDEPENDENT_PLANAR_OFFSET) | Editing offset plane Z distance via translated datum plane (when parent boundary sketch is unchanged). | Editing parent sk_sf width/height: sf_off is an independent translated surface_fill and does NOT associatively follow sf_1 (Creo worker has no native open-quilt PRO_FEAT_OFFSET op; generic_surface_offset uses PRO_THIN solid thicken). |
+| `mvp_10_tasks` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(RELATION_LINKED_PLANAR_OFFSET) | Planar rectangle with linked sketch dimensions and datum Z. | Nonplanar offsets or changes to boundary topology. |
 | `pilot_00_ab_hole_plate` | `catia` | `cut_hole` (`extrude`) | Pocket.1 (LimitMode=0 blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `creo` | `cut_hole` (`extrude`) | cut_hole (depth_type=blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `solidworks` | `cut_hole` (`extrude`) | Cut-Extrude1 (blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
@@ -66,8 +66,6 @@
 | 回执 ID | 试点 | 端侧 | 类型 | 判定 | 归属分类 | 静默丢失 | 摘要 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `catia-mvp-08-sheet-metal-flange-step1` | `mvp_10_tasks` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation has no Sheet Metal geometry API (sheet_metal/edge_flange). |
-| `creo-mvp-08-sheet-metal-flange-step2` | `mvp_10_tasks` | `creo` | `main_edit` | `geometry_only` | `B_adapter_codec` | 否 | flange_1.bend_position=material_outside_decoupled_from_wall_thickness |
-| `creo-mvp-09-surface-offset-assoc-step2` | `mvp_10_tasks` | `creo` | `main_edit` | `geometry_only` | `B_adapter_codec` | 否 | sf_off_associative_parent_link(INDEPENDENT_PLANAR_OFFSET) |
 | `catia-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m (LimitMode=0) |
 | `creo-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True |
 | `creo-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole:through_all_flattened_to_blind |
@@ -84,5 +82,5 @@
 | 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 仅几何满足 | 显式不支持(GAP) | 失败或静默丢失 |
 | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | `catia` | 8 | 8 | 0 | 7/8 (88%) ｜ 7/8 (88%) | 7/8 (88%) ｜ 7/8 (88%) | 0 | 1 | 0 |
-| `creo` | 8 | 8 | 0 | 6/8 (75%) ｜ 6/8 (75%) | 6/8 (75%) ｜ 6/8 (75%) | 2 | 0 | 0 |
+| `creo` | 8 | 8 | 0 | 8/8 (100%) ｜ 8/8 (100%) | 8/8 (100%) ｜ 8/8 (100%) | 0 | 0 | 0 |
 | `solidworks` | 9 | 9 | 0 | 9/9 (100%) ｜ 9/9 (100%) | 9/9 (100%) ｜ 9/9 (100%) | 0 | 0 | 0 |
