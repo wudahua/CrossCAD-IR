@@ -1,0 +1,72 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot01-guard-01-ambiguous-mirror-plane",
+  "case_id": "pilot_01_mounting_plate:guard_01_ambiguous_mirror_plane",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+    "fixture_sha256": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+    "initial_target_file_sha256": "e58c74128cb7312a6fe6f414189d12f52414fafedb152fef83b68c69ff17ba6e",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mir_row2",
+    "parameter": "plane",
+    "expected_before": "top",
+    "requested_value": "right",
+    "unit": "datum",
+    "allowed_write_scope": [
+      "mir_row2.plane"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 2,
+    "match_basis": [
+      "node_id:mir_row2",
+      "plane_candidates:['前视基准面', '上视基准面']"
+    ],
+    "unresolved_reason": "MultipleCandidates",
+    "readback_before": null
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [],
+    "issue_class": null
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "MultipleCandidates: ambiguous mirror plane reference detected (['前视基准面', '上视基准面']) prior to mutation; write refused and disk SHA-256 unchanged."
+  ],
+  "run_at": "2026-12-29T11:06:18+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Pilot #1 guard_01: refused ambiguous mirror plane mutation before any COM write."
+}

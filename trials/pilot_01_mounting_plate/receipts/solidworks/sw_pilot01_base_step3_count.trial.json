@@ -1,0 +1,137 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot01-base-step3",
+  "case_id": "pilot_01_mounting_plate:base",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+    "fixture_sha256": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+    "initial_target_file_sha256": "17a99dc688b045f329a6bcaa79e41811ddd170ba3baece21770b943ecd75fa3e",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "sw-pilot01-base-step2",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_row1",
+    "parameter": "count",
+    "expected_before": 3,
+    "requested_value": 4,
+    "unit": "count",
+    "allowed_write_scope": [
+      "pat_row1.count"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_row1",
+      "parameter:count",
+      "sw_dim:D1@阵列(线性)1@p1_base.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 3
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "d0e03f33bdcf3a8a189a26d77e9a772984a59a9a2a5d331560041a9a283d2a39",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00031506521567606734,
+        "actual": 0.0003150652156760672,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.044542186213963025,
+        "actual": 0.04454218621396301,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.0,
+        "actual": -6.668583681560276e-19,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "hole_count",
+        "expected": 8,
+        "actual": 8,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_holes",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "hole_diameter_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 0.0001
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pat_row1.count"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:04:04+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks Pilot #1 (base) step 3 stateless pattern count 3->4.",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.0003150652156760672,
+    "surface_area_m2": 0.04454218621396301,
+    "cg_x_m": -6.668583681560276e-19,
+    "hole_count": 8,
+    "hole_x_positions_m": [
+      -0.045,
+      -0.015,
+      0.015,
+      0.045
+    ],
+    "hole_diameter_m": 0.006,
+    "through_holes": true
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-06-drafted-housing-step2",
+  "case_id": "mvp_10_tasks:mvp_06_drafted_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp06_drafted_housing_v13.ir.json",
+    "fixture_sha256": "09556fe6c2883d420a608400fc80577b8838adaeb144ec36fb944ff9c186e4ae",
+    "initial_target_file_sha256": "569053584ff20d842626a2d9fb5ef9438ffe5cf80309ca8279c95b7c19823e80",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-mvp-06-drafted-housing-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "shell_1",
+    "parameter": "thickness",
+    "expected_before": 0.003,
+    "requested_value": 0.004,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "shell_1.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:shell_1",
+      "parameter:thickness",
+      "sw_dim:D1@抽壳1@mvp_06_drafted_housing.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "b0a7f5e97df619620fb3142f2b3dd27dbe77e73c24c1cb9ae3f403a4f5a41462",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.7077021871813116e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.7077021871813116e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "shell_1.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:28:22+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_06_drafted_housing step 2 (ai_stateless_second_edit): D1@抽壳1@mvp_06_drafted_housing.Part 0.003->0.004.",
+  "metrics": {
+    "volume_m3": 2.7077021871813116e-05,
+    "surface_area_m2": 0.014219632243134833,
+    "cg_x_m": 0.0,
+    "bbox_dx_m": 0.05
+  }
+}

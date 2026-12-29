@@ -1,0 +1,118 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-08-sheet-metal-flange-step2",
+  "case_id": "mvp_10_tasks:mvp_08_sheet_metal_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp08_sheet_metal_flange_v13.ir.json",
+    "fixture_sha256": "7dc6760ad41ab99df45a8ef22c92a9c6136cdcefab2794539e2c7fb59e63c10a",
+    "initial_target_file_sha256": "cde3cd45dafbcda81893a4e7a8fb27a9153c0cada806aedf363cb7075f99cfc9",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-mvp-08-sheet-metal-flange-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "wall_1",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "wall_1.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:wall_1",
+      "parameter:thickness",
+      "sw_dim:Thickness@钣金6@mvp_08_sheet_metal_flange.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "a929b2d3a86413a182ab0d2f8cc3168b2bb5dbe4b10b19ffe1862438a9fc09ae",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.7024668071567324e-05,
+        "actual": 1.7024668071570004e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.083,
+        "actual": 0.083,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 1.7024668071567324e-05,
+        "actual": 1.7024668071570004e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.083,
+        "actual": 0.083,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "wall_1.thickness",
+      "flange_1.length"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:32:36+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_08 step 2 stateless sheet metal thickness 2->3 mm via Thickness@钣金6@mvp_08_sheet_metal_flange.Part (updates SheetMetal + SMBaseFlange).",
+  "metrics": {
+    "volume_m3": 1.7024668071570004e-05,
+    "surface_area_m2": 0.012330765437242801,
+    "cg_x_m": 0.012237383180936805,
+    "bbox_dx_m": 0.083,
+    "bbox_dy_m": 0.05,
+    "bbox_dz_m": 0.035
+  }
+}

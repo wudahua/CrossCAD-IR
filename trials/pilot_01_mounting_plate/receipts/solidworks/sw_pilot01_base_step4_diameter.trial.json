@@ -1,0 +1,137 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot01-base-step4",
+  "case_id": "pilot_01_mounting_plate:base",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+    "fixture_sha256": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+    "initial_target_file_sha256": "d0e03f33bdcf3a8a189a26d77e9a772984a59a9a2a5d331560041a9a283d2a39",
+    "l3_evidence_ref": null
+  },
+  "step_index": 4,
+  "previous_trial_id": "sw-pilot01-base-step3",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_hole_seed",
+    "parameter": "profile[0].diameter",
+    "expected_before": 0.006,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_hole_seed",
+      "parameter:profile[0].diameter",
+      "sw_dim:D1@草图2@p1_base.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.006
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "504aca8537545682e2977a3899df75b7edfc0a7a5fcecb6d8e915bfa4acd9705",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.0003115466319040468,
+        "actual": 0.00031154663190404656,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.045195637485909705,
+        "actual": 0.0451956374859097,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.0,
+        "actual": -2.548874892974224e-19,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "hole_count",
+        "expected": 8,
+        "actual": 8,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_holes",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "hole_diameter_m",
+        "expected": 0.008,
+        "actual": 0.008,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 0.0001
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:04:21+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks Pilot #1 (base) step 4 stateless diameter edit 6->8 mm via modify_dimension(D1@草图2@p1_base.Part).",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.00031154663190404656,
+    "surface_area_m2": 0.0451956374859097,
+    "cg_x_m": -2.548874892974224e-19,
+    "hole_count": 8,
+    "hole_x_positions_m": [
+      -0.045,
+      -0.015,
+      0.015,
+      0.045
+    ],
+    "hole_diameter_m": 0.008,
+    "through_holes": true
+  }
+}

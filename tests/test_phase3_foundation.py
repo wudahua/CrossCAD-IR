@@ -592,12 +592,149 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
         self.assertAlmostEqual(dof["metrics"]["reset_state"]["slider_origin_m"][0], 0.005, delta=1e-6)
 
+    def test_pilots_01_02_03_solidworks_receipts_valid_and_analytic(self) -> None:
+        # Pilot 01: 10 receipts (4 base + 4 counterbore + 2 guard negatives)
+        p1_dir = REPO_ROOT / "trials/pilot_01_mounting_plate"
+        p1_rdir = p1_dir / "receipts/solidworks"
+        c1, e1 = cx.edit_trial.verify_dir(p1_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c1, e1), (10, []))
+        p1_spec = json.loads((p1_dir / "spec.json").read_text(encoding="utf-8"))
+        p1_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p1_rdir.glob("*.json")))}
+        for var, pfx in (("base", "base"), ("counterbore", "cbore")):
+            for step in range(1, 5):
+                d = p1_docs[f"sw-pilot01-{pfx}-step{step}"]
+                exp = p1_spec["edit_sequence"][step][var]
+                self.assertEqual(d["verdict"], "task_satisfied")
+                self.assertFalse(d["silent_loss_detected"])
+                self.assertTrue(d["native_write"]["saved_reloaded"])
+                self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "solidworks"})
+                self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.0")
+                self.assertAlmostEqual(d["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+                self.assertAlmostEqual(d["metrics"]["surface_area_m2"], exp["surface_area_m2"], delta=1e-6)
+                self.assertAlmostEqual(d["metrics"]["cg_x_m"], exp["cg_x_m"], delta=1e-5)
+                self.assertEqual(d["metrics"]["hole_count"], exp["hole_count"])
+                if var == "counterbore":
+                    self.assertAlmostEqual(d["metrics"]["counterbore_bottom_z_m"], exp["counterbore_bottom_z_m"], delta=1e-5)
+                if step >= 2:
+                    prev = p1_docs[f"sw-pilot01-{pfx}-step{step - 1}"]
+                    self.assertTrue(d["session_cleared"])
+                    self.assertEqual(d["previous_trial_id"], prev["trial_id"])
+                    self.assertEqual(d["source_baseline"]["initial_target_file_sha256"], prev["native_write"]["post_edit_target_file_sha256"])
+        g1 = p1_docs["sw-pilot01-guard-01-ambiguous-mirror-plane"]
+        g2 = p1_docs["sw-pilot01-guard-02-counterbore-decoupled"]
+        self.assertEqual(g1["verdict"], "guard_refused_as_expected")
+        self.assertFalse(g1["native_write"]["write_called"])
+        self.assertEqual(g2["verdict"], "guard_refused_as_expected")
+        self.assertTrue(g2["silent_loss_detected"])
+        self.assertAlmostEqual(g2["metrics"]["counterbore_bottom_z_m"], 0.007, delta=1e-5)
+
+        # Pilot 02: 2 receipts (R 60->75 mm, D 20->24 mm)
+        p2_dir = REPO_ROOT / "trials/pilot_02_bent_pipe"
+        p2_rdir = p2_dir / "receipts/solidworks"
+        c2, e2 = cx.edit_trial.verify_dir(p2_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c2, e2), (2, []))
+        p2_spec = json.loads((p2_dir / "spec.json").read_text(encoding="utf-8"))
+        p2_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p2_rdir.glob("*.json")))}
+        for step in (1, 2):
+            d = p2_docs[f"sw-pilot02-step{step}"]
+            exp = p2_spec["edit_sequence"][step]
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertFalse(d["silent_loss_detected"])
+            self.assertTrue(d["native_write"]["saved_reloaded"])
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "solidworks"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertAlmostEqual(d["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+            self.assertAlmostEqual(d["metrics"]["surface_area_m2"], exp["surface_area_m2"], delta=1e-6)
+        self.assertTrue(p2_docs["sw-pilot02-step2"]["session_cleared"])
+        self.assertEqual(p2_docs["sw-pilot02-step2"]["previous_trial_id"], "sw-pilot02-step1")
+        self.assertEqual(
+            p2_docs["sw-pilot02-step2"]["source_baseline"]["initial_target_file_sha256"],
+            p2_docs["sw-pilot02-step1"]["native_write"]["post_edit_target_file_sha256"],
+        )
+
+        # Pilot 03: 3 receipts (distance 10->25->5 mm + 6-DOF probe)
+        p3_dir = REPO_ROOT / "trials/pilot_03_adjustable_asm"
+        p3_rdir = p3_dir / "receipts/solidworks"
+        c3, e3 = cx.edit_trial.verify_dir(p3_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c3, e3), (3, []))
+        p3_spec = json.loads((p3_dir / "spec.json").read_text(encoding="utf-8"))
+        p3_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p3_rdir.glob("*.json")))}
+        for step in (1, 2):
+            d = p3_docs[f"sw-pilot03-step{step}"]
+            exp = p3_spec["edit_sequence"][step]
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "solidworks"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertAlmostEqual(d["metrics"]["slider_origin_m"][0], exp["slider_origin_m"][0], delta=1e-6)
+            self.assertAlmostEqual(d["metrics"]["cg_m"][0], exp["cg_m"][0], delta=1e-6)
+            self.assertFalse(d["metrics"]["interference"])
+        self.assertTrue(p3_docs["sw-pilot03-step2"]["session_cleared"])
+        self.assertEqual(
+            p3_docs["sw-pilot03-step2"]["source_baseline"]["initial_target_file_sha256"],
+            p3_docs["sw-pilot03-step1"]["native_write"]["post_edit_target_file_sha256"],
+        )
+        dof = p3_docs["sw-pilot03-step3-dof-probe"]
+        self.assertEqual(dof["verdict"], "task_satisfied")
+        self.assertEqual(dof["metrics"]["free_dofs"], ["translation_x"])
+        self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
+        self.assertAlmostEqual(dof["metrics"]["reset_state"]["slider_origin_m"][0], 0.005, delta=1e-6)
+
+    def test_mvp_10_solidworks_receipts_valid_and_analytic(self) -> None:
+        rdir = REPO_ROOT / "trials/mvp_10_tasks/receipts/solidworks"
+        cnt, errs = cx.edit_trial.verify_dir(rdir, repo_root=REPO_ROOT)
+        self.assertEqual((cnt, errs), (18, []))
+
+        reg = json.loads((REPO_ROOT / "trials/mvp_10_tasks/registry.json").read_text(encoding="utf-8"))
+        sw_tasks = {t["task_id"]: t for t in reg["tasks"] if "solidworks" in t["applicable_targets"]}
+        self.assertEqual(len(sw_tasks), 9)
+
+        docs = {
+            d["trial_id"]: d
+            for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(rdir.glob("*.json")))
+        }
+        self.assertEqual(len(docs), 18)
+
+        for tid, task in sw_tasks.items():
+            kebab = tid.replace("_", "-")
+            s1 = docs[f"sw-{kebab}-step1"]
+            s2 = docs[f"sw-{kebab}-step2"]
+            self.assertEqual(s1["case_id"], f"mvp_10_tasks:{tid}")
+            self.assertEqual(s2["case_id"], f"mvp_10_tasks:{tid}")
+            self.assertEqual(s1["link"], {"source_cad": task["source_cad"], "target_cad": "solidworks"})
+            self.assertEqual(s2["link"], {"source_cad": task["source_cad"], "target_cad": "solidworks"})
+            self.assertEqual(s1["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertEqual(s2["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertEqual(s1["verdict"], "task_satisfied")
+            self.assertEqual(s2["verdict"], "task_satisfied")
+            self.assertFalse(s1["silent_loss_detected"])
+            self.assertFalse(s2["silent_loss_detected"])
+            self.assertTrue(s1["native_write"]["saved_reloaded"])
+            self.assertTrue(s2["native_write"]["saved_reloaded"])
+            self.assertTrue(s2["session_cleared"])
+            self.assertEqual(s2["previous_trial_id"], s1["trial_id"])
+            self.assertEqual(
+                s2["source_baseline"]["initial_target_file_sha256"],
+                s1["native_write"]["post_edit_target_file_sha256"],
+            )
+            if tid == "mvp_09_surface_offset_assoc":
+                for step_idx, doc in ((0, s1), (1, s2)):
+                    exp = task["steps"][step_idx]["expected_metrics"]
+                    self.assertTrue(doc["metrics"]["open_sheet"])
+                    self.assertAlmostEqual(doc["metrics"]["offset_surface_area_m2"], exp["offset_surface_area_m2"], delta=1e-7)
+                    self.assertAlmostEqual(doc["metrics"]["offset_z_m"], exp["offset_z_m"], delta=1e-6)
+            else:
+                for step_idx, doc in ((0, s1), (1, s2)):
+                    exp = task["steps"][step_idx]["expected_metrics"]
+                    self.assertAlmostEqual(doc["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8, msg=f"{tid} s{step_idx + 1}")
+                    if "bbox_dx_m" in exp:
+                        self.assertAlmostEqual(doc["metrics"]["bbox_dx_m"], exp["bbox_dx_m"], delta=1e-5)
+
     def test_edit_trial_summary_triage_and_zero_drift(self) -> None:
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 85)
-        self.assertEqual(summary["valid_receipts"], 85)
+        self.assertEqual(summary["total_receipts"], 118)
+        self.assertEqual(summary["valid_receipts"], 118)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -607,12 +744,16 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["pilot_00_ab_hole_plate"]["solidworks"]["total"], 8)
         self.assertEqual(suites["pilot_01_mounting_plate"]["catia"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["creo"]["total"], 10)
+        self.assertEqual(suites["pilot_01_mounting_plate"]["solidworks"]["total"], 10)
         self.assertEqual(suites["pilot_02_bent_pipe"]["catia"]["total"], 2)
         self.assertEqual(suites["pilot_02_bent_pipe"]["creo"]["total"], 2)
+        self.assertEqual(suites["pilot_02_bent_pipe"]["solidworks"]["total"], 2)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["catia"]["total"], 3)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["creo"]["total"], 3)
+        self.assertEqual(suites["pilot_03_adjustable_asm"]["solidworks"]["total"], 3)
         self.assertEqual(suites["mvp_10_tasks"]["catia"]["total"], 15)
         self.assertEqual(suites["mvp_10_tasks"]["creo"]["total"], 16)
+        self.assertEqual(suites["mvp_10_tasks"]["solidworks"]["total"], 18)
 
         sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
         self.assertIn("mir_row2", sub_nodes)
@@ -624,14 +765,14 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_gap": 0, "B_adapter_codec": 8, "verification_gap": 2},
+            {"A_protocol_gap": 0, "B_adapter_codec": 9, "verification_gap": 2},
         )
 
         mvp = summary["mvp_10_scoreboard"]
         self.assertIsNotNone(mvp)
         self.assertEqual(mvp["total_applicable_pairs"], 25)
-        self.assertEqual(mvp["total_tested_pairs"], 16)
-        self.assertEqual(mvp["total_untested_pairs"], 9)
+        self.assertEqual(mvp["total_tested_pairs"], 25)
+        self.assertEqual(mvp["total_untested_pairs"], 0)
         self.assertEqual(mvp["by_cad"]["catia"]["applicable_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["catia"]["tested_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["catia"]["untested_tasks"], 0)
@@ -648,7 +789,13 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(mvp["by_cad"]["creo"]["explicitly_unsupported"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["solidworks"]["applicable_tasks"], 9)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["tested_tasks"], 9)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["untested_tasks"], 0)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["in_place_l4_passed"], 9)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["ai_stateless_passed"], 9)
         self.assertEqual(mvp["by_cad"]["solidworks"]["geometry_only"], 0)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["explicitly_unsupported"], 0)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["failed_or_silent_loss"], 0)
 
         md_rendered = cx.edit_trial.render_summary_markdown(summary)
         md_disk = (trials_dir / "SUMMARY.md").read_text(encoding="utf-8")

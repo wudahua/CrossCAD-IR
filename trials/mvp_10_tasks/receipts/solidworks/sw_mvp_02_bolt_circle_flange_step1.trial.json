@@ -1,0 +1,106 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-02-bolt-circle-flange-step1",
+  "case_id": "mvp_10_tasks:mvp_02_bolt_circle_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+    "fixture_sha256": "3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243",
+    "initial_target_file_sha256": "7d36956408d575f0eabfc488ca48e92ed19c2dc48b8af3c344f78ae310427888",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_1",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.016,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_1.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_1",
+      "parameter:depth",
+      "sw_dim:D1@凸台-拉伸1@mvp_02_bolt_circle_flange.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "71ba2dfd5d8c5edd5e25018a6d717e103cc36073d188191bda7a9a43bf63810e",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 4.34293768432253e-05,
+        "actual": 4.342937684322529e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 4.34293768432253e-05,
+        "actual": 4.342937684322529e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "through_holes",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_1.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:26:27+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_02_bolt_circle_flange step 1 (in_place_l4): D1@凸台-拉伸1@mvp_02_bolt_circle_flange.Part 0.01->0.016.",
+  "metrics": {
+    "volume_m3": 4.342937684322529e-05,
+    "surface_area_m2": 0.009650972631827844,
+    "cg_x_m": 6.107969167117535e-19,
+    "bbox_dx_m": 0.06,
+    "through_holes": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-04-shelled-rib-bracket-step1",
+  "case_id": "mvp_10_tasks:mvp_04_shelled_rib_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+    "fixture_sha256": "51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96",
+    "initial_target_file_sha256": "e36f01b4dfbd2d1f3af99430101f3d09d70cbd10a2fbb22d3a5690bf6c98b53c",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "shell_2",
+    "parameter": "thickness",
+    "expected_before": 0.003,
+    "requested_value": 0.004,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "shell_2.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:shell_2",
+      "parameter:thickness",
+      "sw_dim:D1@抽壳1@mvp_04_shelled_rib_bracket.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "f852a7d95b8155f8e243f1fb72294fcb72dc2233cc049b3012c1e540cdbbe9c3",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.5781079632679485e-05,
+        "actual": 2.57810796326795e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 2.5781079632679485e-05,
+        "actual": 2.57810796326795e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.0,
+        "actual": -3.9785143763552705e-18,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "shell_2.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:27:25+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_04_shelled_rib_bracket step 1 (in_place_l4): D1@抽壳1@mvp_04_shelled_rib_bracket.Part 0.003->0.004.",
+  "metrics": {
+    "volume_m3": 2.57810796326795e-05,
+    "surface_area_m2": 0.01374564600329385,
+    "cg_x_m": -3.9785143763552705e-18,
+    "bbox_dx_m": 0.06
+  }
+}

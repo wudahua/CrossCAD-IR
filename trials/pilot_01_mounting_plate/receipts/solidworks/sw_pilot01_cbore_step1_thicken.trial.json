@@ -1,0 +1,147 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot01-cbore-step1",
+  "case_id": "pilot_01_mounting_plate:counterbore",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+    "fixture_sha256": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+    "initial_target_file_sha256": "cd09e6ad496579730c7a0f12e4febe5a180865b1218523db71abc732a9f89c4a",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "sw_dim:D1@凸台-拉伸1@p1_cbore.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "909f508ae1441937292bc4000a39dd388bc2b52673c2a61f795c4cb3ac1ad9f2",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.00031466937500171496,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0442405933192184,
+        "actual": 0.044240593319218424,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.00031269227235696526,
+        "actual": 0.00031269227235696553,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "hole_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_holes",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "hole_diameter_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 0.0001
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.017,
+        "actual": 0.017,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:05:10+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks Pilot #1 (counterbore) step 1 thicken 10->20 mm using native MirrorPattern.",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.00031466937500171496,
+    "surface_area_m2": 0.044240593319218424,
+    "cg_x_m": 0.00031269227235696553,
+    "hole_count": 6,
+    "hole_x_positions_m": [
+      -0.045,
+      -0.02,
+      0.005
+    ],
+    "hole_diameter_m": 0.006,
+    "through_holes": true,
+    "counterbore_bottom_z_m": 0.017,
+    "counterbore_floor_count": 6
+  }
+}

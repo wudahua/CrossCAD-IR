@@ -1,0 +1,125 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot02-step2",
+  "case_id": "pilot_02_bent_pipe:bent_pipe_full",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_02_bent_pipe/bent_pipe_full.ir.json",
+    "fixture_sha256": "876f552b855dcf0f8bc48ad37439d750bb921426cd22e9b81d175f9955698c01",
+    "initial_target_file_sha256": "797e47ccbdfd257816cf1d34c64ec1b8708c3f432b151fd8168b8c1974add3f0",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-pilot02-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_section",
+    "parameter": "profile[0].diameter",
+    "expected_before": 0.02,
+    "requested_value": 0.024,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_section.profile[0].diameter"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_section",
+      "sw_dim:D1@草图2@p2_auto_full.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "b614197d47158b228eed65d558842d19eb525a8a12847aa48de02b7522c74b43",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "surf_pipe_trimmed",
+        "source_type": "trim_surface",
+        "target_op": "PLine (分割线1) + DelFace (删除面1)",
+        "valid_edit_domain": "Parametric sketch dimension edits (R > 0, r > 0) preserving topological face identity",
+        "breaks_on": "Deleting/replacing sketch segments instead of modifying dimensions, or flipping trim plane angle across torus quadrant"
+      },
+      {
+        "source_node_id": "sk_section",
+        "source_type": "sketch",
+        "target_op": "auto_dimension circle sketch 草图2 (D1=diameter, D2=offset X from origin; not pierced to sk_path)",
+        "valid_edit_domain": "Editing section diameter D1@草图2 independently, or co-editing D2@草图2 with D1@草图1 when bend radius R changes",
+        "breaks_on": "Changing D1@草图1 bend radius R alone without co-updating D2@草图2 offset"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.2830485721416168e-05,
+        "actual": 1.2830485721416146e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.013157211357389504,
+        "actual": 0.013157211357389488,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 1.2830485721416168e-05,
+        "actual": 1.2830485721416146e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_section.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:18:41+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks Pilot #2 step 2 stateless section diameter edit D=20->24 mm via modify_dimension; exact 1300*pi^2 mm^3.",
+  "metrics": {
+    "volume_m3": 1.2830485721416146e-05,
+    "surface_area_m2": 0.013157211357389488
+  }
+}

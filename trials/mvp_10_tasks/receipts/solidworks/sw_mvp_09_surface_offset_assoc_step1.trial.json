@@ -1,0 +1,115 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-09-surface-offset-assoc-step1",
+  "case_id": "mvp_10_tasks:mvp_09_surface_offset_assoc",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp09_surface_offset_assoc_v13.ir.json",
+    "fixture_sha256": "b17bbe3811474a63d79ba6bafe772574aa163fc242af94ee375cbcb5e5432e7b",
+    "initial_target_file_sha256": "79e7dab965495b3230035b26cbd640a3833a7274cfee0217628680a38f901077",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sf_off",
+    "parameter": "distance",
+    "expected_before": 0.005,
+    "requested_value": 0.012,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sf_off.distance"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sf_off",
+      "sw_dim:D1@曲面-等距1@mvp_09_surface_offset_assoc.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.005
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "23f22ce468f37c1acc3b2bd77f67e7d35010ad5103b2098af4bd582c37313f71",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "offset_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "open_sheet",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "offset_surface_area_m2",
+        "expected": 0.0016,
+        "actual": 0.0016,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m2",
+        "tol": 1e-06
+      },
+      {
+        "name": "offset_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_sf.profile[0].width"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:34:41+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_09 step 1 native OffsetRefSurface distance 5->12 mm.",
+  "metrics": {
+    "open_sheet": true,
+    "surface_body_count": 2,
+    "body_count": 0,
+    "offset_surface_area_m2": 0.0016,
+    "source_surface_area_m2": 0.0016,
+    "offset_z_m": 0.012
+  }
+}
