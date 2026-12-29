@@ -1,0 +1,197 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-01-step3-bolt-spacing",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "7a5171be622502c70b3857a8d42f1659ccf6d8f80d0383b29554183ddb1bd2a8",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "sw-r2-01-step2-drive-bore",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_bolts_x,pat_cbore_x",
+    "parameter": "spacing",
+    "expected_before": 0.034,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_bolts_x,pat_cbore_x",
+      "sw_dim:D3@阵列(线性)1@r2_01_step2.Part",
+      "sw_dim:D3@阵列(线性)2@r2_01_step2.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.034
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.03,
+    "post_edit_target_file_sha256": "c7ab4213794f0babfb53c6023f7960104dedc2a42cc947e87a335193f04308ac",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "bolt_col0_x_m",
+        "expected": -0.034,
+        "actual": -0.034,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bolt_col1_x_m",
+        "expected": -0.0040000000000000036,
+        "actual": -0.004,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bolt_col2_x_m",
+        "expected": 0.025999999999999995,
+        "actual": 0.026,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 6.122173005485808e-05,
+        "actual": 6.122057122349837e-05,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 0.00038855712753733745,
+        "actual": 0.00038855714510679755,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_col0_x_m",
+        "expected": -0.034,
+        "actual": -0.034,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "bolt_col1_x_m",
+        "expected": -0.0040000000000000036,
+        "actual": -0.004,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "bolt_col2_x_m",
+        "expected": 0.025999999999999995,
+        "actual": 0.026,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "scope": "local_feature",
+        "expected": 0.036000000000000004,
+        "actual": 0.036,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "scope": "global_mass",
+        "expected": 6.122173005485808e-05,
+        "actual": 6.122057122349837e-05,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_hole_count",
+        "scope": "topology_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "cut_twin_cavity.depth",
+      "sk_shaft_drive.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T13:55:31+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_01 Step 3 stateless edit: linear pattern spacing 34->30mm for both bolt holes and counterbores; verified CG X shift and 6 bolt holes.",
+  "metrics": {
+    "readback_before_by_pattern": {
+      "pat_bolts_x": 0.034,
+      "pat_cbore_x": 0.034
+    },
+    "readback_after_by_pattern": {
+      "pat_bolts_x": 0.03,
+      "pat_cbore_x": 0.03
+    },
+    "readback_dims_post_reload": [
+      "D3@阵列(线性)1@r2_01_step3.Part",
+      "D3@阵列(线性)2@r2_01_step3.Part"
+    ],
+    "bolt_x_positions_m": [
+      -0.034,
+      -0.004,
+      0.026
+    ]
+  }
+}

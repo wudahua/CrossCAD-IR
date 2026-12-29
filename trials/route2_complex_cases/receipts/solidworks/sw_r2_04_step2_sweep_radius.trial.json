@@ -1,0 +1,78 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-04-step2-sweep-radius",
+  "case_id": "route2_complex_cases:r2_04_curved_frame_probe",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_curved_frame_probe/model.ir.json",
+    "fixture_sha256": "400c415f31ca099a457c2f6f8ef637cc5ed5c26475318260362a84a712281523",
+    "initial_target_file_sha256": "873cef432617c2eeacec899357478501b7872c7305dcda2416b0f42ab1127147",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-r2-04-step1-thickness",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_sweep_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.08,
+    "requested_value": 0.09,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 2,
+    "match_basis": [
+      "node_id:sk_sweep_path",
+      "parameter:arc_radius"
+    ],
+    "unresolved_reason": "MultipleCandidates",
+    "readback_before": null
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "readback_after": null,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [
+      "solid_visor_half.thickness"
+    ],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "explicitly_unsupported",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "arc_3point auto_dimension exposed 2 matching 0.080m radius dim(s): [('草图1', 'D1@草图1@r2_04_step1.Part', 0.08), ('草图1', 'D3@草图1@r2_04_step1.Part', 0.08)]; refusing write per L4 ambiguity guard."
+  ],
+  "run_at": "2026-12-29T14:04:09+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_04 Step 2 stopped safely without write: arc_3point sketch did not expose a unique 0.080m driving radius dimension after auto_dimension.",
+  "metrics": {
+    "suspected_profile14_needs": []
+  }
+}

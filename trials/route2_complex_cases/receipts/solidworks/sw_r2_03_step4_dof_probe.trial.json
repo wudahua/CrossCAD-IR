@@ -1,0 +1,147 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-03-step4-dof-probe",
+  "case_id": "route2_complex_cases:r2_03_floating_arm_subasm",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/assemblies/floating_gripper_asm.ir.json",
+    "fixture_sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524",
+    "initial_target_file_sha256": "fd51eb9a093440499514f550324f1bf0e26e3aa89b45d873b08de086360fbb01",
+    "l3_evidence_ref": null
+  },
+  "step_index": 4,
+  "previous_trial_id": "sw-r2-03-step3-jaw-right-x",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_dist_carriage_z",
+    "parameter": "suppressed",
+    "expected_before": false,
+    "requested_value": false,
+    "unit": "boolean",
+    "allowed_write_scope": [
+      "mate_dist_carriage_z.suppressed"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_carriage_z",
+      "sw_mate:距离1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": false
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": false,
+    "post_edit_target_file_sha256": "2a271a03e54b933b9c1f3f04e3f65a0676433e33a3453f47307aa1cee067b7cb",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "free_dofs_when_suppressed",
+        "expected": "translation_z",
+        "actual": "translation_z",
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "free_dofs",
+        "scope": "assembly_dof",
+        "expected": "translation_z",
+        "actual": "translation_z",
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "locked_dofs",
+        "scope": "assembly_dof",
+        "expected": "translation_x,translation_y,rotation_x,rotation_y,rotation_z",
+        "actual": "translation_x,translation_y,rotation_x,rotation_y,rotation_z",
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "reset_carriage_origin_z_m",
+        "scope": "local_feature",
+        "expected": 0.048,
+        "actual": 0.048,
+        "unit": "m",
+        "tol": 0.0002,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_carriage_z.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T14:13:52+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_03 Step 4 DOF probe on copy: suppressed carriage Z distance mate, perturbed all 6 DOFs, unsuppressed, saved and reloaded.",
+  "metrics": {
+    "dof_perturbations": {
+      "translation_x": {
+        "delta": 0.0,
+        "free": false
+      },
+      "translation_y": {
+        "delta": 0.0,
+        "free": false
+      },
+      "translation_z": {
+        "delta": 0.01,
+        "free": true
+      },
+      "rotation_x": {
+        "delta": 0.0,
+        "free": false
+      },
+      "rotation_y": {
+        "delta": 0.0,
+        "free": false
+      },
+      "rotation_z": {
+        "delta": 0.0,
+        "free": false
+      }
+    },
+    "free_dofs": [
+      "translation_z"
+    ],
+    "locked_dofs": [
+      "translation_x",
+      "translation_y",
+      "rotation_x",
+      "rotation_y",
+      "rotation_z"
+    ],
+    "reset_carriage_origin_z_m": 0.048
+  }
+}

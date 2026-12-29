@@ -1,0 +1,162 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-02-step2-thickness",
+  "case_id": "route2_complex_cases:r2_02_multi_bend_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_02_multi_bend_bracket/model.ir.json",
+    "fixture_sha256": "8de6c8896adc31bc8dc4f23b573435c104aacb32fe9d8357e402f0ee1f4f82cb",
+    "initial_target_file_sha256": "fa925989825e6a7904ca7d913de17b6038cc36364301bccf9c977fe741fb93d3",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-r2-02-step1-flange-length",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "wall_1",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "wall_1.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:wall_1",
+      "parameter:thickness",
+      "sw_dim:Thickness@钣金6@r2_02_step1.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.003,
+    "post_edit_target_file_sha256": "dbb860260d72dbfbe29b93f5c360e2a1bdebb54f22d939416d218945c00bc53c",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 3.363520337176156e-05,
+        "actual": 3.3635203371761576e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-07
+      },
+      {
+        "name": "bbox_dx_m",
+        "scope": "local_feature",
+        "expected": 0.141,
+        "actual": 0.141,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "bbox_dz_m",
+        "scope": "local_feature",
+        "expected": 0.043000000000000003,
+        "actual": 0.043,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 3.363520337176156e-05,
+        "actual": 3.3635203371761576e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-07
+      },
+      {
+        "name": "bbox_dx_m",
+        "scope": "local_feature",
+        "expected": 0.141,
+        "actual": 0.141,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "bbox_dz_m",
+        "scope": "local_feature",
+        "expected": 0.043000000000000003,
+        "actual": 0.043,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "web_slot_through",
+        "scope": "local_feature",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "flange_hole_z_m",
+        "scope": "local_feature",
+        "expected": 0.017,
+        "actual": 0.017,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "flange_notch_through",
+        "scope": "local_feature",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "flange_top_ret.length"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T14:01:43+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_02 Step 2 stateless edit: native SheetMetal Thickness@ 2->3mm; verified bbox dx=141mm, dz=43mm, slot, flange hole Z, and notch."
+}
