@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 90)
+        self.assertEqual(count, 95)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 84)
+            self.assertEqual(m["evidence_records"], 89)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 15)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
@@ -437,7 +437,27 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(f6_catia["result"], "PASS_CORE_STRICT")
             self.assertIn("CROSSCAD_OFFSET_FACE_FLIPPED_FRAME_KEPT", f6_catia["warnings"])
             self.assertIn("zero_material_delta", f6_catia["warnings"])
-            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
+            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 16)
+            for stem in (
+                "draft_neutral_block", "rib_normal_single_side", "rib_parallel_diagonal",
+                "sheet_metal_edge_flange_v13", "surface_offset_open_v13",
+            ):
+                path = REPO_ROOT / "evidence/creo" / f"20261229-{stem}-hand_authored-creo.json"
+                rec = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(rec["fixture"], f"conformance/valid/core/{stem}.json")
+                self.assertEqual(rec["link"], {"source_cad": "hand_authored", "target_cad": "creo"})
+                self.assertEqual(rec["verify_mode"], "final_reload")
+                self.assertTrue(rec["saved_file_reloaded_and_verified"])
+                self.assertRegex(rec["job_id"], r"^[0-9a-f]{32}$")
+                self.assertEqual(rec["result"], "PASS_CORE_STRICT")
+                self.assertEqual(rec["target"]["cad_version"], "Creo Parametric 10.0.0.0")
+                for metric, value in rec["metrics"].items():
+                    if stem == "surface_offset_open_v13" and metric in (
+                        "volume_rel", "principal_axis_deg", "principal_inertia_rel"
+                    ):
+                        self.assertIsNone(value)
+                    else:
+                        self.assertIsNotNone(value)
             for fname in (
                 "20261227-N1_sketchframe_aligned_revTrue.ir-hand_authored-creo.json",
                 "20261227-N2_canonical_aligned_revFalse.ir-hand_authored-creo.json",
