@@ -1,8 +1,8 @@
-# 合规分级（L0~L3）、适配器协议与实机证据
+# 合规分级（L0~L4）、适配器协议与 L3/L4 实机证据
 
-> 对应决策：ADR-005、ADR-007。
+> 对应决策：ADR-005、ADR-007、[RFC-002](rfc/RFC-002-conformance-l4.md)。
 
-## 1. 四级合规定义
+## 1. 五级合规定义
 
 | 级别 | 含义 | 运行环境 | SW | Creo | CATIA |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | **L1** | 通过目标端离线校验器 | 各仓 CI（适配器报告） | ✅（`python -m adapters.claude.crosscad_adapter --level L1`，48/48） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L1`，48/48） | ✅（`python -m catia_mcp.crosscad.adapter --level L1`，48/48） |
 | **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI（适配器报告） | — 架构不适用（边解析边执行） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L2`，48/48） | ✅（`python -m catia_mcp.crosscad.adapter --level L2`，48/48，`v13_sheet_metal_edge_flange` 显式报 `GAP_NO_SHEET_METAL_GEOMETRY`） |
 | **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | ✅（见 README 自动矩阵，30/30 `PASS_CORE_STRICT`） | ✅（见 README 自动矩阵，33/33 `PASS_CORE_STRICT`） | ✅（见 README 自动矩阵，26/26 `PASS_CORE_STRICT`） |
+| **L4** | 真机原位参数编辑 + 无状态跨会话二改 + 防错护栏（[RFC-002](rfc/RFC-002-conformance-l4.md)） | 实机电脑，提交 `crosscad-edit-trial/1`（兼容 `/0`） | ✅（Pilot 23/23，MVP-10: 9/9，41 份回执） | ✅（Pilot 23/23，MVP-10: 8/8，39 份回执） | ✅（Pilot 23/23，MVP-10: 7/8，1 显式 GAP，38 份回执） |
 
 `v1.3.0` 冻结说明：`conformance/manifest.json` 已为全部 48 个夹具（38 件 1.0–1.2 冻结 + 10 件 1.3 冻结）登记完整 L0/L1/L2 预期。SW（PR #47）、CATIA（PR #48，非钣金 4/4 + 钣金显式 GAP）、Creo（PR #51，5/5）均已完成 Profile 1.3 Stage 3 实机 `final_reload` 验证。
 
@@ -19,7 +20,7 @@
 - `🚧`：待开发（括号内为对应任务 ID 与目标里程碑）。
 - `—`：架构不适用（SolidWorks 编译器边解析边执行，无独立离线原生计划阶段）。
 
-> **说明**：适配器协议与报告中的 `conformance_level` 字段**只允许填写 `L1` 或 `L2`**，不允许填写 `L3`（L3 仅通过 `crosscad-evidence/1` 证据 JSON 提交并经 `evidence verify` 校验）。
+> **说明**：适配器协议与报告中的 `conformance_level` 字段**只允许填写 `L1` 或 `L2`**，不允许填写 `L3` 或 `L4`（`L3` 仅通过 `crosscad-evidence/1` 证据 JSON 提交并经 `evidence verify` 校验；`L4` 仅通过 `crosscad-edit-trial/1` 或兼容的 `/0` 回执提交并经 `edit-trial verify/summary` 校验）。
 
 ## 2. L1 / L2 黑盒适配器协议
 
@@ -103,6 +104,13 @@ JSON Schema 见 `schema/crosscad-evidence.schema.json`。每份证据必须绑�
 - **`part_sha256_map`**：支持仓内相对路径或相对装配包根目录的路径（例如 `parts/*.ir.json`），目标文件必须位于仓内且 LF 归一化 SHA-256 与记录一致；
 - **`constraint_summary`**：必须满足 `solved + failed + gapped <= total`；声明 `PASS_CORE_STRICT` / `PASS_APPROXIMATED` 时 `failed` 必须为 `0`（`failed_ids` 为空）；声明 `PASS_CORE_STRICT` 时还要求 `solved == total` 且 `gapped == 0`；
 - **`component_pose_errors`**：组件名不可重复；声明 `PASS_CORE_STRICT` 时每项须满足 `translation_abs_m <= 1e-5`（`0.01 mm`）且 `rotation_deg <= 0.01°`；声明 `PASS_APPROXIMATED` 时须满足 `translation_abs_m <= 5e-5`（`0.05 mm`）且 `rotation_deg <= 0.5°`。
+
+### 3.2 正式 `L4` 原位编辑与 AI 无状态连续编辑（`crosscad-edit-trial/1`，兼容 `/0`）
+
+经 [RFC-002](rfc/RFC-002-conformance-l4.md) 三方全票签字（CATIA / SolidWorks / Creo，[Issue #69](https://github.com/wudahua/CrossCAD-IR/issues/69)），`L4` 自 `v1.3.2` 起纳入正式合规分级，并与冻结的 `conformance/`、`crosscad-evidence/1` 保持物理隔离（详情与实时看板见 [`spec/EDIT_TRIAL_L4.md`](EDIT_TRIAL_L4.md) 与 [`trials/SUMMARY.md`](../trials/SUMMARY.md)）：
+
+- **校验与汇总命令**：`crosscad-ir edit-trial verify trials/` 与 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md`（永久兼容既有 `/0` 回执）。
+- **三端点亮 `L4 ✅` 最低门槛**：前置 `L0–L3` 全绿且锁版 `@vX.Y.Z`；Pilot #0–#3 主改参 `17/17` & 防错反例 `6/6` 全拒写；MVP-10 冻结分母 `100%` 已测、`0` 失败/`0` 未捕获静默丢失、`task_satisfied >= 75%`（须在表格括号内透明披露显式 GAP 与 `geometry_only` 数量）。
 
 ## 4. 三档降级路径（ADR-007）
 

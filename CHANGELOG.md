@@ -3,6 +3,20 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.3.2] - 2026-12-29
+
+> Formal **`L4`** conformance release implementing [RFC-002](spec/rfc/RFC-002-conformance-l4.md) (unanimously signed 3/3 by CATIA, SolidWorks, and Creo on [Issue #69](https://github.com/wudahua/CrossCAD-IR/issues/69)) and staging the Phase 4 Route 2 complex engineering stress-test framework. **All frozen Profile `1.0.0–1.3.0` JSON files, `crosscad-ir` / `crosscad-evidence` schemas, 48 L0 conformance fixtures, 18 `handoff/` packages, 95 L3 evidences, and `matrix/` remain completely untouched.**
+
+### Added
+- **Formal `L4` conformance level (`RFC-002` Frozen, `spec/CONFORMANCE.md`)**: promoted `L4` (in-place edit + AI stateless second edit + stop-write guards) to an official conformance row with all three CADs certified **`✅`** (`SolidWorks: 9/9`, `Creo: 8/8`, `CATIA: 7/8, 1 explicit GAP`; Pilot #0–#3 `69/69`, non-GAP MVP-10 **`24/24 = 100%`** zero-degradation).
+- **`crosscad-edit-trial/1` schema & validator (`schema/crosscad-edit-trial.schema.json`, `crosscad_ir/edit_trial.py`)**: permanently backward compatible with `/0` (all 118 existing receipts pass unchanged). Adds 3 `/1` hard rules: `native_write.readback_after` (anti-fake-success), at least one non-`global_mass` invariant `scope` (anti-volume-only silent-loss miss), and non-empty `feature_substitutions[].breaks_on`.
+- **Automated `l4_certification` summary (`crosscad_ir/edit_trial.py` & `trials/SUMMARY.md` §6)**: computes per-CAD `L4` certification badges directly from verified receipts.
+- **Route 2 complex engineering case framework (`trials/route2_complex_cases/`)**: isolated MIT Clean-Room de-identified intake README and `registry.template.json` to empirically drive any future `Profile 1.4` RFC (Route 1 downstream ecosystem demo explicitly deferred to furthest long-term).
+
+### Changed
+- **Creo MVP-10 upgraded to `8/8 (100%)` (PR #71, `6c3bf89`)**: `MCP_CREO_MechDog 0.134.0` passed `mvp_08` (`SMT_THICKNESS` linked) and `mvp_09` (`RELATION_LINKED_PLANAR_OFFSET`), reducing tri-CAD `geometry_only` count to **`0`** and triage items from `11` to `9` (`A_protocol_semantic: 0`, `B_adapter_codec: 7`, `verification_gap: 2`).
+- `spec/EDIT_TRIAL_L4.md`, `spec/rfc/RFC-002-conformance-l4.md`, and `README.md`: promoted `RFC-002` to `Frozen / Accepted in v1.3.2` and refreshed `L0–L4` / `@v1.3.2` docs.
+
 ## [1.3.1] - 2026-12-29
 
 > Patch release packaging Phase 3 L4 edit-trial tooling, `118/118` tri-CAD grand-slam receipts, and the `RFC-002` draft. **All frozen Profile `1.0.0–1.3.0` JSON files, `crosscad-ir` / `crosscad-evidence` schemas, 48 L0 conformance fixtures, 18 `handoff/` packages, 95 L3 evidences, and `matrix/` remain completely untouched.**

@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | **RFC 编号** | `RFC-002` |
-| **状态** | **Draft（待 SolidWorks / CATIA / Creo 三方终审签字）** |
+| **状态** | **Frozen / Accepted in `v1.3.2`**（3/3 三方终审签字：CATIA ✅ [#8185052784](https://github.com/wudahua/CrossCAD-IR/issues/69#issuecomment-8185052784) ｜ SolidWorks ✅ [#8185118720](https://github.com/wudahua/CrossCAD-IR/issues/69#issuecomment-8185118720) ｜ Creo ✅ [#8185445142](https://github.com/wudahua/CrossCAD-IR/issues/69#issuecomment-8185445142)） |
 | **变更分级** | **`change:A-minor`**（严格向后兼容；不改动已冻结的 `profiles/profile-1.{0,1,2,3}.0.json`、`conformance/` 48 件夹具与 `crosscad-evidence/1`） |
 | **目标契约** | `spec/CONFORMANCE.md`（扩展 `L0–L3` → `L0–L4`） · `crosscad-edit-trial/1`（**永久兼容读取 `crosscad-edit-trial/0`**） |
 | **关联议题** | [#69](https://github.com/wudahua/CrossCAD-IR/issues/69)（承接已收官 [Issue #53](https://github.com/wudahua/CrossCAD-IR/issues/53)） |
@@ -20,11 +20,11 @@
 | --- | --- |
 | **总合法回执** | **`118/118`**（SolidWorks `41` + Creo `39` + CATIA `38`，`0` 校验错误，**9/9 链路全覆盖**） |
 | **Pilot #0–#3** | 三端 **`69/69`（100%）**（各端 23/23：17 主改参 + 6 防错拒写） |
-| **MVP-10 冻结分母** | 三端 **`25/25`（100% 已测，未测 `0`）**：SW **`9/9 (100%)`** · CATIA **`7/8 (88%) + 1 GAP`** · Creo **`6/8 (75%) + 2 geometry_only`** |
+| **MVP-10 冻结分母** | 三端 **`25/25`（100% 已测，未测 `0`）**：SW **`9/9 (100%)`** · Creo **`8/8 (100%)`**（PR #71 `6c3bf89`） · CATIA **`7/8 (88%) + 1 GAP`**（非 GAP 任务 **`24/24` 零降级**） |
 | **静默丢失拦截** | **`6/6` 反例全拦截**（Pilot #0 `guard_04` 贯穿压扁盲孔 ×3、Pilot #1 `guard_02` 沉孔脱耦 ×3），**0 漏检** |
 | **假成功/再生拦截** | **`2` 次 `verification_gap` 实证**（Creo 再生失败隔离；SW 对 `0.0 m` 返回 `COMPLETED` 但 `effective=0.02 m` 拦截） |
 | **特征替代台账** | **`18` 条去重替代声明**，均明确列出 `valid_edit_domain` 与 `breaks_on` |
-| **三分类待证统计** | **`A_protocol_semantic = 0`** / `B_adapter_codec = 9` / `verification_gap = 2` |
+| **三分类待证统计** | **`A_protocol_semantic = 0`** / `B_adapter_codec = 7` / `verification_gap = 2`（**`0 geometry_only`**） |
 
 **核心结论**：`A_protocol_semantic = 0` 说明现有 Layer 1 契约无需破坏性重构，且 `crosscad-edit-trial/0` 已经三端大规模实测证明可行、可离线校验、可零漂移汇总。因此具备立项 `RFC-002`、评估将 **L4** 升级为正式合规分级的实证条件。
 
@@ -62,7 +62,7 @@
 | --- | --- | --- |
 | **前置合规** | `L0–L3` 全部 `✅` 且正式锁版 `@vX.Y.Z`（非浮动 `main`） | SW / CATIA / Creo 均已锁 `@v1.3.0`（3/3） |
 | **Pilot #0–#3** | 全部主改参通过（`17/17`）+ 防错反例 **100% 拒写达标**（`6/6`，含静默丢失捕获与失败隔离） | SW `23/23` ✅ · CATIA `23/23` ✅ · Creo `23/23` ✅ |
-| **MVP-10 冻结分母** | 适用任务 **100% 已测**、`failed_or_silent_loss == 0`、`task_satisfied >= 75%`（须并列披露 `explicitly_unsupported` 与 `geometry_only` 数） | SW `9/9 (100%)` ✅ · CATIA `7/8 (88%) + 1 GAP` ✅ · Creo `6/8 (75%) + 2 geometry_only` ✅ |
+| **MVP-10 冻结分母** | 适用任务 **100% 已测**、`failed_or_silent_loss == 0`、`task_satisfied >= 75%`（须并列披露 `explicitly_unsupported` 与 `geometry_only` 数） | SW `9/9 (100%)` ✅ · Creo `8/8 (100%)` ✅ · CATIA `7/8 (88%) + 1 GAP` ✅ |
 | **校验器零漂移** | `edit-trial verify` 0 错误、`trials/SUMMARY.md` 确定性零漂移 | `118/118` 0 错误 ✅ |
 
 > **透明标注原则**：点亮 `L4 ✅` 时，必须在 `spec/CONFORMANCE.md` 单元格括号内如实写出适用任务分数与 GAP/`geometry_only` 数量（例如：`✅ (MVP-10: 7/8, 1 GAP)`、`✅ (MVP-10: 6/8, 2 geometry_only)`），禁止隐藏降级边界。
@@ -72,14 +72,13 @@
 ## 5. 分阶段落地路线与三方签字清单
 
 ### 5.1 落地步骤
-- **Stage 1（当前）**：`RFC-002` 草案在 [Issue #69](https://github.com/wudahua/CrossCAD-IR/issues/69) 完成三端评审与 3/3 签字。
-- **Stage 2**：新增 `crosscad-edit-trial/1` Schema 补充、`edit_trial.py` 兼容校验与 `spec/CONFORMANCE.md` `L4` 行（保持 `L0–L3` 冻结不动），附单测与 CI 门禁合入 `main`。
-- **Stage 3**：各端按本端最新稳定 Release 确认是否点亮 `L4 ✅` 并评估发版（如 `v1.4.0`）。
+- **Stage 1（✅ 已完成）**：`RFC-002` 草案在 [Issue #69](https://github.com/wudahua/CrossCAD-IR/issues/69) 完成三端评审与 3/3 签字。
+- **Stage 2 & 3（✅ 已随 `v1.3.2` 落地）**：上线 `crosscad-edit-trial/1` Schema 补充（兼容 `/0`）、`edit_trial.py` 严格规则校验与 `l4_certification` 汇总表，并正式更新 `spec/CONFORMANCE.md` 点亮三端 **`L4 ✅`**。
 
-### 5.2 三方终审签字核对表（请于 [Issue #69](https://github.com/wudahua/CrossCAD-IR/issues/69) 回复）
+### 5.2 三方终审签字核对表（3/3 全票通过）
 
 | 端侧 | 核对议题 1（`/1` 兼容 `/0`） | 核对议题 2（`>=75%` + 透明披露门槛） | 核对议题 3（物理隔离 + 三分类枚举） | 签字状态 |
 | --- | :---: | :---: | :---: | --- |
-| **SolidWorks**（`MCP_Solidworks_Mechdog`） | 待确认 | 待确认 | 待确认 | 待签字 |
-| **CATIA**（`MCP_CATIA_MechDog`） | 待确认 | 待确认 | 待确认 | 待签字 |
-| **Creo**（`MCP_CREO_MechDog`） | 待确认 | 待确认 | 待确认 | 待签字 |
+| **SolidWorks**（`MCP_Solidworks_Mechdog`） | ✅ | ✅ | ✅ | ✅ 已签字（[#8185118720](https://github.com/wudahua/CrossCAD-IR/issues/69#issuecomment-8185118720)） |
+| **CATIA**（`MCP_CATIA_MechDog`） | ✅ | ✅ | ✅ | ✅ 已签字（[#8185052784](https://github.com/wudahua/CrossCAD-IR/issues/69#issuecomment-8185052784)） |
+| **Creo**（`MCP_CREO_MechDog`） | ✅ | ✅ | ✅ | ✅ 已签字（[#8185445142](https://github.com/wudahua/CrossCAD-IR/issues/69#issuecomment-8185445142)） |

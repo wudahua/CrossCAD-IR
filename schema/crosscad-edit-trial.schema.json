@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/main/schema/crosscad-edit-trial.schema.json",
-  "title": "CrossCAD-IR Independent L4 Edit-Trial Receipt (crosscad-edit-trial/0)",
-  "description": "Experimental standalone receipt for Phase 3 in-place edit, regeneration, AI stateless read-back, and stop-write guard trials. Isolated from frozen L0-L3 and crosscad-evidence/1 (MIT, clean-room).",
+  "title": "CrossCAD-IR Formal L4 Edit-Trial Receipt (crosscad-edit-trial/1, compatible with /0)",
+  "description": "Formal L4 conformance receipt for in-place edit, regeneration, AI stateless read-back, and stop-write guard trials (RFC-002). Permanently backward compatible with crosscad-edit-trial/0 and isolated from frozen L0-L3 and crosscad-evidence/1 (MIT, clean-room).",
   "type": "object",
   "required": [
     "trial_schema",
@@ -26,7 +26,10 @@
     "operator"
   ],
   "properties": {
-    "trial_schema": { "const": "crosscad-edit-trial/0" },
+    "trial_schema": {
+      "type": "string",
+      "enum": ["crosscad-edit-trial/0", "crosscad-edit-trial/1"]
+    },
     "trial_id": { "type": "string", "minLength": 1 },
     "case_id": { "type": "string", "minLength": 1 },
     "trial_kind": { "type": "string", "enum": ["main_edit", "guard_negative"] },
@@ -138,7 +141,8 @@
         "regen_status": { "type": "string", "enum": ["current", "stale", "failed", "not_run"] },
         "saved_reloaded": { "type": "boolean" },
         "post_edit_target_file_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
-        "previous_file_preserved": { "type": "boolean" }
+        "previous_file_preserved": { "type": "boolean" },
+        "readback_after": { "type": ["number", "string", "boolean", "null"] }
       }
     },
     "dependency_audit": {
@@ -192,7 +196,11 @@
               "unit": { "type": "string" },
               "tol": { "type": "number", "minimum": 0 },
               "measured_on_state": { "type": "string", "enum": ["post_reload", "stale_cached", "unmeasured"] },
-              "passed": { "type": "boolean" }
+              "passed": { "type": "boolean" },
+              "scope": {
+                "type": "string",
+                "enum": ["global_mass", "local_feature", "assembly_dof", "topology_count"]
+              }
             }
           }
         },
