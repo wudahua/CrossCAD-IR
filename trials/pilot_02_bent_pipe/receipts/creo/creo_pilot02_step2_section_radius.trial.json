@@ -1,0 +1,131 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-pilot02-step2",
+  "case_id": "pilot_02_bent_pipe:bent_pipe_full",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.130.2",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_02_bent_pipe/bent_pipe_full.ir.json",
+    "fixture_sha256": "876f552b855dcf0f8bc48ad37439d750bb921426cd22e9b81d175f9955698c01",
+    "initial_target_file_sha256": "ea9d49fce4d71be513aa35a0b1c03a087d7946ef1537ca432ffdc8a0b54d107a",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "creo-pilot02-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_section",
+    "parameter": "profile[0].diameter",
+    "expected_before": 0.02,
+    "requested_value": 0.024,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_section.profile[0].diameter"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_section",
+      "parameter:diameter",
+      "creo_inline_section_dim:SURF_PIPE.d13"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "511cf684943cf20fca264e7458bb388b9017b6749cdf275fc437d0e9a38ae350",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "surf_pipe",
+        "source_type": "surface_sweep",
+        "target_op": "sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366)",
+        "valid_edit_domain": "Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR.",
+        "breaks_on": "INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only."
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.2830485721416168e-05,
+        "actual": 1.2830485698355613e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.013157211357389504,
+        "actual": 0.013157211334205738,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "outward_thicken_volume_m3",
+        "expected": 1.2830485721416168e-05,
+        "actual": 1.2830485698355613e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "not_inward_thicken",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "kept_60deg_sector_not_30deg",
+        "expected": 1.0471975511965976,
+        "actual": 1.0471975511965976,
+        "unit": "rad",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_path.profile[0].arc_radius",
+      "sk_section.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T08:05:04+00:00",
+  "operator": "MCP_CREO_MechDog:creo10-live",
+  "notes": "Live Creo 10 Pilot #2 stateless step 2 (r 10->12 mm / D 20->24 mm via SURF_PIPE.d13, 1300*pi^2 mm^3) after creo_erase_session_models + disk reload. Honest Rule #14 disclosure: INLINE_SWEEP_SECTION documented in feature_substitutions.",
+  "metrics": {
+    "volume_m3": 1.2830485698355613e-05,
+    "surface_area_m2": 0.013157211334205738,
+    "bend_radius_m": 0.075,
+    "inner_radius_m": 0.012
+  }
+}

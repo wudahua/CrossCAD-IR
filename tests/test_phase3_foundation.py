@@ -442,7 +442,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
         self.assertAlmostEqual(dof["metrics"]["reset_state"]["slider_origin_m"][0], 0.005, delta=1e-6)
 
-    def test_pilots_01_03_creo_receipts_valid_and_analytic(self) -> None:
+    def test_pilots_01_02_03_creo_receipts_valid_and_analytic(self) -> None:
         # Pilot 01: 10 receipts (4 base + 4 counterbore + 2 guard negatives)
         p1_dir = REPO_ROOT / "trials/pilot_01_mounting_plate"
         p1_rdir = p1_dir / "receipts/creo"
@@ -477,6 +477,32 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(g2["verdict"], "guard_refused_as_expected")
         self.assertTrue(g2["silent_loss_detected"])
 
+        # Pilot 02: 2 receipts (R 60->75 mm, r 10->12 mm)
+        p2_dir = REPO_ROOT / "trials/pilot_02_bent_pipe"
+        p2_rdir = p2_dir / "receipts/creo"
+        c2, e2 = cx.edit_trial.verify_dir(p2_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c2, e2), (2, []))
+        p2_spec = json.loads((p2_dir / "spec.json").read_text(encoding="utf-8"))
+        p2_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p2_rdir.glob("*.json")))}
+        for step in (1, 2):
+            d = p2_docs[f"creo-pilot02-step{step}"]
+            exp = p2_spec["edit_sequence"][step]
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertFalse(d["silent_loss_detected"])
+            self.assertTrue(d["native_write"]["saved_reloaded"])
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "creo"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertAlmostEqual(d["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+            self.assertAlmostEqual(d["metrics"]["surface_area_m2"], exp["surface_area_m2"], delta=1e-6)
+            subs = d["dependency_audit"]["feature_substitutions"]
+            self.assertTrue(any(s.get("source_node_id") == "surf_pipe" for s in subs))
+        self.assertTrue(p2_docs["creo-pilot02-step2"]["session_cleared"])
+        self.assertEqual(p2_docs["creo-pilot02-step2"]["previous_trial_id"], "creo-pilot02-step1")
+        self.assertEqual(
+            p2_docs["creo-pilot02-step2"]["source_baseline"]["initial_target_file_sha256"],
+            p2_docs["creo-pilot02-step1"]["native_write"]["post_edit_target_file_sha256"],
+        )
+
         # Pilot 03: 3 receipts (distance 10->25->5 mm + 6-DOF probe)
         p3_dir = REPO_ROOT / "trials/pilot_03_adjustable_asm"
         p3_rdir = p3_dir / "receipts/creo"
@@ -508,8 +534,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 60)
-        self.assertEqual(summary["valid_receipts"], 60)
+        self.assertEqual(summary["total_receipts"], 62)
+        self.assertEqual(summary["valid_receipts"], 62)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -519,6 +545,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["pilot_01_mounting_plate"]["catia"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["creo"]["total"], 10)
         self.assertEqual(suites["pilot_02_bent_pipe"]["catia"]["total"], 2)
+        self.assertEqual(suites["pilot_02_bent_pipe"]["creo"]["total"], 2)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["catia"]["total"], 3)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["creo"]["total"], 3)
 

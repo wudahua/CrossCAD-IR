@@ -13,6 +13,7 @@
   crosscad-ir edit-trial verify trials/pilot_01_mounting_plate/receipts/catia/
   crosscad-ir edit-trial verify trials/pilot_01_mounting_plate/receipts/creo/
   crosscad-ir edit-trial verify trials/pilot_02_bent_pipe/receipts/catia/
+  crosscad-ir edit-trial verify trials/pilot_02_bent_pipe/receipts/creo/
   crosscad-ir edit-trial verify trials/pilot_03_adjustable_asm/receipts/catia/
   crosscad-ir edit-trial verify trials/pilot_03_adjustable_asm/receipts/creo/
   crosscad-ir edit-trial verify trials/mvp_10_tasks/receipts/creo/
@@ -27,7 +28,7 @@
 | --- | --- | --- | --- |
 | **0 号（探路）** | [`pilot_00_ab_hole_plate/`](pilot_00_ab_hole_plate/) | A/B 单变量孔板对照（贯穿 vs `10 mm` 定深）+ 4 项防错拒写反例 | [`receipts/catia/`](pilot_00_ab_hole_plate/receipts/catia/)（8/8，CATIA B30 SP0 / `MCP_CATIA_MechDog 1.13.0`）；[`receipts/creo/`](pilot_00_ab_hole_plate/receipts/creo/)（8/8，Creo 10.0.0.0 / `MCP_CREO_MechDog 0.130.1`） |
 | **1 号** | [`pilot_01_mounting_plate/`](pilot_01_mounting_plate/) | 组合安装板（`linear_pattern` + `mirror` + 沉孔分阶 + 圆角/倒角） | [`receipts/catia/`](pilot_01_mounting_plate/receipts/catia/)（10/10，CATIA B30 SP0 / `MCP_CATIA_MechDog 1.13.1`）；[`receipts/creo/`](pilot_01_mounting_plate/receipts/creo/)（10/10，Creo 10.0.0.0 / `MCP_CREO_MechDog 0.130.1`） |
-| **2 号** | [`pilot_02_bent_pipe/`](pilot_02_bent_pipe/) | 弯管曲面工序（`surface_sweep` → `trim_surface` → `thicken`） | [`receipts/catia/`](pilot_02_bent_pipe/receipts/catia/)（2/2，CATIA B30 SP0 / `MCP_CATIA_MechDog 1.13.1`） |
+| **2 号** | [`pilot_02_bent_pipe/`](pilot_02_bent_pipe/) | 弯管曲面工序（`surface_sweep` → `trim_surface` → `thicken`） | [`receipts/catia/`](pilot_02_bent_pipe/receipts/catia/)（2/2，CATIA B30 SP0 / `MCP_CATIA_MechDog 1.13.1`）；[`receipts/creo/`](pilot_02_bent_pipe/receipts/creo/)（2/2，Creo 10.0.0.0 / `MCP_CREO_MechDog 0.130.2`） |
 | **3 号** | [`pilot_03_adjustable_asm/`](pilot_03_adjustable_asm/) | 可调距离装配与自由度验证（`crosscad-package/1`） | [`receipts/catia/`](pilot_03_adjustable_asm/receipts/catia/)（3/3，CATIA B30 SP0 / `MCP_CATIA_MechDog 1.13.1`）；[`receipts/creo/`](pilot_03_adjustable_asm/receipts/creo/)（3/3，Creo 10.0.0.0 / `MCP_CREO_MechDog 0.130.1`） |
 
 ## 10 项真实改型任务 MVP（`P3-D` 冻结分母）

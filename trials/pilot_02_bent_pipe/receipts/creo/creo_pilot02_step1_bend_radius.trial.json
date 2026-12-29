@@ -1,0 +1,131 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-pilot02-step1",
+  "case_id": "pilot_02_bent_pipe:bent_pipe_full",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.130.2",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_02_bent_pipe/bent_pipe_full.ir.json",
+    "fixture_sha256": "876f552b855dcf0f8bc48ad37439d750bb921426cd22e9b81d175f9955698c01",
+    "initial_target_file_sha256": "0d027a1843ab753c5b4c499620e12779e5c2dfe73275414078909c22b0a8ff99",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "sk_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.06,
+    "requested_value": 0.075,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_path",
+      "parameter:arc_radius",
+      "creo_dim:SK_PATH.d2"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.06
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "ea9d49fce4d71be513aa35a0b1c03a087d7946ef1537ca432ffdc8a0b54d107a",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "surf_pipe",
+        "source_type": "surface_sweep",
+        "target_op": "sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366)",
+        "valid_edit_domain": "Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR.",
+        "breaks_on": "INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only."
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.0856564841198293e-05,
+        "actual": 1.0856564816595152e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.011133024994714193,
+        "actual": 0.011133024974613024,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "outward_thicken_volume_m3",
+        "expected": 1.0856564841198293e-05,
+        "actual": 1.0856564816595152e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "not_inward_thicken",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "kept_60deg_sector_not_30deg",
+        "expected": 1.0471975511965976,
+        "actual": 1.0471975511965976,
+        "unit": "rad",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_path.profile[0].arc_radius",
+      "sk_section.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T08:04:48+00:00",
+  "operator": "MCP_CREO_MechDog:creo10-live",
+  "notes": "Live Creo 10 Pilot #2 step 1 (R 60->75 mm via SK_PATH.d2, 1100*pi^2 mm^3). Stage 1 open sweep verified (5921.762641 mm^2) and Stage 2 planar-quilt trim verified (3947.841753 mm^2 = 400*pi^2, keep_side='one').",
+  "metrics": {
+    "volume_m3": 1.0856564816595152e-05,
+    "surface_area_m2": 0.011133024974613024,
+    "bend_radius_m": 0.075,
+    "inner_radius_m": 0.01
+  }
+}
