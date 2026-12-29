@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import crosscad_ir as cx
+from crosscad_ir.cli import main as cli_main
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 R2_DIR = REPO_ROOT / "trials/route2_complex_cases"
@@ -409,6 +410,25 @@ class TestRoute2Batch1(unittest.TestCase):
             r4s1["native_write"]["post_edit_target_file_sha256"],
         )
         self.assertEqual(r4s2["dependency_audit"]["issue_class"], "A_protocol_semantic")
+
+    def test_verify_dir_on_trials_root_and_rfc003_draft(self) -> None:
+        cnt, errs = cx.edit_trial.verify_dir(REPO_ROOT / "trials", repo_root=REPO_ROOT)
+        self.assertEqual((cnt, errs), (154, []))
+        self.assertEqual(cli_main(["edit-trial", "verify", str(REPO_ROOT / "trials")]), 0)
+
+        rfc_path = REPO_ROOT / "spec/rfc/RFC-003-profile-1.4.md"
+        self.assertTrue(rfc_path.is_file())
+        _assert_utf8_lf(self, rfc_path)
+        text = rfc_path.read_text(encoding="utf-8")
+        for token in (
+            "crosscad-ir/1.4",
+            "cosmetic_thread",
+            "driving_radius",
+            "curve_normal",
+            "point_on_curve",
+            "points",
+        ):
+            self.assertIn(token, text)
 
 
 if __name__ == "__main__":

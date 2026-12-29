@@ -172,9 +172,10 @@ def verify_file(path: Path, *, repo_root: Path | None = None) -> list[str]:
 
 
 def verify_dir(directory: Path, *, repo_root: Path | None = None) -> tuple[int, list[str]]:
+    """Recursively verify all *.trial.json files under directory."""
     if not directory.is_dir():
         return 0, [f"{directory}: not a directory"]
-    files = sorted(directory.rglob("*.json"))
+    files = sorted(directory.rglob("*.trial.json"))
     errors: list[str] = []
     for f in files:
         errors.extend(verify_file(f, repo_root=repo_root))
