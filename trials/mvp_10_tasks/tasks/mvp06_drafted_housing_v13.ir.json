@@ -1,0 +1,107 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "base_box",
+      "type": "box",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "width": 0.05,
+      "depth": 0.05,
+      "height": 0.03
+    },
+    {
+      "id": "draft_1",
+      "type": "draft",
+      "neutral_plane": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "pull_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "angle": 0.0872664626,
+      "faces": [
+        {
+          "kind": "plane",
+          "near": [
+            0.025,
+            0.0,
+            0.015
+          ],
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "plane",
+          "near": [
+            -0.025,
+            0.0,
+            0.015
+          ],
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "plane",
+          "near": [
+            0.0,
+            0.025,
+            0.015
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "plane",
+          "near": [
+            0.0,
+            -0.025,
+            0.015
+          ],
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shell_1",
+      "type": "shell",
+      "thickness": 0.003,
+      "remove_faces": [
+        {
+          "kind": "plane",
+          "near": [
+            0.0,
+            0.0,
+            0.03
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_l",
+      "type": "sketch",
+      "ref": {
+        "datum": "top",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.04,
+          "y2": 0.0
+        },
+        {
+          "kind": "line",
+          "x1": 0.04,
+          "y1": 0.0,
+          "x2": 0.04,
+          "y2": 0.005
+        },
+        {
+          "kind": "line",
+          "x1": 0.04,
+          "y1": 0.005,
+          "x2": 0.005,
+          "y2": 0.005
+        },
+        {
+          "kind": "line",
+          "x1": 0.005,
+          "y1": 0.005,
+          "x2": 0.005,
+          "y2": 0.035
+        },
+        {
+          "kind": "line",
+          "x1": 0.005,
+          "y1": 0.035,
+          "x2": 0.0,
+          "y2": 0.035
+        },
+        {
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.035,
+          "x2": 0.0,
+          "y2": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pad_l",
+      "type": "extrude",
+      "sketch": "sk_l",
+      "operation": "boss",
+      "end": "mid_plane",
+      "depth": 0.03,
+      "reversed": false
+    },
+    {
+      "id": "sk_rib",
+      "type": "sketch",
+      "ref": {
+        "datum": "top",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": 0.005,
+          "y1": 0.03,
+          "x2": 0.035,
+          "y2": 0.005
+        }
+      ]
+    },
+    {
+      "id": "rib_diag",
+      "type": "rib",
+      "sketch": "sk_rib",
+      "thickness": 0.004,
+      "direction": "parallel_to_sketch",
+      "thickness_side": "both",
+      "material_direction": [
+        -0.640184399664,
+        0.0,
+        -0.768221279597
+      ]
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "registry_schema": "crosscad-mvp-tasks/0",
+  "title": "CrossCAD-IR Phase 3 MVP 10 Real Mechanical Modification Tasks (Frozen Denominator)",
+  "status": "frozen_denominator",
+  "units": "SI (meters, radians, m3, m2)",
+  "task_count": 10,
+  "total_applicable_pairs": 25,
+  "denominator_by_cad": {
+    "catia": 8,
+    "creo": 8,
+    "solidworks": 9
+  },
+  "tasks": [
+    {
+      "task_id": "mvp_01_flanged_shaft",
+      "title": "Creo 原生回转台阶法兰轴：倒角与内圆角连续改参",
+      "family": "轴/套/法兰回转件",
+      "source_cad": "creo",
+      "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+      "fixture_sha256": "5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2",
+      "applicable_targets": [
+        "catia",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 3.841550619838139e-05
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "n3",
+          "parameter": "distance",
+          "expected_before": 0.002,
+          "requested_value": 0.003,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 3.8246907392638735e-05
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "n4",
+          "parameter": "radius",
+          "expected_before": 0.002,
+          "requested_value": 0.003,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 3.833353290459016e-05
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_02_bolt_circle_flange",
+      "title": "CATIA 原生螺栓圆周法兰：增厚与圆周阵列孔数编辑",
+      "family": "法兰圆周孔系",
+      "source_cad": "catia",
+      "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+      "fixture_sha256": "3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243",
+      "applicable_targets": [
+        "creo",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 2.7143360527015815e-05
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "pad_1",
+          "parameter": "depth",
+          "expected_before": 0.01,
+          "requested_value": 0.016,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 4.34293768432253e-05,
+            "through_holes": true
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "cpat_3",
+          "parameter": "count",
+          "expected_before": 4,
+          "requested_value": 6,
+          "unit": "count",
+          "expected_metrics": {
+            "volume_m3": 4.2524598158991436e-05,
+            "hole_count": 6
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_03_creo_hole_plate",
+      "title": "Creo 原生孔板圆角：跨端增厚保贯穿与圆角半径改参",
+      "family": "棱柱孔板圆角",
+      "source_cad": "creo",
+      "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+      "fixture_sha256": "d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c",
+      "applicable_targets": [
+        "catia",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 9.439057534261663e-05
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "n2",
+          "parameter": "depth",
+          "expected_before": 0.02,
+          "requested_value": 0.03,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 0.00014158586301392495,
+            "through_hole": true
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "n4",
+          "parameter": "radius",
+          "expected_before": 0.003,
+          "requested_value": 0.006,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 0.0001414120355262769,
+            "through_hole": true
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_04_shelled_rib_bracket",
+      "title": "CATIA 原生抽壳加强筋支架：壁厚与筋厚连续改参",
+      "family": "箱体/壳体/加强筋",
+      "source_cad": "catia",
+      "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+      "fixture_sha256": "51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96",
+      "applicable_targets": [
+        "creo",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 2.048307963267948e-05,
+        "cg_x_m": 0.0
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "shell_2",
+          "parameter": "thickness",
+          "expected_before": 0.003,
+          "requested_value": 0.004,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 2.5781079632679485e-05,
+            "cg_x_m": 0.0
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "rib_3",
+          "parameter": "thickness",
+          "expected_before": 0.003,
+          "requested_value": 0.005,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 2.6293079632679486e-05,
+            "cg_x_m": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_05_diag_rib_bracket",
+      "title": "Profile 1.3 斜加强筋支架：筋厚与支架宽度改参",
+      "family": "加强筋支架 (1.3)",
+      "source_cad": "hand_authored",
+      "fixture": "trials/mvp_10_tasks/tasks/mvp05_rib_bracket_v13.ir.json",
+      "fixture_sha256": "432257ffb0d3c0ffaddfad165f0d8abdf00194a29870285a54b012d8b90a436e",
+      "applicable_targets": [
+        "catia",
+        "creo",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 1.2e-05
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "rib_diag",
+          "parameter": "thickness",
+          "expected_before": 0.004,
+          "requested_value": 0.008,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 1.35e-05
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "pad_l",
+          "parameter": "depth",
+          "expected_before": 0.03,
+          "requested_value": 0.04,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 1.7e-05
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_06_drafted_housing",
+      "title": "Profile 1.3 拔模薄壁壳体：拔模角与壳厚连续改参",
+      "family": "拔模薄壁壳体 (1.3)",
+      "source_cad": "hand_authored",
+      "fixture": "trials/mvp_10_tasks/tasks/mvp06_drafted_housing_v13.ir.json",
+      "fixture_sha256": "09556fe6c2883d420a608400fc80577b8838adaeb144ec36fb944ff9c186e4ae",
+      "applicable_targets": [
+        "catia",
+        "creo",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 2.1764975201391127e-05
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "draft_1",
+          "parameter": "angle",
+          "expected_before": 0.0872664626,
+          "requested_value": 0.1396263402,
+          "unit": "radians",
+          "expected_metrics": {
+            "volume_m3": 2.1224802177472572e-05
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "shell_1",
+          "parameter": "thickness",
+          "expected_before": 0.003,
+          "requested_value": 0.004,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 2.7077021872378622e-05
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_07_slotted_mount",
+      "title": "槽口安装座：增厚保贯穿与槽宽改参",
+      "family": "槽口安装座 (slot)",
+      "source_cad": "hand_authored",
+      "fixture": "trials/mvp_10_tasks/tasks/mvp07_slotted_mount_v13.ir.json",
+      "fixture_sha256": "3b3e10b1b68caa43f65a777aa5c2c2241e7fc8acab06d0d0c2c472b09c5ec913",
+      "applicable_targets": [
+        "catia",
+        "creo",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 6.367646039467073e-05
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "pad_base",
+          "parameter": "depth",
+          "expected_before": 0.012,
+          "requested_value": 0.02,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 0.00010612743399111789,
+            "through_slot": true
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "sk_slot",
+          "parameter": "profile[0].width",
+          "expected_before": 0.012,
+          "requested_value": 0.016,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 0.0001011681421051076,
+            "through_slot": true
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_08_sheet_metal_flange",
+      "title": "Profile 1.3 钣金折边件：折边高度与板厚改参（CATIA 显式 GAP）",
+      "family": "钣金折边件 (1.3)",
+      "source_cad": "hand_authored",
+      "fixture": "trials/mvp_10_tasks/tasks/mvp08_sheet_metal_flange_v13.ir.json",
+      "fixture_sha256": "7dc6760ad41ab99df45a8ef22c92a9c6136cdcefab2794539e2c7fb59e63c10a",
+      "applicable_targets": [
+        "catia",
+        "creo",
+        "solidworks"
+      ],
+      "expected_gaps": {
+        "catia": "GAP_NO_SHEET_METAL_GEOMETRY"
+      },
+      "required_steps": 2,
+      "baseline_expectation": {
+        "volume_m3": 1.037123889803847e-05,
+        "bbox_dx_m": 0.082
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "flange_1",
+          "parameter": "length",
+          "expected_before": 0.025,
+          "requested_value": 0.035,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 1.137123889803847e-05,
+            "bbox_dx_m": 0.082
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "wall_1",
+          "parameter": "thickness",
+          "expected_before": 0.002,
+          "requested_value": 0.003,
+          "unit": "meters",
+          "expected_metrics": {
+            "volume_m3": 1.7024668071567324e-05,
+            "bbox_dx_m": 0.083
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_09_surface_offset_assoc",
+      "title": "Profile 1.3 开放曲面偏置：偏置距与源面宽关联检验",
+      "family": "开放曲面偏置关联 (1.3)",
+      "source_cad": "hand_authored",
+      "fixture": "trials/mvp_10_tasks/tasks/mvp09_surface_offset_assoc_v13.ir.json",
+      "fixture_sha256": "b17bbe3811474a63d79ba6bafe772574aa163fc242af94ee375cbcb5e5432e7b",
+      "applicable_targets": [
+        "catia",
+        "creo",
+        "solidworks"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "open_sheet": true,
+        "offset_surface_area_m2": 0.0016,
+        "offset_z_m": 0.005
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "sf_off",
+          "parameter": "distance",
+          "expected_before": 0.005,
+          "requested_value": 0.012,
+          "unit": "meters",
+          "expected_metrics": {
+            "open_sheet": true,
+            "offset_surface_area_m2": 0.0016,
+            "offset_z_m": 0.012
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "sk_sf",
+          "parameter": "profile[0].width",
+          "expected_before": 0.04,
+          "requested_value": 0.06,
+          "unit": "meters",
+          "expected_metrics": {
+            "open_sheet": true,
+            "offset_surface_area_m2": 0.0024,
+            "offset_z_m": 0.012
+          },
+          "regression_trap": "INDEPENDENT_PLANAR_OFFSET"
+        }
+      ]
+    },
+    {
+      "task_id": "mvp_10_sw_multi_mate_asm",
+      "title": "SolidWorks 原生多配合装配体：距离配合往返改参",
+      "family": "多配合装配体",
+      "source_cad": "solidworks",
+      "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+      "fixture_sha256": "9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902",
+      "applicable_targets": [
+        "catia",
+        "creo"
+      ],
+      "required_steps": 2,
+      "baseline_expectation": {
+        "spacer_origin_z_m": 0.025,
+        "base_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stop_origin_m": [
+          0.035,
+          0.0,
+          0.015
+        ],
+        "constraints_solved": 7
+      },
+      "steps": [
+        {
+          "step_index": 1,
+          "edit_track": "in_place_l4",
+          "target_node_id": "mate_distance_3",
+          "parameter": "value",
+          "expected_before": 0.01,
+          "requested_value": 0.02,
+          "unit": "meters",
+          "expected_metrics": {
+            "spacer_origin_z_m": 0.035,
+            "base_origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stop_origin_m": [
+              0.035,
+              0.0,
+              0.015
+            ],
+            "constraints_solved": 7,
+            "interference": false
+          }
+        },
+        {
+          "step_index": 2,
+          "edit_track": "ai_stateless_second_edit",
+          "session_cleared": true,
+          "target_node_id": "mate_distance_3",
+          "parameter": "value",
+          "expected_before": 0.02,
+          "requested_value": 0.005,
+          "unit": "meters",
+          "expected_metrics": {
+            "spacer_origin_z_m": 0.02,
+            "base_origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stop_origin_m": [
+              0.035,
+              0.0,
+              0.015
+            ],
+            "constraints_solved": 7,
+            "interference": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator
 from crosscad_ir._paths import repo_root_or_cwd
 from crosscad_ir.baseline import compare as compare_baseline
 from crosscad_ir.conformance import run_conformance
+from crosscad_ir.edit_trial import render_summary_markdown, summarize_trials
 from crosscad_ir.edit_trial import verify_dir as verify_edit_trial_dir
 from crosscad_ir.edit_trial import verify_file as verify_edit_trial_file
 from crosscad_ir.evidence import verify_dir
@@ -160,6 +161,23 @@ def _cmd_edit_trial_verify(args: argparse.Namespace) -> int:
     return 0 if not errors else 1
 
 
+def _cmd_edit_trial_summary(args: argparse.Namespace) -> int:
+    summary = summarize_trials(Path(args.dir), include_examples=bool(args.include_examples))
+    if args.out_json:
+        oj = Path(args.out_json)
+        oj.parent.mkdir(parents=True, exist_ok=True)
+        oj.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if args.out_md:
+        om = Path(args.out_md)
+        om.parent.mkdir(parents=True, exist_ok=True)
+        om.write_text(render_summary_markdown(summary), encoding="utf-8", newline="\n")
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+    else:
+        print(render_summary_markdown(summary), end="")
+    return 0 if summary["invalid_receipts"] == 0 else 1
+
+
 def _cmd_schema_selfcheck(_args: argparse.Namespace) -> int:
     for name in ("crosscad-ir.schema.json", "crosscad-evidence.schema.json", "crosscad-edit-trial.schema.json"):
         Draft202012Validator.check_schema(load_schema(name))
@@ -264,6 +282,13 @@ def main(argv: list[str] | None = None) -> int:
     p_et_v = et_sub.add_parser("verify", help="Verify an edit-trial JSON file or directory")
     p_et_v.add_argument("path")
     p_et_v.set_defaults(fn=_cmd_edit_trial_verify)
+    p_et_s = et_sub.add_parser("summary", help="Aggregate edit-trial receipts into scoreboard & triage board")
+    p_et_s.add_argument("dir")
+    p_et_s.add_argument("--json", action="store_true")
+    p_et_s.add_argument("--out-md", default=None)
+    p_et_s.add_argument("--out-json", default=None)
+    p_et_s.add_argument("--include-examples", action="store_true")
+    p_et_s.set_defaults(fn=_cmd_edit_trial_summary)
 
     p_sch = sub.add_parser("schema", help="JSON Schema checks")
     sch_sub = p_sch.add_subparsers(dest="subcmd", required=True)
