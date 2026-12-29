@@ -1,4 +1,4 @@
-"""Verifier for independent Phase 3 L4 edit-trial receipts (crosscad-edit-trial/0) (MIT)."""
+"""Verifier for formal L4 edit-trial receipts (crosscad-edit-trial/1, compatible with /0) (MIT)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def verify_dict(
     label: str = "<dict>",
     repo_root: Path | None = None,
 ) -> list[str]:
-    """Validate one parsed crosscad-edit-trial/0 dict and return human-readable error strings."""
+    """Validate one parsed crosscad-edit-trial/0 or /1 dict and return human-readable error strings."""
     errors: list[str] = []
     if not isinstance(data, dict):
         return [f"{label}: root document must be a JSON object"]
@@ -131,6 +131,38 @@ def verify_dict(
                 "(regen_status in {failed,stale} and previous_file_preserved=true), OR caught relation failure/silent_loss"
             )
 
+    # RFC-002 strict rules for crosscad-edit-trial/1 (backward compatible with /0)
+    if data.get("trial_schema") == "crosscad-edit-trial/1":
+        if verdict == "task_satisfied" and nw["write_called"]:
+            post_sha = nw.get("post_edit_target_file_sha256")
+            if not (isinstance(post_sha, str) and post_sha.strip()):
+                errors.append(
+                    f"{label}: crosscad-edit-trial/1 task_satisfied requires non-empty "
+                    "native_write.post_edit_target_file_sha256"
+                )
+            if nw.get("readback_after") is None:
+                errors.append(
+                    f"{label}: crosscad-edit-trial/1 task_satisfied requires "
+                    "native_write.readback_after (Pilot #0 guard_03 anti-fake-success rule)"
+                )
+            has_local_scope = any(
+                inv.get("scope") in ("local_feature", "assembly_dof", "topology_count")
+                for inv in invariants
+            )
+            if not has_local_scope:
+                errors.append(
+                    f"{label}: crosscad-edit-trial/1 task_satisfied requires at least one invariant "
+                    "with scope in {'local_feature', 'assembly_dof', 'topology_count'} "
+                    "(Pilot #1 guard_02 non-volume-only rule)"
+                )
+        for idx, sub in enumerate(da.get("feature_substitutions") or []):
+            breaks_on = sub.get("breaks_on")
+            if not (isinstance(breaks_on, str) and breaks_on.strip()):
+                errors.append(
+                    f"{label}: crosscad-edit-trial/1 feature_substitutions[{idx}] "
+                    "requires non-empty breaks_on"
+                )
+
     return errors
 
 
@@ -189,7 +221,7 @@ def summarize_trials(
     repo_root: Path | None = None,
     include_examples: bool = False,
 ) -> dict[str, Any]:
-    """Aggregate verified crosscad-edit-trial/0 receipts into a deterministic summary dict."""
+    """Aggregate verified crosscad-edit-trial/0 and /1 receipts into a deterministic summary dict."""
     root = (repo_root or repo_root_or_cwd()).resolve()
     troot = trials_root.resolve()
     if not troot.is_dir():
@@ -452,6 +484,54 @@ def summarize_trials(
             "by_cad": by_cad,
         }
 
+    l4_certification: dict[str, dict[str, Any]] = {}
+    for cad in _TARGET_CADS:
+        pilot_main = sum(
+            int(suites.get(s, {}).get(cad, {}).get("task_satisfied", 0))
+            for s in _DEFAULT_PILOT_SUITES
+        )
+        pilot_guard = sum(
+            int(suites.get(s, {}).get(cad, {}).get("guard_refused_as_expected", 0))
+            for s in _DEFAULT_PILOT_SUITES
+        )
+        cs = (mvp_scoreboard or {}).get("by_cad", {}).get(cad, {})
+        mvp_app = int(cs.get("applicable_tasks", 0))
+        mvp_tst = int(cs.get("tested_tasks", 0))
+        mvp_sat = min(int(cs.get("in_place_l4_passed", 0)), int(cs.get("ai_stateless_passed", 0)))
+        mvp_geo = int(cs.get("geometry_only", 0))
+        mvp_gap = int(cs.get("explicitly_unsupported", 0))
+        mvp_fail = int(cs.get("failed_or_silent_loss", 0))
+        certified = (
+            pilot_main >= 17
+            and pilot_guard >= 6
+            and mvp_app > 0
+            and mvp_tst == mvp_app
+            and mvp_fail == 0
+            and (mvp_sat / mvp_app) >= 0.75
+        )
+        if certified:
+            extras: list[str] = []
+            if mvp_gap:
+                extras.append(f"{mvp_gap} GAP")
+            if mvp_geo:
+                extras.append(f"{mvp_geo} geometry_only")
+            suffix = (", " + ", ".join(extras)) if extras else ""
+            badge = f"L4 CERTIFIED (MVP-10: {mvp_sat}/{mvp_app}{suffix})"
+        else:
+            badge = "NOT CERTIFIED"
+        l4_certification[cad] = {
+            "pilot_main_passed": pilot_main,
+            "pilot_guard_passed": pilot_guard,
+            "mvp_applicable": mvp_app,
+            "mvp_tested": mvp_tst,
+            "mvp_task_satisfied": mvp_sat,
+            "mvp_geometry_only": mvp_geo,
+            "mvp_explicitly_unsupported": mvp_gap,
+            "mvp_failed_or_silent_loss": mvp_fail,
+            "certified": certified,
+            "badge": badge,
+        }
+
     return {
         "summary_schema": "crosscad-edit-trial-summary/0",
         "include_examples": include_examples,
@@ -466,6 +546,7 @@ def summarize_trials(
         "triage_items": triage_items,
         "triage_counts_by_class": triage_counts_by_class,
         "mvp_10_scoreboard": mvp_scoreboard,
+        "l4_certification": l4_certification,
     }
 
 
@@ -593,6 +674,26 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             )
     else:
         lines.append("未检测到 `trials/mvp_10_tasks/registry.json`。")
+
+    l4_cert = summary.get("l4_certification")
+    if l4_cert:
+        lines.extend(
+            [
+                "",
+                "## 6. 正式 L4 合规认证核验（RFC-002）",
+                "",
+                "| 目标 CAD | Pilot 主改参 | Pilot 反例 | MVP-10 通过 | 透明披露（GAP / 仅几何） | 认证结论 |",
+                "| --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for cad in _TARGET_CADS:
+            lc = l4_cert[cad]
+            disc = f"{lc['mvp_explicitly_unsupported']} GAP / {lc['mvp_geometry_only']} 仅几何"
+            mark = f"✅ `{lc['badge']}`" if lc["certified"] else f"⬜ `{lc['badge']}`"
+            lines.append(
+                f"| `{cad}` | {lc['pilot_main_passed']}/17 | {lc['pilot_guard_passed']}/6 | "
+                f"{_pct(lc['mvp_task_satisfied'], lc['mvp_applicable'])} | {disc} | {mark} |"
+            )
 
     lines.append("")
     return "\n".join(lines)

@@ -801,7 +801,59 @@ class TestPhase3Foundation(unittest.TestCase):
         md_disk = (trials_dir / "SUMMARY.md").read_text(encoding="utf-8")
         self.assertEqual(md_rendered, md_disk)
 
+        l4_cert = summary["l4_certification"]
+        self.assertTrue(l4_cert["solidworks"]["certified"])
+        self.assertTrue(l4_cert["creo"]["certified"])
+        self.assertTrue(l4_cert["catia"]["certified"])
+        self.assertEqual(l4_cert["solidworks"]["badge"], "L4 CERTIFIED (MVP-10: 9/9)")
+        self.assertEqual(l4_cert["creo"]["badge"], "L4 CERTIFIED (MVP-10: 8/8)")
+        self.assertEqual(l4_cert["catia"]["badge"], "L4 CERTIFIED (MVP-10: 7/8, 1 GAP)")
+
+        r2_reg = json.loads((REPO_ROOT / "trials/route2_complex_cases/registry.template.json").read_text(encoding="utf-8"))
+        self.assertEqual(r2_reg["registry_schema"], "crosscad-route2-cases/0")
+        self.assertEqual(r2_reg["receipt_schema_required"], "crosscad-edit-trial/1")
+
         self.assertEqual(cli_main(["edit-trial", "summary", str(trials_dir), "--json"]), 0)
+
+    def test_edit_trial_v1_strict_rules_and_v0_compat(self) -> None:
+        base_path = REPO_ROOT / "trials/pilot_00_ab_hole_plate/receipts/solidworks/sw_pilot00_plate_a_step1_in_place.trial.json"
+        base = json.loads(base_path.read_text(encoding="utf-8"))
+        self.assertEqual(cx.edit_trial.verify_dict(base, repo_root=REPO_ROOT), [])
+
+        import copy
+        v1 = copy.deepcopy(base)
+        v1["trial_schema"] = "crosscad-edit-trial/1"
+        v1["native_write"]["readback_after"] = 0.02
+        v1["dependency_audit"]["invariants"][0]["scope"] = "local_feature"
+        v1["dependency_audit"]["feature_substitutions"] = [
+            {
+                "source_node_id": "cut_hole",
+                "source_type": "extrude",
+                "target_op": "Cut-Extrude1",
+                "valid_edit_domain": "plate_thickness > 0",
+                "breaks_on": "switching end condition to blind",
+            }
+        ]
+        self.assertEqual(cx.edit_trial.verify_dict(v1, repo_root=REPO_ROOT), [])
+
+        # Missing readback_after
+        bad_rb = copy.deepcopy(v1)
+        del bad_rb["native_write"]["readback_after"]
+        errs_rb = cx.edit_trial.verify_dict(bad_rb, repo_root=REPO_ROOT)
+        self.assertTrue(any("readback_after" in e for e in errs_rb), errs_rb)
+
+        # Only global_mass invariant scope
+        bad_scope = copy.deepcopy(v1)
+        for inv in bad_scope["dependency_audit"]["invariants"]:
+            inv["scope"] = "global_mass"
+        errs_scope = cx.edit_trial.verify_dict(bad_scope, repo_root=REPO_ROOT)
+        self.assertTrue(any("local_feature" in e for e in errs_scope), errs_scope)
+
+        # Substitution missing breaks_on
+        bad_sub = copy.deepcopy(v1)
+        del bad_sub["dependency_audit"]["feature_substitutions"][0]["breaks_on"]
+        errs_sub = cx.edit_trial.verify_dict(bad_sub, repo_root=REPO_ROOT)
+        self.assertTrue(any("breaks_on" in e for e in errs_sub), errs_sub)
 
     def test_mvp_10_catia_receipts_valid_and_analytic(self) -> None:
         receipt_dir = REPO_ROOT / "trials/mvp_10_tasks/receipts/catia"

@@ -1,13 +1,20 @@
-# CrossCAD-IR 独立 L4 编辑与再生试点规范（`crosscad-edit-trial/0`）
+# CrossCAD-IR 正式 L4 原位编辑与再生合规规范（`crosscad-edit-trial/1`，兼容 `/0`）
 
 > **License**: MIT（Clean-Room 独立撰写）  
-> **Status**: Experimental / Phase 3 Pilot（独立于已冻结的 L0–L3 与 `crosscad-evidence/1`）  
+> **Status**: Frozen / Formal L4 Conformance Spec（[RFC-002](rfc/RFC-002-conformance-l4.md)，`v1.3.2`；三方 3/3 签字通过）  
 > **Schema**: [`schema/crosscad-edit-trial.schema.json`](../schema/crosscad-edit-trial.schema.json)  
-> **Verifier**: `crosscad-ir edit-trial verify <file-or-dir>`
+> **Verifier**: `crosscad-ir edit-trial verify <file-or-dir>` · `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md`
 
 ## 1. 定位与冻结隔离原则
 
-`crosscad-edit-trial/0` 用于在 Phase 3 中独立试行 **L4 原位编辑与再生** 及 **AI 无状态跨会话连续操作** 验收。它**不修改**任何已冻结的 `profiles/profile-1.{0..3}.0.json`、`conformance/` 夹具或 `crosscad-evidence/1` 证据格式；待首批试点样件在 SolidWorks / Creo / CATIA 三端完成实证后，再评估是否通过 `RFC-002` 纳入正式合规分级。
+`crosscad-edit-trial/1`（永久向后兼容 `crosscad-edit-trial/0`）用于证明 **L4 原位编辑与再生** 及 **AI 无状态跨会话连续操作** 合规等级。它与已冻结的 `profiles/profile-1.{0..3}.0.json`、`conformance/` 48 件夹具、`crosscad-evidence/1` 保持**物理隔离**（既有 118 份 `/0` 历史回执免重写）。
+
+### `crosscad-edit-trial/1` 新增 3 条强制校验规则（`RFC-002 §3`）
+
+在保留全部 `/0` 校验的基础上，凡声明 `trial_schema: "crosscad-edit-trial/1"` 的回执额外强制执行：
+1. **实测回读防假成功（Pilot #0 `guard_03`）**：当 `verdict == "task_satisfied"` 且 `write_called == true` 时，`native_write.post_edit_target_file_sha256` 必填且 `native_write.readback_after` 不得为 `null`。
+2. **局部特征不变量防静默丢失（Pilot #1 `guard_02`）**：当 `verdict == "task_satisfied"` 时，`dependency_audit.invariants[]` 中至少须有 1 项声明 `scope ∈ {"local_feature", "assembly_dof", "topology_count"}`（禁止仅用 `global_mass` 总体积判定通过）。
+3. **特征替代失效边界必填**：`dependency_audit.feature_substitutions[]` 的每一项均须提供非空 `breaks_on` 字符串。
 
 ## 2. 三轨独立记分（禁止混算）
 

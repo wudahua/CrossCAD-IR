@@ -1,0 +1,30 @@
+{
+  "registry_schema": "crosscad-route2-cases/0",
+  "status": "intake_open",
+  "purpose": "Phase 4 Route 2 de-identified complex engineering stress-test registry to empirically identify A_protocol_semantic gaps before any Profile 1.4 RFC.",
+  "receipt_schema_required": "crosscad-edit-trial/1",
+  "tiers": [
+    "tier1_machined_housing_or_manifold",
+    "tier2_multi_bend_sheet_metal",
+    "tier3_multi_level_assembly_10plus"
+  ],
+  "cases": [],
+  "_case_schema_hint": {
+    "case_id": "r2_01_example_manifold",
+    "tier": "tier1_machined_housing_or_manifold",
+    "source_cad": "solidworks | creo | catia | hand_authored",
+    "applicable_targets": ["solidworks", "creo", "catia"],
+    "fixture": "trials/route2_complex_cases/cases/<case_id>/model.ir.json",
+    "fixture_sha256": "<64-char-lf-sha256>",
+    "deidentified_verified": true,
+    "license_clean_room": "MIT",
+    "chained_l4_edits": [
+      {
+        "step_index": 1,
+        "edit_description": "Describe parametric edit",
+        "local_feature_invariants": ["e.g. through_holes, counterbore_bottom_z_m, bbox_dx_m"]
+      }
+    ],
+    "suspected_profile14_needs": []
+  }
+}
