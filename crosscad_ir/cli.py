@@ -14,8 +14,10 @@ from jsonschema import Draft202012Validator
 from crosscad_ir._paths import repo_root_or_cwd
 from crosscad_ir.baseline import compare as compare_baseline
 from crosscad_ir.conformance import run_conformance
+from crosscad_ir.edit_trial import verify_dir as verify_edit_trial_dir
+from crosscad_ir.edit_trial import verify_file as verify_edit_trial_file
 from crosscad_ir.evidence import verify_dir
-from crosscad_ir.matrix import build_matrix
+from crosscad_ir.matrix import build_matrix, build_version_view, render_version_view_markdown
 from crosscad_ir.normalize import normalize
 from crosscad_ir.profiles import diff_profile_dicts, load_schema
 from crosscad_ir.validate import validate
@@ -120,8 +122,46 @@ def _cmd_matrix(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_matrix_view(args: argparse.Namespace) -> int:
+    view = build_version_view(
+        Path(args.evidence),
+        server=args.server,
+        package=args.package,
+        cad_version=args.cad_version,
+        fixture_sha256=args.fixture_sha256,
+        link=args.link,
+        include_history=args.include_history,
+    )
+    if args.out_json:
+        oj = Path(args.out_json)
+        oj.parent.mkdir(parents=True, exist_ok=True)
+        oj.write_text(json.dumps(view, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.out_md:
+        om = Path(args.out_md)
+        om.parent.mkdir(parents=True, exist_ok=True)
+        om.write_text(render_version_view_markdown(view), encoding="utf-8")
+    if args.json:
+        print(json.dumps(view, ensure_ascii=False, indent=2))
+    else:
+        print(render_version_view_markdown(view), end="")
+    return 0
+
+
+def _cmd_edit_trial_verify(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    if target.is_dir():
+        count, errors = verify_edit_trial_dir(target)
+        print(f"EDIT-TRIAL VERIFY | files={count} errors={len(errors)}")
+    else:
+        errors = verify_edit_trial_file(target)
+        print(f"EDIT-TRIAL VERIFY | files=1 errors={len(errors)}")
+    for e in errors:
+        print(f"  ERROR {e}")
+    return 0 if not errors else 1
+
+
 def _cmd_schema_selfcheck(_args: argparse.Namespace) -> int:
-    for name in ("crosscad-ir.schema.json", "crosscad-evidence.schema.json"):
+    for name in ("crosscad-ir.schema.json", "crosscad-evidence.schema.json", "crosscad-edit-trial.schema.json"):
         Draft202012Validator.check_schema(load_schema(name))
         print(f"SCHEMA OK | {name}")
     return 0
@@ -206,6 +246,24 @@ def main(argv: list[str] | None = None) -> int:
     p_mat_b.add_argument("--out", required=True)
     p_mat_b.add_argument("--update-readme", default=None)
     p_mat_b.set_defaults(fn=_cmd_matrix)
+    p_mat_v = mat_sub.add_parser("view", help="Build a version/package/hash-filtered matrix view")
+    p_mat_v.add_argument("--evidence", required=True)
+    p_mat_v.add_argument("--server", default=None)
+    p_mat_v.add_argument("--package", default=None)
+    p_mat_v.add_argument("--cad-version", default=None)
+    p_mat_v.add_argument("--fixture-sha256", default=None)
+    p_mat_v.add_argument("--link", default=None)
+    p_mat_v.add_argument("--include-history", action="store_true")
+    p_mat_v.add_argument("--out-json", default=None)
+    p_mat_v.add_argument("--out-md", default=None)
+    p_mat_v.add_argument("--json", action="store_true")
+    p_mat_v.set_defaults(fn=_cmd_matrix_view)
+
+    p_et = sub.add_parser("edit-trial", help="Independent L4 edit-trial receipt operations (crosscad-edit-trial/0)")
+    et_sub = p_et.add_subparsers(dest="subcmd", required=True)
+    p_et_v = et_sub.add_parser("verify", help="Verify an edit-trial JSON file or directory")
+    p_et_v.add_argument("path")
+    p_et_v.set_defaults(fn=_cmd_edit_trial_verify)
 
     p_sch = sub.add_parser("schema", help="JSON Schema checks")
     sch_sub = p_sch.add_subparsers(dest="subcmd", required=True)

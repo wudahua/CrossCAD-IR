@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from crosscad_ir import baseline, codes, conformance, evidence, matrix, profiles, units
+from crosscad_ir import baseline, codes, conformance, edit_trial, evidence, matrix, profiles, units
 from crosscad_ir.normalize import normalize
 from crosscad_ir.profiles import PROFILES_SUPPORTED
 from crosscad_ir.validate import ValidationReport, validate
@@ -16,6 +16,7 @@ __all__ = [
     "baseline",
     "codes",
     "conformance",
+    "edit_trial",
     "evidence",
     "matrix",
     "normalize",
