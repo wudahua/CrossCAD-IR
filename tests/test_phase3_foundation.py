@@ -303,6 +303,83 @@ class TestPhase3Foundation(unittest.TestCase):
             self.assertAlmostEqual(st["cg_m"][0], cgx_exp, delta=1e-12)
             self.assertEqual(st["slider_origin_m"], [dist, 0.0, 0.0])
 
+    def test_pilots_01_02_03_catia_receipts_valid_and_analytic(self) -> None:
+        # Pilot 01: 10 receipts (4 base + 4 counterbore + 2 guard negatives)
+        p1_dir = REPO_ROOT / "trials/pilot_01_mounting_plate"
+        p1_rdir = p1_dir / "receipts/catia"
+        c1, e1 = cx.edit_trial.verify_dir(p1_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c1, e1), (10, []))
+        p1_spec = json.loads((p1_dir / "spec.json").read_text(encoding="utf-8"))
+        p1_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p1_rdir.glob("*.json")))}
+        for var, pfx in (("base", "base"), ("counterbore", "cbore")):
+            for step in range(1, 5):
+                d = p1_docs[f"catia-pilot01-{pfx}-step{step}"]
+                exp = p1_spec["edit_sequence"][step][var]
+                self.assertEqual(d["verdict"], "task_satisfied")
+                self.assertFalse(d["silent_loss_detected"])
+                self.assertTrue(d["native_write"]["saved_reloaded"])
+                self.assertAlmostEqual(d["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+                self.assertAlmostEqual(d["metrics"]["surface_area_m2"], exp["surface_area_m2"], delta=1e-6)
+                self.assertAlmostEqual(d["metrics"]["cg_x_m"], exp["cg_x_m"], delta=1e-5)
+                if var == "counterbore":
+                    self.assertAlmostEqual(d["metrics"]["counterbore_bottom_z_m"], exp["counterbore_bottom_z_m"], delta=1e-5)
+                if step >= 2:
+                    prev = p1_docs[f"catia-pilot01-{pfx}-step{step - 1}"]
+                    self.assertTrue(d["session_cleared"])
+                    self.assertEqual(d["previous_trial_id"], prev["trial_id"])
+                    self.assertEqual(d["source_baseline"]["initial_target_file_sha256"], prev["native_write"]["post_edit_target_file_sha256"])
+        g1 = p1_docs["catia-pilot01-guard-01-ambiguous-mirror-plane"]
+        g2 = p1_docs["catia-pilot01-guard-02-counterbore-decoupled"]
+        self.assertEqual(g1["verdict"], "guard_refused_as_expected")
+        self.assertFalse(g1["native_write"]["write_called"])
+        self.assertEqual(g2["verdict"], "guard_refused_as_expected")
+        self.assertTrue(g2["silent_loss_detected"])
+
+        # Pilot 02: 2 receipts (R 60->75 mm, r 10->12 mm)
+        p2_dir = REPO_ROOT / "trials/pilot_02_bent_pipe"
+        p2_rdir = p2_dir / "receipts/catia"
+        c2, e2 = cx.edit_trial.verify_dir(p2_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c2, e2), (2, []))
+        p2_spec = json.loads((p2_dir / "spec.json").read_text(encoding="utf-8"))
+        p2_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p2_rdir.glob("*.json")))}
+        for step in (1, 2):
+            d = p2_docs[f"catia-pilot02-step{step}"]
+            exp = p2_spec["edit_sequence"][step]
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertFalse(d["silent_loss_detected"])
+            self.assertAlmostEqual(d["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+            self.assertAlmostEqual(d["metrics"]["surface_area_m2"], exp["surface_area_m2"], delta=1e-6)
+        self.assertTrue(p2_docs["catia-pilot02-step2"]["session_cleared"])
+        self.assertEqual(
+            p2_docs["catia-pilot02-step2"]["source_baseline"]["initial_target_file_sha256"],
+            p2_docs["catia-pilot02-step1"]["native_write"]["post_edit_target_file_sha256"],
+        )
+
+        # Pilot 03: 3 receipts (distance 10->25->5 mm + 6-DOF probe)
+        p3_dir = REPO_ROOT / "trials/pilot_03_adjustable_asm"
+        p3_rdir = p3_dir / "receipts/catia"
+        c3, e3 = cx.edit_trial.verify_dir(p3_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c3, e3), (3, []))
+        p3_spec = json.loads((p3_dir / "spec.json").read_text(encoding="utf-8"))
+        p3_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p3_rdir.glob("*.json")))}
+        for step in (1, 2):
+            d = p3_docs[f"catia-pilot03-step{step}"]
+            exp = p3_spec["edit_sequence"][step]
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertAlmostEqual(d["metrics"]["slider_origin_m"][0], exp["slider_origin_m"][0], delta=1e-6)
+            self.assertAlmostEqual(d["metrics"]["cg_m"][0], exp["cg_m"][0], delta=1e-6)
+            self.assertFalse(d["metrics"]["interference"])
+        self.assertTrue(p3_docs["catia-pilot03-step2"]["session_cleared"])
+        self.assertEqual(
+            p3_docs["catia-pilot03-step2"]["source_baseline"]["initial_target_file_sha256"],
+            p3_docs["catia-pilot03-step1"]["native_write"]["post_edit_target_file_sha256"],
+        )
+        dof = p3_docs["catia-pilot03-step3-dof-probe"]
+        self.assertEqual(dof["verdict"], "task_satisfied")
+        self.assertEqual(dof["metrics"]["free_dofs"], ["translation_x"])
+        self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
+        self.assertAlmostEqual(dof["metrics"]["reset_state"]["slider_origin_m"][0], 0.005, delta=1e-6)
+
     def test_minimal_hello_plate_adapter_example(self) -> None:
         adapter = REPO_ROOT / "examples/minimal_adapter/hello_plate_adapter.py"
         with tempfile.TemporaryDirectory() as td:
