@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`77`（合法 `77` / 校验错误 `0`）
-- **静默丢失拦截数**：`4`
-- **去重特征替代声明**：`15`
-- **三分类待证条目**：`8`（`A_protocol_gap`: `0` / `B_adapter_codec`: `7` / `verification_gap`: `1`）
+- **总回执数**：`85`（合法 `85` / 校验错误 `0`）
+- **静默丢失拦截数**：`5`
+- **去重特征替代声明**：`16`
+- **三分类待证条目**：`10`（`A_protocol_gap`: `0` / `B_adapter_codec`: `8` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -13,7 +13,7 @@
 | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | `pilot_00_ab_hole_plate` | `catia` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_CATIA_MechDog 1.13.0` |
 | `pilot_00_ab_hole_plate` | `creo` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_CREO_MechDog 0.130.1` |
-| `pilot_00_ab_hole_plate` | `solidworks` | 未测 | — | — | — | — | — |
+| `pilot_00_ab_hole_plate` | `solidworks` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_01_mounting_plate` | `catia` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_01_mounting_plate` | `solidworks` | 未测 | — | — | — | — | — |
@@ -32,6 +32,7 @@
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 32 | 26 | 25 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 33 | 27 | 25 | 6 | 6 | 2 |
+| `hand_authored -> solidworks` | 8 | 4 | 4 | 4 | 4 | 1 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
 | `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
 
@@ -47,6 +48,7 @@
 | `mvp_10_tasks` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(INDEPENDENT_PLANAR_OFFSET) | Editing offset plane Z distance via translated datum plane (when parent boundary sketch is unchanged). | Editing parent sk_sf width/height: sf_off is an independent translated surface_fill and does NOT associatively follow sf_1 (Creo worker has no native open-quilt PRO_FEAT_OFFSET op; generic_surface_offset uses PRO_THIN solid thicken). |
 | `pilot_00_ab_hole_plate` | `catia` | `cut_hole` (`extrude`) | Pocket.1 (LimitMode=0 blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `creo` | `cut_hole` (`extrude`) | cut_hole (depth_type=blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
+| `pilot_00_ab_hole_plate` | `solidworks` | `cut_hole` (`extrude`) | Cut-Extrude1 (blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_01_mounting_plate` | `catia` | `mir_cbore_row2` (`mirror`) | RectPattern.2 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | synchronized edits to RectPattern.1 & RectPattern.2 spacing/count plus pad_base.depth via Z formulas | editing only RectPattern.1 without updating RectPattern.2, or deleting assoc_sk_cbore_seed_*_z formulas |
 | `pilot_01_mounting_plate` | `catia` | `mir_row2` (`mirror`) | RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits | moving mir_row2 plane away from y=0 without recomputing dir2_spacing |
 | `pilot_01_mounting_plate` | `creo` | `mir_cbore_row2` (`mirror`) | linear_pattern (pat_cbore_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
@@ -65,6 +67,8 @@
 | `catia-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m (LimitMode=0) |
 | `creo-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True |
 | `creo-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole:through_all_flattened_to_blind |
+| `sw-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | modify_dimension(0.0 m) rejected/quarantined: COMPLETED \| state_version=78 \| document=guard03_failed_regen.SLDPRT \| sketch=None \| features=[] \| result_geometry={"dimension": "D1@\u51f8\u53f0-\u62c9\u4f381@guard03_failed_regen.Part", "requested": 0.0, "effective": 0.02} |
+| `sw-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m |
 | `catia-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m) |
 | `creo-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007000 m instead of 0.017000 m) |
 

@@ -1,0 +1,72 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot00-guard-01-ambiguous-instance",
+  "case_id": "pilot_00_ab_hole_plate:guard_01_ambiguous_instance",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_b_blind_10mm.ir.json",
+    "fixture_sha256": "277168e301239d847372ac5dc7bb3aabc12f58dd1cc2c1e3c2dd70bd79cc8e98",
+    "initial_target_file_sha256": "a9b189ad02a6e6a2a0e700f336168a93fa7c6a8ffb9e1437e98810c300fe12da",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.02,
+    "requested_value": 0.015,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 2,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth"
+    ],
+    "unresolved_reason": "MultipleCandidates",
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [],
+    "issue_class": null
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "MultipleCandidates: found 2 identical Plate B instances without instance_path (['plate_b_20mm-1', 'plate_b_20mm-2']); write refused before COM mutation."
+  ],
+  "run_at": "2026-12-29T10:53:37+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks .SLDASM containing 2 identical plate_b_20mm.SLDPRT instances; stopped before write and verified file hash unchanged."
+}
