@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 130)
-        self.assertEqual(summary["valid_receipts"], 130)
+        self.assertEqual(summary["total_receipts"], 140)
+        self.assertEqual(summary["valid_receipts"], 140)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -754,6 +754,9 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["mvp_10_tasks"]["catia"]["total"], 15)
         self.assertEqual(suites["mvp_10_tasks"]["creo"]["total"], 16)
         self.assertEqual(suites["mvp_10_tasks"]["solidworks"]["total"], 18)
+        self.assertEqual(suites["route2_complex_cases"]["catia"]["total"], 10)
+        self.assertEqual(suites["route2_complex_cases"]["catia"]["task_satisfied"], 8)
+        self.assertEqual(suites["route2_complex_cases"]["catia"]["explicitly_unsupported"], 2)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["total"], 12)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["task_satisfied"], 11)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["explicitly_unsupported"], 1)
@@ -768,7 +771,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_semantic": 0, "B_adapter_codec": 8, "verification_gap": 2},
+            {"A_protocol_semantic": 0, "B_adapter_codec": 10, "verification_gap": 2},
         )
 
         mvp = summary["mvp_10_scoreboard"]

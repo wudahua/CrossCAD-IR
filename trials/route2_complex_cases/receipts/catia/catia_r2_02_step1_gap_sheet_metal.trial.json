@@ -1,0 +1,82 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-r2-02-step1-gap-sheet-metal",
+  "case_id": "route2_complex_cases:r2_02_multi_bend_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.17.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_02_multi_bend_bracket/model.ir.json",
+    "fixture_sha256": "8de6c8896adc31bc8dc4f23b573435c104aacb32fe9d8357e402f0ee1f4f82cb",
+    "initial_target_file_sha256": "8de6c8896adc31bc8dc4f23b573435c104aacb32fe9d8357e402f0ee1f4f82cb",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "flange_pos_x",
+    "parameter": "length",
+    "expected_before": 0.03,
+    "requested_value": 0.04,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "flange_pos_x.length"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "input",
+    "candidate_count": 0,
+    "match_basis": [
+      "gap:GAP_NO_SHEET_METAL_GEOMETRY"
+    ],
+    "unresolved_reason": "NotFound",
+    "readback_before": null
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true,
+    "readback_after": null
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "explicitly_unsupported",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation exposes no Sheet Metal geometry API (nodes=['wall_1', 'flange_pos_x', 'flange_neg_x', 'flange_top_ret'])."
+  ],
+  "run_at": "2026-12-29T14:07:58+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Route 2 r2_02_multi_bend_bracket honest fail-closed GAP refusal (native_called=false, write_called=false).",
+  "metrics": {
+    "gap_code": "GAP_NO_SHEET_METAL_GEOMETRY",
+    "gap_node_ids": [
+      "wall_1",
+      "flange_pos_x",
+      "flange_neg_x",
+      "flange_top_ret"
+    ],
+    "native_called": false
+  }
+}
