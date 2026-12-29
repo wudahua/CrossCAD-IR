@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`31`（合法 `31` / 校验错误 `0`）
-- **静默丢失拦截数**：`3`
-- **去重特征替代声明**：`6`
-- **三分类待证条目**：`4`
+- **总回执数**：`44`（合法 `44` / 校验错误 `0`）
+- **静默丢失拦截数**：`4`
+- **去重特征替代声明**：`8`
+- **三分类待证条目**：`5`
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -15,13 +15,13 @@
 | `pilot_00_ab_hole_plate` | `creo` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_00_ab_hole_plate` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_01_mounting_plate` | `catia` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CATIA_MechDog 1.13.1` |
-| `pilot_01_mounting_plate` | `creo` | 未测 | — | — | — | — | — |
+| `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_01_mounting_plate` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_02_bent_pipe` | `catia` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_02_bent_pipe` | `creo` | 未测 | — | — | — | — | — |
 | `pilot_02_bent_pipe` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
-| `pilot_03_adjustable_asm` | `creo` | 未测 | — | — | — | — | — |
+| `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 未测 | — | — | — | — | — |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
@@ -29,7 +29,7 @@
 | 方向链路 | 总回执 | 主改参 | 满足任务 | 反例 | 拒写达标 | 静默丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `hand_authored -> catia` | 23 | 17 | 17 | 6 | 6 | 2 |
-| `hand_authored -> creo` | 8 | 4 | 4 | 4 | 4 | 1 |
+| `hand_authored -> creo` | 21 | 15 | 15 | 6 | 6 | 2 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
@@ -39,6 +39,8 @@
 | `pilot_00_ab_hole_plate` | `creo` | `cut_hole` (`extrude`) | cut_hole (depth_type=blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_01_mounting_plate` | `catia` | `mir_cbore_row2` (`mirror`) | RectPattern.2 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | synchronized edits to RectPattern.1 & RectPattern.2 spacing/count plus pad_base.depth via Z formulas | editing only RectPattern.1 without updating RectPattern.2, or deleting assoc_sk_cbore_seed_*_z formulas |
 | `pilot_01_mounting_plate` | `catia` | `mir_row2` (`mirror`) | RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits | moving mir_row2 plane away from y=0 without recomputing dir2_spacing |
+| `pilot_01_mounting_plate` | `creo` | `mir_cbore_row2` (`mirror`) | linear_pattern (pat_cbore_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
+| `pilot_01_mounting_plate` | `creo` | `mir_row2` (`mirror`) | linear_pattern (pat_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
 | `pilot_02_bent_pipe` | `catia` | `sk_path` (`sketch`) | HybridShapeCircleCtrRad (AddNewCircleCtrRadWithAngles 0..90 deg on xy) | R > 0 bend radius edits via Part1\GSD_Set\sk_path\半径 | non-canonical tilted sweep plane or multi-segment path |
 | `pilot_02_bent_pipe` | `catia` | `surf_pipe` (`surface_sweep`) | HybridShapeSweepCircle (Mode=6 Center+Radius) | circular cross-section centered at (0,0); section radius edits via Part1\GSD_Set\surf_pipe\半径 | non-circular sweep section profiles (B30 AddNewSweepExplicit freezes swept radius on guide edits) |
 
@@ -50,6 +52,7 @@
 | `creo-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True |
 | `creo-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole:through_all_flattened_to_blind |
 | `catia-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m) |
+| `creo-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007000 m instead of 0.017000 m) |
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）
 

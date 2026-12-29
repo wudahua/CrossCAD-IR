@@ -1,0 +1,164 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-pilot01-cbore-step3",
+  "case_id": "pilot_01_mounting_plate:mounting_plate_counterbore",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.130.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+    "fixture_sha256": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+    "initial_target_file_sha256": "b6d0533a0a6b75d933e0b6716bf22cd6861f168dc09595cb4895ceb69ebd215b",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "creo-pilot01-cbore-step2",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_row1",
+    "parameter": "count",
+    "expected_before": 3,
+    "requested_value": 4,
+    "unit": "count",
+    "allowed_write_scope": [
+      "pat_row1.count",
+      "pat_cbore_row1.count"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_row1",
+      "parameter:count",
+      "creo_dim:PAT_ROW1.p35",
+      "creo_dim:PAT_CBORE_ROW1.p54"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 3
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "964f8dd07c5396b6a1d6f7a01f74bf0d9d31d021a09744bd85032a33798dd97f",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "linear_pattern (pat_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits",
+        "breaks_on": "moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2"
+      },
+      {
+        "source_node_id": "mir_cbore_row2",
+        "source_type": "mirror",
+        "target_op": "linear_pattern (pat_cbore_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits",
+        "breaks_on": "moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00031302946363654115,
+        "actual": 0.0003130294723265062,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.044994575556079955,
+        "actual": 0.04499457555827196,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "cg_y_symmetry_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.00031302946363654115,
+        "actual": 0.0003130294723265062,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "hole_count",
+        "expected": 8,
+        "actual": 8,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.017,
+        "actual": 0.017,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "pat_row1.spacing",
+      "pat_row1.count",
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T07:27:56+00:00",
+  "operator": "MCP_CREO_MechDog:creo10-live",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.0003130294723265062,
+    "surface_area_m2": 0.04499457555827196,
+    "cg_x_m": 0.0,
+    "cg_y_m": 0.0,
+    "hole_count": 8,
+    "counterbore_bottom_z_m": 0.017,
+    "row1_cbore_bottom_z_m": 0.017,
+    "row2_cbore_bottom_z_m": 0.017
+  },
+  "notes": "Live Creo 10 Pilot #1 (counterbore) step 3 (count) with native 2D linear_pattern mirror substitution and save/reload verification."
+}
