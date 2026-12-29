@@ -1,0 +1,227 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-r2-03-step3-jaw-right-x",
+  "case_id": "route2_complex_cases:r2_03_floating_arm_subasm",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.17.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/assemblies/floating_gripper_asm.ir.json",
+    "fixture_sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524",
+    "initial_target_file_sha256": "145a6d2869b96819f52c347090f9844986b16f01cec13a353b79e48e9f341cbd",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "catia-r2-03-step2-jaw-left-x",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_dist_jaw_right_x",
+    "parameter": "value",
+    "expected_before": 0.026,
+    "requested_value": 0.036,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "mate_dist_jaw_right_x.value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_jaw_right_x",
+      "constraint_type:offset(1)",
+      "catia_constraint:偏移.22"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.026
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "65bbdfe321dc6224d4ec3c06eef732cea4e24b57ca3097b8f573631509122080",
+    "previous_file_preserved": true,
+    "readback_after": 0.036
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "readback_value_m",
+        "expected": 0.036,
+        "actual": 0.036,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "jaw_span_x_m",
+        "expected": 0.07200000000000001,
+        "actual": 0.07200000000000001,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "carriage_origin_z_m",
+        "expected": 0.048,
+        "actual": 0.048,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "jaw_left_origin_z_m",
+        "expected": 0.064,
+        "actual": 0.064,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "jaw_right_origin_z_m",
+        "expected": 0.064,
+        "actual": 0.064,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "jaw_span_x_m",
+        "expected": 0.07200000000000001,
+        "actual": 0.07200000000000001,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "cg_x_m",
+        "expected": -3.360733907817815e-19,
+        "actual": 8.401834769544535e-20,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "constraints_solved",
+        "expected": 26,
+        "actual": 26,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      },
+      {
+        "name": "interference",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_carriage_z.value",
+      "mate_dist_jaw_left_x.value",
+      "mate_dist_jaw_right_x.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T14:34:52+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Route 2 r2_03 step 3: jaw_right_distance_26_to_36mm_restores_symmetry (偏移.22 26 -> 36 mm), 10-leaf nested subassembly verified post-reload (26 unique / 30 expanded constraints).",
+  "metrics": {
+    "total_volume_m3": 0.00031504760957268643,
+    "total_surface_area_m2": 0.07776658280740127,
+    "cg_m": [
+      8.401834769544535e-20,
+      1.9847083058874226e-21,
+      0.058695568383676094
+    ],
+    "carriage_origin_z_m": 0.048,
+    "jaw_left_origin_m": [
+      -0.036000000000000004,
+      0.0,
+      0.064
+    ],
+    "jaw_right_origin_m": [
+      0.036000000000000004,
+      0.0,
+      0.064
+    ],
+    "jaw_span_x_m": 0.07200000000000001,
+    "constraints_solved": 26,
+    "expanded_instance_constraints": 30,
+    "leaf_component_count": 10,
+    "interference": false,
+    "origins_m": {
+      "BASE_FRAME.1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GUIDE_PILLAR.1": [
+        -0.065,
+        0.0,
+        0.016
+      ],
+      "GUIDE_PILLAR.2": [
+        0.065,
+        0.0,
+        0.016
+      ],
+      "CENTER_ROD.1": [
+        0.0,
+        0.0,
+        0.016
+      ],
+      "TOP_BRIDGE.1": [
+        0.0,
+        0.0,
+        0.116
+      ],
+      "CARRIAGE.1": [
+        0.0,
+        0.0,
+        0.048
+      ],
+      "Product1.1": [
+        -0.036000000000000004,
+        0.0,
+        0.064
+      ],
+      "Product1.2": [
+        0.036000000000000004,
+        0.0,
+        0.064
+      ]
+    }
+  }
+}

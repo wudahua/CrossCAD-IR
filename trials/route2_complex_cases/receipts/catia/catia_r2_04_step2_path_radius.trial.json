@@ -1,0 +1,94 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-r2-04-step2-path-radius",
+  "case_id": "route2_complex_cases:r2_04_curved_frame_probe",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.17.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_curved_frame_probe/model.ir.json",
+    "fixture_sha256": "400c415f31ca099a457c2f6f8ef637cc5ed5c26475318260362a84a712281523",
+    "initial_target_file_sha256": "288a9b229ab65a6bb9e44586e9a37597910c8127b94e2d649309cb7322aede0d",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "catia-r2-04-step1-wall-thickness",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_sweep_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.08,
+    "requested_value": 0.09,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 0,
+    "match_basis": [
+      "node_id:sk_sweep_path",
+      "parameter:profile[0].arc_radius",
+      "catia_inspect_editable_parameters:0_arc_radius_params"
+    ],
+    "unresolved_reason": "NotFound",
+    "readback_before": 0.08
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true,
+    "readback_after": null
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "solid_full_frame",
+        "source_type": "mirror_body",
+        "target_op": "Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True)",
+        "valid_edit_domain": "merge_solids=true across canonical origin datum planes (front/top/right)",
+        "breaks_on": "merge_solids=false or non-zero plane offset"
+      }
+    ],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [
+      "solid_visor_half.thickness"
+    ],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "explicitly_unsupported",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "B_adapter_codec: lower_sketch emits arc_3point without a driving radius+center constraint, so sk_sweep_path exposes 0 editable arc_radius parameters in catia_inspect_editable_parameters (retroactive AddMonoEltCst(14)=90 probe left surf_visor area unchanged at 0.002585288791279859 m2).",
+    "A_protocol_semantic (RFC-003 note): sk_sweep_prof ([0.08,0,0]), sk_window_cut ([0.08777,0.03635,0]), and sk_arm_boss ([0.06010,0.05657,0]) carry unlinked literal world frame.origin coordinates in Layer 1 IR; changing R_p alone cannot keep sk_arm_boss attached to the outer visor without protocol-level curve/endpoint frame attachment."
+  ],
+  "run_at": "2026-12-29T14:28:53+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Route 2 r2_04 step 2 honest stop-write: no driving arc_radius parameter exposed for unanchored arc_3point, and downstream Layer 1 sketch frames are unlinked literals.",
+  "metrics": {
+    "arc_radius_before_m": 0.08,
+    "editable_arc_radius_params": 0,
+    "probe_retroactive_radius_cst_surf_visor_area_m2": 0.002585288791279859,
+    "suspected_profile14_needs": [
+      "A5_open_profile_arc_surface_sweep",
+      "A5_associative_sweep_profile_and_boss_frame_attachment"
+    ]
+  }
+}

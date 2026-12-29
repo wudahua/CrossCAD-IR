@@ -1,0 +1,176 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-r2-01-step1-cavity-depth",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.17.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "4197fadc7ace4c99f03df6307a3f0fc77b13cf50ec1ba1b8b3673f9dce8d1a2f",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "cut_twin_cavity",
+    "parameter": "depth",
+    "expected_before": 0.024,
+    "requested_value": 0.028,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "cut_twin_cavity.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:cut_twin_cavity",
+      "parameter:depth",
+      "catia_param:R2_01_Housing\\零件几何体\\凹槽.1\\第一限制\\深度"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.024
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "3437cb704295d6791b4dedadf1f53dab32657ab94da6ea73357bdd345723577b",
+    "previous_file_preserved": true,
+    "readback_after": 0.028
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_bolts_y",
+        "source_type": "mirror",
+        "target_op": "Fused into 2D catia_rect_pattern on pat_bolts_x (dir2=y, count=2, spacing=100.0 mm)",
+        "valid_edit_domain": "bolt seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm",
+        "breaks_on": "changing bolt seed Y offset without updating dir2_spacing, or making Y-sides asymmetric"
+      },
+      {
+        "source_node_id": "mir_cbore_y",
+        "source_type": "mirror",
+        "target_op": "Fused into 2D catia_rect_pattern on pat_cbore_x (dir2=y, count=2, spacing=100.0 mm)",
+        "valid_edit_domain": "counterbore seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm",
+        "breaks_on": "changing counterbore seed Y offset without updating dir2_spacing, or decoupling from pat_bolts_x"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000391271463590039,
+        "actual": 0.00039127147240000003,
+        "unit": "m3",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "cavity_floor_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.036000000000000004,
+        "actual": 0.036,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "side_port_through",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "bolt_hole_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_shaft_drive.profile[0].diameter",
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T14:17:22+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Route 2 r2_01 step 1: twin cavity depth 24 -> 28 mm, post-reload BRep face & volume verified.",
+  "metrics": {
+    "volume_m3": 0.00039127147240000003,
+    "surface_area_m2": 0.0540984375,
+    "cg_x_m": -0.0,
+    "cg_m": [
+      -0.0,
+      -0.0005567,
+      0.0177473
+    ],
+    "bbox_min_m": [
+      -0.05,
+      -0.06,
+      -0.012
+    ],
+    "bbox_max_m": [
+      0.05,
+      0.06,
+      0.04
+    ],
+    "cavity_floor_z_m": 0.012,
+    "counterbore_bottom_z_m": 0.036,
+    "drive_bore_diameter_m": 0.016,
+    "idler_bore_diameter_m": 0.014,
+    "bolt_hole_count": 6,
+    "bolt_x_positions_m": [
+      -0.034,
+      -0.0,
+      0.034
+    ],
+    "side_port_through": true
+  }
+}

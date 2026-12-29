@@ -1,0 +1,153 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-r2-04-step1-wall-thickness",
+  "case_id": "route2_complex_cases:r2_04_curved_frame_probe",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.17.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_curved_frame_probe/model.ir.json",
+    "fixture_sha256": "400c415f31ca099a457c2f6f8ef637cc5ed5c26475318260362a84a712281523",
+    "initial_target_file_sha256": "0c00f657375f98dfdb581dd43a25fb9298422d45dc8ef2e8f5686d611288fc3a",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "solid_visor_half",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "solid_visor_half.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:solid_visor_half",
+      "parameter:thickness",
+      "catia_params:R2_04_CurvedFrame\\零件几何体\\加厚曲面.1\\第一偏移,R2_04_CurvedFrame\\零件几何体\\加厚曲面.1\\第二偏移"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "288a9b229ab65a6bb9e44586e9a37597910c8127b94e2d649309cb7322aede0d",
+    "previous_file_preserved": true,
+    "readback_after": 0.003
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "solid_full_frame",
+        "source_type": "mirror_body",
+        "target_op": "Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True)",
+        "valid_edit_domain": "merge_solids=true across canonical origin datum planes (front/top/right)",
+        "breaks_on": "merge_solids=false or non-zero plane offset"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "surf_visor_trimmed_45deg_area_m2",
+        "expected": 0.001938966596963484,
+        "actual": 0.001938966596963484,
+        "unit": "m2",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_y_m",
+        "expected": 0.0,
+        "actual": -0.0,
+        "unit": "meters",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T14:20:17+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Route 2 r2_04 step 1: symmetric thicken half-thickness 2 -> 3 mm (total wall 4 -> 6 mm), 60deg sweep area=2.5852887913e-03 m2, 45deg trimmed area=1.9389665970e-03 m2, single body with mirrored window cuts preserved.",
+  "metrics": {
+    "volume_m3": 2.3950956600000004e-05,
+    "surface_area_m2": 0.0115037285,
+    "cg_y_m": -0.0,
+    "cg_m": [
+      0.0691078,
+      -0.0,
+      -0.0
+    ],
+    "body_count": 1,
+    "surf_visor_60deg_area_m2": 0.0025852887912798587,
+    "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+    "wall_thickness_m": 0.006,
+    "t1_mm": 3.0,
+    "t2_mm": 3.0,
+    "main_body_shapes": [
+      "加厚曲面.1",
+      "凹槽.1",
+      "添加.1",
+      "镜像.1"
+    ],
+    "non_plane_cyl_faces": 8
+  }
+}

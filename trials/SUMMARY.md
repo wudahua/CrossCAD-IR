@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`130`（合法 `130` / 校验错误 `0`）
+- **总回执数**：`140`（合法 `140` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
-- **去重特征替代声明**：`18`
-- **三分类待证条目**：`10`（`A_protocol_semantic`: `0` / `B_adapter_codec`: `8` / `verification_gap`: `2`）
+- **去重特征替代声明**：`21`
+- **三分类待证条目**：`12`（`A_protocol_semantic`: `0` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -23,7 +23,7 @@
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
-| `route2_complex_cases` | `catia` | 未测 | — | — | — | — | — |
+| `route2_complex_cases` | `catia` | 10 | 8/10 | 0/0 | 5 | 0 | `MCP_CATIA_MechDog 1.17.1` |
 | `route2_complex_cases` | `creo` | 未测 | — | — | — | — | — |
 | `route2_complex_cases` | `solidworks` | 12 | 11/12 | 0/0 | 7 | 0 | `MCP_Solidworks_Mechdog 0.34.1` |
 
@@ -35,7 +35,7 @@
 | `catia -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
-| `hand_authored -> catia` | 32 | 26 | 25 | 6 | 6 | 2 |
+| `hand_authored -> catia` | 42 | 36 | 33 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 33 | 27 | 27 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 45 | 39 | 38 | 6 | 6 | 2 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
@@ -63,6 +63,9 @@
 | `pilot_02_bent_pipe` | `creo` | `surf_pipe` (`surface_sweep`) | sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366) | Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR. | INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only. |
 | `pilot_02_bent_pipe` | `solidworks` | `sk_section` (`sketch`) | auto_dimension circle sketch 草图2 (D1=diameter, D2=offset X from origin; not pierced to sk_path) | Editing section diameter D1@草图2 independently, or co-editing D2@草图2 with D1@草图1 when bend radius R changes | Changing D1@草图1 bend radius R alone without co-updating D2@草图2 offset |
 | `pilot_02_bent_pipe` | `solidworks` | `surf_pipe_trimmed` (`trim_surface`) | PLine (分割线1) + DelFace (删除面1) | Parametric sketch dimension edits (R > 0, r > 0) preserving topological face identity | Deleting/replacing sketch segments instead of modifying dimensions, or flipping trim plane angle across torus quadrant |
+| `route2_complex_cases` | `catia` | `mir_bolts_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_bolts_x (dir2=y, count=2, spacing=100.0 mm) | bolt seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing bolt seed Y offset without updating dir2_spacing, or making Y-sides asymmetric |
+| `route2_complex_cases` | `catia` | `mir_cbore_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_cbore_x (dir2=y, count=2, spacing=100.0 mm) | counterbore seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing counterbore seed Y offset without updating dir2_spacing, or decoupling from pat_bolts_x |
+| `route2_complex_cases` | `catia` | `solid_full_frame` (`mirror_body`) | Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True) | merge_solids=true across canonical origin datum planes (front/top/right) | merge_solids=false or non-zero plane offset |
 
 ## 4. 三分类待证看板（A / B / Verification-Gap）
 
@@ -77,6 +80,8 @@
 | `catia-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m) |
 | `creo-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007000 m instead of 0.017000 m) |
 | `sw-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face via fixed RefPlane z=0.010 m (bottom_z=0.007 m instead of 0.017 m) |
+| `catia-r2-02-step1-gap-sheet-metal` | `route2_complex_cases` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation exposes no Sheet Metal geometry API (nodes=['wall_1', 'flange_pos_x', 'flange_neg_x', 'flange_top_ret']). |
+| `catia-r2-04-step2-path-radius` | `route2_complex_cases` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | B_adapter_codec: lower_sketch emits arc_3point without a driving radius+center constraint, so sk_sweep_path exposes 0 editable arc_radius parameters in catia_inspect_editable_parameters (retroactive AddMonoEltCst(14)=90 probe left surf_visor area unchanged at 0.002585288791279859 m2). |
 | `sw-r2-04-step2-sweep-radius` | `route2_complex_cases` | `solidworks` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | arc_3point auto_dimension exposed 2 matching 0.080m radius dim(s): [('草图1', 'D1@草图1@r2_04_step1.Part', 0.08), ('草图1', 'D3@草图1@r2_04_step1.Part', 0.08)]; refusing write per L4 ambiguity guard. |
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）

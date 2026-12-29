@@ -208,6 +208,103 @@ class TestRoute2Batch1(unittest.TestCase):
             self.assertAlmostEqual(st["wall_thickness_m"], 2.0 * t, delta=1e-12)
             self.assertEqual(st["cg_y_m"], 0.0)
 
+    def test_route2_batch1_catia_receipts_valid_and_analytic(self) -> None:
+        rdir = R2_DIR / "receipts/catia"
+        files = sorted(rdir.glob("*.trial.json"))
+        self.assertEqual(len(files), 10)
+        for fpath in files:
+            _assert_utf8_lf(self, fpath)
+        cnt, errs = cx.edit_trial.verify_dir(rdir, repo_root=REPO_ROOT)
+        self.assertEqual((cnt, errs), (10, []))
+
+        docs = {
+            d["trial_id"]: d
+            for d in (json.loads(p.read_text(encoding="utf-8")) for p in files)
+        }
+        for d in docs.values():
+            self.assertEqual(d["trial_schema"], "crosscad-edit-trial/1")
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "catia"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.2")
+            self.assertFalse(d["silent_loss_detected"])
+
+        # r2_01: 3/3 task_satisfied with chained SHAs and analytic tolerances
+        r1s = [
+            docs["catia-r2-01-step1-cavity-depth"],
+            docs["catia-r2-01-step2-drive-bore"],
+            docs["catia-r2-01-step3-bolt-spacing"],
+        ]
+        s1_spec = json.loads((R2_DIR / "cases/r2_01_twin_cavity_housing/spec.json").read_text(encoding="utf-8"))
+        for idx, doc in enumerate(r1s, start=1):
+            exp = s1_spec["edit_sequence"][idx]["expected_metrics"]
+            self.assertEqual(doc["verdict"], "task_satisfied")
+            self.assertTrue(doc["native_write"]["saved_reloaded"])
+            self.assertIsNotNone(doc["native_write"]["readback_after"])
+            self.assertAlmostEqual(doc["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-7)
+            self.assertAlmostEqual(doc["metrics"]["cg_x_m"], exp["cg_x_m"], delta=1e-5)
+            self.assertEqual(doc["metrics"]["bolt_hole_count"], 6)
+            self.assertTrue(doc["metrics"]["side_port_through"])
+            if idx >= 2:
+                self.assertTrue(doc["session_cleared"])
+                self.assertEqual(doc["previous_trial_id"], r1s[idx - 2]["trial_id"])
+                self.assertEqual(
+                    doc["source_baseline"]["initial_target_file_sha256"],
+                    r1s[idx - 2]["native_write"]["post_edit_target_file_sha256"],
+                )
+
+        # r2_02: honest sheet-metal GAP
+        g2 = docs["catia-r2-02-step1-gap-sheet-metal"]
+        self.assertEqual(g2["verdict"], "explicitly_unsupported")
+        self.assertFalse(g2["native_write"]["write_called"])
+        self.assertEqual(g2["dependency_audit"]["issue_class"], "B_adapter_codec")
+        self.assertEqual(g2["metrics"]["gap_code"], "GAP_NO_SHEET_METAL_GEOMETRY")
+
+        # r2_03: 4/4 task_satisfied (26 unique / 30 expanded constraints + 6-DOF probe)
+        r3s = [
+            docs["catia-r2-03-step1-carriage-z"],
+            docs["catia-r2-03-step2-jaw-left-x"],
+            docs["catia-r2-03-step3-jaw-right-x"],
+        ]
+        s3_spec = json.loads((R2_DIR / "cases/r2_03_floating_arm_subasm/spec.json").read_text(encoding="utf-8"))
+        for idx, doc in enumerate(r3s, start=1):
+            exp = s3_spec["edit_sequence"][idx]["expected_metrics"]
+            self.assertEqual(doc["verdict"], "task_satisfied")
+            self.assertEqual(doc["metrics"]["constraints_solved"], 26)
+            self.assertEqual(doc["metrics"]["leaf_component_count"], 10)
+            self.assertFalse(doc["metrics"]["interference"])
+            self.assertAlmostEqual(doc["metrics"]["carriage_origin_z_m"], exp["carriage_origin_z_m"], delta=1e-5)
+            self.assertAlmostEqual(doc["metrics"]["jaw_span_x_m"], exp["jaw_span_x_m"], delta=1e-5)
+            self.assertAlmostEqual(doc["metrics"]["cg_m"][0], exp["cg_m"][0], delta=1e-5)
+            if idx >= 2:
+                self.assertTrue(doc["session_cleared"])
+                self.assertEqual(doc["previous_trial_id"], r3s[idx - 2]["trial_id"])
+                self.assertEqual(
+                    doc["source_baseline"]["initial_target_file_sha256"],
+                    r3s[idx - 2]["native_write"]["post_edit_target_file_sha256"],
+                )
+        dof = docs["catia-r2-03-step4-dof-probe"]
+        self.assertEqual(dof["verdict"], "task_satisfied")
+        self.assertEqual(dof["previous_trial_id"], r3s[-1]["trial_id"])
+        self.assertEqual(dof["metrics"]["free_dofs"], ["translation_z"])
+        self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
+        self.assertAlmostEqual(dof["metrics"]["reset_carriage_origin_z_m"], 0.048, delta=1e-5)
+
+        # r2_04: step1 task_satisfied + step2 honest stop-write (B_adapter_codec + RFC-003 note)
+        r4s1 = docs["catia-r2-04-step1-wall-thickness"]
+        r4s2 = docs["catia-r2-04-step2-path-radius"]
+        self.assertEqual(r4s1["verdict"], "task_satisfied")
+        self.assertAlmostEqual(r4s1["metrics"]["wall_thickness_m"], 0.006, delta=1e-5)
+        self.assertAlmostEqual(r4s1["metrics"]["surf_visor_trimmed_45deg_area_m2"], 0.001938966596963484, delta=1e-7)
+        self.assertEqual(r4s1["metrics"]["body_count"], 1)
+        self.assertAlmostEqual(r4s1["metrics"]["cg_y_m"], 0.0, delta=1e-6)
+        self.assertEqual(r4s2["verdict"], "explicitly_unsupported")
+        self.assertFalse(r4s2["native_write"]["write_called"])
+        self.assertEqual(r4s2["previous_trial_id"], r4s1["trial_id"])
+        self.assertEqual(
+            r4s2["source_baseline"]["initial_target_file_sha256"],
+            r4s1["native_write"]["post_edit_target_file_sha256"],
+        )
+        self.assertEqual(r4s2["dependency_audit"]["issue_class"], "B_adapter_codec")
+
 
 if __name__ == "__main__":
     unittest.main()
