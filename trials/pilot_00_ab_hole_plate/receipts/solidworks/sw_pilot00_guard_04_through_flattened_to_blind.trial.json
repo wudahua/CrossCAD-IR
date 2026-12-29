@@ -1,0 +1,147 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot00-guard-04-through-flattened-to-blind",
+  "case_id": "pilot_00_ab_hole_plate:guard_04_through_flattened_to_blind",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_a_through.ir.json",
+    "fixture_sha256": "48612a4ea8c9baba65794ab92ddc41656ae0ba2b0be5e1a2fa994988be971e50",
+    "initial_target_file_sha256": "de9ab6bdadb29312e2d338a3ad3314050cd8ba30ed8b852f5dd17057e72341f1",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "sw_dim:D1@凸台-拉伸1@guard04_fault_blind10.Part"
+    ],
+    "witness": {
+      "point": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "cf05cf2d10a176934c89353ee6e174d87542aa0134e4a1b1406263adfd756ac2",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "cut_hole",
+        "source_type": "extrude",
+        "target_op": "Cut-Extrude1 (blind depth=0.01 m; simulated faulty lowering)",
+        "valid_edit_domain": "plate_thickness <= 0.01 m",
+        "breaks_on": "plate_thickness > 0.01 m (leaves blind floor instead of through_all)"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "plate_thickness_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 9.442920367320509e-05,
+        "actual": 9.521460183660254e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": false
+      }
+    ],
+    "invariants": [
+      {
+        "name": "through_hole",
+        "expected": true,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": false
+      },
+      {
+        "name": "hole_depth_m",
+        "expected": 0.02,
+        "actual": 0.01,
+        "measured_on_state": "post_reload",
+        "passed": false,
+        "unit": "meters",
+        "tol": 1e-05
+      },
+      {
+        "name": "top_wall_m",
+        "expected": 0.0,
+        "actual": 0.01,
+        "measured_on_state": "post_reload",
+        "passed": false,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [
+      "cut_hole.end:through_all silently flattened to blind depth=0.01 m"
+    ],
+    "writable_next": [],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": true,
+  "diagnostics": [
+    "SilentLoss caught post-reload: volume=9.521460183660e-05 m3 vs expected through_all 9.442920367321e-05 m3 (+785.3982 mm3); blind_floor_count=1."
+  ],
+  "run_at": "2026-12-29T10:54:14+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Simulated faulty adapter flattening plate_a_through cut_hole into blind 10 mm Cut-Extrude; independent post-reload B-Rep face audit caught +250*pi mm3 silent loss and blocked task_satisfied.",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 9.521460183660254e-05,
+    "surface_area_m2": 0.015514159265358977,
+    "through_hole": false,
+    "hole_depth_m": 0.01,
+    "top_wall_m": 0.01,
+    "blind_floor_count": 1
+  }
+}
