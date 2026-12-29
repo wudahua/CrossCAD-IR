@@ -1,0 +1,138 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.1,
+          "height": 0.06
+        }
+      ]
+    },
+    {
+      "id": "pad_base",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.012
+    },
+    {
+      "id": "sk_slot",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "slot",
+          "x1": -0.02,
+          "y1": 0.0,
+          "x2": 0.02,
+          "y2": 0.0,
+          "width": 0.012
+        }
+      ]
+    },
+    {
+      "id": "cut_slot",
+      "type": "extrude",
+      "sketch": "sk_slot",
+      "operation": "cut",
+      "end": "through_all"
+    },
+    {
+      "id": "sk_holes",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": -0.038,
+          "cy": 0.0,
+          "diameter": 0.008
+        },
+        {
+          "kind": "circle",
+          "cx": 0.038,
+          "cy": 0.0,
+          "diameter": 0.008
+        }
+      ]
+    },
+    {
+      "id": "cut_holes",
+      "type": "extrude",
+      "sketch": "sk_holes",
+      "operation": "cut",
+      "end": "through_all"
+    }
+  ]
+}

@@ -442,6 +442,82 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
         self.assertAlmostEqual(dof["metrics"]["reset_state"]["slider_origin_m"][0], 0.005, delta=1e-6)
 
+    def test_edit_trial_summary_triage_and_zero_drift(self) -> None:
+        trials_dir = REPO_ROOT / "trials"
+        summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
+        self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
+        self.assertEqual(summary["total_receipts"], 31)
+        self.assertEqual(summary["valid_receipts"], 31)
+        self.assertEqual(summary["invalid_receipts"], 0)
+        self.assertEqual(summary["verification_errors"], [])
+
+        suites = summary["suites"]
+        self.assertEqual(suites["pilot_00_ab_hole_plate"]["catia"]["total"], 8)
+        self.assertEqual(suites["pilot_00_ab_hole_plate"]["creo"]["total"], 8)
+        self.assertEqual(suites["pilot_01_mounting_plate"]["catia"]["total"], 10)
+        self.assertEqual(suites["pilot_02_bent_pipe"]["catia"]["total"], 2)
+        self.assertEqual(suites["pilot_03_adjustable_asm"]["catia"]["total"], 3)
+
+        sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
+        self.assertIn("mir_row2", sub_nodes)
+        self.assertIn("surf_pipe", sub_nodes)
+
+        issue_classes = {it["issue_class"] for it in summary["triage_items"]}
+        self.assertIn("B_adapter_codec", issue_classes)
+        self.assertIn("verification_gap", issue_classes)
+
+        mvp = summary["mvp_10_scoreboard"]
+        self.assertIsNotNone(mvp)
+        self.assertEqual(mvp["total_applicable_pairs"], 25)
+        self.assertEqual(mvp["by_cad"]["catia"]["applicable_tasks"], 8)
+        self.assertEqual(mvp["by_cad"]["creo"]["applicable_tasks"], 8)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["applicable_tasks"], 9)
+
+        md_rendered = cx.edit_trial.render_summary_markdown(summary)
+        md_disk = (trials_dir / "SUMMARY.md").read_text(encoding="utf-8")
+        self.assertEqual(md_rendered, md_disk)
+
+        self.assertEqual(cli_main(["edit-trial", "summary", str(trials_dir), "--json"]), 0)
+
+    def test_mvp_10_tasks_registry_frozen_denominator_and_fixtures(self) -> None:
+        reg_path = REPO_ROOT / "trials/mvp_10_tasks/registry.json"
+        reg = json.loads(reg_path.read_text(encoding="utf-8"))
+        tasks = reg["tasks"]
+        self.assertEqual(reg["registry_schema"], "crosscad-mvp-tasks/0")
+        self.assertEqual(reg["status"], "frozen_denominator")
+        self.assertEqual(len(tasks), 10)
+
+        ids = [t["task_id"] for t in tasks]
+        self.assertEqual(len(set(ids)), 10)
+        for tid in ids:
+            self.assertFalse(tid.startswith(("pilot_00", "pilot_01", "pilot_02", "pilot_03")))
+
+        counts = {"catia": 0, "creo": 0, "solidworks": 0}
+        for t in tasks:
+            src = t["source_cad"]
+            targets = t["applicable_targets"]
+            self.assertNotIn(src, targets, msg=f"Self-loop forbidden in {t['task_id']}")
+            for cad in targets:
+                counts[cad] += 1
+            fpath = REPO_ROOT / t["fixture"]
+            self.assertTrue(fpath.is_file(), msg=t["fixture"])
+            self.assertEqual(cx.evidence.sha256_file(fpath), t["fixture_sha256"], msg=t["task_id"])
+            doc = json.loads(fpath.read_text(encoding="utf-8"))
+            if t["fixture"].startswith("trials/mvp_10_tasks/tasks/"):
+                rep = cx.validate(doc, profile="1.3")
+                self.assertTrue(rep.ok, msg=f"{t['task_id']}: {rep.to_dict()}")
+                self.assertEqual(rep.errors, [])
+                self.assertEqual(rep.gaps, [])
+                self.assertEqual(rep.warnings, [])
+                _, applied = cx.normalize(doc, target_profile="1.3")
+                self.assertEqual(applied, [], msg=f"{t['task_id']}: {applied}")
+            else:
+                rep = cx.validate(doc)
+                self.assertTrue(rep.ok, msg=f"{t['task_id']}: {rep.to_dict()}")
+
+        self.assertEqual(counts, {"catia": 8, "creo": 8, "solidworks": 9})
+        self.assertEqual(sum(counts.values()), 25)
+
     def test_minimal_hello_plate_adapter_example(self) -> None:
         adapter = REPO_ROOT / "examples/minimal_adapter/hello_plate_adapter.py"
         with tempfile.TemporaryDirectory() as td:

@@ -1,0 +1,75 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.05
+        }
+      ]
+    },
+    {
+      "id": "wall_1",
+      "type": "sheet_metal",
+      "sketch": "sk_base",
+      "thickness": 0.002,
+      "bend_radius": 0.002,
+      "k_factor": 0.5
+    },
+    {
+      "id": "flange_1",
+      "type": "edge_flange",
+      "edges": [
+        {
+          "kind": "line",
+          "near": [
+            0.04,
+            0.0,
+            0.002
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "length": 0.05
+        }
+      ],
+      "length": 0.025,
+      "bend_radius": 0.002,
+      "angle": 1.5707963268,
+      "bend_position": "material_outside",
+      "length_type": "outer_virtual_sharp"
+    }
+  ]
+}
