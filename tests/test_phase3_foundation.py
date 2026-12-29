@@ -178,6 +178,68 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertTrue(g3["native_write"]["previous_file_preserved"])
         self.assertTrue(g4["silent_loss_detected"])
 
+    def test_pilot_00_creo_receipts_valid_and_analytic(self) -> None:
+        receipt_dir = REPO_ROOT / "trials/pilot_00_ab_hole_plate/receipts/creo"
+        count, errors = cx.edit_trial.verify_dir(receipt_dir, repo_root=REPO_ROOT)
+        self.assertEqual(count, 8)
+        self.assertEqual(errors, [])
+
+        spec = json.loads((REPO_ROOT / "trials/pilot_00_ab_hole_plate/spec.json").read_text(encoding="utf-8"))
+        docs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(receipt_dir.glob("*.json"))]
+        by_id = {d["trial_id"]: d for d in docs}
+
+        main_edits = [d for d in docs if d["trial_kind"] == "main_edit"]
+        guards = [d for d in docs if d["trial_kind"] == "guard_negative"]
+        self.assertEqual(len(main_edits), 4)
+        self.assertEqual(len(guards), 4)
+
+        for d in main_edits:
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertFalse(d["silent_loss_detected"])
+            self.assertTrue(d["native_write"]["saved_reloaded"])
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "creo"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.0")
+
+        # Step 2 stateless hash chaining check
+        for plate in ("a", "b"):
+            s1 = by_id[f"creo-pilot00-plate-{plate}-step1"]
+            s2 = by_id[f"creo-pilot00-plate-{plate}-step2"]
+            self.assertTrue(s2["session_cleared"])
+            self.assertEqual(s2["previous_trial_id"], s1["trial_id"])
+            self.assertEqual(
+                s2["source_baseline"]["initial_target_file_sha256"],
+                s1["native_write"]["post_edit_target_file_sha256"],
+            )
+
+        # Analytic delta check: B - A = 250*pi mm^3 (step 1) and 125*pi mm^3 (step 2)
+        r = 0.005
+        dv1 = by_id["creo-pilot00-plate-b-step1"]["metrics"]["volume_m3"] - by_id["creo-pilot00-plate-a-step1"]["metrics"]["volume_m3"]
+        dv2 = by_id["creo-pilot00-plate-b-step2"]["metrics"]["volume_m3"] - by_id["creo-pilot00-plate-a-step2"]["metrics"]["volume_m3"]
+        self.assertAlmostEqual(dv1, math.pi * r * r * 0.01, delta=1e-9)
+        self.assertAlmostEqual(dv2, math.pi * r * r * 0.005, delta=1e-9)
+
+        # All 4 guard_negative cases covered
+        expected_guard_cases = {f"pilot_00_ab_hole_plate:{g['guard_id']}" for g in spec["guard_negative_cases"]}
+        actual_guard_cases = {d["case_id"] for d in guards}
+        self.assertEqual(actual_guard_cases, expected_guard_cases)
+        for d in guards:
+            self.assertEqual(d["verdict"], "guard_refused_as_expected")
+
+        g1 = by_id["creo-pilot00-guard-01-ambiguous-instance"]
+        g2 = by_id["creo-pilot00-guard-02-human-edit-conflict-18mm"]
+        g3 = by_id["creo-pilot00-guard-03-stale-or-failed-regen"]
+        g4 = by_id["creo-pilot00-guard-04-through-flattened-to-blind"]
+        self.assertEqual(g1["targeting"]["unresolved_reason"], "MultipleCandidates")
+        self.assertFalse(g1["native_write"]["write_called"])
+        self.assertEqual(g2["targeting"]["unresolved_reason"], "ConflictingIdentities")
+        self.assertAlmostEqual(g2["targeting"]["readback_before"], 0.018, delta=1e-6)
+        self.assertFalse(g2["native_write"]["write_called"])
+        self.assertIn(g3["native_write"]["regen_status"], ("failed", "stale"))
+        self.assertFalse(g3["native_write"]["saved_reloaded"])
+        self.assertTrue(g3["native_write"]["previous_file_preserved"])
+        self.assertTrue(g4["silent_loss_detected"])
+        self.assertEqual(g4["dependency_audit"]["issue_class"], "B_adapter_codec")
+
     def test_pilot_01_mounting_plate_fixtures_and_analytic(self) -> None:
         pilot_dir = REPO_ROOT / "trials/pilot_01_mounting_plate"
         spec = json.loads((pilot_dir / "spec.json").read_text(encoding="utf-8"))

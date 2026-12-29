@@ -1,0 +1,155 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-pilot00-plate-a-step1",
+  "case_id": "pilot_00_ab_hole_plate:plate_a_through",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.130.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_a_through.ir.json",
+    "fixture_sha256": "48612a4ea8c9baba65794ab92ddc41656ae0ba2b0be5e1a2fa994988be971e50",
+    "initial_target_file_sha256": "e2501e6c73dfdc60059f6d79ca5322000e7fc32f8a4eed66593e21af1b1d70b0",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "creo_dim:pad_base.d18"
+    ],
+    "witness": {
+      "point": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "f1ecca16624c2c8cf842f6df980d75dc99dfbf1a3a953a5710da3e0f74a9df4d",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "plate_thickness_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 9.442920367320509e-05,
+        "actual": 9.44292036732051e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.01567123889803847,
+        "actual": 0.01567123889803847,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "through_hole",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "hole_depth_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "top_wall_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T06:43:27+00:00",
+  "operator": "MCP_CREO_MechDog:creo10-live",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 9.44292036732051e-05,
+    "surface_area_m2": 0.01567123889803847,
+    "through_hole": true,
+    "hole_depth_m": 0.02,
+    "top_wall_m": 0.0,
+    "probe_intervals_world_z_mm": [],
+    "blind_hole_check": {
+      "mode": "raw_through_check",
+      "status": "FAIL",
+      "code": "PROFILE_MISMATCH",
+      "actual_z_mm": [],
+      "expected_z_mm": [
+        [
+          0.0,
+          10.0
+        ]
+      ]
+    }
+  }
+}
