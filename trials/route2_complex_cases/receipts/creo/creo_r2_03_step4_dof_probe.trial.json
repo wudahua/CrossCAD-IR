@@ -1,0 +1,138 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-03-step4-dof-probe",
+  "case_id": "route2_complex_cases:r2_03_floating_arm_subasm",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.0",
+    "cad_adapter_version": "0.135.0",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/assemblies/floating_gripper_asm.ir.json",
+    "fixture_sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524",
+    "initial_target_file_sha256": "d027f29a4e995dede8a06b7669f3825fa6dcd925647e382aec0caf8238f737fd",
+    "l3_evidence_ref": null
+  },
+  "step_index": 4,
+  "previous_trial_id": "creo-r2-03-step3-jaw-right-x",
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "mate_dist_carriage_z",
+    "parameter": "suppressed",
+    "expected_before": false,
+    "requested_value": false,
+    "unit": "boolean",
+    "allowed_write_scope": [
+      "mate_dist_carriage_z.suppressed"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_carriage_z",
+      "creo_constraint:mate_offset@CARRIAGE_1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": false
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": false,
+    "post_edit_target_file_sha256": "1145fd7c2ec95dd517f7e9dca0983e86cf132c6e258ab0aff1bc21d9b6143823",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mate_coinc_jl_z",
+        "source_type": "mate",
+        "target_op": "Rewritten nested sub-leaf origin-coplanar face jaw_left_sub/jaw_carrier_1 -> jaw_left_sub FRONT datum plane",
+        "valid_edit_domain": "Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module",
+        "breaks_on": "Translating jaw_carrier_1 away from Z=0 inside jaw_module"
+      },
+      {
+        "source_node_id": "mate_coinc_jr_z",
+        "source_type": "mate",
+        "target_op": "Rewritten nested sub-leaf origin-coplanar face jaw_right_sub/jaw_carrier_1 -> jaw_right_sub FRONT datum plane",
+        "valid_edit_domain": "Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module",
+        "breaks_on": "Translating jaw_carrier_1 away from Z=0 inside jaw_module"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "free_dofs_when_suppressed",
+        "expected": "translation_z",
+        "actual": "translation_z",
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "free_dofs",
+        "scope": "assembly_dof",
+        "expected": "translation_z",
+        "actual": "translation_z",
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "locked_dofs",
+        "scope": "assembly_dof",
+        "expected": "translation_x,translation_y,rotation_x,rotation_y,rotation_z",
+        "actual": "translation_x,translation_y,rotation_x,rotation_y,rotation_z",
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "reset_carriage_origin_z_m",
+        "scope": "local_feature",
+        "expected": 0.048,
+        "actual": 0.048,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_carriage_z.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T15:37:39+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Route 2 r2_03 Step 4 DOF probe on Creo 10: temporarily removed mate_offset Z from CARRIAGE_1 constraint group (retaining coaxial insert + Y parallel align_offset => only translation_z free), restored 32mm mate_offset, saved & reloaded at carriage_origin_z=0.048 m.",
+  "metrics": {
+    "free_dofs": [
+      "translation_z"
+    ],
+    "locked_dofs": [
+      "translation_x",
+      "translation_y",
+      "rotation_x",
+      "rotation_y",
+      "rotation_z"
+    ],
+    "active_constraints_when_suppressed": 2,
+    "reset_carriage_origin_z_m": 0.048,
+    "constraints_solved_after_restore": 26
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-03-step1-carriage-z",
+  "case_id": "route2_complex_cases:r2_03_floating_arm_subasm",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.0",
+    "cad_adapter_version": "0.135.0",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_03_floating_arm_subasm/assemblies/floating_gripper_asm.ir.json",
+    "fixture_sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524",
+    "initial_target_file_sha256": "4ab0dfc321f4286017e4e44b607a9ef130b84ed9a98e05bf7ec543d20b877937",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "mate_dist_carriage_z",
+    "parameter": "value",
+    "expected_before": 0.02,
+    "requested_value": 0.032,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "mate_dist_carriage_z.value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_carriage_z",
+      "parameter:value",
+      "creo_dim:d49@CARRIAGE_1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.032,
+    "post_edit_target_file_sha256": "9c029225ac04bbc38c4a095dd327d56eb2baf91c03572160e6dfd40962110e85",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mate_coinc_jl_z",
+        "source_type": "mate",
+        "target_op": "Rewritten nested sub-leaf origin-coplanar face jaw_left_sub/jaw_carrier_1 -> jaw_left_sub FRONT datum plane",
+        "valid_edit_domain": "Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module",
+        "breaks_on": "Translating jaw_carrier_1 away from Z=0 inside jaw_module"
+      },
+      {
+        "source_node_id": "mate_coinc_jr_z",
+        "source_type": "mate",
+        "target_op": "Rewritten nested sub-leaf origin-coplanar face jaw_right_sub/jaw_carrier_1 -> jaw_right_sub FRONT datum plane",
+        "valid_edit_domain": "Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module",
+        "breaks_on": "Translating jaw_carrier_1 away from Z=0 inside jaw_module"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "carriage_origin_z_m",
+        "expected": 0.048,
+        "actual": 0.048,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "jaw_left_origin_z_m",
+        "expected": 0.064,
+        "actual": 0.064,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "jaw_right_origin_z_m",
+        "expected": 0.064,
+        "actual": 0.064,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "total_volume_m3",
+        "scope": "global_mass",
+        "expected": 0.0003150476095726864,
+        "actual": 0.0003150476147134577,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "carriage_origin_z_m",
+        "scope": "local_feature",
+        "expected": 0.048,
+        "actual": 0.048,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "jaw_left_origin_x_m",
+        "scope": "local_feature",
+        "expected": -0.026000000000000002,
+        "actual": -0.026,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "jaw_left_origin_z_m",
+        "scope": "local_feature",
+        "expected": 0.064,
+        "actual": 0.064,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "jaw_right_origin_x_m",
+        "scope": "local_feature",
+        "expected": 0.026,
+        "actual": 0.026,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "jaw_right_origin_z_m",
+        "scope": "local_feature",
+        "expected": 0.064,
+        "actual": 0.064,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "constraints_solved",
+        "scope": "topology_count",
+        "expected": 26,
+        "actual": 26,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "interference",
+        "scope": "local_feature",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_jaw_left_x.value",
+      "mate_dist_jaw_right_x.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T15:37:39+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Route 2 r2_03 Step 1 live in-place edit on Creo 10: carriage Z distance 20->32mm cascades both nested jaw subassemblies +12mm in Z with 0 interference.",
+  "metrics": {
+    "total_volume_m3": 0.0003150476147134577,
+    "cg_m": [
+      0.0,
+      0.0,
+      0.05869556755645411
+    ],
+    "carriage_origin_z_m": 0.048,
+    "jaw_left_origin_m": [
+      -0.026,
+      1e-23,
+      0.064
+    ],
+    "jaw_right_origin_m": [
+      0.026,
+      1e-23,
+      0.064
+    ],
+    "constraints_solved": 26,
+    "interference": false
+  }
+}

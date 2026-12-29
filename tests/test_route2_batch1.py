@@ -305,6 +305,111 @@ class TestRoute2Batch1(unittest.TestCase):
         )
         self.assertEqual(r4s2["dependency_audit"]["issue_class"], "B_adapter_codec")
 
+    def test_route2_batch1_creo_receipts_valid_and_analytic(self) -> None:
+        rdir = R2_DIR / "receipts/creo"
+        files = sorted(rdir.glob("*.trial.json"))
+        self.assertEqual(len(files), 12)
+        for fpath in files:
+            _assert_utf8_lf(self, fpath)
+        cnt, errs = cx.edit_trial.verify_dir(rdir, repo_root=REPO_ROOT)
+        self.assertEqual((cnt, errs), (12, []))
+
+        docs = {
+            d["trial_id"]: d
+            for d in (json.loads(p.read_text(encoding="utf-8")) for p in files)
+        }
+        for d in docs.values():
+            self.assertEqual(d["trial_schema"], "crosscad-edit-trial/1")
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "creo"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.2")
+            self.assertFalse(d["silent_loss_detected"])
+
+        # r2_01: 3/3 task_satisfied with chained SHAs and analytic tolerances
+        r1s = [
+            docs["creo-r2-01-step1-cavity-depth"],
+            docs["creo-r2-01-step2-drive-bore"],
+            docs["creo-r2-01-step3-bolt-spacing"],
+        ]
+        s1_spec = json.loads((R2_DIR / "cases/r2_01_twin_cavity_housing/spec.json").read_text(encoding="utf-8"))
+        for idx, doc in enumerate(r1s, start=1):
+            exp = s1_spec["edit_sequence"][idx]["expected_metrics"]
+            self.assertEqual(doc["verdict"], "task_satisfied")
+            self.assertTrue(doc["native_write"]["saved_reloaded"])
+            self.assertIsNotNone(doc["native_write"]["readback_after"])
+            self.assertAlmostEqual(doc["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-7)
+            if idx >= 2:
+                self.assertTrue(doc["session_cleared"])
+                self.assertEqual(doc["previous_trial_id"], r1s[idx - 2]["trial_id"])
+                self.assertEqual(
+                    doc["source_baseline"]["initial_target_file_sha256"],
+                    r1s[idx - 2]["native_write"]["post_edit_target_file_sha256"],
+                )
+        self.assertAlmostEqual(r1s[2]["metrics"]["cg_x_m"], s1_spec["edit_sequence"][3]["expected_metrics"]["cg_x_m"], delta=1e-5)
+
+        # r2_02: 3/3 task_satisfied native Creo multi-bend sheet metal (SW <-> Creo)
+        r2s = [
+            docs["creo-r2-02-step1-flange-length"],
+            docs["creo-r2-02-step2-thickness"],
+            docs["creo-r2-02-step3-return-flange"],
+        ]
+        s2_spec = json.loads((R2_DIR / "cases/r2_02_multi_bend_bracket/spec.json").read_text(encoding="utf-8"))
+        for idx, doc in enumerate(r2s, start=1):
+            exp = s2_spec["edit_sequence"][idx]["expected_metrics"]
+            self.assertEqual(doc["verdict"], "task_satisfied")
+            self.assertAlmostEqual(doc["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-7)
+            self.assertAlmostEqual(doc["metrics"]["bbox_dx_m"], exp["bbox_dx_m"], delta=1e-5)
+            self.assertAlmostEqual(doc["metrics"]["bbox_dz_m"], exp["bbox_dz_m"], delta=1e-5)
+            if idx >= 2:
+                self.assertTrue(doc["session_cleared"])
+                self.assertEqual(doc["previous_trial_id"], r2s[idx - 2]["trial_id"])
+                self.assertEqual(
+                    doc["source_baseline"]["initial_target_file_sha256"],
+                    r2s[idx - 2]["native_write"]["post_edit_target_file_sha256"],
+                )
+
+        # r2_03: 4/4 task_satisfied (26 unique solved constraints + 6-DOF probe)
+        r3s = [
+            docs["creo-r2-03-step1-carriage-z"],
+            docs["creo-r2-03-step2-jaw-left-x"],
+            docs["creo-r2-03-step3-jaw-right-x"],
+        ]
+        s3_spec = json.loads((R2_DIR / "cases/r2_03_floating_arm_subasm/spec.json").read_text(encoding="utf-8"))
+        for idx, doc in enumerate(r3s, start=1):
+            exp = s3_spec["edit_sequence"][idx]["expected_metrics"]
+            self.assertEqual(doc["verdict"], "task_satisfied")
+            self.assertFalse(doc["metrics"]["interference"])
+            self.assertAlmostEqual(doc["metrics"]["total_volume_m3"], exp["total_volume_m3"], delta=1e-7)
+            self.assertAlmostEqual(doc["metrics"]["cg_m"][0], exp["cg_m"][0], delta=1e-5)
+            if idx >= 2:
+                self.assertTrue(doc["session_cleared"])
+                self.assertEqual(doc["previous_trial_id"], r3s[idx - 2]["trial_id"])
+                self.assertEqual(
+                    doc["source_baseline"]["initial_target_file_sha256"],
+                    r3s[idx - 2]["native_write"]["post_edit_target_file_sha256"],
+                )
+        dof = docs["creo-r2-03-step4-dof-probe"]
+        self.assertEqual(dof["verdict"], "task_satisfied")
+        self.assertEqual(dof["previous_trial_id"], r3s[-1]["trial_id"])
+        self.assertEqual(dof["metrics"]["free_dofs"], ["translation_z"])
+        self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
+        self.assertAlmostEqual(dof["metrics"]["reset_carriage_origin_z_m"], 0.048, delta=1e-5)
+
+        # r2_04: step1 task_satisfied + step2 honest A_protocol_semantic stop-write
+        r4s1 = docs["creo-r2-04-step1-thickness"]
+        r4s2 = docs["creo-r2-04-step2-path-radius"]
+        self.assertEqual(r4s1["verdict"], "task_satisfied")
+        self.assertAlmostEqual(r4s1["metrics"]["wall_thickness_m"], 0.006, delta=1e-5)
+        self.assertEqual(r4s1["metrics"]["body_count"], 1)
+        self.assertAlmostEqual(r4s1["metrics"]["cg_y_m"], 0.0, delta=1e-6)
+        self.assertEqual(r4s2["verdict"], "explicitly_unsupported")
+        self.assertFalse(r4s2["native_write"]["write_called"])
+        self.assertEqual(r4s2["previous_trial_id"], r4s1["trial_id"])
+        self.assertEqual(
+            r4s2["source_baseline"]["initial_target_file_sha256"],
+            r4s1["native_write"]["post_edit_target_file_sha256"],
+        )
+        self.assertEqual(r4s2["dependency_audit"]["issue_class"], "A_protocol_semantic")
+
 
 if __name__ == "__main__":
     unittest.main()

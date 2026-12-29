@@ -1,0 +1,155 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-01-step2-drive-bore",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.0",
+    "cad_adapter_version": "0.135.0",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "0aec388ca2e1b449304aa29765d37063da29c231afbc0c520b1ac146f5e81dac",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "creo-r2-01-step1-cavity-depth",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_shaft_drive",
+    "parameter": "profile[0].diameter",
+    "expected_before": 0.016,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_shaft_drive.profile[0].diameter"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_shaft_drive",
+      "parameter:profile[0].diameter",
+      "creo_dim:d45@SK_SHAFT_DRIVE(radius=diameter/2)"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.016
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.02,
+    "post_edit_target_file_sha256": "9b9eb9f71f9c243e57378de5b83e6375bce0c083c204834a481fe3b6525010f3",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_bolts_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_BOLTS_X (3x2, dir2=100mm along -Y)",
+        "valid_edit_domain": "Editing dir1 spacing (d82) updates all 6 bolt holes symmetrically across Y=0",
+        "breaks_on": "Changing seed Y offset without updating dir2 spacing (d83) or mirroring across a non-orthogonal/offset plane"
+      },
+      {
+        "source_node_id": "mir_cbore_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_CBORE_X (3x2, dir2=100mm along -Y)",
+        "valid_edit_domain": "Editing dir1 spacing (d101) updates all 6 counterbores symmetrically across Y=0",
+        "breaks_on": "Changing seed Y offset without updating dir2 spacing (d102) or mirroring across a non-orthogonal/offset plane"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00038855712753733745,
+        "actual": 0.0003885571643895037,
+        "unit": "m3",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "drive_bore_diameter_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 0.00038855712753733745,
+        "actual": 0.0003885571643895037,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "drive_bore_diameter_m",
+        "scope": "local_feature",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "idler_bore_diameter_m",
+        "scope": "local_feature",
+        "expected": 0.014,
+        "actual": 0.013999999999999999,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "scope": "local_feature",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing",
+      "cut_twin_cavity.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T15:16:00+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Route 2 r2_01 Step 2 stateless edit on Creo 10: drive shaft bore diameter 16->20mm; idler bore (14mm) and cavity floor Z (12mm) preserved.",
+  "metrics": {
+    "volume_m3": 0.0003885571643895037,
+    "drive_bore_diameter_m": 0.02,
+    "readback_dim_post_reload": "d45@SK_SHAFT_DRIVE"
+  }
+}
