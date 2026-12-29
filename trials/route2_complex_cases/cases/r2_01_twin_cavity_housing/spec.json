@@ -1,0 +1,177 @@
+{
+  "case_id": "r2_01_twin_cavity_housing",
+  "tier": "tier1_machined_housing_or_manifold",
+  "title": "Clean-Room 双腔多孔机加工壳体（沉孔/侧通孔/圆角倒角）",
+  "license_clean_room": "MIT",
+  "deidentified_verified": true,
+  "receipt_schema_required": "crosscad-edit-trial/1",
+  "units": "SI (meters, radians, m3, m2)",
+  "fixture": {
+    "path": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "sha256_lf": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311"
+  },
+  "applicable_targets": [
+    "solidworks",
+    "creo",
+    "catia"
+  ],
+  "suspected_profile14_needs": [
+    "A1_multi_point_hole",
+    "A2_cosmetic_thread_metadata"
+  ],
+  "edit_sequence": [
+    {
+      "step_index": 0,
+      "label": "initial_baseline",
+      "expected_metrics": {
+        "volume_m3": 0.00040146537045072315,
+        "cavity_floor_z_m": 0.016,
+        "counterbore_bottom_z_m": 0.036000000000000004,
+        "drive_bore_diameter_m": 0.016,
+        "idler_bore_diameter_m": 0.014,
+        "bolt_x_positions_m": [
+          -0.034,
+          0.0,
+          0.034
+        ],
+        "bolt_hole_count": 6,
+        "cg_x_m": -0.0,
+        "bbox_min_m": [
+          -0.05,
+          -0.06,
+          -0.012
+        ],
+        "bbox_max_m": [
+          0.05,
+          0.06,
+          0.04
+        ],
+        "side_port_through": true
+      }
+    },
+    {
+      "step_index": 1,
+      "edit_track": "in_place_l4",
+      "label": "twin_cavity_depth_24_to_28mm",
+      "target_node_id": "cut_twin_cavity",
+      "parameter": "depth",
+      "expected_before": 0.024,
+      "requested_value": 0.028,
+      "unit": "meters",
+      "local_feature_invariants": [
+        "cavity_floor_z_m",
+        "counterbore_bottom_z_m",
+        "side_port_through",
+        "bolt_hole_count"
+      ],
+      "expected_metrics": {
+        "volume_m3": 0.000391271463590039,
+        "cavity_floor_z_m": 0.012,
+        "counterbore_bottom_z_m": 0.036000000000000004,
+        "drive_bore_diameter_m": 0.016,
+        "idler_bore_diameter_m": 0.014,
+        "bolt_x_positions_m": [
+          -0.034,
+          0.0,
+          0.034
+        ],
+        "bolt_hole_count": 6,
+        "cg_x_m": -0.0,
+        "bbox_min_m": [
+          -0.05,
+          -0.06,
+          -0.012
+        ],
+        "bbox_max_m": [
+          0.05,
+          0.06,
+          0.04
+        ],
+        "side_port_through": true
+      }
+    },
+    {
+      "step_index": 2,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "drive_shaft_bore_16_to_20mm",
+      "target_node_id": "sk_shaft_drive",
+      "parameter": "profile[0].diameter",
+      "expected_before": 0.016,
+      "requested_value": 0.02,
+      "unit": "meters",
+      "local_feature_invariants": [
+        "drive_bore_diameter_m",
+        "idler_bore_diameter_m",
+        "cavity_floor_z_m"
+      ],
+      "expected_metrics": {
+        "volume_m3": 0.00038855712753733745,
+        "cavity_floor_z_m": 0.012,
+        "counterbore_bottom_z_m": 0.036000000000000004,
+        "drive_bore_diameter_m": 0.02,
+        "idler_bore_diameter_m": 0.014,
+        "bolt_x_positions_m": [
+          -0.034,
+          0.0,
+          0.034
+        ],
+        "bolt_hole_count": 6,
+        "cg_x_m": -0.0,
+        "bbox_min_m": [
+          -0.05,
+          -0.06,
+          -0.012
+        ],
+        "bbox_max_m": [
+          0.05,
+          0.06,
+          0.04
+        ],
+        "side_port_through": true
+      }
+    },
+    {
+      "step_index": 3,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "bolt_and_cbore_spacing_34_to_30mm",
+      "target_node_id": "pat_bolts_x,pat_cbore_x",
+      "parameter": "spacing",
+      "expected_before": 0.034,
+      "requested_value": 0.03,
+      "unit": "meters",
+      "local_feature_invariants": [
+        "bolt_x_positions_m",
+        "counterbore_bottom_z_m",
+        "cg_x_m",
+        "bolt_hole_count"
+      ],
+      "expected_metrics": {
+        "volume_m3": 0.00038855712753733745,
+        "cavity_floor_z_m": 0.012,
+        "counterbore_bottom_z_m": 0.036000000000000004,
+        "drive_bore_diameter_m": 0.02,
+        "idler_bore_diameter_m": 0.014,
+        "bolt_x_positions_m": [
+          -0.034,
+          -0.0040000000000000036,
+          0.025999999999999995
+        ],
+        "bolt_hole_count": 6,
+        "cg_x_m": 6.122173005485808e-05,
+        "bbox_min_m": [
+          -0.05,
+          -0.06,
+          -0.012
+        ],
+        "bbox_max_m": [
+          0.05,
+          0.06,
+          0.04
+        ],
+        "side_port_through": true
+      }
+    }
+  ]
+}

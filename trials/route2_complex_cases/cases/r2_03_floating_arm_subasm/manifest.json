@@ -1,0 +1,53 @@
+{
+  "package_version": "crosscad-package/1",
+  "package_schema": "crosscad-package/1",
+  "kind": "assembly",
+  "schema_version": "crosscad-ir/1.3",
+  "entry": "assemblies/floating_gripper_asm.ir.json",
+  "entry_sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524",
+  "assemblies": [
+    {
+      "path": "assemblies/floating_gripper_asm.ir.json",
+      "sha256": "06969d64769ea2bcfd48b7d727e8f4602d01f455d8c61387c06f4e323612f524"
+    },
+    {
+      "path": "assemblies/jaw_module.ir.json",
+      "sha256": "5b99db4560df69887a9b7086b6e34fe3364ccaba9ac4b8aea5f4e08f35ad5715"
+    }
+  ],
+  "parts": [
+    {
+      "path": "parts/base_frame.ir.json",
+      "sha256": "763348740c74bd7c73a6b021bb57714de607840d81615ca278c50255f295da8d"
+    },
+    {
+      "path": "parts/guide_pillar.ir.json",
+      "sha256": "dc47dbfcb6605800fc3ea72590678ad7494c52b6d9fe40c5b707648ce142bc8b"
+    },
+    {
+      "path": "parts/center_rod.ir.json",
+      "sha256": "1cc7f0700e93c828d76fe888e9bcaf4efa42c702dcddea02f7b4a68670fa73be"
+    },
+    {
+      "path": "parts/top_bridge.ir.json",
+      "sha256": "f645c1a8c34e95881ade151dc4c237c4120f862b6506f68d27b623151b85f967"
+    },
+    {
+      "path": "parts/carriage.ir.json",
+      "sha256": "fe3d110274792fc4ebc3d0f892c6bcdd952e35fd6ba6902f11e63af95c186160"
+    },
+    {
+      "path": "parts/jaw_carrier.ir.json",
+      "sha256": "46564a35ef8d72d570316280ad9fb42ba8fdb85a2a6dc7a50b6eedc7f800aa61"
+    },
+    {
+      "path": "parts/jaw_finger.ir.json",
+      "sha256": "c5e029554d9dcf47946f77d201ddf8ba850385aff7069dc0eee9af35d78f7613"
+    }
+  ],
+  "component_count": 8,
+  "leaf_component_count": 10,
+  "mate_count": 22,
+  "total_mate_count": 26,
+  "gaps": []
+}

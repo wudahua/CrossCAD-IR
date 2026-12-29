@@ -1,0 +1,170 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_plate",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.15,
+          "height": 0.034
+        }
+      ]
+    },
+    {
+      "id": "pad_plate",
+      "type": "extrude",
+      "sketch": "sk_plate",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.016
+    },
+    {
+      "id": "sk_h1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": -0.065,
+          "cy": 0.0,
+          "diameter": 0.01
+        }
+      ]
+    },
+    {
+      "id": "cut_h1",
+      "type": "extrude",
+      "sketch": "sk_h1",
+      "operation": "cut",
+      "end": "through_all"
+    },
+    {
+      "id": "sk_h2",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.012
+        }
+      ]
+    },
+    {
+      "id": "cut_h2",
+      "type": "extrude",
+      "sketch": "sk_h2",
+      "operation": "cut",
+      "end": "through_all"
+    },
+    {
+      "id": "sk_h3",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.065,
+          "cy": 0.0,
+          "diameter": 0.01
+        }
+      ]
+    },
+    {
+      "id": "cut_h3",
+      "type": "extrude",
+      "sketch": "sk_h3",
+      "operation": "cut",
+      "end": "through_all"
+    }
+  ]
+}

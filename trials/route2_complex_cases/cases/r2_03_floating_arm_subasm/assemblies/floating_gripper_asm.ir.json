@@ -1,0 +1,1097 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "document_type": "assembly",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "base_frame_1",
+      "type": "component",
+      "source": {
+        "path": "parts/base_frame.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pillar_left_1",
+      "type": "component",
+      "source": {
+        "path": "parts/guide_pillar.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.065,
+        0.0,
+        0.016,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pillar_right_1",
+      "type": "component",
+      "source": {
+        "path": "parts/guide_pillar.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.065,
+        0.0,
+        0.016,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "center_rod_1",
+      "type": "component",
+      "source": {
+        "path": "parts/center_rod.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.016,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "top_bridge_1",
+      "type": "component",
+      "source": {
+        "path": "parts/top_bridge.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.116,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "carriage_1",
+      "type": "component",
+      "source": {
+        "path": "parts/carriage.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.036,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "jaw_left_sub",
+      "type": "component",
+      "source": {
+        "path": "assemblies/jaw_module.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.026,
+        0.0,
+        0.052,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "jaw_right_sub",
+      "type": "component",
+      "source": {
+        "path": "assemblies/jaw_module.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.026,
+        0.0,
+        0.052,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "mate_lock_base",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "mate_conc_pl",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              -0.065,
+              0.0,
+              0.008
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "pillar_left_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_pl_z",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              -0.055,
+              0.012,
+              0.016
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "pillar_left_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.002,
+              0.0,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_pl_zx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "pillar_left_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_conc_pr",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.065,
+              0.0,
+              0.008
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "pillar_right_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_pr_z",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.055,
+              0.012,
+              0.016
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "pillar_right_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.002,
+              0.0,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_pr_zx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "pillar_right_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_conc_rod",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.008
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "center_rod_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_rod_z",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.01,
+              0.012,
+              0.016
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "center_rod_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.002,
+              0.0,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_rod_zx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "center_rod_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_conc_br_l",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "pillar_left_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "top_bridge_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              -0.065,
+              0.0,
+              0.007
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_conc_br_r",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "pillar_right_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "top_bridge_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.065,
+              0.0,
+              0.007
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_br_z",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "pillar_left_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.002,
+              0.0,
+              0.1
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "top_bridge_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              -0.04,
+              0.0,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_conc_car",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "center_rod_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "carriage_1",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.008
+            ],
+            "kind": "cylinder",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_par_car_y",
+      "type": "mate",
+      "mate_type": "parallel",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.022,
+              0.008
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "component": "carriage_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.017,
+              0.008
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_dist_carriage_z",
+      "type": "mate",
+      "mate_type": "distance",
+      "value": 0.02,
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "base_frame_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.03,
+              0.012,
+              0.016
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "carriage_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.03,
+              0.01,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_jl_z",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "carriage_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              -0.026,
+              0.01,
+              0.016
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "jaw_left_sub/jaw_carrier_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.008,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_jl_zx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "carriage_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "jaw_left_sub/jaw_carrier_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_dist_jaw_left_x",
+      "type": "mate",
+      "mate_type": "distance",
+      "value": 0.039,
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "pillar_left_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "jaw_left_sub/jaw_carrier_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_jr_z",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "anti_aligned",
+      "sides": [
+        {
+          "component": "carriage_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.026,
+              0.01,
+              0.016
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "component": "jaw_right_sub/jaw_carrier_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              0.0,
+              0.008,
+              0.0
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_coinc_jr_zx",
+      "type": "mate",
+      "mate_type": "coincident",
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "carriage_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "jaw_right_sub/jaw_carrier_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_dist_jaw_right_x",
+      "type": "mate",
+      "mate_type": "distance",
+      "value": 0.026,
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "carriage_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "jaw_right_sub/jaw_carrier_1",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "datum_plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
