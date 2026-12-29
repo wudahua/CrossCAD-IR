@@ -359,7 +359,7 @@ def summarize_trials(
 
     triage_items.sort(key=lambda it: (it["suite"], it["target_cad"], it["trial_id"]))
     triage_counts_by_class = {
-        "A_protocol_gap": sum(1 for it in triage_items if it.get("issue_class") == "A_protocol_gap"),
+        "A_protocol_semantic": sum(1 for it in triage_items if it.get("issue_class") == "A_protocol_semantic"),
         "B_adapter_codec": sum(1 for it in triage_items if it.get("issue_class") == "B_adapter_codec"),
         "verification_gap": sum(1 for it in triage_items if it.get("issue_class") == "verification_gap"),
     }
@@ -484,7 +484,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"- **总回执数**：`{summary['total_receipts']}`（合法 `{summary['valid_receipts']}` / 校验错误 `{summary['invalid_receipts']}`）",
         f"- **静默丢失拦截数**：`{summary['total_silent_loss_detected']}`",
         f"- **去重特征替代声明**：`{len(summary['feature_substitutions'])}`",
-        f"- **三分类待证条目**：`{len(summary['triage_items'])}`（`A_protocol_gap`: `{tc.get('A_protocol_gap', 0)}` / `B_adapter_codec`: `{tc.get('B_adapter_codec', 0)}` / `verification_gap`: `{tc.get('verification_gap', 0)}`）",
+        f"- **三分类待证条目**：`{len(summary['triage_items'])}`（`A_protocol_semantic`: `{tc.get('A_protocol_semantic', 0)}` / `B_adapter_codec`: `{tc.get('B_adapter_codec', 0)}` / `verification_gap`: `{tc.get('verification_gap', 0)}`）",
         "",
         "## 1. 试点回执总览（Pilot × 目标 CAD）",
         "",

@@ -5,7 +5,7 @@
 - **总回执数**：`118`（合法 `118` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
 - **去重特征替代声明**：`18`
-- **三分类待证条目**：`11`（`A_protocol_gap`: `0` / `B_adapter_codec`: `9` / `verification_gap`: `2`）
+- **三分类待证条目**：`11`（`A_protocol_semantic`: `0` / `B_adapter_codec`: `9` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 

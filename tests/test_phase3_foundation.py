@@ -765,7 +765,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_gap": 0, "B_adapter_codec": 9, "verification_gap": 2},
+            {"A_protocol_semantic": 0, "B_adapter_codec": 9, "verification_gap": 2},
         )
 
         mvp = summary["mvp_10_scoreboard"]
