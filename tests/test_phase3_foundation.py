@@ -442,7 +442,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(len(dof["metrics"]["locked_dofs"]), 5)
         self.assertAlmostEqual(dof["metrics"]["reset_state"]["slider_origin_m"][0], 0.005, delta=1e-6)
 
-    def test_pilots_01_03_creo_receipts_valid_and_analytic(self) -> None:
+    def test_pilots_01_02_03_creo_receipts_valid_and_analytic(self) -> None:
         # Pilot 01: 10 receipts (4 base + 4 counterbore + 2 guard negatives)
         p1_dir = REPO_ROOT / "trials/pilot_01_mounting_plate"
         p1_rdir = p1_dir / "receipts/creo"
@@ -477,6 +477,32 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(g2["verdict"], "guard_refused_as_expected")
         self.assertTrue(g2["silent_loss_detected"])
 
+        # Pilot 02: 2 receipts (R 60->75 mm, r 10->12 mm)
+        p2_dir = REPO_ROOT / "trials/pilot_02_bent_pipe"
+        p2_rdir = p2_dir / "receipts/creo"
+        c2, e2 = cx.edit_trial.verify_dir(p2_rdir, repo_root=REPO_ROOT)
+        self.assertEqual((c2, e2), (2, []))
+        p2_spec = json.loads((p2_dir / "spec.json").read_text(encoding="utf-8"))
+        p2_docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(p2_rdir.glob("*.json")))}
+        for step in (1, 2):
+            d = p2_docs[f"creo-pilot02-step{step}"]
+            exp = p2_spec["edit_sequence"][step]
+            self.assertEqual(d["verdict"], "task_satisfied")
+            self.assertFalse(d["silent_loss_detected"])
+            self.assertTrue(d["native_write"]["saved_reloaded"])
+            self.assertEqual(d["link"], {"source_cad": "hand_authored", "target_cad": "creo"})
+            self.assertEqual(d["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertAlmostEqual(d["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+            self.assertAlmostEqual(d["metrics"]["surface_area_m2"], exp["surface_area_m2"], delta=1e-6)
+            subs = d["dependency_audit"]["feature_substitutions"]
+            self.assertTrue(any(s.get("source_node_id") == "surf_pipe" for s in subs))
+        self.assertTrue(p2_docs["creo-pilot02-step2"]["session_cleared"])
+        self.assertEqual(p2_docs["creo-pilot02-step2"]["previous_trial_id"], "creo-pilot02-step1")
+        self.assertEqual(
+            p2_docs["creo-pilot02-step2"]["source_baseline"]["initial_target_file_sha256"],
+            p2_docs["creo-pilot02-step1"]["native_write"]["post_edit_target_file_sha256"],
+        )
+
         # Pilot 03: 3 receipts (distance 10->25->5 mm + 6-DOF probe)
         p3_dir = REPO_ROOT / "trials/pilot_03_adjustable_asm"
         p3_rdir = p3_dir / "receipts/creo"
@@ -508,8 +534,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 59)
-        self.assertEqual(summary["valid_receipts"], 59)
+        self.assertEqual(summary["total_receipts"], 77)
+        self.assertEqual(summary["valid_receipts"], 77)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -519,9 +545,11 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["pilot_01_mounting_plate"]["catia"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["creo"]["total"], 10)
         self.assertEqual(suites["pilot_02_bent_pipe"]["catia"]["total"], 2)
+        self.assertEqual(suites["pilot_02_bent_pipe"]["creo"]["total"], 2)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["catia"]["total"], 3)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["creo"]["total"], 3)
         self.assertEqual(suites["mvp_10_tasks"]["catia"]["total"], 15)
+        self.assertEqual(suites["mvp_10_tasks"]["creo"]["total"], 16)
 
         sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
         self.assertIn("mir_row2", sub_nodes)
@@ -535,6 +563,8 @@ class TestPhase3Foundation(unittest.TestCase):
         mvp = summary["mvp_10_scoreboard"]
         self.assertIsNotNone(mvp)
         self.assertEqual(mvp["total_applicable_pairs"], 25)
+        self.assertEqual(mvp["total_tested_pairs"], 16)
+        self.assertEqual(mvp["total_untested_pairs"], 9)
         self.assertEqual(mvp["by_cad"]["catia"]["applicable_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["catia"]["tested_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["catia"]["untested_tasks"], 0)
@@ -543,6 +573,10 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(mvp["by_cad"]["catia"]["explicitly_unsupported"], 1)
         self.assertEqual(mvp["by_cad"]["catia"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["applicable_tasks"], 8)
+        self.assertEqual(mvp["by_cad"]["creo"]["tested_tasks"], 8)
+        self.assertEqual(mvp["by_cad"]["creo"]["in_place_l4_passed"], 6)
+        self.assertEqual(mvp["by_cad"]["creo"]["ai_stateless_passed"], 6)
+        self.assertEqual(mvp["by_cad"]["creo"]["failed_or_silent_loss"], 2)
         self.assertEqual(mvp["by_cad"]["solidworks"]["applicable_tasks"], 9)
 
         md_rendered = cx.edit_trial.render_summary_markdown(summary)
@@ -651,6 +685,64 @@ class TestPhase3Foundation(unittest.TestCase):
 
         self.assertEqual(counts, {"catia": 8, "creo": 8, "solidworks": 9})
         self.assertEqual(sum(counts.values()), 25)
+
+    def test_mvp_10_creo_receipts_valid_and_analytic(self) -> None:
+        rdir = REPO_ROOT / "trials/mvp_10_tasks/receipts/creo"
+        cnt, errs = cx.edit_trial.verify_dir(rdir, repo_root=REPO_ROOT)
+        self.assertEqual((cnt, errs), (16, []))
+
+        reg = json.loads((REPO_ROOT / "trials/mvp_10_tasks/registry.json").read_text(encoding="utf-8"))
+        creo_tasks = {t["task_id"]: t for t in reg["tasks"] if "creo" in t["applicable_targets"]}
+        self.assertEqual(len(creo_tasks), 8)
+
+        docs = {
+            d["trial_id"]: d
+            for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(rdir.glob("*.json")))
+        }
+        self.assertEqual(len(docs), 16)
+
+        full_pass = {
+            "mvp_02_bolt_circle_flange",
+            "mvp_04_shelled_rib_bracket",
+            "mvp_10_sw_multi_mate_asm",
+            "mvp_05_diag_rib_bracket",
+            "mvp_06_drafted_housing",
+            "mvp_07_slotted_mount",
+        }
+        step2_geom_only = {
+            "mvp_08_sheet_metal_flange",
+            "mvp_09_surface_offset_assoc",
+        }
+        self.assertEqual(full_pass | step2_geom_only, set(creo_tasks))
+
+        for tid, task in creo_tasks.items():
+            kebab = tid.replace("_", "-")
+            s1 = docs[f"creo-{kebab}-step1"]
+            s2 = docs[f"creo-{kebab}-step2"]
+            self.assertEqual(s1["case_id"], f"mvp_10_tasks:{tid}")
+            self.assertEqual(s2["case_id"], f"mvp_10_tasks:{tid}")
+            self.assertEqual(s1["link"], {"source_cad": task["source_cad"], "target_cad": "creo"})
+            self.assertEqual(s2["link"], {"source_cad": task["source_cad"], "target_cad": "creo"})
+            self.assertEqual(s1["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertEqual(s2["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertEqual(s1["verdict"], "task_satisfied")
+            self.assertFalse(s1["silent_loss_detected"])
+            self.assertTrue(s1["native_write"]["saved_reloaded"])
+            self.assertTrue(s2["session_cleared"])
+            self.assertEqual(s2["previous_trial_id"], s1["trial_id"])
+            self.assertEqual(
+                s2["source_baseline"]["initial_target_file_sha256"],
+                s1["native_write"]["post_edit_target_file_sha256"],
+            )
+            self.assertTrue(s2["native_write"]["saved_reloaded"])
+            if tid in full_pass:
+                self.assertEqual(s2["verdict"], "task_satisfied")
+                self.assertFalse(s2["silent_loss_detected"])
+            else:
+                self.assertEqual(s2["verdict"], "geometry_only")
+                self.assertEqual(s2["dependency_audit"]["issue_class"], "B_adapter_codec")
+                self.assertTrue(len(s2["dependency_audit"]["feature_substitutions"]) >= 1)
+                self.assertTrue(len(s2["dependency_audit"]["lost_relations"]) >= 1)
 
     def test_minimal_hello_plate_adapter_example(self) -> None:
         adapter = REPO_ROOT / "examples/minimal_adapter/hello_plate_adapter.py"

@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`59`（合法 `59` / 校验错误 `0`）
+- **总回执数**：`77`（合法 `77` / 校验错误 `0`）
 - **静默丢失拦截数**：`4`
-- **去重特征替代声明**：`9`
-- **三分类待证条目**：`6`
+- **去重特征替代声明**：`15`
+- **三分类待证条目**：`8`
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -18,7 +18,7 @@
 | `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_01_mounting_plate` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_02_bent_pipe` | `catia` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
-| `pilot_02_bent_pipe` | `creo` | 未测 | — | — | — | — | — |
+| `pilot_02_bent_pipe` | `creo` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.2` |
 | `pilot_02_bent_pipe` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
@@ -28,16 +28,23 @@
 
 | 方向链路 | 总回执 | 主改参 | 满足任务 | 反例 | 拒写达标 | 静默丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `catia -> creo` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 32 | 26 | 25 | 6 | 6 | 2 |
-| `hand_authored -> creo` | 21 | 15 | 15 | 6 | 6 | 2 |
+| `hand_authored -> creo` | 33 | 27 | 25 | 6 | 6 | 2 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
+| `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
 | 试点 | 目标 CAD | 源节点 | 目标替代操作 | 等价编辑域 | 失效边界 |
 | --- | --- | --- | --- | --- | --- |
 | `mvp_10_tasks` | `catia` | `sf_1` (`surface_planar`) | sf_1_edge_sk (1-line constrained sketch) + HybridShapeExtrude | width > 0 and offset_distance > 0; preserves full parametric associativity to downstream HybridShapeOffset (sf_off). | Non-rectangular sketch profiles (CATIA B30 AddNewFill rejects raw sketches). |
+| `mvp_10_tasks` | `creo` | `base_box` (`box`) | sketch+extrude(add) | Axis-aligned rectangular solids; width/length/height edits keep extrude geometry equivalent. | Replacing primitive box with non-rectangular profile or asymmetric draft/taper semantics. |
+| `mvp_10_tasks` | `creo` | `flange_1` (`edge_flange`) | sheetmetal_flange(bend_position=offset_bend_apex, literal offset=t) | Editing flange height/length at constant sheet thickness (Creo ProBendPosition has no material_outside enum; adapter passes literal offset=t). | Editing wall_1.thickness without updating flange_1's literal offset_bend_apex (no SMT_THICKNESS relation bound to bend_position_offset_mm). |
+| `mvp_10_tasks` | `creo` | `hole_2` (`hole`) | sketch+extrude(cut) | Simple cylindrical drilled holes with fixed axis/origin; diameter and blind depth edits remain equivalent. | Adding counterbore, countersink, standard thread, or hole-callout semantics; moving placement face without re-anchoring sketch plane. |
+| `mvp_10_tasks` | `creo` | `rib_3` (`rib`) | extrude(add, thin, both_sides) | Symmetric interior web rib thickness edits within the shelled cavity. | Changing rib profile to sloped/open trajectory requiring Creo native profile rib. |
+| `mvp_10_tasks` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(INDEPENDENT_PLANAR_OFFSET) | Editing offset plane Z distance via translated datum plane (when parent boundary sketch is unchanged). | Editing parent sk_sf width/height: sf_off is an independent translated surface_fill and does NOT associatively follow sf_1 (Creo worker has no native open-quilt PRO_FEAT_OFFSET op; generic_surface_offset uses PRO_THIN solid thicken). |
 | `pilot_00_ab_hole_plate` | `catia` | `cut_hole` (`extrude`) | Pocket.1 (LimitMode=0 blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `creo` | `cut_hole` (`extrude`) | cut_hole (depth_type=blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_01_mounting_plate` | `catia` | `mir_cbore_row2` (`mirror`) | RectPattern.2 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | synchronized edits to RectPattern.1 & RectPattern.2 spacing/count plus pad_base.depth via Z formulas | editing only RectPattern.1 without updating RectPattern.2, or deleting assoc_sk_cbore_seed_*_z formulas |
@@ -46,12 +53,15 @@
 | `pilot_01_mounting_plate` | `creo` | `mir_row2` (`mirror`) | linear_pattern (pat_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
 | `pilot_02_bent_pipe` | `catia` | `sk_path` (`sketch`) | HybridShapeCircleCtrRad (AddNewCircleCtrRadWithAngles 0..90 deg on xy) | R > 0 bend radius edits via Part1\GSD_Set\sk_path\半径 | non-canonical tilted sweep plane or multi-segment path |
 | `pilot_02_bent_pipe` | `catia` | `surf_pipe` (`surface_sweep`) | HybridShapeSweepCircle (Mode=6 Center+Radius) | circular cross-section centered at (0,0); section radius edits via Part1\GSD_Set\surf_pipe\半径 | non-circular sweep section profiles (B30 AddNewSweepExplicit freezes swept radius on guide edits) |
+| `pilot_02_bent_pipe` | `creo` | `surf_pipe` (`surface_sweep`) | sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366) | Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR. | INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only. |
 
 ## 4. 三分类待证看板（A / B / Verification-Gap）
 
 | 回执 ID | 试点 | 端侧 | 类型 | 判定 | 归属分类 | 静默丢失 | 摘要 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `catia-mvp-08-sheet-metal-flange-step1` | `mvp_10_tasks` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation has no Sheet Metal geometry API (sheet_metal/edge_flange). |
+| `creo-mvp-08-sheet-metal-flange-step2` | `mvp_10_tasks` | `creo` | `main_edit` | `geometry_only` | `B_adapter_codec` | 否 | flange_1.bend_position=material_outside_decoupled_from_wall_thickness |
+| `creo-mvp-09-surface-offset-assoc-step2` | `mvp_10_tasks` | `creo` | `main_edit` | `geometry_only` | `B_adapter_codec` | 否 | sf_off_associative_parent_link(INDEPENDENT_PLANAR_OFFSET) |
 | `catia-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m (LimitMode=0) |
 | `creo-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True |
 | `creo-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole:through_all_flattened_to_blind |
@@ -60,10 +70,10 @@
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）
 
-- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `8` / 未测 `17`，未测保留在分母内）
+- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `16` / 未测 `9`，未测保留在分母内）
 
 | 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 显式不支持(GAP) | 失败或静默丢失 |
 | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
 | `catia` | 8 | 8 | 0 | 7/8 (88%) ｜ 7/8 (88%) | 7/8 (88%) ｜ 7/8 (88%) | 1 | 0 |
-| `creo` | 8 | 0 | 8 | 0/8 (0%) ｜ — | 0/8 (0%) ｜ — | 0 | 0 |
+| `creo` | 8 | 8 | 0 | 6/8 (75%) ｜ 6/8 (75%) | 6/8 (75%) ｜ 6/8 (75%) | 0 | 2 |
 | `solidworks` | 9 | 0 | 9 | 0/9 (0%) ｜ — | 0/9 (0%) ｜ — | 0 | 0 |
