@@ -298,6 +298,217 @@ class TestProfile13(unittest.TestCase):
         self.assertEqual(out_r["nodes"][-1]["material_direction"], [0.0, 0.0, -1.0])
         self.assertTrue(validate(out_r).ok)
 
+    def test_node_anchor_unresolved_and_extrude_end_condition_guards(self) -> None:
+        schema = Draft202012Validator(profiles.load_schema())
+        plate = json.loads(
+            (REPO_ROOT / "handoff/catia/catia_plate_with_hole_fillet/model.ir.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue(validate(plate).ok)
+
+        # 1. Node-level anchor_unresolved=True must fail with ANCHOR_UNRESOLVED gap on all versions
+        for target_id in ("pad_1", "pkt_2"):
+            with self.subTest(node_id=target_id):
+                g_unres = deepcopy(plate)
+                next(n for n in g_unres["nodes"] if n["id"] == target_id)["anchor_unresolved"] = True
+                rep = validate(g_unres)
+                self.assertFalse(rep.ok)
+                self.assertIn("ANCHOR_UNRESOLVED", {g["code"] for g in rep.gaps})
+
+        g_v13_unres = deepcopy(self.draft_graph)
+        g_v13_unres["nodes"][1]["anchor_unresolved"] = True
+        rep_v13 = validate(g_v13_unres)
+        self.assertFalse(rep_v13.ok)
+        self.assertIn("ANCHOR_UNRESOLVED", {g["code"] for g in rep_v13.gaps})
+
+        # 2. Nested §5.4 anchor paths must trigger ANCHOR_UNRESOLVED
+        nested_cases = [
+            (
+                "shell.remove_faces",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {"id": "b1", "type": "box", "width": 0.04, "depth": 0.04, "height": 0.02},
+                        {"id": "sh1", "type": "shell", "thickness": 0.002, "remove_faces": [{"near": [0.0, 0.0, 0.02], "anchor_unresolved": True}]},
+                    ],
+                },
+            ),
+            (
+                "fillet.face_sets",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {"id": "b1", "type": "box", "width": 0.04, "depth": 0.04, "height": 0.02},
+                        {"id": "f1", "type": "fillet", "radius": 0.002, "face_sets": [[{"near": [0.02, 0.0, 0.01], "anchor_unresolved": True}]]},
+                    ],
+                },
+            ),
+            (
+                "extrude.region_anchors",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {
+                            "id": "s1",
+                            "type": "sketch",
+                            "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                            "profile": [{"kind": "rectangle", "cx": 0.0, "cy": 0.0, "width": 0.04, "height": 0.04}],
+                        },
+                        {
+                            "id": "e1",
+                            "type": "extrude",
+                            "sketch": "s1",
+                            "operation": "boss",
+                            "end": "blind",
+                            "depth": 0.01,
+                            "region_anchors": [{"center": [0.0, 0.0, 0.0], "anchor_unresolved": True}],
+                        },
+                    ],
+                },
+            ),
+            (
+                "extrude.up_to.face",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {
+                            "id": "s1",
+                            "type": "sketch",
+                            "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                            "profile": [{"kind": "rectangle", "cx": 0.0, "cy": 0.0, "width": 0.04, "height": 0.04}],
+                        },
+                        {
+                            "id": "e1",
+                            "type": "extrude",
+                            "sketch": "s1",
+                            "operation": "boss",
+                            "end": "up_to_surface",
+                            "up_to": {"face": {"near": [0.0, 0.0, 0.02], "anchor_unresolved": True}},
+                        },
+                    ],
+                },
+            ),
+            (
+                "sketch.ref.face",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {
+                            "id": "s1",
+                            "type": "sketch",
+                            "ref": {"face": {"near": [0.0, 0.0, 0.02], "anchor_unresolved": True}},
+                            "frame": {"origin": [0.0, 0.0, 0.02], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                            "profile": [{"kind": "rectangle", "cx": 0.0, "cy": 0.0, "width": 0.04, "height": 0.04}],
+                        },
+                    ],
+                },
+            ),
+            (
+                "mirror.plane.face",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "nodes": [
+                        {"id": "b1", "type": "box", "width": 0.04, "depth": 0.04, "height": 0.02},
+                        {"id": "m1", "type": "mirror", "features": ["b1"], "plane": {"face": {"near": [0.02, 0.0, 0.01], "anchor_unresolved": True}}},
+                    ],
+                },
+            ),
+            (
+                "mate.sides.anchor",
+                {
+                    "schema_version": "crosscad-ir/1.2",
+                    "units": "meters",
+                    "extrude_direction_basis": "sketch_frame",
+                    "document_type": "assembly",
+                    "nodes": [
+                        {
+                            "id": "c1",
+                            "type": "component",
+                            "source": {"part": "parts/a.ir.json"},
+                            "transform": [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+                        },
+                        {
+                            "id": "mt1",
+                            "type": "mate",
+                            "mate_type": "coincident",
+                            "sides": [{"component": "c1", "kind": "face", "anchor": {"near": [0.0, 0.0, 0.02], "anchor_unresolved": True}}],
+                        },
+                    ],
+                },
+            ),
+        ]
+        for label, g_nested in nested_cases:
+            with self.subTest(anchor_path=label):
+                rep_n = validate(g_nested)
+                self.assertFalse(rep_n.ok)
+                self.assertIn("ANCHOR_UNRESOLVED", {g["code"] for g in rep_n.gaps})
+
+        # 3. extrude.end vs legacy extrude.end_condition checks
+        g_alias_ok = deepcopy(plate)
+        cut = next(n for n in g_alias_ok["nodes"] if n["id"] == "pkt_2")
+        cut["end_condition"] = cut.pop("end")
+        self.assertTrue(validate(g_alias_ok).ok)
+        self.assertTrue(schema.is_valid(g_alias_ok))
+
+        # Invalid enum on legacy end_condition must fail in both validate() and schema
+        g_bad_ec = deepcopy(plate)
+        cut_bad = next(n for n in g_bad_ec["nodes"] if n["id"] == "pkt_2")
+        cut_bad.pop("end")
+        cut_bad["end_condition"] = "unknown_limit"
+        rep_bad = validate(g_bad_ec)
+        self.assertFalse(rep_bad.ok)
+        self.assertIn("INVALID_ENUM", {e["code"] for e in rep_bad.errors})
+        self.assertFalse(schema.is_valid(g_bad_ec))
+
+        # Conflicting end and end_condition must fail and refuse to rewrite
+        g_conflict = deepcopy(plate)
+        cut_conf = next(n for n in g_conflict["nodes"] if n["id"] == "pkt_2")
+        cut_conf.update(end_condition="blind", depth=0.01)
+        rep_conf = validate(g_conflict)
+        self.assertFalse(rep_conf.ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in rep_conf.errors})
+        out_conf, applied_conf = normalize(g_conflict)
+        self.assertNotIn("extrude.end_condition_to_end", {a["rule"] for a in applied_conf})
+        cut_after_conf = next(n for n in out_conf["nodes"] if n["id"] == "pkt_2")
+        self.assertEqual(cut_after_conf["end"], "through_all")
+        self.assertEqual(cut_after_conf["end_condition"], "blind")
+        self.assertFalse(validate(out_conf).ok)
+
+        # Identical dual keys deduplicate cleanly via normalize()
+        g_same = deepcopy(plate)
+        cut_same = next(n for n in g_same["nodes"] if n["id"] == "pkt_2")
+        cut_same["end_condition"] = "through_all"
+        out_same, applied_same = normalize(g_same)
+        self.assertIn("extrude.end_condition_to_end", {a["rule"] for a in applied_same})
+        self.assertNotIn("end_condition", next(n for n in out_same["nodes"] if n["id"] == "pkt_2"))
+        self.assertTrue(validate(out_same).ok)
+
+        # Profile 1.3 forbids end_condition in both validate() and schema; normalize --target 1.3 upgrades cleanly
+        g_v13_ec = deepcopy(g_alias_ok)
+        g_v13_ec["schema_version"] = "crosscad-ir/1.3"
+        g_v13_ec["extrude_direction_basis"] = "sketch_frame"
+        rep_v13_ec = validate(g_v13_ec)
+        self.assertFalse(rep_v13_ec.ok)
+        self.assertIn("CROSSCAD_PROFILE_INVALID", {e["code"] for e in rep_v13_ec.errors})
+        self.assertFalse(schema.is_valid(g_v13_ec))
+
+        out_v13, applied_v13 = normalize(g_alias_ok, target_profile="1.3")
+        self.assertIn("extrude.end_condition_to_end", {a["rule"] for a in applied_v13})
+        self.assertNotIn("end_condition", next(n for n in out_v13["nodes"] if n["id"] == "pkt_2"))
+        self.assertEqual(next(n for n in out_v13["nodes"] if n["id"] == "pkt_2")["end"], "through_all")
+        self.assertTrue(validate(out_v13).ok)
+
 
 if __name__ == "__main__":
     unittest.main()

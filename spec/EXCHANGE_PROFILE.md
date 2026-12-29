@@ -109,6 +109,7 @@
 3. **`surface_revolve.axis` 分版本强制**：冻结的 `1.1` 正例夹具 [`conformance/valid/core/surface_1_1_revolve.json`](../conformance/valid/core/surface_1_1_revolve.json) 历史上省略了 `axis`（L0 保持通过，Creo L2 报 `GAP_EXT_PRECONDITION_FAILED`）；为避免破坏冻结夹具与 `1.1`/`1.2` 向后兼容，`schema/crosscad-ir.schema.json` 与 `validate.py` 仅在 `crosscad-ir/1.3` 下强制要求显式非退化 2D `axis: {x1, y1, x2, y2}`（所有版本若提供了 `axis` 均校验其四坐标有限且端点不重合）。
 4. **`thicken` D6 注释同步**：删除历史“待双端标定”残留文字，改为引用 §3.6 已标定的 `side="both"` 两侧各 `T`（总厚 `2T`）映射口径。
 5. **`mate` 按配合类型分档**：保留 `1.0–1.2` 历史 `GAP-v1` 说明，在 `1.3.0` 中按三端 `final_reload` 实测分档列出已验证的 8 类配合（Core 6 类：`lock`/`concentric`/`coincident`/`distance`/`parallel`/`perpendicular`；Ext 2 类：`tangent`/`angle`，详见 [`MATE_MAPPING.md`](MATE_MAPPING.md)），同时明确 `width` 为近似/GAP、`gear` 仍为 `GAP-v1`，避免整类笼统升格。
+6. **`extrude.end` / `end_condition` 与 `anchor_unresolved` 校验收口**：`extrude` 的规范终止条件键为 `end`；为兼容既有 `1.0–1.2` SW 交接包，`end_condition` 在 `1.0–1.2` 保留但强制执行枚举校验、**双键异值冲突即拒收**（`CROSSCAD_PROFILE_INVALID`），并可通过 `crosscad-ir normalize`（规则 `extrude.end_condition_to_end`）透明归一；`crosscad-ir/1.3` 下禁用 `end_condition`。同时按 §5.3–§5.4 补齐**节点顶层** `anchor_unresolved: true` 以及 `remove_faces[]`、`face_sets[][]`、`region_anchors[]`、`up_to.face`、`ref.face`、`plane.face`、`sides[].anchor` 全部嵌套锚点路径的 `ANCHOR_UNRESOLVED` 检查。
 
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 

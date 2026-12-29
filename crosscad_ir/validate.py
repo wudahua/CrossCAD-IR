@@ -37,6 +37,10 @@ ADJACENT_SKETCH_CONSUMERS = frozenset(
 )
 FORBIDDEN_TOPOLOGY_KEYS = ("face_index", "edge_index", "edge_indices", "edge_conditions", "select_all_edges")
 EXTRUDE_DIRECTION_BASES = frozenset({"canonical_datum", "sketch_frame"})
+EXTRUDE_END_CONDITIONS = frozenset({
+    "blind", "through_all", "mid_plane", "up_to_surface",
+    "offset_from_surface", "up_to_body", "up_to_next", "through_all_both",
+})
 
 
 @dataclass
@@ -324,6 +328,16 @@ def validate(
                 _add(errors, code="TOPOLOGY_INDEX_IN_EXCHANGE", path=f"{npath}.{bad_key}", node_id=nid_ok,
                      message=f"Layer 1 exchange graph forbids topology selector '{bad_key}'.")
 
+        # Node-level unresolved anchor flag (spec/EXCHANGE_PROFILE.md §5.3)
+        if node.get("anchor_unresolved") is True:
+            _add(
+                gaps,
+                code="ANCHOR_UNRESOLVED",
+                path=f"{npath}.anchor_unresolved",
+                node_id=nid_ok,
+                message="Node marked anchor_unresolved=true.",
+            )
+
         if ntype not in by_type:
             _add(errors, code="UNKNOWN_NODE_TYPE", path=f"{npath}.type", node_id=nid_ok,
                  message=f"Node type {ntype!r} is not registered in Profile {prof_ver}.")
@@ -383,6 +397,45 @@ def validate(
             if isinstance(node.get("sketch"), str) and isinstance(path_ref, str) and node["sketch"] == path_ref:
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.path", node_id=nid_ok,
                      message=f"Node '{nid_ok}' ({ntype}) requires 'sketch' and 'path' to reference distinct nodes (both '{path_ref}').")
+
+        if ntype == "extrude":
+            has_end = "end" in node and node.get("end") is not None
+            has_end_cond = "end_condition" in node and node.get("end_condition") is not None
+            end_val = node.get("end")
+            end_cond_val = node.get("end_condition")
+            if has_end and end_val not in EXTRUDE_END_CONDITIONS:
+                _add(
+                    errors,
+                    code="INVALID_ENUM",
+                    path=f"{npath}.end",
+                    node_id=nid_ok,
+                    message=f"extrude.end must be one of {sorted(EXTRUDE_END_CONDITIONS)} (got {end_val!r}).",
+                )
+            if has_end_cond:
+                if prof_key == "1.3":
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.end_condition",
+                        node_id=nid_ok,
+                        message="Profile 1.3 extrude forbids legacy alias 'end_condition'; use canonical 'end' (or run crosscad-ir normalize --target 1.3).",
+                    )
+                if end_cond_val not in EXTRUDE_END_CONDITIONS:
+                    _add(
+                        errors,
+                        code="INVALID_ENUM",
+                        path=f"{npath}.end_condition",
+                        node_id=nid_ok,
+                        message=f"extrude.end_condition must be one of {sorted(EXTRUDE_END_CONDITIONS)} (got {end_cond_val!r}).",
+                    )
+                elif has_end and end_val in EXTRUDE_END_CONDITIONS and end_val != end_cond_val:
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.end_condition",
+                        node_id=nid_ok,
+                        message=f"Conflicting extrude termination keys: end={end_val!r} disagrees with legacy end_condition={end_cond_val!r}.",
+                    )
 
         if ntype == "surface_cut":
             if isinstance(node.get("surface"), str):
@@ -574,17 +627,52 @@ def validate(
                         _add(errors, code="FORWARD_OR_UNKNOWN_REF", path=f"{npath}.{list_field}[{j}]",
                              node_id=nid_ok, message=f"Reference '{item}' is unknown or appears later.")
 
-        # Anchors
-        for edge_list_key in ("edges", "faces"):
+        # Anchors (spec/EXCHANGE_PROFILE.md §5.4)
+        for edge_list_key in ("edges", "faces", "remove_faces"):
             arr = node.get(edge_list_key)
             if isinstance(arr, list):
                 for j, anc in enumerate(arr):
                     _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps)
+        if isinstance(node.get("face_sets"), list):
+            for j, fset in enumerate(node["face_sets"]):
+                if isinstance(fset, list):
+                    for k, anc in enumerate(fset):
+                        _check_anchor(anc, f"{npath}.face_sets[{j}][{k}]", nid_ok, zero_tol, errors, gaps)
+        if isinstance(node.get("region_anchors"), list):
+            for j, anc in enumerate(node["region_anchors"]):
+                rpath = f"{npath}.region_anchors[{j}]"
+                _check_anchor(anc, rpath, nid_ok, zero_tol, errors, gaps)
+                if (
+                    isinstance(anc, dict)
+                    and anc.get("anchor_unresolved") is not True
+                    and anc.get("origin_anchor_verified") is not True
+                ):
+                    center = anc.get("center")
+                    if is_vec3(center) and vec_norm(center) <= zero_tol:
+                        _add(
+                            errors,
+                            code="FAKE_ZERO_ANCHOR",
+                            path=f"{rpath}.center",
+                            node_id=nid_ok,
+                            message="Anchor center=[0,0,0] rejected without origin_anchor_verified=true.",
+                        )
         for single_anchor_key in ("face", "edge", "fixed", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
                 _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)
-        if isinstance(node.get("on"), dict) and isinstance(node["on"].get("face"), dict):
-            _check_anchor(node["on"]["face"], f"{npath}.on.face", nid_ok, zero_tol, errors, gaps)
+        for nested_parent_key in ("on", "up_to", "ref", "plane"):
+            if isinstance(node.get(nested_parent_key), dict) and isinstance(node[nested_parent_key].get("face"), dict):
+                _check_anchor(
+                    node[nested_parent_key]["face"],
+                    f"{npath}.{nested_parent_key}.face",
+                    nid_ok,
+                    zero_tol,
+                    errors,
+                    gaps,
+                )
+        if isinstance(node.get("sides"), list):
+            for j, side_obj in enumerate(node["sides"]):
+                if isinstance(side_obj, dict) and isinstance(side_obj.get("anchor"), dict):
+                    _check_anchor(side_obj["anchor"], f"{npath}.sides[{j}].anchor", nid_ok, zero_tol, errors, gaps)
 
         # Component transform
         if ntype == "component":

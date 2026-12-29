@@ -130,6 +130,12 @@
                   "then": {
                     "required": ["axis"]
                   }
+                },
+                {
+                  "if": { "properties": { "type": { "const": "extrude" } } },
+                  "then": {
+                    "not": { "required": ["end_condition"] }
+                  }
                 }
               ]
             }
@@ -272,6 +278,13 @@
               "sketch": { "type": "string", "minLength": 1 },
               "operation": { "type": "string", "enum": ["boss", "cut"] },
               "end": {
+                "type": "string",
+                "enum": [
+                  "blind", "through_all", "mid_plane", "up_to_surface",
+                  "offset_from_surface", "up_to_body", "up_to_next", "through_all_both"
+                ]
+              },
+              "end_condition": {
                 "type": "string",
                 "enum": [
                   "blind", "through_all", "mid_plane", "up_to_surface",
