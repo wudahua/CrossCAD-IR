@@ -3,6 +3,29 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.3.1] - 2026-12-29
+
+> Patch release packaging Phase 3 L4 edit-trial tooling, `118/118` tri-CAD grand-slam receipts, and the `RFC-002` draft. **All frozen Profile `1.0.0–1.3.0` JSON files, `crosscad-ir` / `crosscad-evidence` schemas, 48 L0 conformance fixtures, 18 `handoff/` packages, 95 L3 evidences, and `matrix/` remain completely untouched.**
+
+### Added
+- **Phase 3 `P3-A/B/C/D` tooling & benchmark suites (PR #54, #56, #59, #66)**:
+  - `crosscad-ir matrix view` with version/package/fixture-hash filtering and three-state null reporting (`measured` / `not_applicable` / `unmeasured`).
+  - `examples/minimal_adapter/` ("Hello Plate" minimal offline L1/L2 black-box adapter & quickstart).
+  - Experimental standalone `crosscad-edit-trial/0` schema (`schema/crosscad-edit-trial.schema.json`), `spec/EDIT_TRIAL_L4.md`, and deterministic CLI commands (`edit-trial verify` & `edit-trial summary`).
+  - Official Phase 3 benchmark suites (`trials/pilot_00_ab_hole_plate/` through `trials/pilot_03_adjustable_asm/`) and frozen 10-task MVP registry (`trials/mvp_10_tasks/registry.json`, 25 applicable task×direction pairs).
+- **118/118 Tri-CAD real-machine L4 edit-trial receipts (PR #55, #57, #58, #61, #63, #64, #65, #67, #68)**:
+  - Pilot #0–#3: **69/69 (100%)** across CATIA B30 (`23`), Creo 10 (`23`), and SolidWorks 2024 (`23`).
+  - MVP-10 frozen denominator: **25/25 (100% tested)** — SolidWorks `9/9 (100%)`, CATIA `7/8 (88%) + 1 explicit GAP`, Creo `6/8 (75%) + 2 honest geometry_only`, `0` failed or uncaught silent loss, `A_protocol_semantic = 0`.
+- **GitHub Issue/PR async collaboration bus (PR #60, #62)**: `AGENTS.md` §7 dynamic `collab-board` protocol and zero-secret `.github/workflows/pr-collab-notify.yml` (`workflow_run` + `push: [main]`, replacing `pull_request_target`).
+- **`RFC-002` Draft (`spec/rfc/RFC-002-conformance-l4.md`, [#69](https://github.com/wudahua/CrossCAD-IR/issues/69))**: proposes promoting experimental `L4` in-place editing to a formal conformance level (`crosscad-edit-trial/1`, backward compatible with `/0`).
+
+### Changed
+- `crosscad_ir/edit_trial.py` & `trials/SUMMARY.md`: separated `geometry_only` from `failed_or_silent_loss` in the MVP-10 scoreboard and added `triage_counts_by_class` summary counts (PR #66).
+- `README.md`: surfaced `trials/`, `trials/SUMMARY.md`, `examples/minimal_adapter/`, `crosscad-edit-trial/0`, `spec/EDIT_TRIAL_L4.md`, and `RFC-002`.
+
+### Fixed
+- `crosscad_ir/edit_trial.py` & `trials/SUMMARY.md`: aligned `triage_counts_by_class` key `"A_protocol_gap"` with `schema/crosscad-edit-trial.schema.json` enum `"A_protocol_semantic"`.
+
 ## [1.3.0] - 2026-12-29
 
 ### Added
