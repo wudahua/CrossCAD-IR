@@ -358,6 +358,11 @@ def summarize_trials(
     ]
 
     triage_items.sort(key=lambda it: (it["suite"], it["target_cad"], it["trial_id"]))
+    triage_counts_by_class = {
+        "A_protocol_gap": sum(1 for it in triage_items if it.get("issue_class") == "A_protocol_gap"),
+        "B_adapter_codec": sum(1 for it in triage_items if it.get("issue_class") == "B_adapter_codec"),
+        "verification_gap": sum(1 for it in triage_items if it.get("issue_class") == "verification_gap"),
+    }
 
     mvp_scoreboard: dict[str, Any] | None = None
     reg_path = troot / "mvp_10_tasks/registry.json"
@@ -371,6 +376,7 @@ def summarize_trials(
                 "untested_tasks": 0,
                 "in_place_l4_passed": 0,
                 "ai_stateless_passed": 0,
+                "geometry_only": 0,
                 "explicitly_unsupported": 0,
                 "failed_or_silent_loss": 0,
             }
@@ -406,9 +412,10 @@ def summarize_trials(
 
                 any_silent_or_fail = any(
                     bool(r.get("silent_loss_detected"))
-                    or r.get("verdict") in ("execution_or_regen_failed", "geometry_only")
+                    or r.get("verdict") in ("execution_or_regen_failed", "insufficient_evidence")
                     for r in recs
                 )
+                any_geometry_only = any(r.get("verdict") == "geometry_only" for r in recs)
                 any_unsupported = any(r.get("verdict") == "explicitly_unsupported" for r in recs)
                 step1_ok = any(
                     r.get("step_index") == 1
@@ -426,6 +433,8 @@ def summarize_trials(
                 )
                 if any_silent_or_fail:
                     by_cad[cad]["failed_or_silent_loss"] += 1
+                elif any_geometry_only:
+                    by_cad[cad]["geometry_only"] += 1
                 elif any_unsupported:
                     by_cad[cad]["explicitly_unsupported"] += 1
                 else:
@@ -455,6 +464,7 @@ def summarize_trials(
         "by_link": ordered_links,
         "feature_substitutions": feature_substitutions,
         "triage_items": triage_items,
+        "triage_counts_by_class": triage_counts_by_class,
         "mvp_10_scoreboard": mvp_scoreboard,
     }
 
@@ -465,6 +475,7 @@ def _md_cell(text: str) -> str:
 
 def render_summary_markdown(summary: dict[str, Any]) -> str:
     """Render a deterministic Chinese Markdown scoreboard from ``summarize_trials`` output."""
+    tc = summary.get("triage_counts_by_class") or {}
     lines: list[str] = [
         "# CrossCAD-IR Phase 3 L4 编辑试验汇总与待证看板（`trials/SUMMARY.md`）",
         "",
@@ -473,7 +484,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"- **总回执数**：`{summary['total_receipts']}`（合法 `{summary['valid_receipts']}` / 校验错误 `{summary['invalid_receipts']}`）",
         f"- **静默丢失拦截数**：`{summary['total_silent_loss_detected']}`",
         f"- **去重特征替代声明**：`{len(summary['feature_substitutions'])}`",
-        f"- **三分类待证条目**：`{len(summary['triage_items'])}`",
+        f"- **三分类待证条目**：`{len(summary['triage_items'])}`（`A_protocol_gap`: `{tc.get('A_protocol_gap', 0)}` / `B_adapter_codec`: `{tc.get('B_adapter_codec', 0)}` / `verification_gap`: `{tc.get('verification_gap', 0)}`）",
         "",
         "## 1. 试点回执总览（Pilot × 目标 CAD）",
         "",
@@ -566,8 +577,8 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             [
                 f"- **冻结分母**：`{mvp['task_count']}` 项独立任务 / `{mvp['total_applicable_pairs']}` 个任务×方向（已测 `{mvp['total_tested_pairs']}` / 未测 `{mvp['total_untested_pairs']}`，未测保留在分母内）",
                 "",
-                "| 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 显式不支持(GAP) | 失败或静默丢失 |",
-                "| --- | ---: | ---: | ---: | --- | --- | ---: | ---: |",
+                "| 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 仅几何满足 | 显式不支持(GAP) | 失败或静默丢失 |",
+                "| --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |",
             ]
         )
         for cad in _TARGET_CADS:
@@ -578,7 +589,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             ai_txt = f"{_pct(cs['ai_stateless_passed'], app)} ｜ {_pct(cs['ai_stateless_passed'], tst)}"
             lines.append(
                 f"| `{cad}` | {app} | {tst} | {cs['untested_tasks']} | {l4_txt} | {ai_txt} | "
-                f"{cs['explicitly_unsupported']} | {cs['failed_or_silent_loss']} |"
+                f"{cs.get('geometry_only', 0)} | {cs['explicitly_unsupported']} | {cs['failed_or_silent_loss']} |"
             )
     else:
         lines.append("未检测到 `trials/mvp_10_tasks/registry.json`。")

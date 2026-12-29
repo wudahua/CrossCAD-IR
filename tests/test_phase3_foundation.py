@@ -559,6 +559,10 @@ class TestPhase3Foundation(unittest.TestCase):
         issue_classes = {it["issue_class"] for it in summary["triage_items"]}
         self.assertIn("B_adapter_codec", issue_classes)
         self.assertIn("verification_gap", issue_classes)
+        self.assertEqual(
+            summary["triage_counts_by_class"],
+            {"A_protocol_gap": 0, "B_adapter_codec": 7, "verification_gap": 1},
+        )
 
         mvp = summary["mvp_10_scoreboard"]
         self.assertIsNotNone(mvp)
@@ -570,14 +574,18 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(mvp["by_cad"]["catia"]["untested_tasks"], 0)
         self.assertEqual(mvp["by_cad"]["catia"]["in_place_l4_passed"], 7)
         self.assertEqual(mvp["by_cad"]["catia"]["ai_stateless_passed"], 7)
+        self.assertEqual(mvp["by_cad"]["catia"]["geometry_only"], 0)
         self.assertEqual(mvp["by_cad"]["catia"]["explicitly_unsupported"], 1)
         self.assertEqual(mvp["by_cad"]["catia"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["applicable_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["creo"]["tested_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["creo"]["in_place_l4_passed"], 6)
         self.assertEqual(mvp["by_cad"]["creo"]["ai_stateless_passed"], 6)
-        self.assertEqual(mvp["by_cad"]["creo"]["failed_or_silent_loss"], 2)
+        self.assertEqual(mvp["by_cad"]["creo"]["geometry_only"], 2)
+        self.assertEqual(mvp["by_cad"]["creo"]["explicitly_unsupported"], 0)
+        self.assertEqual(mvp["by_cad"]["creo"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["solidworks"]["applicable_tasks"], 9)
+        self.assertEqual(mvp["by_cad"]["solidworks"]["geometry_only"], 0)
 
         md_rendered = cx.edit_trial.render_summary_markdown(summary)
         md_disk = (trials_dir / "SUMMARY.md").read_text(encoding="utf-8")
