@@ -8,8 +8,8 @@
 
 - **MIT Clean-Room 隔离**：本仓仅存放 Layer 1 交换契约、JSON Schema、合规测试集、只读 `handoff/` 数据包、L3 实机证据与纯 Python 离线工具。**严禁**迁入任何 AGPL-3.0 源码、CAD 执行编译器、COM / Toolkit 胶水代码。
 - **分支与推送纪律**：**严禁**直接推送 `main`，**严禁**对共享分支使用 `git push --force`。所有改动必须从最新 `origin/main` 切独立分支提 PR。
-- **协议标识保持小写**：项目名/仓库名为 **CrossCAD-IR**；JSON 协议标识 `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-package/1`、`crosscad-evidence/1` **严禁**改大小写。
-- **冻结项保护**：未经 RFC 与明确授权，**严禁**改动已冻结的 `profiles/profile-1.{0,1,2}.0.json`、`schema/*.json` 及 `conformance/manifest.json` 中的既有 `L0` / `sha256` 字段。
+- **协议标识保持小写**：项目名/仓库名为 **CrossCAD-IR**；JSON 协议标识 `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`、`crosscad-package/1`、`crosscad-evidence/1`、`crosscad-edit-trial/0` **严禁**改大小写。
+- **冻结项保护**：未经 RFC 与明确授权，**严禁**改动已冻结的 `profiles/profile-1.{0,1,2,3}.0.json`、`schema/*.json` 及 `conformance/manifest.json` 中的既有 `L0` / `sha256` 字段。
 - **编码与换行**：所有文本/JSON/代码/文档统一使用 **UTF-8（无 BOM）+ LF 换行**（Windows 下执行完脚本务必核验，避免跨平台 SHA-256 失配）。
 
 ---
@@ -43,6 +43,16 @@ crosscad-ir diff-profile --base origin/main --head HEAD
 3. 若 L3 通过总数或合规等级变化，同步更新 `spec/CONFORMANCE.md`。
 4. 同步更新 `tests/test_crosscad_ir.py` 中的证据份数、矩阵记录数及新增证据/交接包断言。
 
+### 3.1 Phase 3 `trials/` 零漂移规则
+
+凡在 `trials/` 下新增或修改 `*.trial.json` 实机回执（含 `pilot_0{0..3}_*` 与 `mvp_10_tasks`），必须在**同一个 PR 分支内**执行：
+
+```bash
+python -m crosscad_ir.cli edit-trial summary trials/ --out-md trials/SUMMARY.md
+```
+
+（确认输出 `trials/SUMMARY.md` 为 UTF-8 无 BOM + LF，并通过 `tests/test_phase3_foundation.py` 中的零漂移断言。）
+
 ---
 
 ## 4. 跨内核 9 条语义红线（PR 必查）
@@ -55,7 +65,7 @@ crosscad-ir diff-profile --base origin/main --head HEAD
 6. **`region_anchors` 2D 字段对齐**：`point_2d` ↔ `interior_point` 等价，`excluded_regions` ↔ `exclude_points` 等价；消费端统一以权威 `sketch.frame` 变换到局部坐标系。
 7. **多体布尔与加强筋红线**：被 `combine` 作为工具体引用的前置 `extrude(boss)` **必须显式标注 `"merge_result": false`**；`rib` **禁止**使用 CATIA 私有 `"mode": "from_side"`，须使用方向唯一可判定的标准竖向筋。
 8. **实机证据真实性底线**：`evidence/` **禁止** `source_cad == target_cad` 自环；`PASS_CORE_STRICT` **必须**使用 `verify_mode: "final_reload"`（严禁 `memory`）；`source_cad` 必须真实归属（勿把 `hand_authored` 误标为他端）。
-9. **`handoff/` 只读隔离与哈希**：仅放纯 Layer 1 `crosscad-package/1` 数据包（不计入冻结的 38 件 L0 集），零件包含 `manifest.json`/`model.ir.json`/`baseline.json`，装配包含 `manifest.json`/`assemblies/*.ir.json`/`parts/*.ir.json`/`baseline.json`（推荐顶层 `"document_type": "assembly"` 并避免 `-0.0`）；登记 LF 归一化 SHA-256 到 `handoff/README.md` 与 `manifest.json`。
+9. **`handoff/` 只读隔离与哈希**：仅放纯 Layer 1 `crosscad-package/1` 数据包（不计入冻结的 48 件 L0 集），零件包含 `manifest.json`/`model.ir.json`/`baseline.json`，装配包含 `manifest.json`/`assemblies/*.ir.json`/`parts/*.ir.json`/`baseline.json`（推荐顶层 `"document_type": "assembly"` 并避免 `-0.0`）；登记 LF 归一化 SHA-256 到 `handoff/README.md` 与 `manifest.json`。
 
 ---
 
@@ -75,3 +85,29 @@ PR #9（F6 外偏移背面分叉）、PR #20（SW `var_fillet` 反向锥度 `COG
 - **L1 / L2 状态置绿门槛**：修改 `spec/CONFORMANCE.md` 中任意 L1/L2 单元格为 `✅` 时，PR 正文必须附带 `crosscad-ir conformance run --level L1|L2` 报告摘要（`native_called=false`）；报告字段 `conformance_level` 仅允许 `L1` 或 `L2`。
 - **发版纪律**：按 `spec/GOVERNANCE.md` 同步 `crosscad_ir/__init__.py`、`CHANGELOG.md`（非空 `## [X.Y.Z]` 段落）、`README.md` 徽章与 `@vX.Y.Z` 安装标签，并通过 `python tools/check_version_consistency.py --release-tag vX.Y.Z`。
 - **PR 备注准确**：证据 `notes` 请按实际包含的节点编写，勿套用无关节点（如不含 `var_fillet` 时勿写 `var_fillet` 备注）。
+
+---
+
+## 7. GitHub 异步协作与免 QQ 通信协议
+
+为减少人工在 QQ 间复制粘贴通知，本项目以 **「阶段总看板 Issue（当前 `#53`）+ PR 评论区」** 作为统一异步消息总线：
+
+### 7.1 路由标记约定
+
+| 位置 | 前缀 | 发布方 | 含义与端侧动作 |
+| --- | --- | --- | --- |
+| 总看板 Issue 评论 | `[TO:CATIA]` / `[TO:CREO]` / `[TO:SW]` / `[TO:ALL]` | 维护者 | 新任务派发卡（含基准 SHA、交付路径、必跑门禁、`Refs #53`） |
+| PR 评论（自动置顶更新） | `[CI:NEEDS_FIX]` | `pr-collab-notify` | CI 门禁未通过，自动挂 `needs-fix`；端侧自修后再请审 |
+| PR 评论（自动置顶更新） | `[CI:READY_FOR_REVIEW]` | `pr-collab-notify` | 全部 CI 绿通，自动挂 `ready-for-review`，可进入人工审阅 |
+| PR 评论 | `[CHANGES_REQUESTED]` | 维护者 | 审阅打回清单；端侧 Agent 跑 `gh pr view <PR> --comments` 逐条修复 |
+| PR 评论 | `[MERGED]` / `[MERGED & NEXT]` | 工作流 / 维护者 | 合入回执（含 squash SHA 与后续 `#53` 任务指引） |
+
+### 7.2 端侧仓库 `AGENTS.md` 可直接复制的 5 行接入片段
+
+```markdown
+## CrossCAD-IR 异步协同（免 QQ）
+- 开工先读总看板任务卡：`gh issue view 53 --repo wudahua/CrossCAD-IR --comments`，仅处理最新 `[TO:<本端>]` 或 `[TO:ALL]` 卡片（`<本端>` 为 `CATIA` / `CREO` / `SW`）。
+- 提 PR 正文必须包含 `Refs #53`、改动摘要、门禁结果与实测版本；若改动 `trials/` 回执，分支内同步跑 `python -m crosscad_ir.cli edit-trial summary trials/ --out-md trials/SUMMARY.md`。
+- 修补被打回或 CI 红叉 PR 前先读：`gh pr view <PR号> --repo wudahua/CrossCAD-IR --comments`，按 `[CI:NEEDS_FIX]` / `[CHANGES_REQUESTED]` 逐条修复后推送原分支。
+- 看到 PR 评论区 `[MERGED]` / `[MERGED & NEXT]` 即确认已落入 `main`，再拉取最新 `origin/main` 领取下一张任务卡。
+```
