@@ -1,0 +1,182 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-02-step2-thickness",
+  "case_id": "route2_complex_cases:r2_02_multi_bend_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.0",
+    "cad_adapter_version": "0.135.0",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_02_multi_bend_bracket/model.ir.json",
+    "fixture_sha256": "8de6c8896adc31bc8dc4f23b573435c104aacb32fe9d8357e402f0ee1f4f82cb",
+    "initial_target_file_sha256": "51085f4d949c4bf3b10be6777016f48f497e34cf7403573a5b8f715c52210a36",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "creo-r2-02-step1-flange-length",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "wall_1",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "wall_1.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:wall_1",
+      "parameter:thickness",
+      "creo_dim:d9@WALL_1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.003,
+    "post_edit_target_file_sha256": "96595dbf5565883f9bd3487f8d48dc744f23f5ef1b5afabdd34ea94d8ada513a",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_web_holes_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_WEB_HOLES_X (2x2, dir2=32mm along -Y)",
+        "valid_edit_domain": "Editing sheet thickness, flange lengths, or dir1 spacing preserves all 4 symmetric web holes",
+        "breaks_on": "Changing seed hole Y offset without updating dir2 spacing or mirroring across a non-orthogonal plane"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 3.363520337176156e-05,
+        "actual": 3.36352043564778e-05,
+        "unit": "m3",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.141,
+        "actual": 0.141,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bbox_dz_m",
+        "expected": 0.043000000000000003,
+        "actual": 0.043,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 3.363520337176156e-05,
+        "actual": 3.36352043564778e-05,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "scope": "local_feature",
+        "expected": 0.141,
+        "actual": 0.141,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bbox_dz_m",
+        "scope": "local_feature",
+        "expected": 0.043000000000000003,
+        "actual": 0.043,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "web_slot_through",
+        "scope": "local_feature",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "web_hole_count",
+        "scope": "topology_count",
+        "expected": 4,
+        "actual": 4,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "flange_hole_z_m",
+        "scope": "local_feature",
+        "expected": 0.017,
+        "actual": 0.017,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "flange_notch_through",
+        "scope": "local_feature",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "flange_top_ret.length",
+      "flange_pos_x.length"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T15:19:29+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Route 2 r2_02 Step 2 stateless edit on Creo 10: sheet thickness 2->3mm; all 3 material_outside flange offsets follow SMT_THICKNESS relation associatively.",
+  "metrics": {
+    "volume_m3": 3.36352043564778e-05,
+    "bbox_dx_m": 0.141,
+    "bbox_dy_m": 0.06,
+    "bbox_dz_m": 0.043,
+    "flange_hole_z_m": 0.017,
+    "readback_dim_post_reload": "d9@WALL_1"
+  }
+}

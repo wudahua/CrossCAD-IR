@@ -1,0 +1,161 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-01-step1-cavity-depth",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.0",
+    "cad_adapter_version": "0.135.0",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "e6cc82b20ed263d6b75f999b5a0eea6d90c17c7de0680618c55b9343053119db",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "cut_twin_cavity",
+    "parameter": "depth",
+    "expected_before": 0.024,
+    "requested_value": 0.028,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "cut_twin_cavity.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:cut_twin_cavity",
+      "parameter:depth",
+      "creo_dim:d38@CUT_TWIN_CAVITY"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.024
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.028,
+    "post_edit_target_file_sha256": "0aec388ca2e1b449304aa29765d37063da29c231afbc0c520b1ac146f5e81dac",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_bolts_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_BOLTS_X (3x2, dir2=100mm along -Y)",
+        "valid_edit_domain": "Editing dir1 spacing (d82) updates all 6 bolt holes symmetrically across Y=0",
+        "breaks_on": "Changing seed Y offset without updating dir2 spacing (d83) or mirroring across a non-orthogonal/offset plane"
+      },
+      {
+        "source_node_id": "mir_cbore_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_CBORE_X (3x2, dir2=100mm along -Y)",
+        "valid_edit_domain": "Editing dir1 spacing (d101) updates all 6 counterbores symmetrically across Y=0",
+        "breaks_on": "Changing seed Y offset without updating dir2 spacing (d102) or mirroring across a non-orthogonal/offset plane"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000391271463590039,
+        "actual": 0.00039127150044220526,
+        "unit": "m3",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 0.000391271463590039,
+        "actual": 0.00039127150044220526,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "scope": "local_feature",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "scope": "local_feature",
+        "expected": 0.036000000000000004,
+        "actual": 0.036,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "side_port_through",
+        "scope": "local_feature",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_hole_count",
+        "scope": "topology_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_shaft_drive.profile[0].diameter",
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T15:16:00+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Route 2 r2_01 Step 1 live in-place edit on Creo 10: twin cavity depth 24->28mm; verified post-reload B-rep floor Z, counterbore bottom Z, side port, and 6 bolt holes.",
+  "metrics": {
+    "volume_m3": 0.00039127150044220526,
+    "cavity_floor_z_m": 0.012,
+    "readback_dim_post_reload": "d38@CUT_TWIN_CAVITY"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-01-step3-bolt-spacing",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.0",
+    "cad_adapter_version": "0.135.0",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "9b9eb9f71f9c243e57378de5b83e6375bce0c083c204834a481fe3b6525010f3",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "creo-r2-01-step2-drive-bore",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_bolts_x,pat_cbore_x",
+    "parameter": "spacing",
+    "expected_before": 0.034,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_bolts_x,pat_cbore_x",
+      "creo_dim:d82@PAT_BOLTS_X",
+      "creo_dim:d101@PAT_CBORE_X"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.034
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.03,
+    "post_edit_target_file_sha256": "4889fc0818c560f10af01885c6b6318b086615ae395d2e22f4df45378245288c",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_bolts_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_BOLTS_X (3x2, dir2=100mm along -Y)",
+        "valid_edit_domain": "Editing dir1 spacing (d82) updates all 6 bolt holes symmetrically across Y=0",
+        "breaks_on": "Changing seed Y offset without updating dir2 spacing (d83) or mirroring across a non-orthogonal/offset plane"
+      },
+      {
+        "source_node_id": "mir_cbore_y",
+        "source_type": "mirror",
+        "target_op": "Merged into 2D linear_pattern PAT_CBORE_X (3x2, dir2=100mm along -Y)",
+        "valid_edit_domain": "Editing dir1 spacing (d101) updates all 6 counterbores symmetrically across Y=0",
+        "breaks_on": "Changing seed Y offset without updating dir2 spacing (d102) or mirroring across a non-orthogonal/offset plane"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "bolt_col0_x_m",
+        "expected": -0.034,
+        "actual": -0.034,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bolt_col1_x_m",
+        "expected": -0.0040000000000000036,
+        "actual": -0.004,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bolt_col2_x_m",
+        "expected": 0.025999999999999995,
+        "actual": 0.026,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 6.122173005485808e-05,
+        "actual": 6.122992427563086e-05,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 0.00038855712753733745,
+        "actual": 0.0003885571535194843,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_col0_x_m",
+        "scope": "local_feature",
+        "expected": -0.034,
+        "actual": -0.034,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_col1_x_m",
+        "scope": "local_feature",
+        "expected": -0.0040000000000000036,
+        "actual": -0.004,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_col2_x_m",
+        "scope": "local_feature",
+        "expected": 0.025999999999999995,
+        "actual": 0.026,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "scope": "local_feature",
+        "expected": 0.036000000000000004,
+        "actual": 0.036,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "scope": "global_mass",
+        "expected": 6.122173005485808e-05,
+        "actual": 6.122992427563086e-05,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_hole_count",
+        "scope": "topology_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "cut_twin_cavity.depth",
+      "sk_shaft_drive.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T15:16:00+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Route 2 r2_01 Step 3 stateless edit on Creo 10: linear pattern spacing 34->30mm for both bolt holes and counterbores; verified CG X shift and 6 bolt holes.",
+  "metrics": {
+    "volume_m3": 0.0003885571535194843,
+    "cg_x_m": 6.122992427563086e-05,
+    "bolt_x_positions_m": [
+      -0.034,
+      -0.004,
+      0.026
+    ],
+    "readback_before_by_pattern": {
+      "pat_bolts_x": 0.034,
+      "pat_cbore_x": 0.034
+    },
+    "readback_after_by_pattern": {
+      "pat_bolts_x": 0.03,
+      "pat_cbore_x": 0.03
+    }
+  }
+}

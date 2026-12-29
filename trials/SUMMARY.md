@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`140`（合法 `140` / 校验错误 `0`）
+- **总回执数**：`152`（合法 `152` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
-- **去重特征替代声明**：`21`
-- **三分类待证条目**：`12`（`A_protocol_semantic`: `0` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
+- **去重特征替代声明**：`28`
+- **三分类待证条目**：`13`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -24,7 +24,7 @@
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `route2_complex_cases` | `catia` | 10 | 8/10 | 0/0 | 5 | 0 | `MCP_CATIA_MechDog 1.17.1` |
-| `route2_complex_cases` | `creo` | 未测 | — | — | — | — | — |
+| `route2_complex_cases` | `creo` | 12 | 11/12 | 0/0 | 7 | 0 | `MCP_CREO_MechDog 0.135.0` |
 | `route2_complex_cases` | `solidworks` | 12 | 11/12 | 0/0 | 7 | 0 | `MCP_Solidworks_Mechdog 0.34.1` |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
@@ -36,7 +36,7 @@
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 42 | 36 | 33 | 6 | 6 | 2 |
-| `hand_authored -> creo` | 33 | 27 | 27 | 6 | 6 | 2 |
+| `hand_authored -> creo` | 45 | 39 | 38 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 45 | 39 | 38 | 6 | 6 | 2 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
 | `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
@@ -66,6 +66,13 @@
 | `route2_complex_cases` | `catia` | `mir_bolts_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_bolts_x (dir2=y, count=2, spacing=100.0 mm) | bolt seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing bolt seed Y offset without updating dir2_spacing, or making Y-sides asymmetric |
 | `route2_complex_cases` | `catia` | `mir_cbore_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_cbore_x (dir2=y, count=2, spacing=100.0 mm) | counterbore seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing counterbore seed Y offset without updating dir2_spacing, or decoupling from pat_bolts_x |
 | `route2_complex_cases` | `catia` | `solid_full_frame` (`mirror_body`) | Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True) | merge_solids=true across canonical origin datum planes (front/top/right) | merge_solids=false or non-zero plane offset |
+| `route2_complex_cases` | `creo` | `mate_coinc_jl_z` (`mate`) | Rewritten nested sub-leaf origin-coplanar face jaw_left_sub/jaw_carrier_1 -> jaw_left_sub FRONT datum plane | Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module | Translating jaw_carrier_1 away from Z=0 inside jaw_module |
+| `route2_complex_cases` | `creo` | `mate_coinc_jr_z` (`mate`) | Rewritten nested sub-leaf origin-coplanar face jaw_right_sub/jaw_carrier_1 -> jaw_right_sub FRONT datum plane | Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module | Translating jaw_carrier_1 away from Z=0 inside jaw_module |
+| `route2_complex_cases` | `creo` | `mir_bolts_y` (`mirror`) | Merged into 2D linear_pattern PAT_BOLTS_X (3x2, dir2=100mm along -Y) | Editing dir1 spacing (d82) updates all 6 bolt holes symmetrically across Y=0 | Changing seed Y offset without updating dir2 spacing (d83) or mirroring across a non-orthogonal/offset plane |
+| `route2_complex_cases` | `creo` | `mir_cbore_y` (`mirror`) | Merged into 2D linear_pattern PAT_CBORE_X (3x2, dir2=100mm along -Y) | Editing dir1 spacing (d101) updates all 6 counterbores symmetrically across Y=0 | Changing seed Y offset without updating dir2 spacing (d102) or mirroring across a non-orthogonal/offset plane |
+| `route2_complex_cases` | `creo` | `mir_web_holes_y` (`mirror`) | Merged into 2D linear_pattern PAT_WEB_HOLES_X (2x2, dir2=32mm along -Y) | Editing sheet thickness, flange lengths, or dir1 spacing preserves all 4 symmetric web holes | Changing seed hole Y offset without updating dir2 spacing or mirroring across a non-orthogonal plane |
+| `route2_complex_cases` | `creo` | `solid_full_frame` (`mirror_body`) | Lowered to whole-part mirror (PRO_FEAT_GEN_MERGE) with keep_original=true across TOP (Y=0) plane (FEAT-261) | Single active solid body before mirror with merge_solids=true | Multi-body selective mirror or merge_solids=false |
+| `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260) | Editing downstream thicken/cuts preserves the swept visor surface | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
 
 ## 4. 三分类待证看板（A / B / Verification-Gap）
 
@@ -82,6 +89,7 @@
 | `sw-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face via fixed RefPlane z=0.010 m (bottom_z=0.007 m instead of 0.017 m) |
 | `catia-r2-02-step1-gap-sheet-metal` | `route2_complex_cases` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation exposes no Sheet Metal geometry API (nodes=['wall_1', 'flange_pos_x', 'flange_neg_x', 'flange_top_ret']). |
 | `catia-r2-04-step2-path-radius` | `route2_complex_cases` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | B_adapter_codec: lower_sketch emits arc_3point without a driving radius+center constraint, so sk_sweep_path exposes 0 editable arc_radius parameters in catia_inspect_editable_parameters (retroactive AddMonoEltCst(14)=90 probe left surf_visor area unchanged at 0.002585288791279859 m2). |
+| `creo-r2-04-step2-path-radius` | `route2_complex_cases` | `creo` | `main_edit` | `explicitly_unsupported` | `A_protocol_semantic` | 否 | Creo 10 uniquely exposed driving arc radius d2=80.0mm (PRODIMTYPE_RADIUS) on SK_SWEEP_PATH, confirming the target parameter itself is resolvable on Creo. |
 | `sw-r2-04-step2-sweep-radius` | `route2_complex_cases` | `solidworks` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | arc_3point auto_dimension exposed 2 matching 0.080m radius dim(s): [('草图1', 'D1@草图1@r2_04_step1.Part', 0.08), ('草图1', 'D3@草图1@r2_04_step1.Part', 0.08)]; refusing write per L4 ambiguity guard. |
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）
