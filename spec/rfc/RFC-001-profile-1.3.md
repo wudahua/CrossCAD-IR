@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | **RFC 编号** | `RFC-001` |
-| **状态** | **Accepted（3/3 三方终审签字通过：SolidWorks ✅ [#8153023632](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153023632) ｜ CATIA ✅ [#8153067904](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153067904) ｜ Creo ✅ [#8153537318](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153537318)）** |
+| **状态** | **Frozen / Released in `v1.3.0`**（3/3 三方终审签字：SolidWorks ✅ [#8153023632](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153023632) ｜ CATIA ✅ [#8153067904](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153067904) ｜ Creo ✅ [#8153537318](https://github.com/wudahua/CrossCAD-IR/issues/37#issuecomment-8153537318)；Stage 3 实机 3/3 完结：SW PR #47 ｜ CATIA PR #48 ｜ Creo PR #51） |
 | **变更分级** | **`change:A-minor`**（严格向后兼容，不改动已冻结的 `profile-1.{0,1,2}.0.json` 与既有 `L0` 夹具） |
 | **目标契约** | `schema_version: "crosscad-ir/1.3"` · `profiles/profile-1.3.0.json`（38 → **39 节点**） |
 | **关联议题** | [#37](https://github.com/wudahua/CrossCAD-IR/issues/37)（SW2024 SP4 / CATIA V5 B30 SP0 / Creo 10.0.0.0 三方实机标定齐备） |

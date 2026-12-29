@@ -4,9 +4,9 @@
 
 > **Copyright (c) 2026 MechDog Project Contributors**  
 > **License**: MIT  
-> **Profile Version**: `1.2.0`（frozen） / `1.3.0`（draft，RFC-001 已 3/3 签字通过）
+> **Profile Version**: `1.3.0`（frozen，向后兼容 `1.0.0` / `1.1.0` / `1.2.0`）
 > **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}`
-> **Status**: `1.2.0` `frozen`（随 `v1.2.0` 正式冻结），`1.3.0` `draft`（待双端/三端实机 L3 验收后冻结）。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
+> **Status**: `1.3.0` `frozen`（随 `v1.3.0` 正式冻结，SW / CATIA / Creo 三端 Stage 3 实机证据齐备）。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
 
 ---
 
@@ -56,9 +56,9 @@
 
 ### 2.2 词表隔离与装配节点顺序
 
-[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（draft）扩充至 **39 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
+[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（frozen）扩充至 **39 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
 
-- **零件词表（1.2 为 36 种，1.3 为 37 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（draft）新增独立拔模 `draft`。
+- **零件词表（1.2 为 36 种，1.3 为 37 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（frozen）新增独立拔模 `draft`。
 - **装配词表（2 种）**：`component`, `mate`。
 
 硬约束：
@@ -83,7 +83,7 @@
   - **禁止 `radii` 字段**（避免与 SW Layer 0 的 `float[]` 产生同名类型冲突）。SW 的 2 元素 `radii: [r0, r1]` 与 Creo 草案对象数组可先经 `crosscad-ir normalize` 透明转为 `control_points`（规则 `var_fillet.radii_to_control_points`；>2 元素纯浮点数组不猜中间 `ratio`，保留报错）。
   - **跨内核 `ratio` 边向约定**：Parasolid / Granite / CGM 对同一条边的内部 `StartVertex → EndVertex` 拓扑方向未必一致（SW 2026 SP0.0 实测 `surface_cut_var_fillet.json` 边 `[0.04, 0.03, 0..0.015]` 相对 Creo 10 / CATIA B30 反向，互换端点半径后 `COG_z = 0.007499802 m`，与 Creo 10 / CATIA B30 4 项几何指标差均 `< 1.9e-6`）。规范规定：对任意非闭合边，`ratio=0 → ratio=1` 统一按两端点世界坐标字典序 `(x, y, z)` 升序定义（容差 `1e-9 m`）；若目标内核原生边起终点为降序，执行端须将 `ratio` 映射为 `1 - ratio`（等价地互换 `start_radius` / `end_radius`）。跨内核交换且对锥度方向敏感时，优先推荐使用 3D `control_points[].point` 显式锚定半径位置。
 
-### 2.2.2 Profile 1.3 草案扩展与语义收口（[RFC-001](rfc/RFC-001-profile-1.3.md)，A 类）
+### 2.2.2 Profile 1.3 正式扩展与语义收口（[RFC-001](rfc/RFC-001-profile-1.3.md)，A 类，frozen）
 
 以下规则适用于 `schema_version = "crosscad-ir/1.3"`（所有 1.0–1.2 既有文档保持完全向后兼容）：
 
@@ -102,7 +102,7 @@
 
 ### 2.2.3 Profile 1.3 契约表勘误与历史冻结表差异说明
 
-为严格遵守“已冻结的 `profiles/profile-1.{0,1,2}.0.json` 与既有 `conformance/` 夹具只读不动”的治理红线，以下 5 项经审计确认的 Profile 契约表与 Schema/校验器对齐勘误仅落地于未冻结的 [`profiles/profile-1.3.0.json`](../profiles/profile-1.3.0.json)（以及 `1.3` 门控的 Schema/校验器规则），不回写已冻结的历史文件：
+为严格遵守“已冻结的 `profiles/profile-1.{0,1,2}.0.json` 与既有 `conformance/` 夹具只读不动”的治理红线，以下经审计确认的 Profile 契约表与 Schema/校验器对齐勘误仅落地于 [`profiles/profile-1.3.0.json`](../profiles/profile-1.3.0.json)（随 `v1.3.0` 正式冻结）以及 `1.3` 门控的 Schema/校验器规则，不回写已冻结的历史文件：
 
 1. **`revolve.operation` 补列必填**：`crosscad-ir.schema.json` 自 `1.0` 起已将 `revolve.operation ∈ {"boss", "cut"}` 设为必填，但冻结的 `1.0–1.2` Profile 表漏列；`1.3.0` 已补齐 `"operation"` 至 `required_fields` 与 `preconditions`。
 2. **`fillet` / `chamfer` 清理禁用拓扑键**：`validate.py` 与 `crosscad-ir.schema.json` 自 `1.0` 起即在 Layer 1 严禁 `edge_indices`、`edge_conditions`、`select_all_edges`（报 `TOPOLOGY_INDEX_IN_EXCHANGE`）；`1.3.0` 已将 `fillet` 的 `required_fields` 修正为 `edges|face_sets`、将 `chamfer` 修正为 `edges`，仅保留几何锚点写法。
