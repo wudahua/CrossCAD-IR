@@ -1,0 +1,115 @@
+{
+  "pilot_id": "pilot_00_ab_hole_plate",
+  "title": "A/B Single-Variable Hole Plate Termination Trial (Through vs Blind 10 mm)",
+  "status": "ready_for_tri_cad_trial",
+  "units": "SI (meters, m3, m2)",
+  "fixtures": {
+    "plate_a_through": {
+      "path": "trials/pilot_00_ab_hole_plate/plate_a_through.ir.json",
+      "sha256_lf": "48612a4ea8c9baba65794ab92ddc41656ae0ba2b0be5e1a2fa994988be971e50",
+      "intent": "Ø10 mm hole remains through_all for any positive plate thickness"
+    },
+    "plate_b_blind_10mm": {
+      "path": "trials/pilot_00_ab_hole_plate/plate_b_blind_10mm.ir.json",
+      "sha256_lf": "277168e301239d847372ac5dc7bb3aabc12f58dd1cc2c1e3c2dd70bd79cc8e98",
+      "intent": "Ø10 mm flat-bottom cut remains blind depth=10 mm from z=0 regardless of plate thickness"
+    }
+  },
+  "edit_sequence": [
+    {
+      "step_index": 0,
+      "label": "initial_baseline",
+      "plate_thickness_m": 0.01,
+      "plate_a": {
+        "volume_m3": 4.721460183660255e-05,
+        "surface_area_m2": 0.01255707963267949,
+        "through_hole": true,
+        "hole_depth_m": 0.01,
+        "top_wall_m": 0.0
+      },
+      "plate_b": {
+        "volume_m3": 4.721460183660255e-05,
+        "surface_area_m2": 0.01255707963267949,
+        "through_hole": true,
+        "hole_depth_m": 0.01,
+        "top_wall_m": 0.0
+      },
+      "volume_delta_b_minus_a_m3": 0.0
+    },
+    {
+      "step_index": 1,
+      "edit_track": "in_place_l4",
+      "label": "thicken_10_to_20mm",
+      "target_node_id": "pad_base",
+      "parameter": "depth",
+      "expected_before_m": 0.01,
+      "requested_value_m": 0.02,
+      "plate_a": {
+        "volume_m3": 9.442920367320509e-05,
+        "surface_area_m2": 0.01567123889803847,
+        "through_hole": true,
+        "hole_depth_m": 0.02,
+        "top_wall_m": 0.0
+      },
+      "plate_b": {
+        "volume_m3": 9.521460183660254e-05,
+        "surface_area_m2": 0.01551415926535898,
+        "through_hole": false,
+        "hole_depth_m": 0.01,
+        "top_wall_m": 0.01
+      },
+      "volume_delta_b_minus_a_m3": 7.853981633974485e-07
+    },
+    {
+      "step_index": 2,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "reopen_and_set_15mm",
+      "target_node_id": "pad_base",
+      "parameter": "depth",
+      "expected_before_m": 0.02,
+      "requested_value_m": 0.015,
+      "plate_a": {
+        "volume_m3": 7.082190275490382e-05,
+        "surface_area_m2": 0.01411415926535898,
+        "through_hole": true,
+        "hole_depth_m": 0.015,
+        "top_wall_m": 0.0
+      },
+      "plate_b": {
+        "volume_m3": 7.121460183660254e-05,
+        "surface_area_m2": 0.01411415926535898,
+        "through_hole": false,
+        "hole_depth_m": 0.01,
+        "top_wall_m": 0.005
+      },
+      "volume_delta_b_minus_a_m3": 3.926990816987175e-07
+    }
+  ],
+  "guard_negative_cases": [
+    {
+      "guard_id": "guard_01_ambiguous_instance",
+      "scenario": "Two identical plate instances exist without instance_path",
+      "expected_unresolved_reason": "MultipleCandidates",
+      "expected_write_called": false
+    },
+    {
+      "guard_id": "guard_02_human_edit_conflict_18mm",
+      "scenario": "Human manually edited pad_base.depth to 0.018 m between step 1 (0.020 m) and step 2",
+      "expected_unresolved_reason": "ConflictingIdentities",
+      "expected_write_called": false
+    },
+    {
+      "guard_id": "guard_03_stale_or_failed_regen",
+      "scenario": "Regeneration fails or returns stale cached volume after parameter edit",
+      "expected_regen_status": ["failed", "stale"],
+      "expected_previous_file_preserved": true
+    },
+    {
+      "guard_id": "guard_04_through_flattened_to_blind",
+      "scenario": "Target adapter silently converted plate_a cut_hole through_all into blind depth=0.010 m",
+      "expected_silent_loss_detected": true,
+      "forbidden_verdict": "task_satisfied"
+    }
+  ]
+}

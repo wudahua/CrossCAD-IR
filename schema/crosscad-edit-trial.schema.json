@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/main/schema/crosscad-edit-trial.schema.json",
+  "title": "CrossCAD-IR Independent L4 Edit-Trial Receipt (crosscad-edit-trial/0)",
+  "description": "Experimental standalone receipt for Phase 3 in-place edit, regeneration, AI stateless read-back, and stop-write guard trials. Isolated from frozen L0-L3 and crosscad-evidence/1 (MIT, clean-room).",
+  "type": "object",
+  "required": [
+    "trial_schema",
+    "trial_id",
+    "case_id",
+    "trial_kind",
+    "edit_track",
+    "link",
+    "target",
+    "source_baseline",
+    "step_index",
+    "previous_trial_id",
+    "session_cleared",
+    "edit_request",
+    "targeting",
+    "native_write",
+    "dependency_audit",
+    "verdict",
+    "silent_loss_detected",
+    "run_at",
+    "operator"
+  ],
+  "properties": {
+    "trial_schema": { "const": "crosscad-edit-trial/0" },
+    "trial_id": { "type": "string", "minLength": 1 },
+    "case_id": { "type": "string", "minLength": 1 },
+    "trial_kind": { "type": "string", "enum": ["main_edit", "guard_negative"] },
+    "edit_track": {
+      "type": "string",
+      "enum": ["in_place_l4", "ai_stateless_second_edit", "ir_rebuild_control"]
+    },
+    "link": {
+      "type": "object",
+      "required": ["source_cad", "target_cad"],
+      "properties": {
+        "source_cad": { "type": "string", "enum": ["solidworks", "creo", "catia", "hand_authored"] },
+        "target_cad": { "type": "string", "enum": ["solidworks", "creo", "catia"] }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["cad_version", "server", "crosscad_ir_package"],
+      "properties": {
+        "cad_version": { "type": "string", "minLength": 1 },
+        "server": { "type": "string", "minLength": 1 },
+        "crosscad_ir_package": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source_baseline": {
+      "type": "object",
+      "required": ["fixture", "fixture_sha256", "initial_target_file_sha256"],
+      "properties": {
+        "fixture": { "type": "string", "minLength": 1 },
+        "fixture_sha256": { "$ref": "#/$defs/sha256" },
+        "initial_target_file_sha256": { "$ref": "#/$defs/sha256" },
+        "l3_evidence_ref": { "type": ["string", "null"] }
+      }
+    },
+    "step_index": { "type": "integer", "minimum": 1 },
+    "previous_trial_id": { "type": ["string", "null"] },
+    "session_cleared": { "type": "boolean" },
+    "edit_request": {
+      "type": "object",
+      "required": [
+        "target_node_id",
+        "parameter",
+        "expected_before",
+        "requested_value",
+        "unit",
+        "allowed_write_scope"
+      ],
+      "properties": {
+        "target_node_id": { "type": "string", "minLength": 1 },
+        "parameter": { "type": "string", "minLength": 1 },
+        "expected_before": { "type": ["number", "string", "boolean"] },
+        "requested_value": { "type": ["number", "string", "boolean"] },
+        "unit": { "type": "string", "minLength": 1 },
+        "allowed_write_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "instance_path": { "type": ["string", "null"] },
+        "configuration": { "type": ["string", "null"] },
+        "binding_mode": { "type": "string", "enum": ["literal", "parameter", "negated_parameter", "unknown"] }
+      }
+    },
+    "targeting": {
+      "type": "object",
+      "required": ["anchor_state", "candidate_count", "match_basis"],
+      "properties": {
+        "anchor_state": { "type": "string", "enum": ["input", "pinned", "current", "native"] },
+        "candidate_count": { "type": "integer", "minimum": 0 },
+        "match_basis": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "witness": {
+          "type": "object",
+          "properties": {
+            "point": { "$ref": "#/$defs/vec3" },
+            "direction": { "$ref": "#/$defs/vec3" },
+            "endpoints": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "$ref": "#/$defs/vec3" }
+            },
+            "frame": {
+              "type": "object",
+              "required": ["origin", "xdir", "ydir"],
+              "properties": {
+                "origin": { "$ref": "#/$defs/vec3" },
+                "xdir": { "$ref": "#/$defs/vec3" },
+                "ydir": { "$ref": "#/$defs/vec3" }
+              }
+            }
+          }
+        },
+        "unresolved_reason": {
+          "type": ["string", "null"],
+          "enum": ["NotFound", "MultipleCandidates", "ConflictingIdentities", "DifferentEvaluation", null]
+        },
+        "readback_before": { "type": ["number", "string", "boolean", "null"] }
+      }
+    },
+    "native_write": {
+      "type": "object",
+      "required": ["write_called", "write_call_count", "regen_status", "saved_reloaded"],
+      "properties": {
+        "write_called": { "type": "boolean" },
+        "write_call_count": { "type": "integer", "minimum": 0 },
+        "regen_status": { "type": "string", "enum": ["current", "stale", "failed", "not_run"] },
+        "saved_reloaded": { "type": "boolean" },
+        "post_edit_target_file_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "previous_file_preserved": { "type": "boolean" }
+      }
+    },
+    "dependency_audit": {
+      "type": "object",
+      "required": [
+        "feature_substitutions",
+        "expected_changes",
+        "invariants",
+        "lost_relations",
+        "writable_next"
+      ],
+      "properties": {
+        "feature_substitutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_node_id", "source_type", "target_op", "valid_edit_domain"],
+            "properties": {
+              "source_node_id": { "type": "string", "minLength": 1 },
+              "source_type": { "type": "string", "minLength": 1 },
+              "target_op": { "type": "string", "minLength": 1 },
+              "valid_edit_domain": { "type": "string", "minLength": 1 },
+              "breaks_on": { "type": "string" }
+            }
+          }
+        },
+        "expected_changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "expected", "actual", "passed"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "expected": { "type": ["number", "string", "boolean"] },
+              "actual": { "type": ["number", "string", "boolean", "null"] },
+              "unit": { "type": "string" },
+              "tol": { "type": "number", "minimum": 0 },
+              "passed": { "type": "boolean" }
+            }
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "expected", "actual", "measured_on_state", "passed"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "expected": { "type": ["number", "string", "boolean"] },
+              "actual": { "type": ["number", "string", "boolean", "null"] },
+              "unit": { "type": "string" },
+              "tol": { "type": "number", "minimum": 0 },
+              "measured_on_state": { "type": "string", "enum": ["post_reload", "stale_cached", "unmeasured"] },
+              "passed": { "type": "boolean" }
+            }
+          }
+        },
+        "lost_relations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "writable_next": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "issue_class": {
+          "type": ["string", "null"],
+          "enum": ["A_protocol_semantic", "B_adapter_codec", "verification_gap", null]
+        }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "task_satisfied",
+        "geometry_only",
+        "explicitly_unsupported",
+        "execution_or_regen_failed",
+        "insufficient_evidence",
+        "guard_refused_as_expected"
+      ]
+    },
+    "silent_loss_detected": { "type": "boolean" },
+    "metrics": { "type": "object" },
+    "diagnostics": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "run_at": { "type": "string", "minLength": 10 },
+    "operator": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}
