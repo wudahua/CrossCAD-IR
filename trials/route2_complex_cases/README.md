@@ -1,6 +1,6 @@
 # Phase 4 路线 2：真实复杂工程件压测（反推 `Profile 1.4`）
 
-> **状态**：**`frozen_batch_1`**（首批 4 套 100% MIT Clean-Room `crosscad-ir/1.3` 基准包已冻结待测，跟踪看板 [Issue #73](https://github.com/wudahua/CrossCAD-IR/issues/73)）  
+> **状态**：**`batch_1_completed_rfc003_draft`**（首批 4 套 100% MIT Clean-Room `crosscad-ir/1.3` 基准包三端 **`34/34`** 回执已收官：SW `11/12 + 1 B` ｜ CATIA `8/10 + 2 GAP/B` ｜ Creo `11/12 + 1 A_protocol_semantic`；已正式起草 [`RFC-003: Profile 1.4.0`](../../spec/rfc/RFC-003-profile-1.4.md) 待三方在 [Issue #73](https://github.com/wudahua/CrossCAD-IR/issues/73) 评审签字）  
 > **隔离原则**：本目录**完全独立于**已冻结的 `conformance/`（48 件 L0–L2）、`handoff/`（18 套）、`evidence/`（95 份 L3）、Pilot #0–#3（69/69）与 MVP-10（25/25）。  
 > **战略定位**：紧接 `RFC-002`（`L4 ✅`）之后的**近期主线（P0）**；下游生态全链路 Demo（跨 CAD → L4 → `ClashMate` → `AssetMate`）已明确延后至最远期规划（P3）。
 

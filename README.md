@@ -35,7 +35,7 @@
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 18 套，含 6 个装配样板。其中 `handoff/catia/` 9 件（6 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 夹具集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 95 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
-| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（Pilot #0–#3 `69/69` + MVP-10 非 GAP `24/24` 零降级，`118/118` 份回执与零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)）；另含独立筹备中的 [`route2_complex_cases/`](trials/route2_complex_cases/README.md) 复杂工程件压测框架 |
+| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`152/152`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 Batch 1 `34/34` [已反推出 [`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 草案]，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
@@ -87,7 +87,8 @@ crosscad-ir evidence verify evidence/
 crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme README.md
 crosscad-ir matrix view --evidence evidence/ --target-cad creo
 
-# 校验与汇总 Phase 3 试行 L4 原位编辑回执看板
+# 校验与汇总正式 L4 原位编辑回执看板
+crosscad-ir edit-trial verify trials/
 crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md
 
 # 检测两个版本 Profile 是否存在破坏性变更
