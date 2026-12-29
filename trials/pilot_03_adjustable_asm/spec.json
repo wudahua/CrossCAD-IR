@@ -1,0 +1,165 @@
+{
+  "pilot_id": "pilot_03_adjustable_asm",
+  "title": "Adjustable Distance Assembly & DOF Probe",
+  "status": "ready_for_tri_cad_trial",
+  "units": "SI (meters, radians, m3, m2)",
+  "package_files": {
+    "manifest": {
+      "path": "trials/pilot_03_adjustable_asm/manifest.json",
+      "sha256_lf": "85c1ae1e8fcaec3b03333d561ea017e88f3274f686444028daa084e33ae40f8d"
+    },
+    "entry": {
+      "path": "trials/pilot_03_adjustable_asm/assemblies/adjustable_slider.ir.json",
+      "sha256_lf": "ac25e591c86b8a44c1394abeff089b6965415324b6096dbdd87d39ad4e954431"
+    },
+    "parts": [
+      {
+        "path": "trials/pilot_03_adjustable_asm/parts/fixed_base.ir.json",
+        "sha256_lf": "df7e209980aa91715aa3615ad1fd9da2117ab044b000dcfb6d2dec9b79bf9255"
+      },
+      {
+        "path": "trials/pilot_03_adjustable_asm/parts/slider_block.ir.json",
+        "sha256_lf": "f2cd88e252166fa6c0e39706d962a2e612248ce329e440dcd83e3cab7efdc8c0"
+      }
+    ]
+  },
+  "edit_sequence": [
+    {
+      "step_index": 0,
+      "label": "initial_baseline",
+      "mate_dist_x_m": 0.01,
+      "slider_origin_m": [
+        0.01,
+        0.0,
+        0.0
+      ],
+      "fixed_base_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_volume_m3": 2.2000000000000003e-05,
+      "total_surface_area_m2": 0.007000000000000001,
+      "cg_m": [
+        -0.007727272727272729,
+        0.0,
+        0.005
+      ],
+      "bbox_min_m": [
+        -0.04,
+        -0.02,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.04,
+        0.02,
+        0.01
+      ],
+      "interference_expected": false
+    },
+    {
+      "step_index": 1,
+      "edit_track": "in_place_l4",
+      "label": "distance_10_to_25mm",
+      "target_node_id": "mate_dist_x",
+      "parameter": "value",
+      "expected_before_m": 0.01,
+      "requested_value_m": 0.025,
+      "mate_dist_x_m": 0.025,
+      "slider_origin_m": [
+        0.025,
+        0.0,
+        0.0
+      ],
+      "fixed_base_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_volume_m3": 2.2000000000000003e-05,
+      "total_surface_area_m2": 0.007000000000000001,
+      "cg_m": [
+        -0.0036363636363636394,
+        0.0,
+        0.005
+      ],
+      "bbox_min_m": [
+        -0.04,
+        -0.02,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.055,
+        0.02,
+        0.01
+      ],
+      "interference_expected": false
+    },
+    {
+      "step_index": 2,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "distance_25_to_5mm_no_flip",
+      "target_node_id": "mate_dist_x",
+      "parameter": "value",
+      "expected_before_m": 0.025,
+      "requested_value_m": 0.005,
+      "sign_guard": "slider_origin_m[0] must remain +0.005 (not flipped to -0.005)",
+      "mate_dist_x_m": 0.005,
+      "slider_origin_m": [
+        0.005,
+        0.0,
+        0.0
+      ],
+      "fixed_base_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_volume_m3": 2.2000000000000003e-05,
+      "total_surface_area_m2": 0.007000000000000001,
+      "cg_m": [
+        -0.009090909090909092,
+        0.0,
+        0.005
+      ],
+      "bbox_min_m": [
+        -0.04,
+        -0.02,
+        0.0
+      ],
+      "bbox_max_m": [
+        0.034999999999999996,
+        0.02,
+        0.01
+      ],
+      "interference_expected": false
+    },
+    {
+      "step_index": 3,
+      "edit_track": "dof_probe",
+      "label": "suppress_and_unsuppress_distance_mate_on_copy",
+      "target_node_id": "mate_dist_x",
+      "on_suppressed_expected_free_dofs": [
+        "translation_x"
+      ],
+      "on_suppressed_locked_dofs": [
+        "translation_y",
+        "translation_z",
+        "rotation_x",
+        "rotation_y",
+        "rotation_z"
+      ],
+      "on_unsuppressed_reset_origin_m": [
+        0.005,
+        0.0,
+        0.0
+      ],
+      "fallback_if_dof_api_unavailable": "record controlled perturbation & solver response; mark insufficient_evidence if unverified"
+    }
+  ],
+  "advanced_followups": [
+    "handoff/catia/catia_nested_subasm_datum_assembly",
+    "handoff/catia/catia_tangent_angle_assembly"
+  ]
+}

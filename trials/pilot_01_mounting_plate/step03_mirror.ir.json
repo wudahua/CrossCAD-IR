@@ -1,0 +1,109 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "profile_version": "1.3.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.16,
+          "height": 0.1
+        }
+      ]
+    },
+    {
+      "id": "pad_base",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.01
+    },
+    {
+      "id": "sk_hole_seed",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": -0.045,
+          "cy": 0.025,
+          "diameter": 0.006
+        }
+      ]
+    },
+    {
+      "id": "cut_hole_seed",
+      "type": "extrude",
+      "sketch": "sk_hole_seed",
+      "operation": "cut",
+      "end": "through_all"
+    },
+    {
+      "id": "pat_row1",
+      "type": "linear_pattern",
+      "feature": "cut_hole_seed",
+      "direction": "x",
+      "spacing": 0.025,
+      "count": 3
+    },
+    {
+      "id": "mir_row2",
+      "type": "mirror",
+      "plane": {
+        "datum": "top"
+      },
+      "features": [
+        "cut_hole_seed",
+        "pat_row1"
+      ]
+    }
+  ]
+}
