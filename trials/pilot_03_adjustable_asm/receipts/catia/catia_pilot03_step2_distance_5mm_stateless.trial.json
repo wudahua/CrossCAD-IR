@@ -1,0 +1,143 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-pilot03-step2",
+  "case_id": "pilot_03_adjustable_asm:adjustable_slider",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.13.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_03_adjustable_asm/assemblies/adjustable_slider.ir.json",
+    "fixture_sha256": "ac25e591c86b8a44c1394abeff089b6965415324b6096dbdd87d39ad4e954431",
+    "initial_target_file_sha256": "d7823b05312579e1036e48e1be8df42d77f0115f79b50bb80ff44c375999b00f",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "catia-pilot03-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_dist_x",
+    "parameter": "value",
+    "expected_before": 0.025,
+    "requested_value": 0.005,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "mate_dist_x.value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_x",
+      "constraint_type:offset(1)"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.025
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "f4d34a0f618cec2b32da345ad2ff6ff25f1471c4d13350c5ab02a309a5d80214",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "slider_origin_x_m",
+        "expected": 0.005,
+        "actual": 0.005,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": -0.009090909090909092,
+        "actual": -0.00909090909090909,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "bbox_max_x_m",
+        "expected": 0.034999999999999996,
+        "actual": 0.035,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "positive_sign_guard",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "interference_detected",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_x.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T05:27:22+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 Pilot #3 stateless step 2 (offset distance 25->5 mm) with sign guard (+0.005 m, no flip).",
+  "metrics": {
+    "fixed_base_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "slider_origin_m": [
+      0.005,
+      0.0,
+      0.0
+    ],
+    "mate_dist_x_m": 0.005,
+    "total_volume_m3": 2.2e-05,
+    "total_surface_area_m2": 0.006999999999999999,
+    "cg_m": [
+      -0.00909090909090909,
+      0.0,
+      0.005
+    ],
+    "bbox_min_m": [
+      -0.04,
+      -0.02,
+      0.0
+    ],
+    "bbox_max_m": [
+      0.035,
+      0.02,
+      0.01
+    ],
+    "interference": false
+  }
+}

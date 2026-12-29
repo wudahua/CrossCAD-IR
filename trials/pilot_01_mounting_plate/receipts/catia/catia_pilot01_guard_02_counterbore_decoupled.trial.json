@@ -1,0 +1,125 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-pilot01-guard-02-counterbore-decoupled",
+  "case_id": "pilot_01_mounting_plate:guard_02_counterbore_missing_or_decoupled",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.13.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+    "fixture_sha256": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+    "initial_target_file_sha256": "155473d8f4d9abc2d68d228d23990a595e44b0059c6ec689d16537013d584e9b",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "catia_param:Part1\\零件几何体\\凸台.1\\第一限制\\长度"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "8e97cc7f7c4e74db88e532a7eb3aec2b9758c307be21932bf0877bb8954328bc",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits",
+        "breaks_on": "moving mir_row2 plane away from y=0 without recomputing dir2_spacing"
+      },
+      {
+        "source_node_id": "mir_cbore_row2",
+        "source_type": "mirror",
+        "target_op": "RectPattern.2 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm)",
+        "valid_edit_domain": "synchronized edits to RectPattern.1 & RectPattern.2 spacing/count plus pad_base.depth via Z formulas",
+        "breaks_on": "editing only RectPattern.1 without updating RectPattern.2, or deleting assoc_sk_cbore_seed_*_z formulas"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.000314669375,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0442405933192184,
+        "actual": 0.04525846929999999,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": false
+      }
+    ],
+    "invariants": [
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.017,
+        "actual": 0.007,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": false
+      }
+    ],
+    "lost_relations": [
+      "sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m)"
+    ],
+    "writable_next": [],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": true,
+  "diagnostics": [
+    "SilentLoss caught post-reload via counterbore_bottom_z_m invariant: deleted assoc_sk_cbore_seed_*_z formulas buried counterbores at z=0.010 m (bottom_z=0.007 m vs expected 0.017 m). Note: buried annular cut volume still matched (3.14669375e-04 m3), proving volume-only checks miss detached top-face references."
+  ],
+  "run_at": "2026-12-29T05:21:16+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 guard_02: counterbore sketch decoupled from top face and caught post-reload by explicit counterbore_bottom_z_m invariant (volume alone would have missed this silent loss).",
+  "metrics": {
+    "volume_m3": 0.000314669375,
+    "expected_volume_m3": 0.000314669375001715,
+    "surface_area_m2": 0.04525846929999999,
+    "expected_surface_area_m2": 0.0442405933192184,
+    "volume_matches_despite_burying": true,
+    "counterbore_bottom_z_m": 0.007,
+    "expected_bottom_z_m": 0.017
+  }
+}

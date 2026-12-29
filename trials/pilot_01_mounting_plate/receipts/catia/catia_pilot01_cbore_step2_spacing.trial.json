@@ -1,0 +1,155 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-pilot01-cbore-step2",
+  "case_id": "pilot_01_mounting_plate:mounting_plate_counterbore",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.13.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+    "fixture_sha256": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+    "initial_target_file_sha256": "7c9039b51971d909772f3b415ac842fbdf8b57ba44e3a54ed3144e8d92da6212",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "catia-pilot01-cbore-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_row1",
+    "parameter": "spacing",
+    "expected_before": 0.025,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pat_row1.spacing",
+      "pat_cbore_row1.spacing"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_row1",
+      "parameter:spacing",
+      "catia_param:Part1\\零件几何体\\矩形阵列.1\\间距 1",
+      "catia_param:Part1\\零件几何体\\矩形阵列.2\\间距 1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.025
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "46dcd509c9be59feca06c65000aedc39a1efe4045cb9b3665e460f77a3f0dc9a",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits",
+        "breaks_on": "moving mir_row2 plane away from y=0 without recomputing dir2_spacing"
+      },
+      {
+        "source_node_id": "mir_cbore_row2",
+        "source_type": "mirror",
+        "target_op": "RectPattern.2 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm)",
+        "valid_edit_domain": "synchronized edits to RectPattern.1 & RectPattern.2 spacing/count plus pad_base.depth via Z formulas",
+        "breaks_on": "editing only RectPattern.1 without updating RectPattern.2, or deleting assoc_sk_cbore_seed_*_z formulas"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.000314669375,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0442405933192184,
+        "actual": 0.0442405933,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.00023451920426772397,
+        "actual": 0.00023449999999999998,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "cg_y_symmetry_m",
+        "expected": 0.0,
+        "actual": -0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.000314669375,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.017,
+        "actual": 0.017,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "pat_row1.spacing",
+      "pat_row1.count",
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T05:18:00+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Pilot #1 (counterbore) step 2 (spacing) with save/close/reopen verification and native 2D RectPattern mirror substitution.",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.000314669375,
+    "surface_area_m2": 0.0442405933,
+    "cg_x_m": 0.00023449999999999998,
+    "cg_y_m": -0.0,
+    "hole_count": 6,
+    "counterbore_bottom_z_m": 0.017
+  }
+}

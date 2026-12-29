@@ -1,0 +1,136 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-pilot01-base-step3",
+  "case_id": "pilot_01_mounting_plate:mounting_plate_base",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.13.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+    "fixture_sha256": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+    "initial_target_file_sha256": "7218513a7cad62c2e59a19dfebd18c306632571db31844a87acaa8a99a015eaa",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "catia-pilot01-base-step2",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_row1",
+    "parameter": "count",
+    "expected_before": 3,
+    "requested_value": 4,
+    "unit": "count",
+    "allowed_write_scope": [
+      "pat_row1.count"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_row1",
+      "parameter:count",
+      "catia_param:Part1\\零件几何体\\矩形阵列.1\\目录数字 1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 3
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "74f9bc70aa637fc5c2cb11b31ba3c05c1e6cfa8e48f97dfcede1267fa5c42a58",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits",
+        "breaks_on": "moving mir_row2 plane away from y=0 without recomputing dir2_spacing"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00031506521567606734,
+        "actual": 0.0003150652157,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.044542186213963025,
+        "actual": 0.04454218619999999,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "cg_y_symmetry_m",
+        "expected": 0.0,
+        "actual": -0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.00031506521567606734,
+        "actual": 0.0003150652157,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "pat_row1.spacing",
+      "pat_row1.count",
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T05:16:16+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 Pilot #1 (base) step 3 (count) with save/close/reopen verification and native 2D RectPattern mirror substitution.",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.0003150652157,
+    "surface_area_m2": 0.04454218619999999,
+    "cg_x_m": 0.0,
+    "cg_y_m": -0.0,
+    "hole_count": 8
+  }
+}
