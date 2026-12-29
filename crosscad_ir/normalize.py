@@ -22,6 +22,11 @@ _SOURCE_CAD_BASIS_DEFAULTS: dict[str, str] = {
     "catia": "sketch_frame",
 }
 
+_EXTRUDE_END_CONDITIONS = frozenset({
+    "blind", "through_all", "mid_plane", "up_to_surface",
+    "offset_from_surface", "up_to_body", "up_to_next", "through_all_both",
+})
+
 
 def normalize(
     graph: Any,
@@ -137,6 +142,32 @@ def normalize(
                         "to": {"reverse_direction": val},
                     }
                 )
+
+            # extrude.end_condition (legacy SW alias) -> canonical extrude.end
+            if ntype == "extrude" and "end_condition" in node:
+                raw_ec = node["end_condition"]
+                if isinstance(raw_ec, str) and raw_ec in _EXTRUDE_END_CONDITIONS:
+                    if "end" not in node or node.get("end") is None:
+                        node.pop("end_condition")
+                        node["end"] = raw_ec
+                        applied.append(
+                            {
+                                "rule": "extrude.end_condition_to_end",
+                                "path": f"$.nodes[{idx}].end",
+                                "from": {"end_condition": raw_ec},
+                                "to": {"end": raw_ec},
+                            }
+                        )
+                    elif node.get("end") == raw_ec:
+                        node.pop("end_condition")
+                        applied.append(
+                            {
+                                "rule": "extrude.end_condition_to_end",
+                                "path": f"$.nodes[{idx}].end",
+                                "from": {"end": raw_ec, "end_condition": raw_ec},
+                                "to": {"end": raw_ec},
+                            }
+                        )
 
             # surface_cut legacy direction aliases -> canonical side ('positive'|'negative')
             if ntype == "surface_cut":

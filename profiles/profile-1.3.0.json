@@ -90,7 +90,8 @@
         "sketch immediately precedes this node",
         "operation in {boss, cut}",
         "blind or mid_plane specifies positive depth (meters)",
-        "up_to_surface/offset_from_surface face anchor is resolved and non-zero (unless origin_anchor_verified=true)"
+        "up_to_surface/offset_from_surface face anchor is resolved and non-zero (unless origin_anchor_verified=true)",
+        "canonical termination key is 'end' (legacy alias 'end_condition' is forbidden in crosscad-ir/1.3; use crosscad-ir normalize --target 1.3)"
       ],
       "default_gap_code": null,
       "notes": "mid_plane maps to symmetric; reversed maps to negative direction; draft_angle in [0, pi/2) rad; degraded up_to face anchor triggers ANCHOR_UNRESOLVED."
