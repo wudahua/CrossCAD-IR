@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_curved_visor_shell_v13/model.ir.json",
+  "fixture_sha256": "342f0b07f88712aa793ded01090ef25fe5106eb66dc38d13c544d47d3554c215",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.3",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 8.994362697730829e-08,
+    "surface_area_rel": 1.4086757649451227e-08,
+    "bbox_abs_m": 9.999999994736442e-10,
+    "cg_dist_m": 1.7525939909889563e-08,
+    "principal_inertia_rel": 6.613888994190219e-07,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": "be4c2ab6e436b93885cfc827879658012fb5adcb54aea3b8a3a20916b3dc2ad7",
+  "gaps": [],
+  "warnings": [],
+  "notes": "CATIA V5 B30 SP0 native Profile 1.3 handoff (PR #78: surface_sweep + surface_planar + trim_surface + thicken both + arm boss + combine + mirror_body) replayed with final_reload on SolidWorks 32.4.0 vs catia baseline.json.",
+  "run_at": "2026-12-29T23:19:21.832570+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
