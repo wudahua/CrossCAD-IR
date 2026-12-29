@@ -1,0 +1,172 @@
+name: pr-collab-notify
+
+on:
+  workflow_run:
+    workflows: ["contract-gate", "evidence-check"]
+    types: [completed]
+  pull_request_target:
+    types: [closed]
+
+jobs:
+  sync-ci-status:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      checks: read
+    steps:
+      - name: Sync PR labels and sticky CI status comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const headSha = context.payload.workflow_run.head_sha;
+
+            let prNumber = context.payload.workflow_run.pull_requests?.[0]?.number ?? null;
+            if (!prNumber) {
+              const { data: openPrs } = await github.rest.pulls.list({
+                owner,
+                repo,
+                state: 'open',
+                per_page: 50,
+              });
+              const match = openPrs.find((p) => p.head.sha === headSha);
+              prNumber = match ? match.number : null;
+            }
+            if (!prNumber) {
+              core.info(`No open PR found for head SHA ${headSha}; skipping.`);
+              return;
+            }
+
+            const { data: checkData } = await github.rest.checks.listForRef({
+              owner,
+              repo,
+              ref: headSha,
+              per_page: 100,
+            });
+            const ignored = new Set(['sync-ci-status', 'post-merge-receipt']);
+            const relevant = checkData.check_runs.filter((c) => !ignored.has(c.name));
+            if (relevant.length === 0) {
+              core.info('No relevant check runs found yet; skipping.');
+              return;
+            }
+
+            const pending = relevant.filter((c) => c.status !== 'completed');
+            if (pending.length > 0) {
+              core.info(`Waiting on ${pending.length} incomplete check(s): ${pending.map((c) => c.name).join(', ')}`);
+              return;
+            }
+
+            const okConclusions = new Set(['success', 'skipped', 'neutral']);
+            const failed = relevant.filter((c) => !okConclusions.has(c.conclusion || ''));
+
+            async function setLabel(add, remove) {
+              try {
+                await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [add] });
+              } catch (err) {
+                core.warning(`addLabels(${add}) failed: ${err.message}`);
+              }
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: remove });
+              } catch (err) {
+                if (err.status !== 404) core.warning(`removeLabel(${remove}) failed: ${err.message}`);
+              }
+            }
+
+            const marker = '<!-- crosscad-ci-status -->';
+            let body;
+            if (failed.length > 0) {
+              await setLabel('needs-fix', 'ready-for-review');
+              const rows = failed
+                .map((c) => `- **${c.name}**: \`${c.conclusion}\` — ${c.html_url}`)
+                .join('\n');
+              body = [
+                marker,
+                '### [CI:NEEDS_FIX] PR 门禁未通过',
+                '',
+                `Head commit: \`${headSha.slice(0, 7)}\``,
+                '',
+                rows,
+                '',
+                `端侧自修指引：运行 \`gh pr view ${prNumber} --repo ${owner}/${repo} --comments\` 查看详情，修复后推送原分支即可触发重检。`,
+              ].join('\n');
+            } else {
+              await setLabel('ready-for-review', 'needs-fix');
+              const rows = relevant
+                .map((c) => `- **${c.name}**: \`${c.conclusion}\``)
+                .join('\n');
+              body = [
+                marker,
+                '### [CI:READY_FOR_REVIEW] 全部 CI 门禁通过 ✅',
+                '',
+                `Head commit: \`${headSha.slice(0, 7)}\``,
+                '',
+                rows,
+                '',
+                '已自动标记 `ready-for-review`，可进入维护者人工审阅。',
+              ].join('\n');
+            }
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            const existing = comments.find((c) => (c.body || '').includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
+
+  post-merge-receipt:
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Clear review labels and post merged receipt
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const prNumber = pr.number;
+            const mergeSha = (pr.merge_commit_sha || '').slice(0, 7);
+
+            for (const name of ['ready-for-review', 'needs-fix']) {
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name });
+              } catch (err) {
+                if (err.status !== 404) core.warning(`removeLabel(${name}) failed: ${err.message}`);
+              }
+            }
+
+            const body = [
+              `### [MERGED] 已合入 \`main\` (\`${mergeSha}\`)`,
+              '',
+              `- 贡献者：\`@${pr.user?.login || 'unknown'}\``,
+              `- 后续任务卡与跨端协同请查看总看板 [Issue #53](https://github.com/${owner}/${repo}/issues/53) 最新 \`[TO:CATIA]\` / \`[TO:CREO]\` / \`[TO:SW]\` / \`[TO:ALL]\` 评论。`,
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body,
+            });
