@@ -15,6 +15,7 @@
   crosscad-ir edit-trial verify trials/pilot_02_bent_pipe/receipts/catia/
   crosscad-ir edit-trial verify trials/pilot_03_adjustable_asm/receipts/catia/
   crosscad-ir edit-trial verify trials/pilot_03_adjustable_asm/receipts/creo/
+  crosscad-ir edit-trial verify trials/mvp_10_tasks/receipts/creo/
   crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md
   ```
 - 实时汇总、特征替代边界台账与三分类待证看板见 [`SUMMARY.md`](SUMMARY.md)。
@@ -32,3 +33,4 @@
 ## 10 项真实改型任务 MVP（`P3-D` 冻结分母）
 
 - [`mvp_10_tasks/`](mvp_10_tasks/)：`10` 项独立机械改型任务 / `25` 个「任务 × 目标端」适用对（`catia=8`、`creo=8`、`solidworks=9`，含 5 项跨 CAD 原生交接包 + 5 项 `crosscad-ir/1.3` 典型任务，与 Pilot #0–#3 零重叠）。
+  - Creo 实机回执：[`mvp_10_tasks/receipts/creo/`](mvp_10_tasks/receipts/creo/)（16/16 回执，Creo 10.0.0.0 / `MCP_CREO_MechDog 0.131.1` / `crosscad-ir 1.3.0`：6/8 项两步全绿 `task_satisfied`，`mvp_08` 与 `mvp_09` Step 1 `task_satisfied` / Step 2 如实披露 `geometry_only` + `B_adapter_codec`）。

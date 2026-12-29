@@ -1,0 +1,96 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-mvp-06-drafted-housing-step2",
+  "case_id": "mvp_10_tasks:mvp_06_drafted_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.131.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp06_drafted_housing_v13.ir.json",
+    "fixture_sha256": "09556fe6c2883d420a608400fc80577b8838adaeb144ec36fb944ff9c186e4ae",
+    "initial_target_file_sha256": "8787c9456b8ff9f82973e18542a9c2575db95a45afc0ea01a136625877051692",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "creo-mvp-06-drafted-housing-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "shell_1",
+    "parameter": "thickness",
+    "expected_before": 0.003,
+    "requested_value": 0.004,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "shell_1.thickness"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "feature_name:SHELL_1",
+      "dim:d22",
+      "value_mm:3.0"
+    ],
+    "resolved_native_target": "SHELL_1.d22",
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "8dc92ff754a97d7ecb6cc75537cd45243613ae82213a385186209df5ddf071a1"
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "shell_1.thickness",
+        "expected": 0.004,
+        "actual": 0.004,
+        "passed": true,
+        "measured_on_state": "post_reload"
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.7077021872378625e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 0.0001
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [
+      {
+        "source_node_id": "base_box",
+        "source_type": "box",
+        "target_op": "sketch+extrude(add)",
+        "valid_edit_domain": "Axis-aligned rectangular solids; width/length/height edits keep extrude geometry equivalent.",
+        "breaks_on": "Replacing primitive box with non-rectangular profile or asymmetric draft/taper semantics."
+      }
+    ],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:25:25+00:00",
+  "operator": "agent:antigravity@creo10",
+  "metrics": {
+    "volume_m3": 2.7077021872378625e-05
+  },
+  "notes": "Stateless second edit after creo_erase_session_models: SHELL_1 thickness 3->4 mm on 8 deg drafted housing."
+}

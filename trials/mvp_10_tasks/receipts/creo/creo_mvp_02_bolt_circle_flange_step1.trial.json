@@ -1,0 +1,104 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-mvp-02-bolt-circle-flange-step1",
+  "case_id": "mvp_10_tasks:mvp_02_bolt_circle_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.131.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+    "fixture_sha256": "3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243",
+    "initial_target_file_sha256": "3ebea2e18ae13e6a339ef982163a6cb73dd7e028e476a742995ad6ae358adb13",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "pad_1",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.016,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "pad_1.depth"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "feature_name:PAD_1",
+      "dim:d14",
+      "value_mm:10.0"
+    ],
+    "resolved_native_target": "PAD_1.d14",
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "40c8265e5e8de5d3333e366a7a3ecb40057770d74e5233abcd63f26f95e02ebe"
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "pad_1.depth",
+        "expected": 0.016,
+        "actual": 0.016,
+        "passed": true,
+        "measured_on_state": "post_reload"
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 4.34293768432253e-05,
+        "actual": 4.34293768432253e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 0.0001
+      },
+      {
+        "name": "through_holes",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "measured_on_state": "post_reload"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [
+      {
+        "source_node_id": "hole_2",
+        "source_type": "hole",
+        "target_op": "sketch+extrude(cut)",
+        "valid_edit_domain": "Simple cylindrical drilled holes with fixed axis/origin; diameter and blind depth edits remain equivalent.",
+        "breaks_on": "Adding counterbore, countersink, standard thread, or hole-callout semantics; moving placement face without re-anchoring sketch plane."
+      }
+    ],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:20:21+00:00",
+  "operator": "agent:antigravity@creo10",
+  "metrics": {
+    "volume_m3": 4.34293768432253e-05,
+    "through_holes": true
+  },
+  "notes": "CATIA->Creo bolt circle flange thickened 10->16 mm; both_sides through_all cut preserved through_holes=true."
+}

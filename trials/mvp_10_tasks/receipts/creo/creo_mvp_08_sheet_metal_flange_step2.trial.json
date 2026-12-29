@@ -1,0 +1,110 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "creo-mvp-08-sheet-metal-flange-step2",
+  "case_id": "mvp_10_tasks:mvp_08_sheet_metal_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.131.1",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp08_sheet_metal_flange_v13.ir.json",
+    "fixture_sha256": "7dc6760ad41ab99df45a8ef22c92a9c6136cdcefab2794539e2c7fb59e63c10a",
+    "initial_target_file_sha256": "0d390794fa0f194b0159a26427eb6f36a0e015cd04537f607d9aba1b841b4c59",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "creo-mvp-08-sheet-metal-flange-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "wall_1",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "wall_1.thickness"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "feature_name:WALL_1",
+      "dim:d9",
+      "value_mm:2.0"
+    ],
+    "resolved_native_target": "WALL_1.d9",
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "d0a8e10f642c43c5eea0b652c285510599d4149b6861333ea93747fab97b834b"
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "wall_1.thickness",
+        "expected": 0.003,
+        "actual": 0.003,
+        "passed": true,
+        "measured_on_state": "post_reload"
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 1.7024668071567324e-05,
+        "actual": 1.6874668097044445e-05,
+        "passed": false,
+        "measured_on_state": "post_reload",
+        "tolerance": 0.0001
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.083,
+        "actual": 0.082,
+        "passed": false,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-05
+      }
+    ],
+    "lost_relations": [
+      "flange_1.bend_position=material_outside_decoupled_from_wall_thickness"
+    ],
+    "feature_substitutions": [
+      {
+        "source_node_id": "flange_1",
+        "source_type": "edge_flange",
+        "target_op": "sheetmetal_flange(bend_position=offset_bend_apex, literal offset=t)",
+        "valid_edit_domain": "Editing flange height/length at constant sheet thickness (Creo ProBendPosition has no material_outside enum; adapter passes literal offset=t).",
+        "breaks_on": "Editing wall_1.thickness without updating flange_1's literal offset_bend_apex (no SMT_THICKNESS relation bound to bend_position_offset_mm)."
+      }
+    ],
+    "writable_next": [],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "geometry_only",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "Creo native sheet metal updated WALL_1 and FLANGE_1 gauge from 2->3 mm, but flange_1.bend_position=material_outside was lowered to literal offset_bend_apex=2.0 mm (not bound to SMT_THICKNESS), leaving bbox_dx=0.082 m vs expected 0.083 m (V=16874.67 vs 17024.67 mm^3)."
+  ],
+  "run_at": "2026-12-29T09:28:16+00:00",
+  "operator": "agent:antigravity@creo10",
+  "metrics": {
+    "volume_m3": 1.6874668097044445e-05,
+    "bbox_dx_m": 0.082
+  },
+  "notes": "Stateless second edit after creo_erase_session_models: native sheet metal WALL_1 thickness 2->3 mm updated wall & flange gauge, while literal offset_bend_apex=2.0 mm did not follow wall thickness (honest B_adapter_codec geometry_only disclosure)."
+}
