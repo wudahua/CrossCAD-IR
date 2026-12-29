@@ -1,0 +1,35 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/surface_offset_open_v13.json",
+  "fixture_sha256": "b17bbe3811474a63d79ba6bafe772574aa163fc242af94ee375cbcb5e5432e7b",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.128.9+dev (999394ba)",
+    "crosscad_ir_package": "1.2.1 (Profile 1.3 draft b747a96)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "gaps": [],
+  "warnings": [
+    "INDEPENDENT_PLANAR_OFFSET"
+  ],
+  "notes": "Profile 1.3 Stage 3. job_id=2068beff431e4b9bb90ef6055e4add14, saved_file_reloaded_and_verified=true. Open 40 x 40 mm SF_OFF quilt, one face, no solid. Centroid from symmetry of the measured rectangle at z=+5 mm. Independent translated fill, no associative offset history. Native thicken would close the sheet. Reloaded area=1600.0 mm2, centroid=[0.0, 0.0, 5.0] mm. Surface group check 7edd908bccfa47f2909a7c48a74ef982: open, four boundary edges.",
+  "run_at": "2026-12-29T01:22:40.858065+00:00",
+  "operator": "agent:codex@creo10",
+  "job_id": "2068beff431e4b9bb90ef6055e4add14",
+  "saved_file_reloaded_and_verified": true
+}
