@@ -4,8 +4,8 @@ on:
   workflow_run:
     workflows: ["contract-gate", "evidence-check"]
     types: [completed]
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [main]
 
 jobs:
   sync-ci-status:
@@ -133,7 +133,7 @@ jobs:
             }
 
   post-merge-receipt:
-    if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -145,28 +145,82 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
-            const pr = context.payload.pull_request;
-            const prNumber = pr.number;
-            const mergeSha = (pr.merge_commit_sha || '').slice(0, 7);
+            const commitSet = new Set([
+              context.sha,
+              ...((context.payload.commits || []).map((c) => c.id).filter(Boolean)),
+            ]);
 
-            for (const name of ['ready-for-review', 'needs-fix']) {
-              try {
-                await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name });
-              } catch (err) {
-                if (err.status !== 404) core.warning(`removeLabel(${name}) failed: ${err.message}`);
+            const mergedPrs = new Map();
+            for (const sha of commitSet) {
+              const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                owner,
+                repo,
+                commit_sha: sha,
+              });
+              for (const pr of prs) {
+                if (
+                  pr.merged_at &&
+                  pr.base?.ref === 'main' &&
+                  (!pr.merge_commit_sha || commitSet.has(pr.merge_commit_sha))
+                ) {
+                  mergedPrs.set(pr.number, pr);
+                }
               }
             }
 
-            const body = [
-              `### [MERGED] 已合入 \`main\` (\`${mergeSha}\`)`,
-              '',
-              `- 贡献者：\`@${pr.user?.login || 'unknown'}\``,
-              `- 后续任务卡与跨端协同请查看总看板 [Issue #53](https://github.com/${owner}/${repo}/issues/53) 最新 \`[TO:CATIA]\` / \`[TO:CREO]\` / \`[TO:SW]\` / \`[TO:ALL]\` 评论。`,
-            ].join('\n');
+            if (mergedPrs.size === 0) {
+              core.info(`No merged PRs associated with push ${context.sha}; skipping.`);
+              return;
+            }
 
-            await github.rest.issues.createComment({
+            const { data: boardIssues } = await github.rest.issues.listForRepo({
               owner,
               repo,
-              issue_number: prNumber,
-              body,
+              labels: 'collab-board',
+              state: 'open',
+              per_page: 5,
             });
+            const board = boardIssues.find((i) => !i.pull_request);
+            const boardRef = board
+              ? `[Issue #${board.number}](https://github.com/${owner}/${repo}/issues/${board.number})`
+              : '带 `collab-board` 标签的阶段总看板 Issue';
+
+            const marker = '<!-- crosscad-merge-receipt -->';
+            for (const pr of mergedPrs.values()) {
+              const prNumber = pr.number;
+              const mergeSha = (pr.merge_commit_sha || context.sha || '').slice(0, 7);
+
+              for (const name of ['ready-for-review', 'needs-fix']) {
+                try {
+                  await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name });
+                } catch (err) {
+                  if (err.status !== 404) core.warning(`removeLabel(${name}) failed: ${err.message}`);
+                }
+              }
+
+              const { data: comments } = await github.rest.issues.listComments({
+                owner,
+                repo,
+                issue_number: prNumber,
+                per_page: 100,
+              });
+              if (comments.some((c) => (c.body || '').includes(marker))) {
+                core.info(`Merge receipt already exists on PR #${prNumber}; skipping comment.`);
+                continue;
+              }
+
+              const body = [
+                marker,
+                `### [MERGED] 已合入 \`main\` (\`${mergeSha}\`)`,
+                '',
+                `- 贡献者：\`@${pr.user?.login || 'unknown'}\``,
+                `- 后续任务卡与跨端协同请查看总看板 ${boardRef} 最新 \`[TO:CATIA]\` / \`[TO:CREO]\` / \`[TO:SW]\` / \`[TO:ALL]\` 评论。`,
+              ].join('\n');
+
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
