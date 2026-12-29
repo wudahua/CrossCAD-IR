@@ -1,0 +1,75 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-pilot00-guard-02-human-edit-conflict-18mm",
+  "case_id": "pilot_00_ab_hole_plate:guard_02_human_edit_conflict_18mm",
+  "trial_kind": "guard_negative",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.13.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_b_blind_10mm.ir.json",
+    "fixture_sha256": "277168e301239d847372ac5dc7bb3aabc12f58dd1cc2c1e3c2dd70bd79cc8e98",
+    "initial_target_file_sha256": "878df9a715bcd9f2a8f748a96aa435d4b7afc3e9cc45136efe3b0d9180fbd5e6",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "catia-pilot00-plate-b-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.02,
+    "requested_value": 0.015,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "catia_param:Part1\\零件几何体\\凸台.1\\第一限制\\长度"
+    ],
+    "unresolved_reason": "ConflictingIdentities",
+    "readback_before": 0.018
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "readback_before=0.018 m conflicts with expected_before=0.02 m (external 18 mm human edit detected); write refused."
+  ],
+  "run_at": "2026-12-29T03:43:02+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 human edit conflict check: Plate B edited to 18 mm between step 1 (20 mm) and stateless step 2; refused without overwriting."
+}

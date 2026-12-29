@@ -1,0 +1,146 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-pilot00-plate-a-step1",
+  "case_id": "pilot_00_ab_hole_plate:plate_a_through",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.13.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_a_through.ir.json",
+    "fixture_sha256": "48612a4ea8c9baba65794ab92ddc41656ae0ba2b0be5e1a2fa994988be971e50",
+    "initial_target_file_sha256": "cf4b0146e75ecd5d874ccc479b99cc8ef8ab42e49a7b9e95ef4cb116fa6eb708",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "catia_param:Part1\\零件几何体\\凸台.1\\第一限制\\长度"
+    ],
+    "witness": {
+      "point": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "0af875337abf08208c3ccf6e426870bc084e4b746b6d46ef5b7aafe8815b798d",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "plate_thickness_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 9.442920367320509e-05,
+        "actual": 9.442920370000001e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.01567123889803847,
+        "actual": 0.0156712389,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "through_hole",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "hole_depth_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "top_wall_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T03:41:23+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA V5-6R2020 (B30 SP0) in-place L4 thicken edit 10->20 mm on official fixture with direct 1-to-1 Pad.1 + Pocket.1 lowering (LimitMode=2) and full save/close/reopen verification.",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 9.442920370000001e-05,
+    "surface_area_m2": 0.0156712389,
+    "pocket_name": "凹槽.1",
+    "pocket_limit_mode": 2,
+    "through_hole": true,
+    "hole_depth_m": 0.02,
+    "top_wall_m": 0.0
+  }
+}
