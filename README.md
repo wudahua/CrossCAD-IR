@@ -27,14 +27,16 @@
 | 目录 / 文件 | 说明 |
 | --- | --- |
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
-| [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`） |
+| [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`） |
 | [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001） |
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
-| [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
+| [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规夹具（48 个：38 件 1.0–1.2 冻结夹具 + 10 件 1.3 冻结夹具，含 BR-03 全部 10 件翻转帧样例与 RFC-001 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 18 套，含 6 个装配样板。其中 `handoff/catia/` 9 件（6 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 夹具集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 95 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
+| [`trials/`](trials/) | Phase 3 独立试行 L4 原位编辑试验基准（Pilot #0–#3 + 10 项真实改型任务 MVP 冻结分母，77/77 份实机回执与零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
+| [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
 
@@ -46,6 +48,7 @@
 | IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`（保持小写） |
 | 跨机交换包结构标识 | `crosscad-package/1`（保持小写） |
 | L3 实机证据格式标识 | `crosscad-evidence/1`（保持小写） |
+| 试行 L4 原位编辑回执格式标识 | `crosscad-edit-trial/0`（保持小写） |
 | Python 包 | 发布名 `crosscad-ir`，导入名 `crosscad_ir` |
 
 ---
@@ -79,9 +82,13 @@ crosscad-ir baseline compare expected.baseline.json actual.baseline.json --tier 
 crosscad-ir schema selfcheck
 crosscad-ir conformance run --level L0 --report build/l0.json
 
-# 校验 L3 实机证据并重建能力矩阵
+# 校验 L3 实机证据并重建能力矩阵 / 查看按版本筛选视图
 crosscad-ir evidence verify evidence/
 crosscad-ir matrix build --evidence evidence/ --out matrix/ --update-readme README.md
+crosscad-ir matrix view --evidence evidence/ --target-cad creo
+
+# 校验与汇总 Phase 3 试行 L4 原位编辑回执看板
+crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md
 
 # 检测两个版本 Profile 是否存在破坏性变更
 crosscad-ir diff-profile --base origin/main --head HEAD
@@ -175,6 +182,8 @@ print(res["verdict"], res["metrics"])
 | 查阅 Profile 1.3 RFC 提案（`draft` / `rib` / 钣金曲面三方标定） | [spec/rfc/RFC-001-profile-1.3.md](spec/rfc/RFC-001-profile-1.3.md) |
 | 使用 `extensions_used` / `extensions_required` 扩展声明 | [spec/EXTENSIONS.md](spec/EXTENSIONS.md) |
 | 了解 L0~L3 合规分级、适配器协议与各端状态 | [spec/CONFORMANCE.md](spec/CONFORMANCE.md) |
+| 了解 Phase 3 独立试行 L4 编辑试验规范与汇总看板 | [spec/EDIT_TRIAL_L4.md](spec/EDIT_TRIAL_L4.md)、[trials/SUMMARY.md](trials/SUMMARY.md) |
+| 运行 Hello Plate 最小离线适配器示例 | [examples/minimal_adapter/README.md](examples/minimal_adapter/README.md) |
 | 查看变更分级（A/B/C）、发版与分支治理规则 | [spec/GOVERNANCE.md](spec/GOVERNANCE.md) |
 | 查阅 9 条关键架构决策记录 | [spec/adr/](spec/adr/) |
 | 运行 CATIA 装配约束探针 / 复跑 SW-08 翻转帧验证 | [tools/probes/catia_asm/README.md](tools/probes/catia_asm/README.md)、[tools/probes/sw08_flipped_frame/README.md](tools/probes/sw08_flipped_frame/README.md) |
@@ -187,8 +196,8 @@ print(res["verdict"], res["metrics"])
 
 - 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0~L3 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md) 与上方自动矩阵。
 - Profile `1.2.0`（含 `extrude_direction_basis` 必填、`extensions_used` / `extensions_required`、`surface_cut`、`var_fillet`）已随 `v1.2.0` 正式冻结；`surface_cut` 与 `var_fillet` 已完成 SolidWorks / Creo / CATIA 三方 L3 `PASS_CORE_STRICT` 实机认证。
-- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.2.1`）锁定依赖；请勿锁定 `main` 分支。
-- 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`）。
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.3.0`）锁定依赖；请勿锁定 `main` 分支。
+- 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`、`crosscad-edit-trial/0`）。
 
 ---
 
