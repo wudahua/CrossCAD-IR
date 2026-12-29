@@ -1,0 +1,102 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-mvp-01-flanged-shaft-step2",
+  "case_id": "mvp_10_tasks:mvp_01_flanged_shaft",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.15.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+    "fixture_sha256": "5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2",
+    "initial_target_file_sha256": "6a606e1e559e46b764e80fb4017acc3ce1031f4238e0cd389d6be81517f452dd",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "catia-mvp-01-flanged-shaft-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n4",
+    "parameter": "radius",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n4.radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n4",
+      "parameter:radius",
+      "catia_param:MVP01_FlangedShaft\\零件几何体\\倒圆角.1\\CstEdgeRibbon.1\\半径"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "d8f9e479ca47a895092d0aecb953da67a838089117bc1cc0fd09577cefe2086a",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 3.833353290459016e-05,
+        "actual": 3.83335329e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 3.833353290459016e-05,
+        "actual": 3.83335329e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n3.distance",
+      "n4.radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:13:15+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 MVP-10 mvp_01_flanged_shaft step 2 (stateless reopen, n4.radius 0.002->0.003 meters).",
+  "metrics": {
+    "volume_m3": 3.83335329e-05,
+    "surface_area_m2": 0.008062794299999999,
+    "cg_mm": {
+      "x": 0.0,
+      "y": -0.0,
+      "z": 14.4811
+    }
+  }
+}

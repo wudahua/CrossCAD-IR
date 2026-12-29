@@ -1,0 +1,102 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-mvp-06-drafted-housing-step2",
+  "case_id": "mvp_10_tasks:mvp_06_drafted_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.15.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp06_drafted_housing_v13.ir.json",
+    "fixture_sha256": "09556fe6c2883d420a608400fc80577b8838adaeb144ec36fb944ff9c186e4ae",
+    "initial_target_file_sha256": "6e2b4c42a4b712b80cbbbfe8eac35877e17db0b82f45397143c4583c6db9758a",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "catia-mvp-06-drafted-housing-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "shell_1",
+    "parameter": "thickness",
+    "expected_before": 0.003,
+    "requested_value": 0.004,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "shell_1.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:shell_1",
+      "parameter:thickness",
+      "catia_param:MVP06_DraftedHousing\\零件几何体\\盒体.1\\内部厚度"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "512de79614d2f95d5d66005224b160a38f2adacfcbd5bb6c5182ab54a37a42b9",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.70770219e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.70770219e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "draft_1.angle",
+      "shell_1.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:16:59+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 MVP-10 mvp_06_drafted_housing step 2 (stateless reopen, shell_1.thickness 0.003->0.004 meters).",
+  "metrics": {
+    "volume_m3": 2.70770219e-05,
+    "surface_area_m2": 0.014219632199999999,
+    "cg_mm": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 11.3327
+    }
+  }
+}

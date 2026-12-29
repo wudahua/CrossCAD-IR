@@ -534,8 +534,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 62)
-        self.assertEqual(summary["valid_receipts"], 62)
+        self.assertEqual(summary["total_receipts"], 77)
+        self.assertEqual(summary["valid_receipts"], 77)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -548,10 +548,13 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["pilot_02_bent_pipe"]["creo"]["total"], 2)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["catia"]["total"], 3)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["creo"]["total"], 3)
+        self.assertEqual(suites["mvp_10_tasks"]["catia"]["total"], 15)
+        self.assertEqual(suites["mvp_10_tasks"]["creo"]["total"], 16)
 
         sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
         self.assertIn("mir_row2", sub_nodes)
         self.assertIn("surf_pipe", sub_nodes)
+        self.assertIn("sf_1", sub_nodes)
 
         issue_classes = {it["issue_class"] for it in summary["triage_items"]}
         self.assertIn("B_adapter_codec", issue_classes)
@@ -560,7 +563,15 @@ class TestPhase3Foundation(unittest.TestCase):
         mvp = summary["mvp_10_scoreboard"]
         self.assertIsNotNone(mvp)
         self.assertEqual(mvp["total_applicable_pairs"], 25)
+        self.assertEqual(mvp["total_tested_pairs"], 16)
+        self.assertEqual(mvp["total_untested_pairs"], 9)
         self.assertEqual(mvp["by_cad"]["catia"]["applicable_tasks"], 8)
+        self.assertEqual(mvp["by_cad"]["catia"]["tested_tasks"], 8)
+        self.assertEqual(mvp["by_cad"]["catia"]["untested_tasks"], 0)
+        self.assertEqual(mvp["by_cad"]["catia"]["in_place_l4_passed"], 7)
+        self.assertEqual(mvp["by_cad"]["catia"]["ai_stateless_passed"], 7)
+        self.assertEqual(mvp["by_cad"]["catia"]["explicitly_unsupported"], 1)
+        self.assertEqual(mvp["by_cad"]["catia"]["failed_or_silent_loss"], 0)
         self.assertEqual(mvp["by_cad"]["creo"]["applicable_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["creo"]["tested_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["creo"]["in_place_l4_passed"], 6)
@@ -573,6 +584,68 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(md_rendered, md_disk)
 
         self.assertEqual(cli_main(["edit-trial", "summary", str(trials_dir), "--json"]), 0)
+
+    def test_mvp_10_catia_receipts_valid_and_analytic(self) -> None:
+        receipt_dir = REPO_ROOT / "trials/mvp_10_tasks/receipts/catia"
+        count, errors = cx.edit_trial.verify_dir(receipt_dir, repo_root=REPO_ROOT)
+        self.assertEqual((count, errors), (15, []))
+
+        reg = json.loads((REPO_ROOT / "trials/mvp_10_tasks/registry.json").read_text(encoding="utf-8"))
+        by_task = {t["task_id"]: t for t in reg["tasks"]}
+        docs = {d["trial_id"]: d for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(receipt_dir.glob("*.json")))}
+
+        satisfied = [d for d in docs.values() if d["verdict"] == "task_satisfied"]
+        unsupported = [d for d in docs.values() if d["verdict"] == "explicitly_unsupported"]
+        self.assertEqual(len(satisfied), 14)
+        self.assertEqual(len(unsupported), 1)
+        gap_doc = unsupported[0]
+        self.assertEqual(gap_doc["trial_id"], "catia-mvp-08-sheet-metal-flange-step1")
+        self.assertFalse(gap_doc["native_write"]["write_called"])
+        self.assertFalse(gap_doc["silent_loss_detected"])
+        self.assertEqual(gap_doc["metrics"]["gap_code"], "GAP_NO_SHEET_METAL_GEOMETRY")
+
+        vol_tasks = (
+            "mvp_01_flanged_shaft",
+            "mvp_03_creo_hole_plate",
+            "mvp_05_diag_rib_bracket",
+            "mvp_06_drafted_housing",
+            "mvp_07_slotted_mount",
+        )
+        for tid in vol_tasks + ("mvp_09_surface_offset_assoc", "mvp_10_sw_multi_mate_asm"):
+            pfx = f"catia-{tid.replace('_', '-')}"
+            s1, s2 = docs[f"{pfx}-step1"], docs[f"{pfx}-step2"]
+            t_spec = by_task[tid]
+            self.assertEqual(s1["link"], {"source_cad": t_spec["source_cad"], "target_cad": "catia"})
+            self.assertEqual(s2["link"], {"source_cad": t_spec["source_cad"], "target_cad": "catia"})
+            self.assertEqual(s1["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertEqual(s2["target"]["crosscad_ir_package"], "1.3.0")
+            self.assertFalse(s1["silent_loss_detected"])
+            self.assertFalse(s2["silent_loss_detected"])
+            self.assertTrue(s1["native_write"]["saved_reloaded"])
+            self.assertTrue(s2["native_write"]["saved_reloaded"])
+            self.assertTrue(s2["session_cleared"])
+            self.assertEqual(s2["previous_trial_id"], s1["trial_id"])
+            self.assertEqual(
+                s2["source_baseline"]["initial_target_file_sha256"],
+                s1["native_write"]["post_edit_target_file_sha256"],
+            )
+            if tid in vol_tasks:
+                for step_idx, doc in ((0, s1), (1, s2)):
+                    exp_v = t_spec["steps"][step_idx]["expected_metrics"]["volume_m3"]
+                    self.assertAlmostEqual(doc["metrics"]["volume_m3"], exp_v, delta=1e-8, msg=f"{tid} s{step_idx + 1}")
+            elif tid == "mvp_09_surface_offset_assoc":
+                for step_idx, doc in ((0, s1), (1, s2)):
+                    exp = t_spec["steps"][step_idx]["expected_metrics"]
+                    self.assertTrue(doc["metrics"]["open_sheet"])
+                    self.assertAlmostEqual(doc["metrics"]["offset_surface_area_m2"], exp["offset_surface_area_m2"], delta=1e-7)
+                    self.assertAlmostEqual(doc["metrics"]["offset_z_m"], exp["offset_z_m"], delta=1e-6)
+                self.assertEqual(s1["dependency_audit"]["feature_substitutions"][0]["source_node_id"], "sf_1")
+            elif tid == "mvp_10_sw_multi_mate_asm":
+                for step_idx, doc in ((0, s1), (1, s2)):
+                    exp = t_spec["steps"][step_idx]["expected_metrics"]
+                    self.assertAlmostEqual(doc["metrics"]["spacer_origin_z_m"], exp["spacer_origin_z_m"], delta=1e-6)
+                    self.assertEqual(doc["metrics"]["constraints_solved"], 7)
+                    self.assertFalse(doc["metrics"]["interference"])
 
     def test_mvp_10_tasks_registry_frozen_denominator_and_fixtures(self) -> None:
         reg_path = REPO_ROOT / "trials/mvp_10_tasks/registry.json"

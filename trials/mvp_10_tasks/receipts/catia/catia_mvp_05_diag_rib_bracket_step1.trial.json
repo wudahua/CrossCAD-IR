@@ -1,0 +1,102 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-mvp-05-diag-rib-bracket-step1",
+  "case_id": "mvp_10_tasks:mvp_05_diag_rib_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.15.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp05_rib_bracket_v13.ir.json",
+    "fixture_sha256": "432257ffb0d3c0ffaddfad165f0d8abdf00194a29870285a54b012d8b90a436e",
+    "initial_target_file_sha256": "1883ff476b14416d82475dc02c9f333dd60e77a592f5b4c90737884a59faa60a",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "rib_diag",
+    "parameter": "thickness",
+    "expected_before": 0.004,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "rib_diag.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:rib_diag",
+      "parameter:thickness",
+      "catia_param:MVP05_DiagRibBracket\\零件几何体\\rib_diag\\厚度"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.004
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "fb71d4b8dd8ec65fe0456b4be447932e3264e1c83fd7b980cd9746a2397c32aa",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.35e-05,
+        "actual": 1.3500000000000001e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 1.35e-05,
+        "actual": 1.3500000000000001e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "rib_diag.thickness",
+      "pad_l.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:15:18+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 MVP-10 mvp_05_diag_rib_bracket step 1 (rib_diag.thickness 0.004->0.008 meters) with save/close/reopen verification.",
+  "metrics": {
+    "volume_m3": 1.3500000000000001e-05,
+    "surface_area_m2": 0.005822409999999999,
+    "cg_mm": {
+      "x": 13.0556,
+      "y": 0.0,
+      "z": 10.7407
+    }
+  }
+}

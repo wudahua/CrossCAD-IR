@@ -1,0 +1,130 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-mvp-10-sw-multi-mate-asm-step1",
+  "case_id": "mvp_10_tasks:mvp_10_sw_multi_mate_asm",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.15.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+    "fixture_sha256": "9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902",
+    "initial_target_file_sha256": "d960d210ca322c12f9971f1585adbdcbfb4ce059cd5bed908b98b3b6c001e375",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_distance_3",
+    "parameter": "value",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "mate_distance_3.value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_distance_3",
+      "constraint_type:offset(1)",
+      "catia_constraint:偏移.5"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "7dd84c7d61d304593113681029234637cfd77efcdbe7c48c996859ddc751b157",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "spacer_origin_z_m",
+        "expected": 0.035,
+        "actual": 0.035,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "base_origin_m_z",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "stop_origin_m_x",
+        "expected": 0.035,
+        "actual": 0.035,
+        "unit": "meters",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "constraints_solved",
+        "expected": 7,
+        "actual": 7,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "interference",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_distance_3.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:19:40+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 MVP-10 mvp_10_sw_multi_mate_asm step 1 (偏移.5 10.0->20.0 mm, 7/7 constraints, BVH audit).",
+  "metrics": {
+    "spacer_origin_z_m": 0.035,
+    "base_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stop_origin_m": [
+      0.035,
+      0.0,
+      0.015
+    ],
+    "constraints_solved": 7,
+    "interference": false
+  }
+}

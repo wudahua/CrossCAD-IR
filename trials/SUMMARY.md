@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`62`（合法 `62` / 校验错误 `0`）
+- **总回执数**：`77`（合法 `77` / 校验错误 `0`）
 - **静默丢失拦截数**：`4`
-- **去重特征替代声明**：`14`
-- **三分类待证条目**：`7`
+- **去重特征替代声明**：`15`
+- **三分类待证条目**：`8`
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -29,14 +29,17 @@
 | 方向链路 | 总回执 | 主改参 | 满足任务 | 反例 | 拒写达标 | 静默丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `catia -> creo` | 4 | 4 | 4 | 0 | 0 | 0 |
-| `hand_authored -> catia` | 23 | 17 | 17 | 6 | 6 | 2 |
+| `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
+| `hand_authored -> catia` | 32 | 26 | 25 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 33 | 27 | 25 | 6 | 6 | 2 |
+| `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
 | `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
 | 试点 | 目标 CAD | 源节点 | 目标替代操作 | 等价编辑域 | 失效边界 |
 | --- | --- | --- | --- | --- | --- |
+| `mvp_10_tasks` | `catia` | `sf_1` (`surface_planar`) | sf_1_edge_sk (1-line constrained sketch) + HybridShapeExtrude | width > 0 and offset_distance > 0; preserves full parametric associativity to downstream HybridShapeOffset (sf_off). | Non-rectangular sketch profiles (CATIA B30 AddNewFill rejects raw sketches). |
 | `mvp_10_tasks` | `creo` | `base_box` (`box`) | sketch+extrude(add) | Axis-aligned rectangular solids; width/length/height edits keep extrude geometry equivalent. | Replacing primitive box with non-rectangular profile or asymmetric draft/taper semantics. |
 | `mvp_10_tasks` | `creo` | `flange_1` (`edge_flange`) | sheetmetal_flange(bend_position=offset_bend_apex, literal offset=t) | Editing flange height/length at constant sheet thickness (Creo ProBendPosition has no material_outside enum; adapter passes literal offset=t). | Editing wall_1.thickness without updating flange_1's literal offset_bend_apex (no SMT_THICKNESS relation bound to bend_position_offset_mm). |
 | `mvp_10_tasks` | `creo` | `hole_2` (`hole`) | sketch+extrude(cut) | Simple cylindrical drilled holes with fixed axis/origin; diameter and blind depth edits remain equivalent. | Adding counterbore, countersink, standard thread, or hole-callout semantics; moving placement face without re-anchoring sketch plane. |
@@ -56,6 +59,7 @@
 
 | 回执 ID | 试点 | 端侧 | 类型 | 判定 | 归属分类 | 静默丢失 | 摘要 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `catia-mvp-08-sheet-metal-flange-step1` | `mvp_10_tasks` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation has no Sheet Metal geometry API (sheet_metal/edge_flange). |
 | `creo-mvp-08-sheet-metal-flange-step2` | `mvp_10_tasks` | `creo` | `main_edit` | `geometry_only` | `B_adapter_codec` | 否 | flange_1.bend_position=material_outside_decoupled_from_wall_thickness |
 | `creo-mvp-09-surface-offset-assoc-step2` | `mvp_10_tasks` | `creo` | `main_edit` | `geometry_only` | `B_adapter_codec` | 否 | sf_off_associative_parent_link(INDEPENDENT_PLANAR_OFFSET) |
 | `catia-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m (LimitMode=0) |
@@ -66,10 +70,10 @@
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）
 
-- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `8` / 未测 `17`，未测保留在分母内）
+- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `16` / 未测 `9`，未测保留在分母内）
 
 | 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 显式不支持(GAP) | 失败或静默丢失 |
 | --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
-| `catia` | 8 | 0 | 8 | 0/8 (0%) ｜ — | 0/8 (0%) ｜ — | 0 | 0 |
+| `catia` | 8 | 8 | 0 | 7/8 (88%) ｜ 7/8 (88%) | 7/8 (88%) ｜ 7/8 (88%) | 1 | 0 |
 | `creo` | 8 | 8 | 0 | 6/8 (75%) ｜ 6/8 (75%) | 6/8 (75%) ｜ 6/8 (75%) | 0 | 2 |
 | `solidworks` | 9 | 0 | 9 | 0/9 (0%) ｜ — | 0/9 (0%) ｜ — | 0 | 0 |

@@ -1,0 +1,110 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "catia-mvp-07-slotted-mount-step1",
+  "case_id": "mvp_10_tasks:mvp_07_slotted_mount",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.15.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp07_slotted_mount_v13.ir.json",
+    "fixture_sha256": "3b3e10b1b68caa43f65a777aa5c2c2241e7fc8acab06d0d0c2c472b09c5ec913",
+    "initial_target_file_sha256": "ba658cefaa77000dc911dd72bc09bdd65270c4171959eb5f14bb928f3b01f19d",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.012,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "catia_param:MVP07_SlottedMount\\零件几何体\\凸台.1\\第一限制\\长度"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.012
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "4706b0f55a4038af135dee0920725dcd922bb28466ce50d6538322d43389c3b7",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00010612743399111789,
+        "actual": 0.000106127434,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.00010612743399111789,
+        "actual": 0.000106127434,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_slot",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "sk_slot.profile[0].width"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T09:29:31+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "Live CATIA B30 SP0 MVP-10 mvp_07_slotted_mount step 1 (pad_base.depth 0.012->0.020 m); through_slot preserved.",
+  "metrics": {
+    "volume_m3": 0.000106127434,
+    "surface_area_m2": 0.020372035299999997,
+    "cg_mm": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 10.0
+    },
+    "through_slot": true
+  }
+}
