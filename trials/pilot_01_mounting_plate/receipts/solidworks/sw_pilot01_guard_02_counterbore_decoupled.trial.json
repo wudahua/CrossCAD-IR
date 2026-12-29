@@ -1,0 +1,110 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot01-guard-02-counterbore-decoupled",
+  "case_id": "pilot_01_mounting_plate:guard_02_counterbore_missing_or_decoupled",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+    "fixture_sha256": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+    "initial_target_file_sha256": "ce67f81b725bce8539ba2439027937303899d7416c436d4f6ac97a59a5cde532",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "sw_dim:D1@凸台-拉伸1@p1_cbore_decoupled_plane.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "4c7c45cbe8068750e215bf3cf7d932f85c09c7b0de1278d0dda86d75db70dbb8",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.0003150802659044784,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": false
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0442405933192184,
+        "actual": 0.04567982273034774,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": false
+      }
+    ],
+    "invariants": [
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.017,
+        "actual": 0.007,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": false
+      }
+    ],
+    "lost_relations": [
+      "sk_cbore_seed decoupled from top face via fixed RefPlane z=0.010 m (bottom_z=0.007 m instead of 0.017 m)"
+    ],
+    "writable_next": [],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": true,
+  "diagnostics": [
+    "SilentLoss caught post-reload via counterbore_bottom_z_m invariant: fixed RefPlane z=0.010 m buried counterbores at bottom_z=0.007 m vs expected 0.017 m even though volume=3.15080266e-04 m3 matched."
+  ],
+  "run_at": "2026-12-29T11:18:11+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks guard_02: counterbore sketch explicitly placed on fixed z=0.010 m RefPlane (decoupled from top face); caught post-reload by counterbore_bottom_z_m invariant.",
+  "metrics": {
+    "volume_m3": 0.0003150802659044784,
+    "expected_volume_m3": 0.000314669375001715,
+    "surface_area_m2": 0.04567982273034774,
+    "expected_surface_area_m2": 0.0442405933192184,
+    "volume_matches_despite_burying": false,
+    "counterbore_bottom_z_m": 0.007,
+    "expected_bottom_z_m": 0.017
+  }
+}

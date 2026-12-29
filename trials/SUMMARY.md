@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`85`（合法 `85` / 校验错误 `0`）
-- **静默丢失拦截数**：`5`
-- **去重特征替代声明**：`16`
-- **三分类待证条目**：`10`（`A_protocol_gap`: `0` / `B_adapter_codec`: `8` / `verification_gap`: `2`）
+- **总回执数**：`118`（合法 `118` / 校验错误 `0`）
+- **静默丢失拦截数**：`6`
+- **去重特征替代声明**：`18`
+- **三分类待证条目**：`11`（`A_protocol_gap`: `0` / `B_adapter_codec`: `9` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -16,23 +16,25 @@
 | `pilot_00_ab_hole_plate` | `solidworks` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_01_mounting_plate` | `catia` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
-| `pilot_01_mounting_plate` | `solidworks` | 未测 | — | — | — | — | — |
+| `pilot_01_mounting_plate` | `solidworks` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_02_bent_pipe` | `catia` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_02_bent_pipe` | `creo` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.2` |
-| `pilot_02_bent_pipe` | `solidworks` | 未测 | — | — | — | — | — |
+| `pilot_02_bent_pipe` | `solidworks` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
-| `pilot_03_adjustable_asm` | `solidworks` | 未测 | — | — | — | — | — |
+| `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
 
 | 方向链路 | 总回执 | 主改参 | 满足任务 | 反例 | 拒写达标 | 静默丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `catia -> creo` | 4 | 4 | 4 | 0 | 0 | 0 |
+| `catia -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
+| `creo -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 32 | 26 | 25 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 33 | 27 | 25 | 6 | 6 | 2 |
-| `hand_authored -> solidworks` | 8 | 4 | 4 | 4 | 4 | 1 |
+| `hand_authored -> solidworks` | 33 | 27 | 27 | 6 | 6 | 2 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
 | `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
 
@@ -56,6 +58,8 @@
 | `pilot_02_bent_pipe` | `catia` | `sk_path` (`sketch`) | HybridShapeCircleCtrRad (AddNewCircleCtrRadWithAngles 0..90 deg on xy) | R > 0 bend radius edits via Part1\GSD_Set\sk_path\半径 | non-canonical tilted sweep plane or multi-segment path |
 | `pilot_02_bent_pipe` | `catia` | `surf_pipe` (`surface_sweep`) | HybridShapeSweepCircle (Mode=6 Center+Radius) | circular cross-section centered at (0,0); section radius edits via Part1\GSD_Set\surf_pipe\半径 | non-circular sweep section profiles (B30 AddNewSweepExplicit freezes swept radius on guide edits) |
 | `pilot_02_bent_pipe` | `creo` | `surf_pipe` (`surface_sweep`) | sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366) | Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR. | INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only. |
+| `pilot_02_bent_pipe` | `solidworks` | `sk_section` (`sketch`) | auto_dimension circle sketch 草图2 (D1=diameter, D2=offset X from origin; not pierced to sk_path) | Editing section diameter D1@草图2 independently, or co-editing D2@草图2 with D1@草图1 when bend radius R changes | Changing D1@草图1 bend radius R alone without co-updating D2@草图2 offset |
+| `pilot_02_bent_pipe` | `solidworks` | `surf_pipe_trimmed` (`trim_surface`) | PLine (分割线1) + DelFace (删除面1) | Parametric sketch dimension edits (R > 0, r > 0) preserving topological face identity | Deleting/replacing sketch segments instead of modifying dimensions, or flipping trim plane angle across torus quadrant |
 
 ## 4. 三分类待证看板（A / B / Verification-Gap）
 
@@ -71,13 +75,14 @@
 | `sw-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m |
 | `catia-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m) |
 | `creo-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007000 m instead of 0.017000 m) |
+| `sw-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face via fixed RefPlane z=0.010 m (bottom_z=0.007 m instead of 0.017 m) |
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）
 
-- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `16` / 未测 `9`，未测保留在分母内）
+- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `25` / 未测 `0`，未测保留在分母内）
 
 | 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 仅几何满足 | 显式不支持(GAP) | 失败或静默丢失 |
 | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | `catia` | 8 | 8 | 0 | 7/8 (88%) ｜ 7/8 (88%) | 7/8 (88%) ｜ 7/8 (88%) | 0 | 1 | 0 |
 | `creo` | 8 | 8 | 0 | 6/8 (75%) ｜ 6/8 (75%) | 6/8 (75%) ｜ 6/8 (75%) | 2 | 0 | 0 |
-| `solidworks` | 9 | 0 | 9 | 0/9 (0%) ｜ — | 0/9 (0%) ｜ — | 0 | 0 | 0 |
+| `solidworks` | 9 | 9 | 0 | 9/9 (100%) ｜ 9/9 (100%) | 9/9 (100%) ｜ 9/9 (100%) | 0 | 0 | 0 |

@@ -1,0 +1,106 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-03-creo-hole-plate-step1",
+  "case_id": "mvp_10_tasks:mvp_03_creo_hole_plate",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+    "fixture_sha256": "d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c",
+    "initial_target_file_sha256": "9cacb1f8cd02d0d87c343a9442229aacd24eb8526a336adda7f695a7dbb6c5e4",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n2",
+    "parameter": "depth",
+    "expected_before": 0.02,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n2.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n2",
+      "parameter:depth",
+      "sw_dim:D1@凸台-拉伸1@mvp_03_creo_hole_plate.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "5a5fa4b3ee6b0089bbe4ee8d4251d75d3549ca9850f5b58405dd03532e22bcae",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00014158586301392495,
+        "actual": 0.00014158586301392495,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00014158586301392495,
+        "actual": 0.00014158586301392495,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "through_hole",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n2.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:26:53+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_03_creo_hole_plate step 1 (in_place_l4): D1@凸台-拉伸1@mvp_03_creo_hole_plate.Part 0.02->0.03.",
+  "metrics": {
+    "volume_m3": 0.00014158586301392495,
+    "surface_area_m2": 0.018742906999750144,
+    "cg_x_m": -0.0003489243989468606,
+    "bbox_dx_m": 0.08,
+    "through_hole": true
+  }
+}

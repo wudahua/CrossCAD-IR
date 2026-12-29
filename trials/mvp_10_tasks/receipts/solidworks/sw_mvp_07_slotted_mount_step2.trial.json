@@ -1,0 +1,106 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-07-slotted-mount-step2",
+  "case_id": "mvp_10_tasks:mvp_07_slotted_mount",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp07_slotted_mount_v13.ir.json",
+    "fixture_sha256": "3b3e10b1b68caa43f65a777aa5c2c2241e7fc8acab06d0d0c2c472b09c5ec913",
+    "initial_target_file_sha256": "120edfaefce25c7b02dad0a35d9dbac9badb283dbbaf2d10487ad74169a82517",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-mvp-07-slotted-mount-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_slot",
+    "parameter": "profile[0].width",
+    "expected_before": 0.012,
+    "requested_value": 0.016,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_slot.profile[0].width"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_slot",
+      "parameter:profile[0].width",
+      "sw_dim:D1@草图2@mvp_07_slotted_mount.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.006
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "5bdeaeb9a5a16a0cc8bf9fdba0a435e8263c9d8c26f4bd9ad45cac8c9bb0af0b",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.0001011681421051076,
+        "actual": 0.00010116814210510758,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 0.0001011681421051076,
+        "actual": 0.00010116814210510758,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "through_slot",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_slot.profile[0].width"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:28:46+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_07_slotted_mount step 2 (ai_stateless_second_edit): D1@草图2@mvp_07_slotted_mount.Part 0.006->0.008.",
+  "metrics": {
+    "volume_m3": 0.00010116814210510758,
+    "surface_area_m2": 0.020127433508808218,
+    "cg_x_m": -4.055442506792741e-18,
+    "bbox_dx_m": 0.1,
+    "through_slot": true
+  }
+}

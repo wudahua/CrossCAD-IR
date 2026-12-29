@@ -1,0 +1,98 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-01-flanged-shaft-step1",
+  "case_id": "mvp_10_tasks:mvp_01_flanged_shaft",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+    "fixture_sha256": "5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2",
+    "initial_target_file_sha256": "89b5c407a572be9ad6f88f511af28fb04874478931a9905935dc04596a71dc0f",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n3",
+    "parameter": "distance",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n3.distance"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n3",
+      "parameter:distance",
+      "sw_dim:D1@倒角1@mvp_01_flanged_shaft.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "bb8a81e94c5b05f58608c60d3f6922a6b2c790b267c287ec0d9a94f9897ccfaa",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 3.8246907392638735e-05,
+        "actual": 3.8246907392638735e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 3.8246907392638735e-05,
+        "actual": 3.8246907392638735e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n3.distance"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:26:02+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_01_flanged_shaft step 1 (in_place_l4): D1@倒角1@mvp_01_flanged_shaft.Part 0.002->0.003.",
+  "metrics": {
+    "volume_m3": 3.8246907392638735e-05,
+    "surface_area_m2": 0.008092931324296393,
+    "cg_x_m": 3.95130098945619e-19,
+    "bbox_dx_m": 0.05
+  }
+}

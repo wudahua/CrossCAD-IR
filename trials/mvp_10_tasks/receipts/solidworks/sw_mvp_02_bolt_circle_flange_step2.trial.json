@@ -1,0 +1,106 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-02-bolt-circle-flange-step2",
+  "case_id": "mvp_10_tasks:mvp_02_bolt_circle_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+    "fixture_sha256": "3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243",
+    "initial_target_file_sha256": "71ba2dfd5d8c5edd5e25018a6d717e103cc36073d188191bda7a9a43bf63810e",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-mvp-02-bolt-circle-flange-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "cpat_3",
+    "parameter": "count",
+    "expected_before": 4,
+    "requested_value": 6,
+    "unit": "count",
+    "allowed_write_scope": [
+      "cpat_3.count"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:cpat_3",
+      "parameter:count",
+      "sw_dim:D1@阵列(圆周)1@mvp_02_bolt_circle_flange.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 4.0
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "8e5d02a716cde2b8733c95d8c5f9fd2900309213986898d26872e232f56eb178",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 4.2524598158991436e-05,
+        "actual": 4.252459815899143e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 4.2524598158991436e-05,
+        "actual": 4.252459815899143e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "hole_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "cpat_3.count"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:26:36+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_02_bolt_circle_flange step 2 (ai_stateless_second_edit): D1@阵列(圆周)1@mvp_02_bolt_circle_flange.Part 4.0->6.0.",
+  "metrics": {
+    "volume_m3": 4.252459815899143e-05,
+    "surface_area_m2": 0.010141061085787852,
+    "cg_x_m": 7.975244113506868e-19,
+    "bbox_dx_m": 0.06,
+    "hole_count": 6
+  }
+}

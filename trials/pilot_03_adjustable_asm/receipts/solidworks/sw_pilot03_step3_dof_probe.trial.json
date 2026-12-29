@@ -1,0 +1,142 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-pilot03-step3-dof-probe",
+  "case_id": "pilot_03_adjustable_asm:step3_dof_probe",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_03_adjustable_asm/assemblies/adjustable_slider.ir.json",
+    "fixture_sha256": "ac25e591c86b8a44c1394abeff089b6965415324b6096dbdd87d39ad4e954431",
+    "initial_target_file_sha256": "c19daa18117eb4133906d2d134346bac4f69c92b598774d061462495bc56c655",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "sw-pilot03-step2",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_dist_x",
+    "parameter": "suppressed",
+    "expected_before": false,
+    "requested_value": false,
+    "unit": "boolean",
+    "allowed_write_scope": [
+      "mate_dist_x.suppressed"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_x",
+      "sw_mate:距离1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": false
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "0152eb8ebf2f1afa9142f818c49d92a20b1d3ea95da70da76f54d690a20e65d4",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "free_dofs_when_suppressed",
+        "expected": "translation_x",
+        "actual": "translation_x",
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "only_translation_x_free",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "unsuppressed_reset_origin_x_m",
+        "expected": 0.005,
+        "actual": 0.005,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_x.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:11:30+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks Pilot #3 step 3 DOF probe on copy: suppressed 距离1, perturbed all 6 DOFs via set_component_transform, verified free=['translation_x'], unsuppressed and reloaded at +0.005 m.",
+  "metrics": {
+    "dof_perturbations": {
+      "translation_x": {
+        "delta": 0.01,
+        "free": true
+      },
+      "translation_y": {
+        "delta": 0.0,
+        "free": false
+      },
+      "translation_z": {
+        "delta": 0.0,
+        "free": false
+      },
+      "rotation_x": {
+        "delta": 0.0,
+        "free": false
+      },
+      "rotation_y": {
+        "delta": 0.0,
+        "free": false
+      },
+      "rotation_z": {
+        "delta": 0.0,
+        "free": false
+      }
+    },
+    "free_dofs": [
+      "translation_x"
+    ],
+    "locked_dofs": [
+      "translation_y",
+      "translation_z",
+      "rotation_x",
+      "rotation_y",
+      "rotation_z"
+    ],
+    "reset_state": {
+      "slider_origin_m": [
+        0.005,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

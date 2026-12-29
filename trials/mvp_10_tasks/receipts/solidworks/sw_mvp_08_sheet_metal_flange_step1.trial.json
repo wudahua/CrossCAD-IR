@@ -1,0 +1,117 @@
+{
+  "trial_schema": "crosscad-edit-trial/0",
+  "trial_id": "sw-mvp-08-sheet-metal-flange-step1",
+  "case_id": "mvp_10_tasks:mvp_08_sheet_metal_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.0",
+    "crosscad_ir_package": "1.3.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp08_sheet_metal_flange_v13.ir.json",
+    "fixture_sha256": "7dc6760ad41ab99df45a8ef22c92a9c6136cdcefab2794539e2c7fb59e63c10a",
+    "initial_target_file_sha256": "4cf256ece841d93253e73826c26fe6450840c08c35264e78413a1302b6cb076f",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "flange_1",
+    "parameter": "length",
+    "expected_before": 0.025,
+    "requested_value": 0.035,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "flange_1.length"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:flange_1",
+      "parameter:length",
+      "sw_dim:D7@边线-法兰1@mvp_08_sheet_metal_flange.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.025
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "cde3cd45dafbcda81893a4e7a8fb27a9153c0cada806aedf363cb7075f99cfc9",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.137123889803847e-05,
+        "actual": 1.1371238898040004e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.082,
+        "actual": 0.082,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 1.137123889803847e-05,
+        "actual": 1.1371238898040004e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-08
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.082,
+        "actual": 0.082,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "meters",
+        "tol": 1e-05
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "wall_1.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T11:32:28+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Live SolidWorks MVP-10 mvp_08 step 1: D7@边线-法兰1@mvp_08_sheet_metal_flange.Part 0.025->0.035 m.",
+  "metrics": {
+    "volume_m3": 1.1371238898040004e-05,
+    "surface_area_m2": 0.0120260884539616,
+    "cg_x_m": 0.012148228763617567,
+    "bbox_dx_m": 0.082,
+    "bbox_dy_m": 0.05,
+    "bbox_dz_m": 0.035
+  }
+}
