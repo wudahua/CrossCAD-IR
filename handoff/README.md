@@ -22,7 +22,7 @@ handoff/
 
 ### `handoff/catia/`
 
-- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）、`v1.3.0`（第 3–4 件）、`v1.6.2`（第 5–6 件零件包 + `catia_block_pin_assembly`）及 `v1.9.3`（`catia_tangent_angle_assembly` + `catia_nested_subasm_datum_assembly` 两套纯 Layer 1 进阶装配样板，`distance`/`angle` 统一规范为 `"value"`，`final_reload` 自回放全 4 指标 `0.0` `PASS_CORE_STRICT`）
+- **原件来源**：`wudahua/MCP_CATIA_MechDog@v1.1.0`（前 2 件）、`v1.3.0`（第 3–4 件）、`v1.6.2`（第 5–6 件零件包 + `catia_block_pin_assembly`）、`v1.9.3`（`catia_tangent_angle_assembly` + `catia_nested_subasm_datum_assembly` 两套纯 Layer 1 进阶装配样板，`distance`/`angle` 统一规范为 `"value"`，`final_reload` 自回放全 4 指标 `0.0` `PASS_CORE_STRICT`）及 `v1.18.0`（`catia_drafted_rib_housing_v13` + `catia_curved_visor_shell_v13` 首批 Profile `1.3` 原生零件包，`final_reload` 自回放均为 `PASS_CORE_STRICT`）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
@@ -32,6 +32,8 @@ handoff/
 | [`catia_bolt_circle_flange`](catia/catia_bolt_circle_flange/) | `crosscad-ir/1.1` | `3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243` | `af7d2289a7037f347f0a77d400c6064905a2319c4af5297d49bb400765f6c51a` |
 | [`catia_shelled_rib_bracket`](catia/catia_shelled_rib_bracket/) | `crosscad-ir/1.2` | `51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96` | `7b756937ba49d3dc54bead5956d43cbc22fb623fb3b76a5833efccb9a5d3790a` |
 | [`catia_loft_combine_adapter`](catia/catia_loft_combine_adapter/) | `crosscad-ir/1.2` | `81245862ea1b359e0e632c01f5751e32ad320535ce805b879ce7c9240f726392` | `d819dd0ce7fc466542ec19e6cd7da4b7e800d3bb130c77ed510cff0bf0defbaf` |
+| [`catia_drafted_rib_housing_v13`](catia/catia_drafted_rib_housing_v13/) | `crosscad-ir/1.3` | `d76c0a7e998411f86edc65160fe3a297e2d13dbbe9a263198e5de853787c8e23` | `afc027ade6f77b49749aacc70a6aceeb56cc3a5ad9a90f83485c5d2d24c0b17d` |
+| [`catia_curved_visor_shell_v13`](catia/catia_curved_visor_shell_v13/) | `crosscad-ir/1.3` | `342f0b07f88712aa793ded01090ef25fe5106eb66dc38d13c544d47d3554c215` | `be4c2ab6e436b93885cfc827879658012fb5adcb54aea3b8a3a20916b3dc2ad7` |
 
 #### 装配交接包（`crosscad-package/1`，纯 Layer 1）
 

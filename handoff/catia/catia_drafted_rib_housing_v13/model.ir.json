@@ -1,0 +1,202 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_box",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.06,
+          "height": 0.04
+        }
+      ]
+    },
+    {
+      "id": "pad_1",
+      "type": "extrude",
+      "sketch": "sk_box",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.02
+    },
+    {
+      "id": "draft_2",
+      "type": "draft",
+      "neutral_plane": {
+        "datum": "front"
+      },
+      "pull_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "angle": 0.087266463,
+      "faces": [
+        {
+          "kind": "plane",
+          "near": [
+            0.03,
+            0.0,
+            0.009847515
+          ],
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "plane",
+          "near": [
+            -0.03,
+            0.0,
+            0.009847515
+          ],
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "plane",
+          "near": [
+            0.0,
+            0.02,
+            0.00989987
+          ],
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "plane",
+          "near": [
+            0.0,
+            -0.02,
+            0.00989987
+          ],
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sk_pkt",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.02
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.04,
+          "height": 0.024
+        }
+      ]
+    },
+    {
+      "id": "pkt_3",
+      "type": "extrude",
+      "sketch": "sk_pkt",
+      "operation": "cut",
+      "end": "blind",
+      "reversed": true,
+      "depth": 0.01
+    },
+    {
+      "id": "sk_rib",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.018
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.018
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": -0.02,
+          "y1": 0.0,
+          "x2": 0.02,
+          "y2": 0.0
+        }
+      ]
+    },
+    {
+      "id": "rib_1",
+      "type": "rib",
+      "sketch": "sk_rib",
+      "thickness": 0.004,
+      "direction": "normal_to_sketch",
+      "thickness_side": "both"
+    }
+  ]
+}
