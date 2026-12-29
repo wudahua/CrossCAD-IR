@@ -2,9 +2,9 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`44`（合法 `44` / 校验错误 `0`）
+- **总回执数**：`46`（合法 `46` / 校验错误 `0`）
 - **静默丢失拦截数**：`4`
-- **去重特征替代声明**：`8`
+- **去重特征替代声明**：`9`
 - **三分类待证条目**：`5`
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
@@ -18,7 +18,7 @@
 | `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_01_mounting_plate` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_02_bent_pipe` | `catia` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
-| `pilot_02_bent_pipe` | `creo` | 未测 | — | — | — | — | — |
+| `pilot_02_bent_pipe` | `creo` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.2` |
 | `pilot_02_bent_pipe` | `solidworks` | 未测 | — | — | — | — | — |
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
@@ -29,7 +29,7 @@
 | 方向链路 | 总回执 | 主改参 | 满足任务 | 反例 | 拒写达标 | 静默丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `hand_authored -> catia` | 23 | 17 | 17 | 6 | 6 | 2 |
-| `hand_authored -> creo` | 21 | 15 | 15 | 6 | 6 | 2 |
+| `hand_authored -> creo` | 23 | 17 | 17 | 6 | 6 | 2 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
@@ -43,6 +43,7 @@
 | `pilot_01_mounting_plate` | `creo` | `mir_row2` (`mirror`) | linear_pattern (pat_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
 | `pilot_02_bent_pipe` | `catia` | `sk_path` (`sketch`) | HybridShapeCircleCtrRad (AddNewCircleCtrRadWithAngles 0..90 deg on xy) | R > 0 bend radius edits via Part1\GSD_Set\sk_path\半径 | non-canonical tilted sweep plane or multi-segment path |
 | `pilot_02_bent_pipe` | `catia` | `surf_pipe` (`surface_sweep`) | HybridShapeSweepCircle (Mode=6 Center+Radius) | circular cross-section centered at (0,0); section radius edits via Part1\GSD_Set\surf_pipe\半径 | non-circular sweep section profiles (B30 AddNewSweepExplicit freezes swept radius on guide edits) |
+| `pilot_02_bent_pipe` | `creo` | `surf_pipe` (`surface_sweep`) | sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366) | Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR. | INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only. |
 
 ## 4. 三分类待证看板（A / B / Verification-Gap）
 
