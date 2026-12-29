@@ -1,4 +1,4 @@
-"""Profile 1.3 (RFC-001 draft) contract regression & normalization tests (MIT)."""
+"""Profile 1.3 (RFC-001 frozen) contract regression & normalization tests (MIT)."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ class TestProfile13(unittest.TestCase):
         p13 = profiles.load("1.3")
         self.assertEqual(p13["profile_version"], "1.3.0")
         self.assertEqual(p13["schema_version"], "crosscad-ir/1.3")
-        self.assertEqual(p13["status"], "draft")
+        self.assertEqual(p13["status"], "frozen")
         self.assertEqual(p13["node_count"], 39)
         self.assertEqual(len(p13["by_type"]), 39)
         self.assertEqual(set(p13["by_type"]) - set(p12["by_type"]), {"draft"})

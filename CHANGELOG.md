@@ -3,6 +3,28 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.3.0] - 2026-12-29
+
+### Added
+- **Frozen Profile 1.3.0 (39 nodes, `change:A-minor`, [RFC-001](spec/rfc/RFC-001-profile-1.3.md))**: promoted `profiles/profile-1.3.0.json` from `draft` to `frozen` after unanimous 3/3 tri-CAD sign-off and Stage 3 real-machine verification across SolidWorks (PR #47), CATIA (PR #48), and Creo (PR #51). Profiles `1.0.0`, `1.1.0`, and `1.2.0` remain frozen and untouched.
+  - New core node **`draft`** (neutral-plane draft with world-space unit `pull_direction`, strictly positive `angle` in `(0, pi/2)`, inward-taper invariant along `+pull_direction`).
+  - Explicit **`rib`** dual modes (`normal_to_sketch` / `parallel_to_sketch`) with `thickness_side`, world-space `material_direction` / `thickness_direction` (never double-negated by `side1`/`side2`), banning vendor-private `mode` and raw `flip_material` in `1.3`.
+  - **`edge_flange.bend_position`** / `length_type` disambiguation (SW ↔ Creo dual-CAD C1 verified at `10,371.2389 mm³`; CATIA explicitly reports `GAP_NO_SHEET_METAL_GEOMETRY`).
+  - **`surface_offset`** open-sheet contract (`closed: false` in `1.3`, rejecting closed thickened boxes).
+- **10 Profile 1.3 conformance fixtures (48 total, full L0/L1/L2 expectations)**: added 5 positive and 5 negative fixtures (`draft_neutral_block`, `rib_parallel_diagonal`, `rib_normal_single_side`, `sheet_metal_edge_flange_v13`, `surface_offset_open_v13`, and 5 negative guards) and populated tri-CAD `L1`/`L2` expectations in `conformance/manifest.json` (original 38 frozen fixtures untouched).
+- **Optional `assembly_metrics` in `crosscad-evidence/1` (PR #38)**: backward-compatible `component_pose_errors`, `constraint_summary`, and `part_sha256_map` (with path-traversal protection) plus consistency validation in `crosscad_ir/evidence.py`.
+- **Governance & CI automation (PR #32)**: added `AGENTS.md`, PR template, and PR-time `matrix/` + `README.md` zero-drift check in `.github/workflows/evidence-check.yml`.
+- **Tri-CAD Phase 2 assembly & evidence expansion (PR #29–#51)**: archived 5 additional pure Layer 1 `handoff/` packages (total **18**: 12 parts + 6 assemblies, all 6/6 assemblies tri-CAD `PASS_CORE_STRICT`, including `tangent`/`angle` and 2-level nested subassembly) and 31 new `final_reload` L3 evidences (total **95 files / 89 deduplicated records**, **9/9 links 100% `PASS_CORE_STRICT`**; SW 30/30, Creo 33/33, CATIA 26/26).
+
+### Changed
+- `spec/MATE_MAPPING.md`: updated with Phase 2 tri-CAD calibrations including Creo 10 `PRO_ASM_ALIGN_NODEP_ANGLE`, CATIA B30 `tangent` polarity and BRep vs datum `angle` behavior, and §1.1 Layer 1 mate/anchor rules (PR #45).
+- `spec/CONFORMANCE.md`: updated L0/L1/L2/L3 table to reflect 48/48 compliance across SW (L1; L2 N/A), Creo (L1/L2), and CATIA (L1/L2 with explicit sheet-metal GAP).
+- `schema/crosscad-ir.schema.json`: bumped `$id` to `v1.3.0`; added `crosscad-ir/1.3` validation rules (`draft`, `rib`, `surface_offset`, `surface_revolve.axis`, `extrude.end_condition` ban).
+
+### Fixed
+- **5 Profile 1.3 contract table errata (PR #49)**: aligned `profiles/profile-1.3.0.json` (and `1.3`-gated schema/validator) without touching frozen `1.0–1.2` JSON files (`revolve.operation` required; removed forbidden Layer 1 topology keys from `fillet`/`chamfer`; enforced explicit non-degenerate 2D `surface_revolve.axis` on `1.3` while preserving frozen `1.1` fixture; synced `thicken` D6 `2T` note; tiered `mate` 8 verified types vs `width`/`gear`).
+- **Node-level / nested `anchor_unresolved` & `extrude.end_condition` L0 gaps (PR #50)**: enforced node-level `anchor_unresolved: true` and all §5.4 nested anchor paths (`remove_faces[]`, `face_sets[][]`, `region_anchors[]`, `up_to.face`, `ref.face`, `plane.face`, `sides[].anchor`); added enum & conflict checks for legacy `extrude.end_condition` on `1.0–1.2`, transparent `extrude.end_condition_to_end` normalization, and banned `end_condition` in `1.3`.
+
 ## [1.2.1] - 2026-12-28
 
 ### Fixed

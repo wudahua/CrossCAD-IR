@@ -6,12 +6,12 @@
 
 | 级别 | 含义 | 运行环境 | SW | Creo | CATIA |
 |---|---|---|---|---|---|
-| **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验（导出端自检） | 本仓 CI（Ubuntu） / 导出端 | ✅（48/48，含 38 冻结 + 10 件 1.3 草案；`handoff/solidworks/` 6/6 通过） | ✅（48/48，含 38 冻结 + 10 件 1.3 草案；`handoff/creo/` 3/3 通过） | ✅（48/48，含 38 冻结 + 10 件 1.3 草案；`handoff/catia/` 9/9 通过） |
-| **L1** | 通过目标端离线校验器 | 各仓 CI（适配器报告） | ✅（`python -m adapters.claude.crosscad_adapter --level L1`，48/48，含 38 冻结 + 10 件 1.3 草案 `@8caf995`） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L1`，48/48，含补充预期） | ✅（`python -m catia_mcp.crosscad.adapter --level L1`，38/38） |
-| **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI（适配器报告） | — 架构不适用（边解析边执行） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L2`，48/48，含补充预期） | ✅（`python -m catia_mcp.crosscad.adapter --level L2`，38/38） |
+| **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验（导出端自检） | 本仓 CI（Ubuntu） / 导出端 | ✅（48/48，含 38 件 1.0–1.2 + 10 件 1.3 冻结夹具；`handoff/solidworks/` 6/6 通过） | ✅（48/48，含 38 件 1.0–1.2 + 10 件 1.3 冻结夹具；`handoff/creo/` 3/3 通过） | ✅（48/48，含 38 件 1.0–1.2 + 10 件 1.3 冻结夹具；`handoff/catia/` 9/9 通过） |
+| **L1** | 通过目标端离线校验器 | 各仓 CI（适配器报告） | ✅（`python -m adapters.claude.crosscad_adapter --level L1`，48/48） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L1`，48/48） | ✅（`python -m catia_mcp.crosscad.adapter --level L1`，48/48） |
+| **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI（适配器报告） | — 架构不适用（边解析边执行） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L2`，48/48） | ✅（`python -m catia_mcp.crosscad.adapter --level L2`，48/48，`v13_sheet_metal_edge_flange` 显式报 `GAP_NO_SHEET_METAL_GEOMETRY`） |
 | **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | ✅（见 README 自动矩阵，30/30 `PASS_CORE_STRICT`） | ✅（见 README 自动矩阵，33/33 `PASS_CORE_STRICT`） | ✅（见 README 自动矩阵，26/26 `PASS_CORE_STRICT`） |
 
-Creo 1.3 草案按 `b747a96` 验证。原清单 L1/L2 各 38 通过、10 跳过。临时清单仅为这 10 件补充 Creo 预期（正例 L1 接受、L2 编译，反例两级拒收），两级均 48 通过、0 跳过，未修改仓内清单。
+`v1.3.0` 冻结说明：`conformance/manifest.json` 已为全部 48 个夹具（38 件 1.0–1.2 冻结 + 10 件 1.3 冻结）登记完整 L0/L1/L2 预期。SW（PR #47）、CATIA（PR #48，非钣金 4/4 + 钣金显式 GAP）、Creo（PR #51，5/5）均已完成 Profile 1.3 Stage 3 实机 `final_reload` 验证。
 
 状态图例：
 - `✅`：已接入适配器并由 `crosscad-ir conformance run` 产出通过报告（附于对应 PR）。
