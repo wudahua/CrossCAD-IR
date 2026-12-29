@@ -1,0 +1,155 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-02-step3-return-flange",
+  "case_id": "route2_complex_cases:r2_02_multi_bend_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_02_multi_bend_bracket/model.ir.json",
+    "fixture_sha256": "8de6c8896adc31bc8dc4f23b573435c104aacb32fe9d8357e402f0ee1f4f82cb",
+    "initial_target_file_sha256": "dbb860260d72dbfbe29b93f5c360e2a1bdebb54f22d939416d218945c00bc53c",
+    "l3_evidence_ref": null
+  },
+  "step_index": 3,
+  "previous_trial_id": "sw-r2-02-step2-thickness",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "flange_top_ret",
+    "parameter": "length",
+    "expected_before": 0.018,
+    "requested_value": 0.026,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "flange_top_ret.length"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:flange_top_ret",
+      "parameter:length",
+      "sw_dim:D7@边线-法兰3@r2_02_step2.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.018
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.026,
+    "post_edit_target_file_sha256": "2f29df5659b98ef10130c203b32d37c3085a14e079df5c6b5dad6646eda9f88a",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 3.507520337176156e-05,
+        "actual": 3.507520337176158e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-07
+      },
+      {
+        "name": "bbox_dx_m",
+        "scope": "local_feature",
+        "expected": 0.149,
+        "actual": 0.149,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "bbox_dz_m",
+        "scope": "local_feature",
+        "expected": 0.043000000000000003,
+        "actual": 0.043,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 3.507520337176156e-05,
+        "actual": 3.507520337176158e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m3",
+        "tol": 1e-07
+      },
+      {
+        "name": "bbox_dx_m",
+        "scope": "local_feature",
+        "expected": 0.149,
+        "actual": 0.149,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "bbox_dz_m",
+        "scope": "local_feature",
+        "expected": 0.043000000000000003,
+        "actual": 0.043,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      },
+      {
+        "name": "web_hole_count",
+        "scope": "topology_count",
+        "expected": 4,
+        "actual": 4,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "flange_hole_z_m",
+        "scope": "local_feature",
+        "expected": 0.017,
+        "actual": 0.017,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "unit": "m",
+        "tol": 0.0001
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "flange_pos_x.length",
+      "wall_1.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T14:01:59+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_02 Step 3 stateless edit: return flange length 18->26mm; verified bbox dx=149mm, dz=43mm, 4 web holes, and flange hole Z=17mm."
+}

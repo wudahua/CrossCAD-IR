@@ -1,0 +1,136 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-01-step2-drive-bore",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "a73326462295fb11fc3cbfad7e8e633e9e71ab647f2590d8ca44593a32a488b1",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-r2-01-step1-cavity-depth",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_shaft_drive",
+    "parameter": "profile[0].diameter",
+    "expected_before": 0.016,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_shaft_drive.profile[0].diameter"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_shaft_drive",
+      "parameter:profile[0].diameter",
+      "sw_dim:D1@草图4@r2_01_step1.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.016
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.02,
+    "post_edit_target_file_sha256": "7a5171be622502c70b3857a8d42f1659ccf6d8f80d0383b29554183ddb1bd2a8",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00038855712753733745,
+        "actual": 0.00038855714510679755,
+        "unit": "m3",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "drive_bore_diameter_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 0.00038855712753733745,
+        "actual": 0.00038855714510679755,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "drive_bore_diameter_m",
+        "scope": "local_feature",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "idler_bore_diameter_m",
+        "scope": "local_feature",
+        "expected": 0.014,
+        "actual": 0.014,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "scope": "local_feature",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T13:54:49+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_01 Step 2 stateless edit: drive shaft bore diameter 16->20mm; idler bore stayed 14mm and cavity floor stayed 12mm.",
+  "metrics": {
+    "readback_dim_post_reload": "D1@草图4@r2_01_step2.Part"
+  }
+}

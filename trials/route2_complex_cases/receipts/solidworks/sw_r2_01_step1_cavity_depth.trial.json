@@ -1,0 +1,143 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-01-step1-cavity-depth",
+  "case_id": "route2_complex_cases:r2_01_twin_cavity_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_01_twin_cavity_housing/model.ir.json",
+    "fixture_sha256": "f1987429d68f7e18db3d8901b11599863655cfb25e0b172bdef329140ec73311",
+    "initial_target_file_sha256": "2ff61432ca64eda466bb0f55a3e54152f1f10d845f3d30ed9c93fe20f08316e1",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "cut_twin_cavity",
+    "parameter": "depth",
+    "expected_before": 0.024,
+    "requested_value": 0.028,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "cut_twin_cavity.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:cut_twin_cavity",
+      "parameter:depth",
+      "sw_dim:D1@切除-拉伸1@r2_01_step0.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.024
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.028,
+    "post_edit_target_file_sha256": "a73326462295fb11fc3cbfad7e8e633e9e71ab647f2590d8ca44593a32a488b1",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000391271463590039,
+        "actual": 0.0003912714811594991,
+        "unit": "m3",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "scope": "global_mass",
+        "expected": 0.000391271463590039,
+        "actual": 0.0003912714811594991,
+        "unit": "m3",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cavity_floor_z_m",
+        "scope": "local_feature",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "scope": "local_feature",
+        "expected": 0.036000000000000004,
+        "actual": 0.036,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "side_port_through",
+        "scope": "local_feature",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bolt_hole_count",
+        "scope": "topology_count",
+        "expected": 6,
+        "actual": 6,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_shaft_drive.profile[0].diameter",
+      "pat_bolts_x.spacing",
+      "pat_cbore_x.spacing"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-29T13:54:20+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Route 2 r2_01 Step 1 live in-place edit: twin cavity depth 24->28mm; verified post-reload B-rep floor Z, counterbore bottom Z, side port, and 6 bolt holes.",
+  "metrics": {
+    "readback_dim_post_reload": "D1@切除-拉伸1@r2_01_step1.Part"
+  }
+}
