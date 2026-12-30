@@ -1,13 +1,13 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 99,
+  "evidence_records": 101,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
       "target_cad": "creo",
-      "total": 9,
+      "total": 11,
       "counts": {
-        "PASS_CORE_STRICT": 9,
+        "PASS_CORE_STRICT": 11,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -18,7 +18,8 @@
         "MCP_CREO_MechDog 0.128.1",
         "MCP_CREO_MechDog 0.128.2",
         "MCP_CREO_MechDog 0.128.3",
-        "MCP_CREO_MechDog 0.128.8"
+        "MCP_CREO_MechDog 0.128.8",
+        "MCP_CREO_MechDog 0.135.1"
       ],
       "fixtures": [
         {
@@ -38,6 +39,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T02:05:20.090201+00:00",
           "notes": "Creo job a993461549e14d698fb12bf2a93ec14b. External SI baseline from handoff/catia/catia_bolt_circle_flange/baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_curved_visor_shell_v13/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:06:39.518256+00:00",
+          "notes": "PR #78 CATIA v1.3 handoff package replay on Creo 10.0.0.0 (Creo job 67fc677246664a88880e6ca5e2bb8637, mass_props job 30f11838107040d0a9268b6a75cf133b, saved_file_reloaded_and_verified=true). External SI baseline from handoff/catia/catia_curved_visor_shell_v13/baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_drafted_rib_housing_v13/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:06:39.356838+00:00",
+          "notes": "PR #78 CATIA v1.3 handoff package replay on Creo 10.0.0.0 (Creo job 6819b58a822a4d47800ba981e5ef84d3, mass_props job aa015cd3aea1474ab4ae96fcaf8ce057, saved_file_reloaded_and_verified=true). External SI baseline from handoff/catia/catia_drafted_rib_housing_v13/baseline.json."
         },
         {
           "fixture": "handoff/catia/catia_loft_combine_adapter/model.ir.json",
