@@ -1,0 +1,123 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_flange",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.04
+        }
+      ]
+    },
+    {
+      "id": "pad_flange",
+      "type": "extrude",
+      "sketch": "sk_flange",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.008
+    },
+    {
+      "id": "sk_shaft",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.008
+      },
+      "frame": {
+        "origin": [0.0, 0.0, 0.008],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.012
+        }
+      ]
+    },
+    {
+      "id": "pad_shaft",
+      "type": "extrude",
+      "sketch": "sk_shaft",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.024
+    },
+    {
+      "id": "h_flange_m5",
+      "type": "hole",
+      "points": [
+        [0.014, 0.0, 0.008],
+        [0.0, 0.014, 0.008],
+        [-0.014, 0.0, 0.008],
+        [0.0, -0.014, 0.008]
+      ],
+      "axis": [0.0, 0.0, -1.0],
+      "diameter": 0.0042,
+      "depth": 0.006,
+      "through": false,
+      "thread": {
+        "standard": "ISO_METRIC",
+        "designation": "M5x0.8",
+        "major_diameter": 0.005,
+        "pitch": 0.0008,
+        "depth": 0.005,
+        "handedness": "right"
+      }
+    },
+    {
+      "id": "th_shaft_m12",
+      "type": "cosmetic_thread",
+      "placement": "external",
+      "face": {
+        "kind": "cylinder",
+        "near": [0.006, 0.0, 0.026],
+        "radius": 0.006
+      },
+      "start_face": {
+        "kind": "plane",
+        "near": [0.003, 0.0, 0.032],
+        "dir": [0.0, 0.0, 1.0]
+      },
+      "standard": "ISO_METRIC",
+      "designation": "M12x1.75",
+      "major_diameter": 0.012,
+      "minor_diameter": 0.010106,
+      "pitch": 0.00175,
+      "depth": 0.012,
+      "handedness": "right"
+    },
+    {
+      "id": "ch_shaft_top",
+      "type": "chamfer",
+      "distance": 0.001,
+      "edges": [
+        {
+          "kind": "circle",
+          "near": [0.006, 0.0, 0.032],
+          "dir": [0.0, 0.0, 1.0],
+          "radius": 0.006
+        }
+      ]
+    }
+  ]
+}

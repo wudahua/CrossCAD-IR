@@ -44,6 +44,7 @@
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`162/162`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `44/44` [Batch 1 `34/34` + `r2_04_v14` 三端 `6/6` 全闭环：CATIA `2/2` · SW `2/2` · Creo `2/2` + 真跨端 `1.4` L4 实证 `4/4`：`sw -> catia` / `sw -> creo` / `creo -> catia` / `creo -> solidworks`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 已随 `v1.4.0` 正式冻结，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
+| [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、20 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
 
@@ -195,6 +196,7 @@ print(res["verdict"], res["metrics"])
 | 了解正式 L4 原位编辑规范与认证看板 | [spec/EDIT_TRIAL_L4.md](spec/EDIT_TRIAL_L4.md)、[trials/SUMMARY.md](trials/SUMMARY.md) |
 | 参与 Phase 4 路线 2 真实复杂工程件压测 | [trials/route2_complex_cases/README.md](trials/route2_complex_cases/README.md) |
 | 运行 Hello Plate 最小离线适配器示例 | [examples/minimal_adapter/README.md](examples/minimal_adapter/README.md) |
+| 用大模型编写并离线自愈 `CrossCAD-IR 1.4`（AI Skill） | [skills/crosscad-ir-author/SKILL.md](skills/crosscad-ir-author/SKILL.md) |
 | 查看变更分级（A/B/C）、发版与分支治理规则 | [spec/GOVERNANCE.md](spec/GOVERNANCE.md) |
 | 查阅 9 条关键架构决策记录 | [spec/adr/](spec/adr/) |
 | 运行 CATIA 装配约束探针 / 复跑 SW-08 翻转帧验证 | [tools/probes/catia_asm/README.md](tools/probes/catia_asm/README.md)、[tools/probes/sw08_flipped_frame/README.md](tools/probes/sw08_flipped_frame/README.md) |

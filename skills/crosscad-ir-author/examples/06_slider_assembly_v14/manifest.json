@@ -1,0 +1,10 @@
+{
+  "package_schema": "crosscad-package/1",
+  "name": "slider_assembly_v14",
+  "description": "Minimal CrossCAD-IR 1.4 assembly package example for LLM authoring and L3/L4 validation.",
+  "assembly": "assemblies/slider_assembly.ir.json",
+  "parts": [
+    "parts/base_block.ir.json",
+    "parts/slide_pin.ir.json"
+  ]
+}

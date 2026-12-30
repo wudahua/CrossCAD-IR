@@ -1,0 +1,62 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_plate",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [0.0, 0.0, 0.0],
+        "xdir": [1.0, 0.0, 0.0],
+        "ydir": [0.0, 1.0, 0.0]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.05
+        }
+      ]
+    },
+    {
+      "id": "pad_plate",
+      "type": "extrude",
+      "sketch": "sk_plate",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.012
+    },
+    {
+      "id": "h_bolts",
+      "type": "hole",
+      "points": [
+        [-0.03, -0.015, 0.012],
+        [0.03, -0.015, 0.012],
+        [0.03, 0.015, 0.012],
+        [-0.03, 0.015, 0.012]
+      ],
+      "axis": [0.0, 0.0, -1.0],
+      "diameter": 0.006,
+      "through": true
+    },
+    {
+      "id": "fil_corners",
+      "type": "fillet",
+      "radius": 0.004,
+      "edges": [
+        {"kind": "line", "near": [0.04, 0.025, 0.006], "dir": [0.0, 0.0, 1.0], "length": 0.012},
+        {"kind": "line", "near": [-0.04, 0.025, 0.006], "dir": [0.0, 0.0, 1.0], "length": 0.012},
+        {"kind": "line", "near": [-0.04, -0.025, 0.006], "dir": [0.0, 0.0, 1.0], "length": 0.012},
+        {"kind": "line", "near": [0.04, -0.025, 0.006], "dir": [0.0, 0.0, 1.0], "length": 0.012}
+      ]
+    }
+  ]
+}
