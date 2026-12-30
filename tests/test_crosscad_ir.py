@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 107)
+        self.assertEqual(count, 114)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 101)
+            self.assertEqual(m["evidence_records"], 108)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 18)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
@@ -583,7 +583,8 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 self.assertIsNotNone(creo_sweep["metrics"].get(mk), f"creo sweep missing {mk}")
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("catia -> solidworks", m["links"])
-            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 11)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 12)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_APPROXIMATED"], 1)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["UNKNOWN"], 0)
             for fname, pkg_name, exp_comps, exp_mates in (
@@ -735,7 +736,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
-            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 14)
+            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 19)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 8)
             for fname, pkg_name in (
                 (
@@ -866,7 +867,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
         ir_files = sorted(handoff_root.rglob("model.ir.json"))
         self.assertGreaterEqual(len(ir_files), 10)
         sw_ir_files = sorted((handoff_root / "solidworks").rglob("model.ir.json"))
-        self.assertEqual(len(sw_ir_files), 4)
+        self.assertEqual(len(sw_ir_files), 6)
         creo_ir_files = sorted((handoff_root / "creo").rglob("model.ir.json"))
         self.assertEqual(len(creo_ir_files), 2)
         for creo_ir in creo_ir_files:

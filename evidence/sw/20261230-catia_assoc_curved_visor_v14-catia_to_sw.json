@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_assoc_curved_visor_v14/model.ir.json",
+  "fixture_sha256": "27c58ee6eac61f4ed4e01e136550eb3f6a5f5830e4698e5a745ca0e31363bebf",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.0",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_APPROXIMATED",
+  "metrics": {
+    "volume_rel": 0.0007271270972975233,
+    "surface_area_rel": 0.00043238964448917344,
+    "bbox_abs_m": 7.599999999816087e-08,
+    "cg_dist_m": 5.854249645500892e-06,
+    "principal_inertia_rel": 0.00042862568501978945,
+    "principal_axis_deg": 1.9381880270074334e-06
+  },
+  "gaps": [],
+  "baseline_sha256": "0f14e0217158c3ad22af2cfcae058121d0aa716ca8ffd2977944ae33ea47ffdd",
+  "warnings": [
+    "CROSS_KERNEL_CLOSED_SPLINE_INTERPOLATION_DELTA"
+  ],
+  "notes": "CATIA V5 B30 SP0 native Profile 1.4 handoff (PR #88: driving_radius arc_3point + curve_normal/point_on_curve attach + closed periodic spline window cut + combine + mirror_body) replayed with final_reload on SolidWorks 32.4.0 vs catia baseline.json. Outer visor shell & tight bbox match CATIA to 7.6e-8 m (consistent with v13 visor 8.99e-8); delta (dV=+12.26 mm^3, 0.0727% part / 0.935% cutout) is solely from SW CreateSpline3 vs CATIA AddNewSpline knot parameterization on through-point spline(closed=true). All 6 metrics within approximated tolerances.",
+  "run_at": "2026-12-30T04:56:17.183395+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+  "fixture_sha256": "eb6ee8bcb3b0a9fc5d0072a542e46b61f5febd5d8fa7608fcab50ef2d9972864",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.0",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 7.481360102064874e-10,
+    "surface_area_rel": 4.1052911235538144e-09,
+    "bbox_abs_m": 6.938893903907228e-18,
+    "cg_dist_m": 8.117343111915809e-09,
+    "principal_inertia_rel": 2.088291722823928e-06,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": "78763835e2017273272de0b99d37c61f3ed36dcd580d4df1086fe764f1d58923",
+  "warnings": [],
+  "notes": "CATIA V5 B30 SP0 native Profile 1.4 handoff (PR #88: hole.points[] + blind ISO M10x1.5 hole.thread + external blind M24x2 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs catia baseline.json; 2 native CosmeticThread features created.",
+  "run_at": "2026-12-30T04:56:17.183395+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "sk_plate",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.06
+        }
+      ]
+    },
+    {
+      "id": "pad_plate",
+      "type": "extrude",
+      "sketch": "sk_plate",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.016
+    },
+    {
+      "id": "sk_boss",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.016
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.016
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.024
+        }
+      ]
+    },
+    {
+      "id": "pad_boss",
+      "type": "extrude",
+      "sketch": "sk_boss",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.018
+    },
+    {
+      "id": "h_mount_bolts",
+      "type": "hole",
+      "points": [
+        [
+          -0.028,
+          -0.02,
+          0.016
+        ],
+        [
+          0.028,
+          -0.02,
+          0.016
+        ],
+        [
+          0.028,
+          0.02,
+          0.016
+        ],
+        [
+          -0.028,
+          0.02,
+          0.016
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.0066,
+      "through": true
+    },
+    {
+      "id": "h_port_tap",
+      "type": "hole",
+      "point": [
+        0.0,
+        0.0,
+        0.034
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.0085,
+      "depth": 0.015,
+      "through": false,
+      "thread": {
+        "standard": "ISO_METRIC",
+        "designation": "M10x1.5",
+        "major_diameter": 0.01,
+        "pitch": 0.0015,
+        "depth": 0.012,
+        "handedness": "right"
+      }
+    },
+    {
+      "id": "th_boss_ext",
+      "type": "cosmetic_thread",
+      "placement": "external",
+      "face": {
+        "kind": "cylinder",
+        "near": [
+          0.012,
+          0.0,
+          0.025
+        ],
+        "radius": 0.012
+      },
+      "start_face": {
+        "kind": "plane",
+        "near": [
+          0.008,
+          0.0,
+          0.034
+        ],
+        "dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "standard": "ISO_METRIC",
+      "designation": "M24x2",
+      "major_diameter": 0.024,
+      "minor_diameter": 0.021835,
+      "pitch": 0.002,
+      "depth": 0.012,
+      "handedness": "right"
+    }
+  ],
+  "extensions_used": [],
+  "extensions_required": []
+}

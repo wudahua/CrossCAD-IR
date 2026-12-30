@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/hole_threaded_blind_v14.json",
+  "fixture_sha256": "640a344ea7199c56c3847534eebd72806b77aef4c2782835886c83468a5fda33",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.0",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.1754475921660293e-16,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.734935221290501e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "notes": "ISO M10x1.5 blind tapped hole (tap drill 8.5mm, depth 15mm, thread depth 12mm); final_reload vs exact analytic baseline on SolidWorks 32.4.0; native CosmeticThread present.",
+  "run_at": "2026-12-30T04:56:17.183395+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
