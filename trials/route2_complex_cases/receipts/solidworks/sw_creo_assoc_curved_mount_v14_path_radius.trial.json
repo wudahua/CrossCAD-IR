@@ -1,0 +1,181 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-creo-assoc-curved-mount-v14-path-radius",
+  "case_id": "route2_complex_cases:creo_assoc_curved_mount_v14",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/creo/creo_assoc_curved_mount_v14/model.ir.json",
+    "fixture_sha256": "7dc2deaca6b1a7a6f4f658df41c1d30c9d2f283427a6045c1db9037e13600b3d",
+    "initial_target_file_sha256": "bcd773ef20fa61a30325bf289105f409cc33264062791a8a465218f4ecb9ebf8",
+    "l3_evidence_ref": "evidence/sw/20261230-creo_assoc_curved_mount_v14-creo_to_sw.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_arc_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.075,
+    "requested_value": 0.085,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_arc_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_arc_path",
+      "parameter:profile[0].arc_radius",
+      "sw_dim:D1@草图1@creo_assoc_curved_mount_v14_init.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.07500000067155588
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "dec18018082dc2274c79cab6c3678c2de430039203bdd490b29e0acf92d46700",
+    "previous_file_preserved": true,
+    "readback_after": 0.085
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sk_arc_path",
+        "source_type": "sketch",
+        "target_op": "Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension D1@草图1",
+        "valid_edit_domain": "coplanar single arc/arc_3point sketch profile with driving_radius=true",
+        "breaks_on": "multi-segment mixed sketch profile or oblique 3D non-canonical path plane"
+      },
+      {
+        "source_node_id": "sk_sec_arc,sk_mount_hole",
+        "source_type": "sketch",
+        "target_op": "Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / point_on_curve offset RefPlane + anchor_to_ref_point",
+        "valid_edit_domain": "single-entity open/closed attached profiles tracking driving curve radius changes",
+        "breaks_on": "replacing the upstream driving curve with a disconnected entity"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "surf_mount_area_m2",
+        "expected": 0.002032457636328007,
+        "actual": 0.002032458,
+        "unit": "m2",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bbox_max_x_m",
+        "expected": 0.0895,
+        "actual": 0.089499999,
+        "unit": "meters",
+        "tol": 5e-05,
+        "passed": true
+      },
+      {
+        "name": "hole_radial_shift_m",
+        "expected": 0.01,
+        "actual": 0.01000903074022376,
+        "unit": "meters",
+        "tol": 0.0001,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.005,
+        "actual": 0.005000000000000001,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_z_m",
+        "expected": 0.0,
+        "actual": -2.3669012926908486e-09,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "global_mass"
+      },
+      {
+        "name": "hole_radius_m",
+        "expected": 0.005,
+        "actual": 0.005,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "hole_angle_deg",
+        "expected": 30.0,
+        "actual": 29.99999999382462,
+        "unit": "deg",
+        "tol": 0.05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "thk_mount.thickness"
+    ]
+  },
+  "metrics": {
+    "surf_mount_area_m2": 0.002032458,
+    "bbox_max_x_m": 0.089499999,
+    "volume_before_m3": 8.598664604141543e-06,
+    "volume_after_m3": 9.775848416011931e-06,
+    "wall_thickness_m": 0.005000000000000001,
+    "body_count": 1,
+    "cg_z_m": -2.3669012926908486e-09,
+    "hole_cylinder_count": 1,
+    "hole_centroid_m": [
+      0.075218742,
+      0.0434031245,
+      -2.818999999999825e-06
+    ],
+    "hole_radial_shift_m": 0.01000903074022376
+  },
+  "verdict": "task_satisfied",
+  "run_at": "2026-12-30T12:48:01.727995+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "Phase 5 (#90) TRUE cross-CAD stateless L4 edit (source_cad=creo -> target_cad=solidworks): creo_assoc_curved_mount_v14 (PR #93) reopened in a clean session (session_cleared=true), driving_radius D1@草图1@creo_assoc_curved_mount_v14_init.Part edited 75 -> 85 mm (candidate_count=1). surf_mount Pappus area delta=3.637e-10 m2; solid bbox max_x -> 0.089500 m; attached Ø10 through-hole tracked radially along 30° bisector (dr=10.0090 mm, angle=30.0000°).",
+  "silent_loss_detected": false,
+  "diagnostics": []
+}

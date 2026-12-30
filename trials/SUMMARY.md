@@ -2,9 +2,9 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`161`（合法 `161` / 校验错误 `0`）
+- **总回执数**：`162`（合法 `162` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
-- **去重特征替代声明**：`37`
+- **去重特征替代声明**：`39`
 - **三分类待证条目**：`13`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
@@ -25,7 +25,7 @@
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `route2_complex_cases` | `catia` | 14 | 12/14 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
 | `route2_complex_cases` | `creo` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
-| `route2_complex_cases` | `solidworks` | 14 | 13/14 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5` |
+| `route2_complex_cases` | `solidworks` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1` |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
 
@@ -34,7 +34,7 @@
 | `catia -> creo` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `catia -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 5 | 5 | 5 | 0 | 0 | 0 |
-| `creo -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
+| `creo -> solidworks` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 47 | 41 | 40 | 6 | 6 | 2 |
@@ -80,6 +80,8 @@
 | `route2_complex_cases` | `creo` | `surf_bracket` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory start (FEAT-260); trajectory remains associatively linked to SK_ARC_PATH | Editing SK_ARC_PATH driving arc radius (70->80 mm) propagates to swept surface, thicken, and point_on_curve(at=0.5) Ø12 cut_win hole | Editing standalone sk_sec_arc independently without updating sweep section |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260) | Editing downstream thicken/cuts preserves the swept visor surface | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260); trajectory remains associatively linked to SK_SWEEP_PATH | Editing SK_SWEEP_PATH driving arc radius (80->90 mm) and downstream thicken/cuts preserves the swept visor surface and Pappus area | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
+| `route2_complex_cases` | `solidworks` | `sk_arc_path` (`sketch`) | Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension D1@草图1 | coplanar single arc/arc_3point sketch profile with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
+| `route2_complex_cases` | `solidworks` | `sk_sec_arc,sk_mount_hole` (`sketch`) | Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / point_on_curve offset RefPlane + anchor_to_ref_point | single-entity open/closed attached profiles tracking driving curve radius changes | replacing the upstream driving curve with a disconnected entity |
 | `route2_complex_cases` | `solidworks` | `sk_sweep_path` (`sketch`) | Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension | single arc/arc_3point sketch profile with driving_radius=true | multi-segment mixed sketch profile |
 | `route2_complex_cases` | `solidworks` | `sk_sweep_prof,sk_window_cut,sk_arm_boss` (`sketch`) | Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / parallel_through_point (tilted orient plane + target_normal_json offset sign) + anchor_to_ref_point | single arc, 4-line rectangle, or closed spline profiles tracking driving curve radius changes | replacing the upstream driving curve with a disconnected entity |
 

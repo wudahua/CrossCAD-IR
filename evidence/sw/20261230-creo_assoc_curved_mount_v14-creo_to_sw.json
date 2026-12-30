@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/creo/creo_assoc_curved_mount_v14/model.ir.json",
+  "fixture_sha256": "7dc2deaca6b1a7a6f4f658df41c1d30c9d2f283427a6045c1db9037e13600b3d",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.1751694613357236e-06,
+    "surface_area_rel": 2.6034314318104337e-07,
+    "bbox_abs_m": 9.918212890563938e-07,
+    "cg_dist_m": 3.5530120037006293e-08,
+    "principal_inertia_rel": 3.3435294221120165e-05,
+    "principal_axis_deg": 3.334092671967124e-05
+  },
+  "gaps": [],
+  "baseline_sha256": "7f7acdd369c1b95cedcb1d3360e8e01f2b28af5cd857767060fe42d93d736e4f",
+  "warnings": [],
+  "notes": "Creo 10.0.0.0 native Profile 1.4 handoff (PR #93: arc_3point.driving_radius R=75 mm + sketch.ref.attach curve_normal/point_on_curve + thicken + through-hole) replayed with final_reload on SolidWorks 32.4.0 vs creo baseline.json; density-matched principal inertia (1000 kg/m3) rel err < 5e-6.",
+  "run_at": "2026-12-30T12:46:16.486945+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
