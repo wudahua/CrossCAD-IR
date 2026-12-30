@@ -63,7 +63,12 @@ class TestRoute2Batch1(unittest.TestCase):
         self.assertEqual(tpl["status"], "intake_open")
 
     def test_all_12_ir_files_strict_profile_13_valid(self) -> None:
-        ir_files = sorted((R2_DIR / "cases").rglob("*.ir.json"))
+        reg = json.loads((R2_DIR / "registry.json").read_text(encoding="utf-8"))
+        batch1_ids = {c["case_id"] for c in reg["cases"]}
+        ir_files = sorted(
+            p for p in (R2_DIR / "cases").rglob("*.ir.json")
+            if p.relative_to(R2_DIR / "cases").parts[0] in batch1_ids
+        )
         self.assertEqual(len(ir_files), 12)
         for fpath in ir_files:
             _assert_utf8_lf(self, fpath)

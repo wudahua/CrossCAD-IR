@@ -1,0 +1,136 @@
+{
+  "case_id": "r2_04_v14_associative_curved_frame",
+  "replaces_v13_bottleneck_case": "r2_04_curved_frame_probe",
+  "tier": "rfc003_stage3_closure_gate",
+  "title": "Clean-Room 关联弧轨曲面面罩框（Profile 1.4.0 RFC-003 必过闭环门禁：80→90 mm 全联动）",
+  "license_clean_room": "MIT",
+  "deidentified_verified": true,
+  "profile_required": "1.4.0",
+  "receipt_schema_required": "crosscad-edit-trial/1",
+  "units": "SI (meters, radians, m3, m2)",
+  "fixture": {
+    "path": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/model.ir.json",
+    "sha256_lf": "94a8a7818085d8d4a9181081c282a62b5564601e13b5b44d8b8846911be62c0f"
+  },
+  "applicable_targets": [
+    "solidworks",
+    "creo",
+    "catia"
+  ],
+  "validates_rfc003_items": [
+    "A5_driving_radius_unique_dim",
+    "A5_sketch_attach_curve_normal",
+    "A5_sketch_attach_point_on_curve",
+    "A5_open_profile_arc_surface_sweep",
+    "A5_non_planar_trim_surface",
+    "A5_closed_periodic_spline"
+  ],
+  "stage_analytic_baselines": {
+    "step0_R80_t2": {
+      "r_vertical_arc_m": 0.057249999999999995,
+      "surf_visor_60deg_area_m2": 0.0025852887959513116,
+      "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+      "solid_visor_half_pre_cut_volume_m3": 7.758061387087885e-06,
+      "wall_thickness_m": 0.004,
+      "bbox_dx_m": 0.06789592359914345,
+      "bbox_dy_m": 0.11879393923934
+    },
+    "step1_R80_t3": {
+      "r_vertical_arc_m": 0.057249999999999995,
+      "surf_visor_60deg_area_m2": 0.0025852887959513116,
+      "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+      "solid_visor_half_pre_cut_volume_m3": 1.1641207704195481e-05,
+      "wall_thickness_m": 0.006,
+      "bbox_dx_m": 0.06889592359914345,
+      "bbox_dy_m": 0.1202081528017131
+    },
+    "step2_R90_t3": {
+      "r_vertical_arc_m": 0.057249999999999995,
+      "surf_visor_60deg_area_m2": 0.002903158291616425,
+      "surf_visor_trimmed_45deg_area_m2": 0.0021773687187123187,
+      "solid_visor_half_pre_cut_volume_m3": 1.3071620434688493e-05,
+      "wall_thickness_m": 0.006,
+      "bbox_dx_m": 0.07182485578727797,
+      "bbox_dy_m": 0.13435028842544405
+    }
+  },
+  "edit_sequence": [
+    {
+      "step_index": 0,
+      "label": "initial_baseline",
+      "expected_metrics": {
+        "r_vertical_arc_m": 0.057249999999999995,
+        "surf_visor_60deg_area_m2": 0.0025852887959513116,
+        "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+        "solid_visor_half_pre_cut_volume_m3": 7.758061387087885e-06,
+        "wall_thickness_m": 0.004,
+        "bbox_dx_m": 0.06789592359914345,
+        "bbox_dy_m": 0.11879393923934,
+        "body_count": 1,
+        "through_windows": 2,
+        "cg_y_m": 0.0
+      }
+    },
+    {
+      "step_index": 1,
+      "edit_track": "in_place_l4",
+      "label": "visor_half_thickness_2_to_3mm_total_4_to_6mm",
+      "target_node_id": "solid_visor_half",
+      "parameter": "thickness",
+      "expected_before": 0.002,
+      "requested_value": 0.003,
+      "unit": "meters",
+      "local_feature_invariants": [
+        "wall_thickness_m",
+        "body_count",
+        "through_windows",
+        "cg_y_m"
+      ],
+      "expected_metrics": {
+        "r_vertical_arc_m": 0.057249999999999995,
+        "surf_visor_60deg_area_m2": 0.0025852887959513116,
+        "surf_visor_trimmed_45deg_area_m2": 0.001938966596963484,
+        "solid_visor_half_pre_cut_volume_m3": 1.1641207704195481e-05,
+        "wall_thickness_m": 0.006,
+        "bbox_dx_m": 0.06889592359914345,
+        "bbox_dy_m": 0.1202081528017131,
+        "body_count": 1,
+        "through_windows": 2,
+        "cg_y_m": 0.0
+      }
+    },
+    {
+      "step_index": 2,
+      "edit_track": "ai_stateless_second_edit",
+      "session_cleared": true,
+      "label": "associative_sweep_path_radius_80_to_90mm",
+      "target_node_id": "sk_sweep_path",
+      "parameter": "profile[0].arc_radius",
+      "expected_before": 0.08,
+      "requested_value": 0.09,
+      "unit": "meters",
+      "notes": "RFC-003 Stage 3 mandatory closure gate: candidate_count must equal 1, sk_sweep_prof/sk_window_cut/sk_arm_boss must track R_p=0.090 m associatively, keeping body_count=1 and surf_visor_trimmed_45deg_area_m2 at Pappus exact value post_reload.",
+      "local_feature_invariants": [
+        "surf_visor_trimmed_45deg_area_m2",
+        "wall_thickness_m",
+        "bbox_dx_m",
+        "bbox_dy_m",
+        "body_count",
+        "through_windows",
+        "cg_y_m"
+      ],
+      "expected_metrics": {
+        "r_vertical_arc_m": 0.057249999999999995,
+        "surf_visor_60deg_area_m2": 0.002903158291616425,
+        "surf_visor_trimmed_45deg_area_m2": 0.0021773687187123187,
+        "solid_visor_half_pre_cut_volume_m3": 1.3071620434688493e-05,
+        "wall_thickness_m": 0.006,
+        "bbox_dx_m": 0.07182485578727797,
+        "bbox_dy_m": 0.13435028842544405,
+        "body_count": 1,
+        "through_windows": 2,
+        "cg_y_m": 0.0
+      }
+    }
+  ]
+}

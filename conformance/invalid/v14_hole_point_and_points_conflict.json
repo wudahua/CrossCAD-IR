@@ -1,0 +1,57 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "box",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "width": 0.08,
+      "depth": 0.05,
+      "height": 0.012
+    },
+    {
+      "id": "h_bolts",
+      "type": "hole",
+      "points": [
+        [
+          -0.025,
+          -0.015,
+          0.012
+        ],
+        [
+          0.025,
+          -0.015,
+          0.012
+        ],
+        [
+          0.025,
+          0.015,
+          0.012
+        ],
+        [
+          -0.025,
+          0.015,
+          0.012
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.006,
+      "through": true,
+      "point": [
+        0.0,
+        0.0,
+        0.012
+      ]
+    }
+  ]
+}

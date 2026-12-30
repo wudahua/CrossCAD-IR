@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | **RFC 编号** | `RFC-003` |
-| **状态** | **Draft — Awaiting Tri-CAD Sign-Off on Issue #73** |
+| **状态** | **Stage 2 Draft Landed — Awaiting Stage 3 Tri-CAD Live L3/L4 Verification on Issue #73**（3/3 三方终审签字：SolidWorks ✅ [#8202248537](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202248537) ｜ CATIA ✅ [#8202318470](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202318470) / [#8203434648](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8203434648) ｜ Creo ✅ [#8205432028](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8205432028)） |
 | **变更分级** | **`change:A-minor`**（严格向后兼容；零改动已冻结的 `profiles/profile-1.{0,1,2,3}.0.json`、48 件 `conformance/` 夹具、18 套 `handoff/`、95 份 L3 `evidence/` 与既有 152 份 L4 回执） |
 | **目标契约** | `schema_version: "crosscad-ir/1.4"` · `profiles/profile-1.4.0.json`（39 → **40 节点**，新增 `cosmetic_thread`，并向后兼容扩展 `hole`、`sketch` / `sketch.ref` / 圆弧原语及标定升格 `surface_sweep`、`trim_surface`、闭合 `spline`） |
 | **关联议题** | [#73](https://github.com/wudahua/CrossCAD-IR/issues/73) |
@@ -88,7 +88,7 @@
 | `type` | 是 | `"cosmetic_thread"` | 节点类型 |
 | `placement` | 是 | `"external" \| "internal"` | 外螺纹 / 内螺纹 |
 | `face` | 是 | `faceAnchor`（`kind: "cylinder"`） | 圆柱面几何锚点（执行反 `[0,0,0]` 假锚点校验，禁止拓扑下标） |
-| `start_face` | 否 | `faceAnchor`（`kind: "plane"`） | 起始端平面锚点；盲深装饰螺纹强烈建议给出以锁定轴向起算端 |
+| `start_face` | 盲深必填 | `faceAnchor`（`kind: "plane"`） | **三端一致收紧（Stage 2）**：盲深模式（指定 `depth`）L0 必填以锁定轴向起算端；`through: true` 全贯通模式可选 |
 | `designation` | 是 | 非空字符串 | 工程螺纹代号 |
 | `major_diameter` | 是 | 正有限实数（米） | 公称大径 |
 | `minor_diameter` | 否 | 正有限实数（米） | 小径；若提供则须满足 **`0 < minor_diameter < major_diameter`** |
@@ -103,7 +103,7 @@
 2. **Creo 10**：`hole.thread` 映射 `ProHole.h`（`PRO_E_HLE_ADD_THREAD` / `THRDSERIS` / `THRDDEPTH`）；独立 `cosmetic_thread` 映射 `ProThread.h` 曲面装饰螺纹（`ΔV = 0`、`ΔA = 0`）。
 3. **CATIA V5 B30 SP0**：`hole.thread` 映射 `Hole.ThreadingMode = 0`（`catThreadedHoleThreading`）+ `ThreadDiameter` / `ThreadPitch` / `ThreadDepth` / `ThreadSide`（已在 B30 SP0 实机预研通过 [#8191003438](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8191003438)：`M10×1.5` 底孔 `Ø8.5×15`、螺深 `12 mm` 重载 100% 保持，对比光孔 `ΔV = 0.0 mm³`、`ΔA = 0.0 mm²`）。
    - **强制会话隔离规则**：B30 会从上一孔静默继承 `ThreadingMode`，消费端创建普通光孔时**必须显式重置 `Hole.ThreadingMode = 1`**（`catSmoothHoleThreading`）。
-   - 外螺纹 `placement="external"` 映射 Part Design `Thread`（`NoStandard`，`ΔV = 0`）；若不满足圆柱端面先决条件则显式报 `GAP_EXT_PRECONDITION_FAILED`。
+   - 外螺纹 `placement="external"` 映射 Part Design **`ShapeFactory.AddNewThreadWithRef(iLateralFace, iLimitFace)`**（`NoStandard`，B30 SP0 实测 `Ø10×1.5×12 mm` 确认 `ΔV = 0.0 mm³`，见 [#8203434648](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8203434648)）；若不满足圆柱端面先决条件则显式报 `GAP_EXT_PRECONDITION_FAILED`。
 
 ---
 
@@ -236,10 +236,10 @@
    - **强制闭环门槛**：三端在 `r2_04_v14` Step 2（`80 → 90 mm` 清会话无状态二改）上全部达成 **`task_satisfied`**（`saved_reloaded: true`、修剪面积与单体合并 `post_reload` 不变量全绿）。
 4. **Stage 4（冻结与发版）**：将 `profiles/profile-1.4.0.json` 切换为 `"frozen"`，更新本 RFC 状态为 `Frozen / Released in v1.4.0`，发布 **`CrossCAD-IR v1.4.0`**。
 
-### 6.2 三方终审签字核对表
+### 6.2 三方终审签字核对表（3/3 全票通过）
 
 | 端侧 | 议题 1：`A2` 螺纹零体积元数据 | 议题 2：`A5-1` 圆弧 `driving_radius` | 议题 3：`A5-2` `sketch.ref.attach` 关联挂靠 | 议题 4：`A1` 多点孔 `hole.points[]` | 签字状态 |
 | --- | :---: | :---: | :---: | :---: | --- |
-| **SolidWorks**（`MCP_Solidworks_Mechdog`） | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ 待签字 |
-| **CATIA**（`MCP_CATIA_MechDog`） | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ 待签字 |
-| **Creo**（`MCP_CREO_MechDog`） | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ 待签字 |
+| **SolidWorks**（`MCP_Solidworks_Mechdog`） | ✅ | ✅ | ✅ | ✅ | ✅ 已签字（[#8202248537](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202248537)） |
+| **CATIA**（`MCP_CATIA_MechDog`） | ✅ | ✅ | ✅ | ✅ | ✅ 已签字（[#8202318470](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202318470) / [#8203434648](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8203434648)） |
+| **Creo**（`MCP_CREO_MechDog`） | ✅ | ✅ | ✅ | ✅ | ✅ 已签字（[#8205432028](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8205432028)） |

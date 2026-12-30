@@ -1,0 +1,61 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_sp",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "spline",
+          "closed": true,
+          "points": [
+            0.016,
+            0.0,
+            0.01,
+            0.01,
+            -0.01,
+            0.01,
+            -0.016,
+            0.0,
+            -0.01,
+            -0.01,
+            0.01,
+            -0.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pad_sp",
+      "type": "extrude",
+      "sketch": "sk_sp",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.01
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Phase 4 路线 2：真实复杂工程件压测（反推 `Profile 1.4`）
 
-> **状态**：**`batch_1_completed_rfc003_draft`**（首批 4 套 100% MIT Clean-Room `crosscad-ir/1.3` 基准包三端 **`34/34`** 回执已收官：SW `11/12 + 1 B` ｜ CATIA `8/10 + 2 GAP/B` ｜ Creo `11/12 + 1 A_protocol_semantic`；已正式起草 [`RFC-003: Profile 1.4.0`](../../spec/rfc/RFC-003-profile-1.4.md) 待三方在 [Issue #73](https://github.com/wudahua/CrossCAD-IR/issues/73) 评审签字）  
+> **状态**：**`stage2_v14_draft_ready_for_stage3`**（Batch 1 三端 **`34/34`** 回执已收官；[`RFC-003: Profile 1.4.0`](../../spec/rfc/RFC-003-profile-1.4.md) 已获 **3/3** 全票签字并落地 **Stage 2 草案契约**与闭环门禁试验件 `r2_04_v14_associative_curved_frame`，进入 **Stage 3 三端实机验证**，跟踪看板 [Issue #73](https://github.com/wudahua/CrossCAD-IR/issues/73)）  
 > **隔离原则**：本目录**完全独立于**已冻结的 `conformance/`（48 件 L0–L2）、`handoff/`（18 套）、`evidence/`（95 份 L3）、Pilot #0–#3（69/69）与 MVP-10（25/25）。  
 > **战略定位**：紧接 `RFC-002`（`L4 ✅`）之后的**近期主线（P0）**；下游生态全链路 Demo（跨 CAD → L4 → `ClashMate` → `AssetMate`）已明确延后至最远期规划（P3）。
 
@@ -14,6 +14,14 @@
 | [`r2_02_multi_bend_bracket`](cases/r2_02_multi_bend_bracket/model.ir.json) | Tier 2 多折弯钣金支架 | `sheet_metal` + 3 道级联 `edge_flange`（`material_outside`）+ 腰槽 + 4 孔阵镜像 + 侧孔/矩形切口（**首批不绑 `hem`**） | SW ↔ Creo（CATIA 显式 `GAP_NO_SHEET_METAL_GEOMETRY`） | 主折边 `30→40 mm`、板厚 `2→3 mm`、回折耳 `18→26 mm` | `A4`（延后，先稳多折弯） |
 | [`r2_03_floating_arm_subasm`](cases/r2_03_floating_arm_subasm/manifest.json) | Tier 3 多级嵌套全浮动装配 | `crosscad-package/1`：**10 叶件**（7 零件 + `jaw_module` 嵌套子装配 ×2）+ **26 条纯 `1.3` 配合**（无 `angle`/`width`/`gear`） | SW / Creo / CATIA | 滑架高 `20→32 mm`（联动抬升子装配）、左爪 `39→29 mm`、右爪 `26→36 mm`（对称归零）+ 6-DOF 探针 | `A3`（延后） |
 | [`r2_04_curved_frame_probe`](cases/r2_04_curved_frame_probe/model.ir.json) | Bonus 自由曲面 + 多体 | 共面弧路径开放弧截面 `surface_sweep` + `trim_surface` + 双侧 `thicken` + 闭合样条切除 + `combine` + `mirror_body` | SW / Creo / CATIA | 半壁厚 `2→3 mm`（总厚 `4→6 mm`）、扫掠路径半径 `80→90 mm` | **`A5` 自由曲面升级** |
+
+---
+
+### 1.1 `RFC-003` Stage 3 闭环门禁试验件（登记表 [`registry_v14.json`](registry_v14.json)）
+
+| 用例 ID | 目标版本 | 替换瓶颈 | 必过闭环验收（`crosscad-edit-trial/1`） |
+| --- | --- | --- | --- |
+| [`r2_04_v14_associative_curved_frame`](cases/r2_04_v14_associative_curved_frame/model.ir.json) | `crosscad-ir/1.4` (`1.4.0` draft) | 原 `1.3` 版 `r2_04_curved_frame_probe` Step 2（`A_protocol_semantic = 1`） | Step 1 半壁厚 `2→3 mm` + **Step 2 `sk_sweep_path` `profile[0].arc_radius` `80→90 mm`（`candidate_count == 1`，清会话无状态二改，三端须全部达成 `task_satisfied` 与 `body_count = 1`）** |
 
 ---
 
