@@ -20,6 +20,7 @@ _SOURCE_CAD_BASIS_DEFAULTS: dict[str, str] = {
     "solidworks": "canonical_datum",
     "creo": "sketch_frame",
     "catia": "sketch_frame",
+    "freecad": "sketch_frame",
 }
 
 _EXTRUDE_END_CONDITIONS = frozenset({

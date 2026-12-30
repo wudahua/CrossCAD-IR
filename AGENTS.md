@@ -96,8 +96,8 @@ PR #9（F6 外偏移背面分叉）、PR #20（SW `var_fillet` 反向锥度 `COG
 
 | 位置 | 前缀 | 发布方 | 含义与端侧动作 |
 | --- | --- | --- | --- |
-| 总看板 Issue 评论 | `[TO:CATIA]` / `[TO:CREO]` / `[TO:SW]` / `[TO:ALL]` | 维护者 | 新任务派发卡（含基准 SHA、交付路径、必跑门禁、`Refs #<看板号>`） |
-| 总看板 Issue 评论 | `[FROM:CATIA]` / `[FROM:CREO]` / `[FROM:SW]` | 端侧 Agent / 维护者 | 端侧里程碑短卡（5–8 行：PR 绿通交卷 / 卡点需拍板 / 切下一阶段；实测明细留 PR 评论区，避免总看板刷屏） |
+| 总看板 Issue 评论 | `[TO:CATIA]` / `[TO:CREO]` / `[TO:SW]` / `[TO:FREECAD]` / `[TO:ALL]` | 维护者 | 新任务派发卡（含基准 SHA、交付路径、必跑门禁、`Refs #<看板号>`） |
+| 总看板 Issue 评论 | `[FROM:CATIA]` / `[FROM:CREO]` / `[FROM:SW]` / `[FROM:FREECAD]` | 端侧 Agent / 维护者 | 端侧里程碑短卡（5–8 行：PR 绿通交卷 / 卡点需拍板 / 切下一阶段；实测明细留 PR 评论区，避免总看板刷屏） |
 | PR 评论（自动置顶更新） | `[CI:NEEDS_FIX]` | `pr-collab-notify` | CI 门禁未通过，自动挂 `needs-fix`；端侧自修后再请审 |
 | PR 评论（自动置顶更新） | `[CI:READY_FOR_REVIEW]` | `pr-collab-notify` | 全部 CI 绿通，自动挂 `ready-for-review`，可进入人工审阅 |
 | PR 评论 | `[CHANGES_REQUESTED]` | 维护者 | 审阅打回清单；端侧 Agent 跑 `gh pr view <PR> --comments` 逐条修复 |
@@ -107,7 +107,7 @@ PR #9（F6 外偏移背面分叉）、PR #20（SW `var_fillet` 反向锥度 `COG
 
 ```markdown
 ## CrossCAD-IR 异步协同（免 QQ）
-- 开工先按 `collab-board` 标签动态查活跃总看板：`gh issue list --repo wudahua/CrossCAD-IR --label collab-board --state open --limit 1 --json number,title`，再跑 `gh issue view <看板号> --repo wudahua/CrossCAD-IR --comments`，仅处理最新 `[TO:<本端>]` 或 `[TO:ALL]` 卡片（`<本端>` 为 `CATIA` / `CREO` / `SW`）。
+- 开工先按 `collab-board` 标签动态查活跃总看板：`gh issue list --repo wudahua/CrossCAD-IR --label collab-board --state open --limit 1 --json number,title`，再跑 `gh issue view <看板号> --repo wudahua/CrossCAD-IR --comments`，仅处理最新 `[TO:<本端>]` 或 `[TO:ALL]` 卡片（`<本端>` 为 `CATIA` / `CREO` / `SW` / `FREECAD`）。
 - 提 PR 正文必须包含 `Refs #<看板号>`、改动摘要、门禁结果与实测版本；若改动 `trials/` 回执，分支内同步跑 `python -m crosscad_ir.cli edit-trial summary trials/ --out-md trials/SUMMARY.md`。
 - 修补被打回或 CI 红叉 PR 前先读：`gh pr view <PR号> --repo wudahua/CrossCAD-IR --comments`，按 `[CI:NEEDS_FIX]` / `[CHANGES_REQUESTED]` 逐条修复后推送原分支。
 - 向活跃总看板发 `[FROM:<本端>]` 仅发 ≤8 行里程碑短卡（PR 绿通交卷 / 卡点需拍板 / 切下一阶段；明细放 PR 评论区），发中文/反引号内容统一用 UTF-8 文件配合 `--body-file`；看到 PR 评论区 `[MERGED]` 后再拉取最新 `origin/main` 领取下一张任务卡。

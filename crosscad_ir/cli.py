@@ -247,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     p_conf_run.add_argument("--level", default="L0", choices=["L0", "L1", "L2"])
     p_conf_run.add_argument("--manifest", default=None)
     p_conf_run.add_argument("--adapter", default=None)
-    p_conf_run.add_argument("--cad", default=None, choices=["sw", "creo", "catia"])
+    p_conf_run.add_argument("--cad", default=None, choices=["sw", "creo", "catia", "freecad"])
     p_conf_run.add_argument("--report", default=None)
     p_conf_run.set_defaults(fn=_cmd_conformance)
 

@@ -41,8 +41,8 @@
       "type": "object",
       "required": ["source_cad", "target_cad"],
       "properties": {
-        "source_cad": { "type": "string", "enum": ["solidworks", "creo", "catia", "hand_authored"] },
-        "target_cad": { "type": "string", "enum": ["solidworks", "creo", "catia"] }
+        "source_cad": { "type": "string", "enum": ["solidworks", "creo", "catia", "freecad", "hand_authored"] },
+        "target_cad": { "type": "string", "enum": ["solidworks", "creo", "catia", "freecad"] }
       }
     },
     "target": {

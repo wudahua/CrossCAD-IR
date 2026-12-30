@@ -29,6 +29,35 @@ def _match_l0(expect: str, report_dict: dict[str, Any]) -> tuple[bool, str]:
     return False, f"unsupported L0 expectation syntax: {expect!r}"
 
 
+_FREECAD_L2_GAPS: dict[str, str] = {
+    "v13_sheet_metal_edge_flange": "gap:GAP_NO_SHEET_METAL_GEOMETRY",
+    "core_surface_1_1_revolve": "gap:GAP_EXT_PRECONDITION_FAILED",
+}
+
+
+def _resolve_cad_expect(item: dict[str, Any], level: str, cad: str) -> str | None:
+    """Resolve L1/L2 expectation for ``cad``, with a fallback for ``freecad``."""
+    expect_map = item.get("expect") or {}
+    explicit = (expect_map.get(level) or {}).get(cad)
+    if explicit is not None:
+        return str(explicit)
+    if cad != "freecad":
+        return None
+    l0 = str(expect_map.get("L0") or "")
+    if level == "L1":
+        if l0 == "valid":
+            return "accept"
+        if l0.startswith("invalid:"):
+            return "reject"
+        return None
+    if level == "L2":
+        if l0.startswith("invalid:"):
+            return "reject"
+        if l0 == "valid":
+            return _FREECAD_L2_GAPS.get(str(item.get("id") or ""), "compiled")
+    return None
+
+
 def _match_adapter(expect: str, res: dict[str, Any], level: str) -> tuple[bool, str]:
     if res.get("native_called") is not False:
         return False, "adapter violated offline rule: native_called must be false"
@@ -87,7 +116,7 @@ def run_conformance(
         else:
             if not adapter_cmd or not cad:
                 raise ValueError(f"Level {level} requires both --adapter and --cad")
-            cad_expect = (item["expect"].get(level) or {}).get(cad)
+            cad_expect = _resolve_cad_expect(item, level, cad)
             if cad_expect is None:
                 skipped += 1
                 results.append({"id": fid, "ok": True, "skipped": True, "detail": f"no {level}/{cad} expectation"})

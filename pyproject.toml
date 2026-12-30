@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 authors = [
   { name = "MechDog Project Contributors" },
 ]
-keywords = ["cad", "interoperability", "feature-graph", "mcp", "solidworks", "creo", "catia", "json-schema"]
+keywords = ["cad", "interoperability", "feature-graph", "mcp", "solidworks", "creo", "catia", "freecad", "json-schema"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "License :: OSI Approved :: MIT License",
