@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+  "fixture_sha256": "eb6ee8bcb3b0a9fc5d0072a542e46b61f5febd5d8fa7608fcab50ef2d9972864",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.466402742488661e-08,
+    "surface_area_rel": 4.105290804835411e-09,
+    "bbox_abs_m": 3.5095214843614e-07,
+    "cg_dist_m": 8.089323868740173e-09,
+    "principal_inertia_rel": 2.174941722751453e-06,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": "78763835e2017273272de0b99d37c61f3ed36dcd580d4df1086fe764f1d58923",
+  "warnings": [],
+  "run_at": "2026-12-30T04:56:18.776750+00:00",
+  "operator": "agent:antigravity@creo10",
+  "job_id": "41bfc0fa158947e989702d149dad2d95",
+  "saved_file_reloaded_and_verified": true,
+  "notes": "PR #88 CATIA Profile 1.4.0 handoff package replay on Creo 10.0.0.0 (Creo job 41bfc0fa158947e989702d149dad2d95, mass_props job 6cf81037ef294320b8312278abb9a4f1, saved_file_reloaded_and_verified=true). External SI baseline from handoff/catia/catia_threaded_flanged_hub_v14/baseline.json."
+}

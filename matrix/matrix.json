@@ -1,14 +1,14 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 110,
+  "evidence_records": 114,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
       "target_cad": "creo",
-      "total": 11,
+      "total": 13,
       "counts": {
-        "PASS_CORE_STRICT": 11,
-        "PASS_APPROXIMATED": 0,
+        "PASS_CORE_STRICT": 12,
+        "PASS_APPROXIMATED": 1,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
@@ -22,6 +22,12 @@
         "MCP_CREO_MechDog 0.135.1"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_assoc_curved_visor_v14/model.ir.json",
+          "result": "PASS_APPROXIMATED",
+          "run_at": "2026-12-30T04:56:45+00:00",
+          "notes": "PR #88 CATIA V5 Profile 1.4.0 handoff (driving_radius arc_3point + curve_normal/point_on_curve attach + closed periodic spline window cut + combine + mirror_body) replayed with final_reload on Creo Parametric 10.0.0.0 (Creo job ba5ff38165154e46945322a267538252, mass_props job f9f518a1f92a427598d7dbf9a03422c8, saved_file_reloaded_and_verified=true) vs catia baseline.json. Three-kernel comparison on the 6-point through-point closed spline sk_window_cut (no explicit NURBS control_points/knots): Creo Granite (dV=+12.27 mm^3, volume_rel=7.277e-4, PRO_2D_SPLINE_TAN_PERIODIC chordal periodic cubic area 161.895 mm^2) and SolidWorks Parasolid (PR #89 dV=+12.26 mm^3, volume_rel=7.271e-4) agree within 0.01 mm^3, while CATIA CGM CreateClosedSpline yields ~163.43 mm^2 (+1.53 mm^2/side x 4 mm wall x 2 mirrored halves = 12.27 mm^3). All 6 metrics pass approximated tolerances."
+        },
         {
           "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -87,6 +93,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T11:11:36.460954+00:00",
           "notes": "PR #40 Phase-2 advanced assembly replay on Creo Parametric 10.0.0.0 (3 comps, 7 mates incl. tangent wall-point enrichment, PRO_ASM_ALIGN_NODEP_ANGLE 30 deg, dir-inferred datum_plane, concentric, coincident, 1-side lock; model_id=e0c3a85537bf4d0f9f3d1f1faaf00ed2, part jobs ec3e3159b0e64ceca55ee3b91d7e1c98,57e8bc52bb4946789ab2da5a0d0a3688,fab2c22d6512412b9849ad0688f64cda, fixed job 9900c84ad66e42b09439fd701d0b50ce, final mates job 8e4bb0560a6e436b9b0727c8d4da41d8, mass job 29064837ad4f4b9cb1ea8e1abb618708) vs catia baseline.json; final_reload verified with PR #38 assembly_metrics."
+        },
+        {
+          "fixture": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:18.776750+00:00",
+          "notes": "PR #88 CATIA Profile 1.4.0 handoff package replay on Creo 10.0.0.0 (Creo job 41bfc0fa158947e989702d149dad2d95, mass_props job 6cf81037ef294320b8312278abb9a4f1, saved_file_reloaded_and_verified=true). External SI baseline from handoff/catia/catia_threaded_flanged_hub_v14/baseline.json."
         }
       ]
     },
@@ -780,9 +792,9 @@
     "solidworks -> creo": {
       "source_cad": "solidworks",
       "target_cad": "creo",
-      "total": 8,
+      "total": 10,
       "counts": {
-        "PASS_CORE_STRICT": 8,
+        "PASS_CORE_STRICT": 10,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -792,7 +804,8 @@
         "MCP_CREO_MechDog 0.125.0",
         "MCP_CREO_MechDog 0.128.1",
         "MCP_CREO_MechDog 0.128.2",
-        "MCP_CREO_MechDog 0.128.4"
+        "MCP_CREO_MechDog 0.128.4",
+        "MCP_CREO_MechDog 0.135.1"
       ],
       "fixtures": [
         {
@@ -806,6 +819,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:25:37.607396+00:00",
           "notes": "Creo job 6a7fb350976f4a33966616b96ebac0ec. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T05:55:02.525644+00:00",
+          "notes": "PR #89 SolidWorks Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job f78ad3ee20594810ad9285b85ba92198, mass_props job f30e97cc7d50406c938b16044f63af5b, saved_file_reloaded_and_verified=true). External SI baseline from handoff/solidworks/sw_assoc_curved_bracket_v14/baseline.json."
         },
         {
           "fixture": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/model.ir.json",
@@ -842,6 +861,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T02:05:49.036792+00:00",
           "notes": "Creo job 7f84b596d9c74a798c87a4bef66e03d8. External SI baseline from handoff/solidworks/sw_stepped_block_with_var_fillet/baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_threaded_manifold_plate_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T05:54:47.259240+00:00",
+          "notes": "PR #89 SolidWorks Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job d35ad7ff442f4f15b26a23fe6649a36b, mass_props job de2630e8e43b4550813589b5261d8c5b, saved_file_reloaded_and_verified=true). External SI baseline from handoff/solidworks/sw_threaded_manifold_plate_v14/baseline.json."
         }
       ]
     }

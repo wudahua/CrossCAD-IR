@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_threaded_manifold_plate_v14/model.ir.json",
+  "fixture_sha256": "21c87da71e4886c769b9563f2eaa8c914f189a2658426356fe9de8e431bf458d",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.538931393751512e-08,
+    "surface_area_rel": 6.162050639803239e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.661501921630287e-11,
+    "principal_inertia_rel": 1.2377520908744874e-07,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": "caae887d3f1fcb191a4567ab2185bbb70b5db692a0ce592babd58026ca10ad5b",
+  "warnings": [],
+  "run_at": "2026-12-30T05:54:47.259240+00:00",
+  "operator": "agent:antigravity@creo10",
+  "job_id": "d35ad7ff442f4f15b26a23fe6649a36b",
+  "saved_file_reloaded_and_verified": true,
+  "notes": "PR #89 SolidWorks Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job d35ad7ff442f4f15b26a23fe6649a36b, mass_props job de2630e8e43b4550813589b5261d8c5b, saved_file_reloaded_and_verified=true). External SI baseline from handoff/solidworks/sw_threaded_manifold_plate_v14/baseline.json."
+}
