@@ -60,15 +60,22 @@ def normalize(
     # 2. Target profile upgrade / extrude_direction_basis inference for >= 1.2
     eff_target = target_profile
     if eff_target is None:
-        if out.get("schema_version") == "crosscad-ir/1.3":
+        if out.get("schema_version") == "crosscad-ir/1.4":
+            eff_target = "1.4"
+        elif out.get("schema_version") == "crosscad-ir/1.3":
             eff_target = "1.3"
         elif out.get("schema_version") == "crosscad-ir/1.2":
             eff_target = "1.2"
+    target_v14 = eff_target in ("1.4", "1.4.0", "crosscad-ir/1.4")
     target_v13 = eff_target in ("1.3", "1.3.0", "crosscad-ir/1.3")
     target_v12 = eff_target in ("1.2", "1.2.0", "crosscad-ir/1.2")
-    if target_v12 or target_v13:
-        desired_sv = "crosscad-ir/1.3" if target_v13 else "crosscad-ir/1.2"
-        upgradable = ("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2") if target_v13 else ("crosscad-ir/1.0", "crosscad-ir/1.1")
+    if target_v12 or target_v13 or target_v14:
+        desired_sv = "crosscad-ir/1.4" if target_v14 else ("crosscad-ir/1.3" if target_v13 else "crosscad-ir/1.2")
+        upgradable = (
+            ("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3")
+            if target_v14
+            else (("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2") if target_v13 else ("crosscad-ir/1.0", "crosscad-ir/1.1"))
+        )
         if out.get("schema_version") in upgradable:
             old_sv = out["schema_version"]
             out["schema_version"] = desired_sv
@@ -281,7 +288,27 @@ def normalize(
                         }
                     )
 
-            # rib transparent normalizations for Profile 1.3
+            # hole single-element points[] -> point (for legacy < 1.4 targets)
+            if (
+                ntype == "hole"
+                and (not target_v14)
+                and "point" not in node
+                and isinstance(node.get("points"), list)
+                and len(node["points"]) == 1
+                and is_vec3(node["points"][0])
+            ):
+                pt = node.pop("points")[0]
+                node["point"] = [float(c) for c in pt]
+                applied.append(
+                    {
+                        "rule": "hole.single_points_to_point",
+                        "path": f"$.nodes[{idx}].point",
+                        "from": {"points": [pt]},
+                        "to": {"point": node["point"]},
+                    }
+                )
+
+            # rib transparent normalizations for Profile >= 1.3
             if ntype == "rib":
                 if node.get("symmetric") is True and "thickness_side" not in node:
                     node.pop("symmetric")
@@ -294,7 +321,7 @@ def normalize(
                             "to": {"thickness_side": "both"},
                         }
                     )
-                if target_v13 and "direction" not in node and "mode" not in node:
+                if (target_v13 or target_v14) and "direction" not in node and "mode" not in node:
                     node["direction"] = "normal_to_sketch"
                     applied.append(
                         {

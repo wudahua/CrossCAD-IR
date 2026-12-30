@@ -1,0 +1,115 @@
+{
+  "schema_version": "crosscad-ir/1.3",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_flange",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.024
+        }
+      ]
+    },
+    {
+      "id": "pad_flange",
+      "type": "extrude",
+      "sketch": "sk_flange",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.006
+    },
+    {
+      "id": "sk_shaft",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.006
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.01
+        }
+      ]
+    },
+    {
+      "id": "pad_shaft",
+      "type": "extrude",
+      "sketch": "sk_shaft",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.02
+    },
+    {
+      "id": "th_shaft_m10",
+      "type": "cosmetic_thread",
+      "placement": "external",
+      "face": {
+        "kind": "cylinder",
+        "near": [
+          0.005,
+          0.0,
+          0.018
+        ],
+        "radius": 0.005
+      },
+      "start_face": {
+        "kind": "plane",
+        "near": [
+          0.002,
+          0.0,
+          0.026
+        ],
+        "dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "standard": "ISO_METRIC",
+      "designation": "M10x1.5",
+      "major_diameter": 0.01,
+      "minor_diameter": 0.008376,
+      "pitch": 0.0015,
+      "depth": 0.012,
+      "handedness": "right"
+    }
+  ]
+}

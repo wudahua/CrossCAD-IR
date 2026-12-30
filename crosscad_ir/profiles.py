@@ -9,7 +9,7 @@ from typing import Any
 
 from crosscad_ir._paths import data_root
 
-PROFILES_SUPPORTED: tuple[str, ...] = ("1.0", "1.1", "1.2", "1.3")
+PROFILES_SUPPORTED: tuple[str, ...] = ("1.0", "1.1", "1.2", "1.3", "1.4")
 
 _VERSION_FILES: dict[str, str] = {
     "1.0": "profile-1.0.0.json",
@@ -25,6 +25,9 @@ _VERSION_FILES: dict[str, str] = {
     "1.3": "profile-1.3.0.json",
     "1.3.0": "profile-1.3.0.json",
     "crosscad-ir/1.3": "profile-1.3.0.json",
+    "1.4": "profile-1.4.0.json",
+    "1.4.0": "profile-1.4.0.json",
+    "crosscad-ir/1.4": "profile-1.4.0.json",
 }
 
 
@@ -40,6 +43,8 @@ def resolve_profile_key(version: str | None) -> str:
         return "1.2"
     if key in ("1.3", "1.3.0", "crosscad-ir/1.3"):
         return "1.3"
+    if key in ("1.4", "1.4.0", "crosscad-ir/1.4"):
+        return "1.4"
     raise ValueError(f"Unsupported profile/schema version: {version!r}")
 
 
@@ -78,9 +83,21 @@ def diff_profile_dicts(base: dict[str, Any], head: dict[str, Any]) -> dict[str, 
             breaking.append(f"Node '{nt}' changed domain {bn.get('domain')} -> {hn.get('domain')}")
         b_req = set(bn.get("required_fields", []))
         h_req = set(hn.get("required_fields", []))
-        for added_req in sorted(h_req - b_req):
-            breaking.append(f"Node '{nt}' added required_field '{added_req}'")
-        for removed_req in sorted(b_req - h_req):
+        raw_added = sorted(h_req - b_req)
+        raw_removed = set(b_req - h_req)
+        matched_removed: set[str] = set()
+        for added_req in raw_added:
+            new_alts = set(added_req.split("|"))
+            widened_from = next(
+                (old_req for old_req in sorted(raw_removed - matched_removed) if set(old_req.split("|")) < new_alts),
+                None,
+            )
+            if widened_from is not None:
+                matched_removed.add(widened_from)
+                non_breaking.append(f"Node '{nt}' widened required_field '{widened_from}' -> '{added_req}'")
+            else:
+                breaking.append(f"Node '{nt}' added required_field '{added_req}'")
+        for removed_req in sorted(raw_removed - matched_removed):
             non_breaking.append(f"Node '{nt}' relaxed required_field '{removed_req}'")
 
     b_greq = set(base.get("required_graph_fields", []))

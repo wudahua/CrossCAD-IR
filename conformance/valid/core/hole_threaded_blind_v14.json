@@ -1,0 +1,44 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "box",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "width": 0.04,
+      "depth": 0.04,
+      "height": 0.02
+    },
+    {
+      "id": "h_m10",
+      "type": "hole",
+      "point": [
+        0.008,
+        0.006,
+        0.02
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.0085,
+      "depth": 0.015,
+      "through": false,
+      "thread": {
+        "standard": "ISO_METRIC",
+        "designation": "M10x1.5",
+        "major_diameter": 0.01,
+        "pitch": 0.0015,
+        "depth": 0.012,
+        "handedness": "right"
+      }
+    }
+  ]
+}

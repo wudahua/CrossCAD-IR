@@ -28,10 +28,10 @@
 | --- | --- |
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
 | [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`） |
-| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001） |
+| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001）、`profile-1.4.0.json`（40 节点，**draft**，RFC-003 Stage 2） |
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
-| [`conformance/`](conformance/) | L0/L1/L2 合规夹具（48 个：38 件 1.0–1.2 冻结夹具 + 10 件 1.3 冻结夹具，含 BR-03 全部 10 件翻转帧样例与 RFC-001 样板）及 `manifest.json` |
+| [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个：48 件 1.0–1.3 冻结样件 + 10 件 1.4 草案样件，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 20 套，含 6 个装配样板。其中 `handoff/catia/` 11 件（8 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 夹具集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 97 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
@@ -45,7 +45,7 @@
 | 用途 | 规范写法 |
 | --- | --- |
 | 项目名、规范名、GitHub 仓库名 | **CrossCAD-IR**（`wudahua/CrossCAD-IR`） |
-| IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`（保持小写） |
+| IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`、`crosscad-ir/1.4`（draft，保持小写） |
 | 跨机交换包结构标识 | `crosscad-package/1`（保持小写） |
 | L3 实机证据格式标识 | `crosscad-evidence/1`（保持小写） |
 | 正式 L4 原位编辑回执格式标识 | `crosscad-edit-trial/1`（兼容 `/0`，保持小写） |
@@ -182,6 +182,7 @@ print(res["verdict"], res["metrics"])
 | 对照三方装配配合映射真值表（SW / Creo 10 / CATIA B32/B30） | [spec/MATE_MAPPING.md](spec/MATE_MAPPING.md) |
 | 查阅 Profile 1.3 RFC 提案（`draft` / `rib` / 钣金曲面三方标定） | [spec/rfc/RFC-001-profile-1.3.md](spec/rfc/RFC-001-profile-1.3.md) |
 | 查阅 L4 原位编辑合规分级转正 RFC（已冻结） | [spec/rfc/RFC-002-conformance-l4.md](spec/rfc/RFC-002-conformance-l4.md) |
+| 查阅 Profile 1.4 RFC 提案（`A2`/`A5`/`A1`，3/3 签字 / Stage 2 草案） | [spec/rfc/RFC-003-profile-1.4.md](spec/rfc/RFC-003-profile-1.4.md) |
 | 使用 `extensions_used` / `extensions_required` 扩展声明 | [spec/EXTENSIONS.md](spec/EXTENSIONS.md) |
 | 了解 L0~L4 合规分级、适配器协议与各端状态 | [spec/CONFORMANCE.md](spec/CONFORMANCE.md) |
 | 了解正式 L4 原位编辑规范与认证看板 | [spec/EDIT_TRIAL_L4.md](spec/EDIT_TRIAL_L4.md)、[trials/SUMMARY.md](trials/SUMMARY.md) |

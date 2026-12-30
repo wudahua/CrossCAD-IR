@@ -1082,6 +1082,252 @@
       },
       "notes": "Profile 1.3 surface_offset forbids closed=true (must be open offset sheet).",
       "sha256": "6ebdf99a31176fe40829d75e4e19c641622fd3aff5098f0392cfcb9d67ba0d7d"
+    },
+    {
+      "id": "v14_hole_threaded_blind",
+      "path": "conformance/valid/core/hole_threaded_blind_v14.json",
+      "profile": "1.4",
+      "tags": [
+        "ext",
+        "hole",
+        "thread",
+        "v14"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "Profile 1.4 RFC-003 P0-A2: blind Ø8.5x15 hole with M10x1.5 volume-neutral thread metadata (dV=0).",
+      "sha256": "640a344ea7199c56c3847534eebd72806b77aef4c2782835886c83468a5fda33"
+    },
+    {
+      "id": "v14_cosmetic_thread_external",
+      "path": "conformance/valid/core/cosmetic_thread_external_v14.json",
+      "profile": "1.4",
+      "tags": [
+        "ext",
+        "cosmetic_thread",
+        "v14"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "Profile 1.4 RFC-003 P0-A2: external M10x1.5 cosmetic_thread with cylindrical face and planar start_face (dV=0).",
+      "sha256": "e1bfc3125b15e2148d43ebbce5e13ece785bc5b98562b3a159fe925562034bf9"
+    },
+    {
+      "id": "v14_hole_multipoint_plate",
+      "path": "conformance/valid/core/hole_multipoint_plate_v14.json",
+      "profile": "1.4",
+      "tags": [
+        "ext",
+        "hole",
+        "multipoint",
+        "v14"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "Profile 1.4 RFC-003 P1-A1: 4-point coplanar through hole.points[] plate.",
+      "sha256": "691b4ba8f54fe54bd6a408a80b985ff9ec285d5794047aeead5e3608e4042405"
+    },
+    {
+      "id": "v14_associative_arc_sweep",
+      "path": "conformance/valid/core/associative_arc_sweep_v14.json",
+      "profile": "1.4",
+      "tags": [
+        "ext",
+        "surface_sweep",
+        "driving_radius",
+        "sketch_attach",
+        "v14"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "Profile 1.4 RFC-003 P0-A5: driving_radius arc_3point + curve_normal & point_on_curve associative sketches.",
+      "sha256": "87d8bfc0d6b211cec18781350fd94e67b13c424952b80f58a7fd7650700661b1"
+    },
+    {
+      "id": "v14_closed_spline_boss",
+      "path": "conformance/valid/core/closed_spline_boss_v14.json",
+      "profile": "1.4",
+      "tags": [
+        "ext",
+        "spline",
+        "v14"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled"
+        }
+      },
+      "notes": "Profile 1.4 RFC-003 P0-A5: promoted closed=true periodic cubic spline boss extrude.",
+      "sha256": "fcc3a500a01d451be7e73f5a392a9c77f4cdb7dd6393781860f8402ac6d333ac"
+    },
+    {
+      "id": "invalid_v14_cosmetic_thread_in_v13",
+      "path": "conformance/invalid/v14_cosmetic_thread_in_v13.json",
+      "profile": "1.3",
+      "tags": [
+        "negative",
+        "cosmetic_thread",
+        "v14"
+      ],
+      "expect": {
+        "L0": "invalid:UNKNOWN_NODE_TYPE",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject"
+        }
+      },
+      "notes": "cosmetic_thread is rejected in crosscad-ir/1.3.",
+      "sha256": "296cab370404b385ec6cbfdef0e049f0f96c8d76c851f90c7f00565cbde64e04"
+    },
+    {
+      "id": "invalid_v14_cosmetic_thread_blind_missing_start_face",
+      "path": "conformance/invalid/v14_cosmetic_thread_blind_missing_start_face.json",
+      "profile": "1.4",
+      "tags": [
+        "negative",
+        "cosmetic_thread",
+        "v14"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject"
+        }
+      },
+      "notes": "Blind cosmetic_thread requires planar start_face anchor (3/3 RFC-003 review convergence).",
+      "sha256": "eefad891c2543e12a2d400ceb6a968cc98b36c48493e5168409ca0e523e3ae8f"
+    },
+    {
+      "id": "invalid_v14_hole_thread_major_le_drill",
+      "path": "conformance/invalid/v14_hole_thread_major_le_drill.json",
+      "profile": "1.4",
+      "tags": [
+        "negative",
+        "hole",
+        "thread",
+        "v14"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject"
+        }
+      },
+      "notes": "hole.thread.major_diameter must strictly exceed physical drill hole.diameter.",
+      "sha256": "157930201e5be569ed9f1a2455b8aa73f48f58fa59fece2805ac9412206ec1ff"
+    },
+    {
+      "id": "invalid_v14_hole_point_and_points_conflict",
+      "path": "conformance/invalid/v14_hole_point_and_points_conflict.json",
+      "profile": "1.4",
+      "tags": [
+        "negative",
+        "hole",
+        "multipoint",
+        "v14"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject"
+        }
+      },
+      "notes": "hole forbids combining singular 'point' and multi-point 'points'.",
+      "sha256": "9dadb998535c7dd347ac8a05da23969959c7f144c104d35f7967b3601ade9f3b"
+    },
+    {
+      "id": "invalid_v14_sketch_attach_origin_mismatch",
+      "path": "conformance/invalid/v14_sketch_attach_origin_mismatch.json",
+      "profile": "1.4",
+      "tags": [
+        "negative",
+        "sketch_attach",
+        "v14"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject"
+        }
+      },
+      "notes": "sketch.ref.attach curve_normal requires initial frame.origin to match P(at) within 1e-5 m.",
+      "sha256": "6159715efefad7d552f5edc6067c6b67bad7744d6b43b6e944cc4b5440873d16"
     }
   ]
 }

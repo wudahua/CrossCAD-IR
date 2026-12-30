@@ -4,8 +4,8 @@
 
 > **Copyright (c) 2026 MechDog Project Contributors**  
 > **License**: MIT  
-> **Profile Version**: `1.3.0`（frozen，向后兼容 `1.0.0` / `1.1.0` / `1.2.0`）
-> **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}`
+> **Profile Version**: `1.3.0`（frozen，向后兼容 `1.0.0` / `1.1.0` / `1.2.0`）｜ **`1.4.0`（draft，RFC-003 Stage 2）**
+> **Accepted IR `schema_version` Allowlist**: `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3", "crosscad-ir/1.4"}`
 > **Status**: `1.3.0` `frozen`（随 `v1.3.0` 正式冻结，SW / CATIA / Creo 三端 Stage 3 实机证据齐备）。跨端实测范围见[能力矩阵](../matrix/matrix.md)。
 
 ---
@@ -43,7 +43,7 @@
 
 | 字段 | 必填 | 约束 | 违例错误码 |
 | --- | --- | --- | --- |
-| `schema_version` | 是 | 非空字符串，允许 `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}` | `MISSING_SCHEMA_VERSION` / `UNSUPPORTED_SCHEMA_VERSION` |
+| `schema_version` | 是 | 非空字符串，允许 `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3", "crosscad-ir/1.4"}` | `MISSING_SCHEMA_VERSION` / `UNSUPPORTED_SCHEMA_VERSION` |
 | `units` | 是 | 恒为字符串 `"meters"` | `INVALID_UNITS` |
 | `nodes` | 是 | 非空数组，按特征树顺序排列（顺序即建模时序） | `MISSING_OR_EMPTY_NODES` |
 | `require_sketch_frame` | 否 | 无论根对象是否填写或填何值，本 profile 下恒视为 `true` | — |
@@ -56,9 +56,9 @@
 
 ### 2.2 词表隔离与装配节点顺序
 
-[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（frozen）扩充至 **39 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
+[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（frozen）扩充至 **39 种节点**，[Profile 1.4](../profiles/profile-1.4.0.json)（draft，RFC-003 Stage 2）扩充至 **40 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
 
-- **零件词表（1.2 为 36 种，1.3 为 37 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（frozen）新增独立拔模 `draft`。
+- **零件词表（1.2 为 36 种，1.3 为 37 种，1.4 草案为 38 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（frozen）新增独立拔模 `draft`，1.4（draft）新增装饰螺纹 `cosmetic_thread`。
 - **装配词表（2 种）**：`component`, `mate`。
 
 硬约束：
@@ -111,11 +111,24 @@
 5. **`mate` 按配合类型分档**：保留 `1.0–1.2` 历史 `GAP-v1` 说明，在 `1.3.0` 中按三端 `final_reload` 实测分档列出已验证的 8 类配合（Core 6 类：`lock`/`concentric`/`coincident`/`distance`/`parallel`/`perpendicular`；Ext 2 类：`tangent`/`angle`，详见 [`MATE_MAPPING.md`](MATE_MAPPING.md)），同时明确 `width` 为近似/GAP、`gear` 仍为 `GAP-v1`，避免整类笼统升格。
 6. **`extrude.end` / `end_condition` 与 `anchor_unresolved` 校验收口**：`extrude` 的规范终止条件键为 `end`；为兼容既有 `1.0–1.2` SW 交接包，`end_condition` 在 `1.0–1.2` 保留但强制执行枚举校验、**双键异值冲突即拒收**（`CROSSCAD_PROFILE_INVALID`），并可通过 `crosscad-ir normalize`（规则 `extrude.end_condition_to_end`）透明归一；`crosscad-ir/1.3` 下禁用 `end_condition`。同时按 §5.3–§5.4 补齐**节点顶层** `anchor_unresolved: true` 以及 `remove_faces[]`、`face_sets[][]`、`region_anchors[]`、`up_to.face`、`ref.face`、`plane.face`、`sides[].anchor` 全部嵌套锚点路径的 `ANCHOR_UNRESOLVED` 检查。
 
+### 2.2.4 Profile 1.4 草案扩展与关联挂靠（[RFC-003](rfc/RFC-003-profile-1.4.md)，A 类，draft）
+
+以下规则适用于 `schema_version = "crosscad-ir/1.4"`（同时完整继承 `1.3` 全部严格规则，且所有 `1.0–1.3` 既有文档保持完全向后兼容）：
+
+- **`P0-A2` 装饰螺纹与螺纹孔元数据（零体积/面积扰动 `ΔV=0, ΔA=0`）**：
+  - `hole.thread`（内联可选对象）：`hole.diameter` 保持物理底孔直径；必填 `designation`、`major_diameter > hole.diameter`、`pitch > 0`，且 `through_thread: true`（仅限贯通孔）与 `depth`（盲孔须 `<= hole.depth`）严格互斥。CATIA V5 B30 普通光孔须显式重置 `Hole.ThreadingMode = 1`。
+  - 新增第 40 号节点 `cosmetic_thread`（`Ext` 档）：必填 `placement ∈ {"external","internal"}`、圆柱面锚点 `face`（`kind: "cylinder"`）、`designation`、`major_diameter > 0`、`pitch > 0`，以及 `through: true` 与 `depth > 0` + 平面起始端锚点 **`start_face`（`kind: "plane"`，3/3 评审收敛为盲深 L0 必填）** 互斥；CATIA B30 外螺纹原生接口为 `ShapeFactory.AddNewThreadWithRef(iLateralFace, iLimitFace)`。
+- **`P0-A5` 圆弧驱动半径、下游草图关联挂靠与自由曲面升格**：
+  - `arc` / `arc_3point` 可选 `driving_radius: true`（`lock_center`/`lock_angles` 缺省 `true`；`arc` 可选 `radius` 核验误差 `<= 1e-6 m`），要求 L4 暴露唯一 `candidate_count == 1` 半径驱动尺寸。
+  - 保留 `sketch.frame` 必填初始快照（D4 不变）；新增可选 `sketch.ref.attach`（`kind ∈ {"curve_normal", "point_on_curve"}`、`curve` 指向严格更早的开放曲线、`at ∈ {"start", "end", [0,1]}`、`point_on_curve` 可选 `normal_offset`），L0 核验 `frame.origin` 与 `P(at)`（`+ normal_offset * normal`）误差 `<= 1e-5 m`。
+  - `spline(closed: true)`、共面弧/直线链 `surface_sweep` 与前序曲面 `trim_tool` 的 `trim_surface`（允许后续实体化链）正式升格为三端标定 `Ext`。
+- **`P1-A1` 多定位点孔 `hole.points[]`**：与 `point` 严格互斥（`oneOf`），无重复点（`1e-6 m`），`len >= 2` 时须共面正交于 `axis`（`1e-5 m`）；CATIA/Creo 非原生多点实现须在 L4 回执 `feature_substitutions[]` 中声明。
+
 ### 2.3 `schema_version` 白名单与递增约定（D16）
 
 当前源端结构校验器暂不校验 `schema_version` 字段值，因此**本 profile 校验器是 `schema_version` 的唯一权威守门人**。
 
-- **当前允许集合** `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3"}`。版本声明冲突或未知时拒收。旧输入使用新增节点报 `UNKNOWN_NODE_TYPE`，不会自动升级。
+- **当前允许集合** `{"0.8.0-mechdog-draft", "crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3", "crosscad-ir/1.4"}`。版本声明冲突或未知时拒收。旧输入使用新增节点报 `UNKNOWN_NODE_TYPE`，不会自动升级。
 - **C4 导出默认版本**：`normalize_creo_ir_source` 默认输出 `schema_version="crosscad-ir/1.0"`，调用方可显式传 `schema_version="0.8.0-mechdog-draft"` 回退；CLI `python -m creo_mechdog.crosscad normalize-creo` 对应 `--schema-version` 参数。
 - **Minor 迁移** 扩展输入需显式协商，旧接收端继续用旧 schema 及原词表。
 - **递增规则（SemVer 风格，两仓同步）**：

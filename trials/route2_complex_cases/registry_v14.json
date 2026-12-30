@@ -1,0 +1,25 @@
+{
+  "registry_schema": "crosscad-route2-cases/0",
+  "status": "stage2_draft_v14",
+  "profile_target": "1.4.0",
+  "schema_version_target": "crosscad-ir/1.4",
+  "receipt_schema_required": "crosscad-edit-trial/1",
+  "rfc": "spec/rfc/RFC-003-profile-1.4.md",
+  "tracking_issue": 73,
+  "cases": [
+    {
+      "case_id": "r2_04_v14_associative_curved_frame",
+      "tier": "rfc003_stage3_closure_gate",
+      "replaces_v13_bottleneck_case": "r2_04_curved_frame_probe",
+      "path": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/model.ir.json",
+      "sha256_lf": "94a8a7818085d8d4a9181081c282a62b5564601e13b5b44d8b8846911be62c0f",
+      "spec_path": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/spec.json",
+      "spec_sha256_lf": "e1b9fe5d7969d07df7492f90679cefe294254de8217f57b75ec435df67355d82",
+      "applicable_targets": [
+        "solidworks",
+        "creo",
+        "catia"
+      ]
+    }
+  ]
+}
