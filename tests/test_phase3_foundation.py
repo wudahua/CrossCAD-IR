@@ -22,7 +22,7 @@ class TestPhase3Foundation(unittest.TestCase):
         ev_dir = REPO_ROOT / "evidence"
         full_view = cx.matrix.build_version_view(ev_dir)
         self.assertEqual(full_view["view_schema"], "crosscad-matrix-view/1")
-        self.assertEqual(full_view["total_matched_records"], 96)
+        self.assertEqual(full_view["total_matched_records"], 101)
         self.assertEqual(len(full_view["links"]), 9)
         for info in full_view["links"].values():
             self.assertEqual(info["untested_fixtures_count"], 0)
@@ -32,12 +32,12 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(creo_v13["total_matched_records"], 5)
         hc = creo_v13["links"]["hand_authored -> creo"]
         self.assertEqual(hc["tested_fixtures_count"], 5)
-        self.assertEqual(hc["untested_fixtures_count"], 11)
-        self.assertEqual(hc["total_known_fixtures"], 16)
+        self.assertEqual(hc["untested_fixtures_count"], 16)
+        self.assertEqual(hc["total_known_fixtures"], 21)
 
         md = cx.matrix.render_version_view_markdown(creo_v13)
         self.assertIn("hand_authored -> creo", md)
-        self.assertIn("| 16 | 5 | 11 |", md)
+        self.assertIn("| 21 | 5 | 16 |", md)
 
         # 3-state metric classification
         open_states = cx.matrix.classify_metric_states(
@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 156)
-        self.assertEqual(summary["valid_receipts"], 156)
+        self.assertEqual(summary["total_receipts"], 158)
+        self.assertEqual(summary["valid_receipts"], 158)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -757,8 +757,8 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["route2_complex_cases"]["catia"]["total"], 12)
         self.assertEqual(suites["route2_complex_cases"]["catia"]["task_satisfied"], 10)
         self.assertEqual(suites["route2_complex_cases"]["catia"]["explicitly_unsupported"], 2)
-        self.assertEqual(suites["route2_complex_cases"]["creo"]["total"], 12)
-        self.assertEqual(suites["route2_complex_cases"]["creo"]["task_satisfied"], 11)
+        self.assertEqual(suites["route2_complex_cases"]["creo"]["total"], 14)
+        self.assertEqual(suites["route2_complex_cases"]["creo"]["task_satisfied"], 13)
         self.assertEqual(suites["route2_complex_cases"]["creo"]["explicitly_unsupported"], 1)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["total"], 14)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["task_satisfied"], 13)

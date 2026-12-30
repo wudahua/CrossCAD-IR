@@ -1,0 +1,147 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-r2-04-v14-step1-thickness",
+  "case_id": "route2_complex_cases:r2_04_v14_associative_curved_frame",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "cad_adapter_version": "0.135.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/model.ir.json",
+    "fixture_sha256": "94a8a7818085d8d4a9181081c282a62b5564601e13b5b44d8b8846911be62c0f",
+    "initial_target_file_sha256": "8731f162c15bca617d58e4c0ae3676ebb285acab9c1181da164c812d8b574f55",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "solid_visor_half",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "solid_visor_half.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:solid_visor_half",
+      "parameter:thickness",
+      "creo_dim:d52@SOLID_VISOR_HALF(total=2*half)"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.003,
+    "post_edit_target_file_sha256": "aedef9f8debb6db6739d622a6736d921a7ff9b14d4d9d79031cc1c9d574fd429",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "surf_visor",
+        "source_type": "surface_sweep",
+        "target_op": "Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260); trajectory remains associatively linked to SK_SWEEP_PATH",
+        "valid_edit_domain": "Editing SK_SWEEP_PATH driving arc radius (80->90 mm) and downstream thicken/cuts preserves the swept visor surface and Pappus area",
+        "breaks_on": "Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch)"
+      },
+      {
+        "source_node_id": "solid_full_frame",
+        "source_type": "mirror_body",
+        "target_op": "Lowered to whole-part mirror (PRO_FEAT_GEN_MERGE) with keep_original=true across TOP (Y=0) plane (FEAT-261)",
+        "valid_edit_domain": "Single active solid body before mirror with merge_solids=true",
+        "breaks_on": "Multi-body selective mirror or merge_solids=false"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "scope": "local_feature",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "body_count",
+        "scope": "topology_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_windows",
+        "scope": "topology_count",
+        "expected": 2,
+        "actual": 2,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cg_y_m",
+        "scope": "global_mass",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-30T02:44:28+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "RFC-003 Stage 3 r2_04_v14 Step 1 on Creo 10: thicken visor half-thickness 2->3mm (total 4->6mm) on Profile 1.4 associative curved frame.",
+  "metrics": {
+    "volume_step0_m3": 1.686819417251e-05,
+    "volume_step1_m3": 2.394907844673e-05,
+    "surf_visor_trimmed_45deg_area_m2": 0.001938966596962493,
+    "wall_thickness_m": 0.006,
+    "bbox_dx_m": 0.068892559,
+    "bbox_dy_m": 0.120208153,
+    "body_count": 1,
+    "cg_y_m": 0.0,
+    "readback_dim_post_reload": "d52@SOLID_VISOR_HALF"
+  }
+}

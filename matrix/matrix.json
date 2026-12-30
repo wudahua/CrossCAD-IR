@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 96,
+  "evidence_records": 101,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -404,9 +404,9 @@
     "hand_authored -> creo": {
       "source_cad": "hand_authored",
       "target_cad": "creo",
-      "total": 16,
+      "total": 21,
       "counts": {
-        "PASS_CORE_STRICT": 16,
+        "PASS_CORE_STRICT": 21,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -416,9 +416,28 @@
         "MCP_CREO_MechDog 0.125.0",
         "MCP_CREO_MechDog 0.127.0",
         "MCP_CREO_MechDog 0.128.2",
-        "MCP_CREO_MechDog 0.128.9+dev (999394ba)"
+        "MCP_CREO_MechDog 0.128.9+dev (999394ba)",
+        "MCP_CREO_MechDog 0.135.1"
       ],
       "fixtures": [
+        {
+          "fixture": "conformance/valid/core/associative_arc_sweep_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:50:45.699068+00:00",
+          "notes": "Creo job 7268348dfc934e4599f7c530f5ded130. Profile 1.4 associative driving_radius arc_3point + curve_normal/point_on_curve sketch attach + open-profile surface_sweep + thicken + combine; final_reload verified on Creo 10."
+        },
+        {
+          "fixture": "conformance/valid/core/closed_spline_boss_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:50:53.680062+00:00",
+          "notes": "Creo job 7970dfd0ee674e51adf3c0d034d29088. Profile 1.4 promoted closed=true periodic cubic spline boss extrude (PRO_2D_SPLINE_TAN_PERIODIC); final_reload verified on Creo 10."
+        },
+        {
+          "fixture": "conformance/valid/core/cosmetic_thread_external_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:53:53.257242+00:00",
+          "notes": "Creo job 3aaac75653d84b239fded8b8730cabfa. Native ProThread.h external M10x1.5 cosmetic thread (minor diam 8.376mm, depth 12mm from Z=26mm start_face); dV=0 & dA=0; post-reload cosmetic_thread_info={'depth_mm': 12.0, 'thread_diameter_mm': 8.376}."
+        },
         {
           "fixture": "conformance/valid/core/draft_neutral_block.json",
           "result": "PASS_CORE_STRICT",
@@ -430,6 +449,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:26:00.010021+00:00",
           "notes": "Creo job 9891d36246f14ca6b17ff652255945c5. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:50:36.776735+00:00",
+          "notes": "Creo job 774149c027e344659a8077c3892247d0. 4-point coplanar through hole.points[] plate (80x50x12mm - 4x D6mm through holes); exact 4x hole volume delta verified post_reload."
+        },
+        {
+          "fixture": "conformance/valid/core/hole_threaded_blind_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T02:46:45.197583+00:00",
+          "notes": "Creo job 3ecaaf3e70ec41dfbffffda223171227. Native ProHole.h ISO M10x1.5 blind tapped hole (tap drill 8.5mm, shoulder depth 15mm, 118deg drill tip, thread depth 12mm); dV=0 & dA=0 vs unthreaded drilled hole; post-reload thread_info={'add_thread': True, 'screw_size': 'M10x1.5', 'tap_drill_mm': 8.5, 'thread_depth_mm': 12.0, 'thread_series': 'ISO'}."
         },
         {
           "fixture": "conformance/valid/core/rib_normal_single_side.json",
