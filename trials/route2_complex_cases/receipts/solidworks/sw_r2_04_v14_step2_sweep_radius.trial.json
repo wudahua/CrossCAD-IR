@@ -1,0 +1,197 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-04-v14-step2-sweep-radius",
+  "case_id": "route2_complex_cases:r2_04_v14_associative_curved_frame",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.5",
+    "crosscad_ir_package": "1.4.0-draft (a68778b)"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/model.ir.json",
+    "fixture_sha256": "94a8a7818085d8d4a9181081c282a62b5564601e13b5b44d8b8846911be62c0f",
+    "initial_target_file_sha256": "f7391b3b50a85015cf4ea5cbec1898586fc407b05065006c7b0d7ac5727272df",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-r2-04-v14-step1-thickness",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_sweep_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.08,
+    "requested_value": 0.09,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_sweep_path",
+      "parameter:profile[0].arc_radius",
+      "sw_dim:D1@草图1@r2_04_v14_step1.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.08
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.09,
+    "post_edit_target_file_sha256": "a21f09071cfc64ba575f4731ce98d46d4de24ae151dca4501e12788531c76db9",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sk_sweep_path",
+        "source_type": "sketch",
+        "target_op": "Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension",
+        "valid_edit_domain": "single arc/arc_3point sketch profile with driving_radius=true",
+        "breaks_on": "multi-segment mixed sketch profile"
+      },
+      {
+        "source_node_id": "sk_sweep_prof,sk_window_cut,sk_arm_boss",
+        "source_type": "sketch",
+        "target_op": "Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / parallel_through_point (tilted orient plane + target_normal_json offset sign) + anchor_to_ref_point",
+        "valid_edit_domain": "single arc, 4-line rectangle, or closed spline profiles tracking driving curve radius changes",
+        "breaks_on": "replacing the upstream driving curve with a disconnected entity"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "surf_visor_trimmed_45deg_area_m2",
+        "expected": 0.0021773687187123187,
+        "actual": 0.002177369,
+        "unit": "m2",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.07182485578727797,
+        "actual": 0.071825,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bbox_dy_m",
+        "expected": 0.13435028842544405,
+        "actual": 0.13435,
+        "unit": "m",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "surf_visor_trimmed_45deg_area_m2",
+        "scope": "local_feature",
+        "expected": 0.0021773687187123187,
+        "actual": 0.002177369,
+        "unit": "m2",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "wall_thickness_m",
+        "scope": "local_feature",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "scope": "global_mass",
+        "expected": 0.07182485578727797,
+        "actual": 0.071825,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bbox_dy_m",
+        "scope": "global_mass",
+        "expected": 0.13435028842544405,
+        "actual": 0.13435,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "body_count",
+        "scope": "topology_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_windows",
+        "scope": "topology_count",
+        "expected": 2,
+        "actual": 2,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cg_y_m",
+        "scope": "global_mass",
+        "expected": 0.0,
+        "actual": 3.204015233416877e-09,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "solid_visor_half.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-30T02:14:30+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "RFC-003 Stage 3 MANDATORY CLOSURE GATE on live SolidWorks 32.4.0 (stateless reopen): unique driving radius D1@草图1 edited 80->90mm (candidate_count=1); sk_sweep_prof/sk_window_cut/sk_arm_boss tracked associatively; surf_visor_trimmed_45deg_area_m2 measured via suppressing downstream features on a disposable copy of Step 2 = 0.002177369 m2 (exact match to 0.0021773687187123187 m2, delta=2.8e-10 m2); bbox_dx=0.071825 m, bbox_dy=0.13435 m, body_count=1, through_windows=2, wall_thickness=0.006 m, cg_y=3.204e-9 m.",
+  "metrics": {
+    "volume_m3": 2.6810371641875642e-05,
+    "surface_area_m2": 0.012645504242895294,
+    "cg_x_m": 0.07834893795432629,
+    "cg_y_m": 3.204015233416877e-09,
+    "cg_z_m": 2.780249307574259e-10,
+    "bbox_dx_m": 0.071825,
+    "bbox_dy_m": 0.13435,
+    "bbox_dz_m": 0.031572,
+    "body_count": 1,
+    "face_count": 18,
+    "through_windows": 2,
+    "wall_thickness_m": 0.006,
+    "half_thickness_m": 0.003,
+    "surf_visor_trimmed_45deg_area_m2": 0.002177369
+  }
+}
