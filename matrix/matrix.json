@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 112,
+  "evidence_records": 114,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -710,9 +710,9 @@
     "solidworks -> catia": {
       "source_cad": "solidworks",
       "target_cad": "catia",
-      "total": 8,
+      "total": 10,
       "counts": {
-        "PASS_CORE_STRICT": 8,
+        "PASS_CORE_STRICT": 10,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -720,6 +720,7 @@
       },
       "servers": [
         "MCP_CATIA_MechDog 1.1.0",
+        "MCP_CATIA_MechDog 1.19.0",
         "MCP_CATIA_MechDog 1.4.1",
         "MCP_CATIA_MechDog 1.4.2",
         "MCP_CATIA_MechDog 1.8.1",
@@ -737,6 +738,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T07:30:37.637518+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T05:21:30+00:00",
+          "notes": "Phase 5 (#90) cross-CAD Profile 1.4.0 final_reload replay of SW native package on CATIA V5-6R2020 (B30 SP0): driving_radius R=70 mm arc sweep + curve_normal profile + thicken(both 3 mm) + point_on_curve(at=0.5, normal_offset=12 mm) Ø12 through hole. surf_bracket=0.001852731140 m² (analytic Pappus 0.001852731145 m², err 5.03e-12 m²); solid-only bbox max=[0.0755, 0.06538492, 0.013198] m."
         },
         {
           "fixture": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/model.ir.json",
@@ -773,6 +780,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T22:55:31.123062+00:00",
           "notes": "final_reload replay against handoff/solidworks/sw_stepped_block_with_var_fillet/baseline.json on CATIA V5-6R2020 (B30 SP0); inertia product sign auto-converted by crosscad_ir.baseline.compare(); var_fillet ratio follows canonical (x,y,z) ascending endpoint ordering per spec/EXCHANGE_PROFILE.md §2.2.1."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_threaded_manifold_plate_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T05:21:30+00:00",
+          "notes": "Phase 5 (#90) cross-CAD Profile 1.4.0 final_reload replay of SW native package on CATIA V5-6R2020 (B30 SP0): 80x60x16 plate + Ø24x18 boss + 4x Ø6.6 through holes (UserPattern) + Ø8.5x15 blind M10x1.5 threaded hole (孔.1) + external M24x2 cosmetic_thread (螺纹.1, depth 12 mm). Post-reload attrs verified: 孔.1 ThreadingMode=0/D=10.0/P=1.5/Depth=12.0/Side=0, 螺纹.1 D=24.0/P=2.0/Depth=12.0/Side=0."
         }
       ]
     },
