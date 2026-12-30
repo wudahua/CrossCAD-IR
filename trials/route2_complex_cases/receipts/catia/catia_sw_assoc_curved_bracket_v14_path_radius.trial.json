@@ -1,0 +1,181 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-sw-assoc-curved-bracket-v14-path-radius",
+  "case_id": "route2_complex_cases:sw_assoc_curved_bracket_v14",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.19.0",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+    "fixture_sha256": "239c80b43971790a2317e58993cceab967d302dd2f0a0e6a79b8d730c07f1e6c",
+    "initial_target_file_sha256": "b099ce3f32274a28dcb6b62c61f62a1cf67af6e00d705d5a54249c3a4018adf5",
+    "l3_evidence_ref": "evidence/catia/20261230-sw_assoc_curved_bracket_v14-solidworks-catia.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_arc_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.07,
+    "requested_value": 0.08,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_arc_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_arc_path",
+      "parameter:profile[0].arc_radius",
+      "catia_params:SW_Assoc_Curved_Bracket_v14\\GSD_Set\\sk_arc_path\\半径"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.070000001
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "2277f73008b38a8bcd3a70b587d331ff85a2ba03162ac33e0bad6e8e6f9d122d",
+    "previous_file_preserved": true,
+    "readback_after": 0.08
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sk_arc_path",
+        "source_type": "sketch",
+        "target_op": "Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter)",
+        "valid_edit_domain": "coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true",
+        "breaks_on": "multi-segment mixed sketch profile or oblique 3D non-canonical path plane"
+      },
+      {
+        "source_node_id": "sk_sec_arc,sk_win_cut",
+        "source_type": "sketch",
+        "target_op": "Lowered ref.attach sketches to associative GSD wireframe (PointOnCurveFromPercent -> PlaneNormal/PlaneOffsetPt -> PointOnPlaneWithReference -> Circle3Points/CircleCtrRad + PocketFromRef)",
+        "valid_edit_domain": "single-entity open/closed attached profiles tracking driving curve radius changes",
+        "breaks_on": "multi-loop profiles or replacing the upstream driving arc with a disconnected curve"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "surf_bracket_area_m2",
+        "expected": 0.002111268782091698,
+        "actual": 0.002111268746903882,
+        "unit": "m2",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "bbox_max_x_m",
+        "expected": 0.0855,
+        "actual": 0.0855,
+        "unit": "meters",
+        "tol": 5e-05,
+        "passed": true
+      },
+      {
+        "name": "hole_radial_shift_m",
+        "expected": 0.01,
+        "actual": 0.010015135,
+        "unit": "meters",
+        "tol": 0.0001,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_z_m",
+        "expected": 0.0,
+        "actual": -0.0,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "global_mass"
+      },
+      {
+        "name": "hole_radius_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "hole_angle_deg",
+        "expected": 30.0,
+        "actual": 29.999982,
+        "unit": "deg",
+        "tol": 0.05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "thk_bracket.thickness"
+    ]
+  },
+  "metrics": {
+    "surf_bracket_area_m2": 0.002111268746903882,
+    "bbox_max_x_m": 0.0855,
+    "volume_before_m3": 1.04488009e-05,
+    "volume_after_m3": 1.20001608e-05,
+    "wall_thickness_m": 0.006,
+    "body_count": 1,
+    "cg_z_m": -0.0,
+    "hole_cylinder_count": 1,
+    "hole_centroid_m": [
+      0.0710874,
+      0.0410423,
+      0.0
+    ],
+    "hole_radial_shift_m": 0.010015135
+  },
+  "verdict": "task_satisfied",
+  "run_at": "2026-12-30T05:21:30+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 5 (#90) TRUE cross-CAD stateless L4 edit (source_cad=solidworks -> target_cad=catia): sw_assoc_curved_bracket_v14 opened in a fresh CATIAMCPServer session (session_cleared=true), driving_radius edited 70 -> 80 mm (candidate_count=1). surf_bracket Pappus area matched to 3.52e-11 m²; solid-only bbox max_x shifted 0.0755 -> 0.0855 m; attached Ø12 through-hole (Pocket.1) tracked radially along 30° bisector from r=72.070 mm to r=82.085 mm (Δr=10.015 mm, θ=30.0000°).",
+  "silent_loss_detected": false,
+  "diagnostics": []
+}

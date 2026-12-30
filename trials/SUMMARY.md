@@ -2,9 +2,9 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`158`（合法 `158` / 校验错误 `0`）
+- **总回执数**：`160`（合法 `160` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
-- **去重特征替代声明**：`33`
+- **去重特征替代声明**：`36`
 - **三分类待证条目**：`13`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
@@ -23,8 +23,8 @@
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
-| `route2_complex_cases` | `catia` | 12 | 10/12 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0` |
-| `route2_complex_cases` | `creo` | 14 | 13/14 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
+| `route2_complex_cases` | `catia` | 13 | 11/13 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0` |
+| `route2_complex_cases` | `creo` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
 | `route2_complex_cases` | `solidworks` | 14 | 13/14 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5` |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
@@ -38,8 +38,8 @@
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 47 | 41 | 40 | 6 | 6 | 2 |
-| `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
-| `solidworks -> creo` | 2 | 2 | 2 | 0 | 0 | 0 |
+| `solidworks -> catia` | 3 | 3 | 3 | 0 | 0 | 0 |
+| `solidworks -> creo` | 3 | 3 | 3 | 0 | 0 | 0 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
@@ -65,6 +65,8 @@
 | `pilot_02_bent_pipe` | `solidworks` | `surf_pipe_trimmed` (`trim_surface`) | PLine (分割线1) + DelFace (删除面1) | Parametric sketch dimension edits (R > 0, r > 0) preserving topological face identity | Deleting/replacing sketch segments instead of modifying dimensions, or flipping trim plane angle across torus quadrant |
 | `route2_complex_cases` | `catia` | `mir_bolts_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_bolts_x (dir2=y, count=2, spacing=100.0 mm) | bolt seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing bolt seed Y offset without updating dir2_spacing, or making Y-sides asymmetric |
 | `route2_complex_cases` | `catia` | `mir_cbore_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_cbore_x (dir2=y, count=2, spacing=100.0 mm) | counterbore seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing counterbore seed Y offset without updating dir2_spacing, or decoupling from pat_bolts_x |
+| `route2_complex_cases` | `catia` | `sk_arc_path` (`sketch`) | Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter) | coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
+| `route2_complex_cases` | `catia` | `sk_sec_arc,sk_win_cut` (`sketch`) | Lowered ref.attach sketches to associative GSD wireframe (PointOnCurveFromPercent -> PlaneNormal/PlaneOffsetPt -> PointOnPlaneWithReference -> Circle3Points/CircleCtrRad + PocketFromRef) | single-entity open/closed attached profiles tracking driving curve radius changes | multi-loop profiles or replacing the upstream driving arc with a disconnected curve |
 | `route2_complex_cases` | `catia` | `sk_sweep_path` (`sketch`) | Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter) | coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
 | `route2_complex_cases` | `catia` | `sk_sweep_prof,sk_window_cut,sk_arm_boss` (`sketch`) | Lowered ref.attach sketches to associative GSD wireframe (PointOnCurveFromPercent -> PlaneNormal/PlaneOffsetPt -> PointOnPlaneWithReference -> Circle3Points/Spline/Polyline + PadFromRef/PocketFromRef) | single-entity open/closed attached profiles (arc_3point, rectangle, spline, circle) tracking driving curve radius changes | multi-loop profiles or replacing the upstream driving arc with a disconnected curve |
 | `route2_complex_cases` | `catia` | `solid_full_frame` (`mirror_body`) | Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True) | merge_solids=true across canonical origin datum planes (front/top/right) | merge_solids=false or non-zero plane offset |
@@ -74,6 +76,7 @@
 | `route2_complex_cases` | `creo` | `mir_cbore_y` (`mirror`) | Merged into 2D linear_pattern PAT_CBORE_X (3x2, dir2=100mm along -Y) | Editing dir1 spacing (d101) updates all 6 counterbores symmetrically across Y=0 | Changing seed Y offset without updating dir2 spacing (d102) or mirroring across a non-orthogonal/offset plane |
 | `route2_complex_cases` | `creo` | `mir_web_holes_y` (`mirror`) | Merged into 2D linear_pattern PAT_WEB_HOLES_X (2x2, dir2=32mm along -Y) | Editing sheet thickness, flange lengths, or dir1 spacing preserves all 4 symmetric web holes | Changing seed hole Y offset without updating dir2 spacing or mirroring across a non-orthogonal plane |
 | `route2_complex_cases` | `creo` | `solid_full_frame` (`mirror_body`) | Lowered to whole-part mirror (PRO_FEAT_GEN_MERGE) with keep_original=true across TOP (Y=0) plane (FEAT-261) | Single active solid body before mirror with merge_solids=true | Multi-body selective mirror or merge_solids=false |
+| `route2_complex_cases` | `creo` | `surf_bracket` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory start (FEAT-260); trajectory remains associatively linked to SK_ARC_PATH | Editing SK_ARC_PATH driving arc radius (70->80 mm) propagates to swept surface, thicken, and point_on_curve(at=0.5) Ø12 cut_win hole | Editing standalone sk_sec_arc independently without updating sweep section |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260) | Editing downstream thicken/cuts preserves the swept visor surface | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260); trajectory remains associatively linked to SK_SWEEP_PATH | Editing SK_SWEEP_PATH driving arc radius (80->90 mm) and downstream thicken/cuts preserves the swept visor surface and Pappus area | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
 | `route2_complex_cases` | `solidworks` | `sk_sweep_path` (`sketch`) | Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension | single arc/arc_3point sketch profile with driving_radius=true | multi-segment mixed sketch profile |

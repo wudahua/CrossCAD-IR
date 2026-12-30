@@ -1,0 +1,36 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+  "fixture_sha256": "239c80b43971790a2317e58993cceab967d302dd2f0a0e6a79b8d730c07f1e6c",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.365034113832722e-06,
+    "surface_area_rel": 3.8363165408395337e-07,
+    "bbox_abs_m": 9.99450683589198e-07,
+    "cg_dist_m": 8.329338174276863e-08,
+    "principal_inertia_rel": 4.636564741733379e-06,
+    "principal_axis_deg": 7.169493930090432e-05
+  },
+  "gaps": [],
+  "baseline_sha256": "b5d21bf99a0e2c7fc327e50b3f1465dd33a0c9e1feff56f4c104307599a25f2e",
+  "warnings": [
+    "INLINE_OPEN_CHAIN_SWEEP_SECTION"
+  ],
+  "run_at": "2026-12-30T05:55:02.525644+00:00",
+  "operator": "agent:antigravity@creo10",
+  "job_id": "f78ad3ee20594810ad9285b85ba92198",
+  "saved_file_reloaded_and_verified": true,
+  "notes": "PR #89 SolidWorks Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job f78ad3ee20594810ad9285b85ba92198, mass_props job f30e97cc7d50406c938b16044f63af5b, saved_file_reloaded_and_verified=true). External SI baseline from handoff/solidworks/sw_assoc_curved_bracket_v14/baseline.json."
+}

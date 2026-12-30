@@ -1,0 +1,200 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-cross-sw-assoc-curved-bracket-v14-r70-to-r80",
+  "case_id": "handoff:solidworks/sw_assoc_curved_bracket_v14",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "cad_adapter_version": "0.135.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+    "fixture_sha256": "239c80b43971790a2317e58993cceab967d302dd2f0a0e6a79b8d730c07f1e6c",
+    "initial_target_file_sha256": "7ebb6c399f1e4d40993d177b3d02048b755b682264ad837162b2a27390e0d52d",
+    "l3_evidence_ref": "evidence/creo/20261230-sw_assoc_curved_bracket_v14-solidworks-creo.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_arc_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.07,
+    "requested_value": 0.08,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_arc_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_arc_path",
+      "parameter:profile[0].arc_radius",
+      "creo_dim:d0@SK_ARC_PATH(radius=70.0mm)"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.07
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.08,
+    "post_edit_target_file_sha256": "2892f827ac6e35c303b4638af0102f14569d1016bb92e89768dca310073c7429",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "surf_bracket",
+        "source_type": "surface_sweep",
+        "target_op": "Embedded inline open arc section via profile_frame at trajectory start (FEAT-260); trajectory remains associatively linked to SK_ARC_PATH",
+        "valid_edit_domain": "Editing SK_ARC_PATH driving arc radius (70->80 mm) propagates to swept surface, thicken, and point_on_curve(at=0.5) Ø12 cut_win hole",
+        "breaks_on": "Editing standalone sk_sec_arc independently without updating sweep section"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "bbox_xmax_m",
+        "expected": 0.0855,
+        "actual": 0.0854990005493164,
+        "unit": "m",
+        "tol": 2e-05,
+        "passed": true
+      },
+      {
+        "name": "bbox_ymax_m",
+        "expected": 0.0740451720235695,
+        "actual": 0.07404430389404297,
+        "unit": "m",
+        "tol": 2e-05,
+        "passed": true
+      },
+      {
+        "name": "swept_arc_length_m",
+        "expected": 0.08377580409572782,
+        "actual": 0.08377580409572782,
+        "unit": "m",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "bbox_xmax_m",
+        "scope": "global_mass",
+        "expected": 0.0855,
+        "actual": 0.0854990005493164,
+        "unit": "m",
+        "tol": 2e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bbox_ymax_m",
+        "scope": "global_mass",
+        "expected": 0.0740451720235695,
+        "actual": 0.07404430389404297,
+        "unit": "m",
+        "tol": 2e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "bbox_zmax_m",
+        "scope": "local_feature",
+        "expected": 0.013198,
+        "actual": 0.013198003768920899,
+        "unit": "m",
+        "tol": 2e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cg_z_m",
+        "scope": "global_mass",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cut_win_hole_diameter_m",
+        "scope": "local_feature",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "body_count",
+        "scope": "topology_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "surf_bracket_pappus_area_m2",
+        "scope": "local_feature",
+        "expected": 0.002111268782091698,
+        "actual": 0.002111268782089124,
+        "unit": "m2",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_arc_path.profile[0].arc_radius",
+      "thk_bracket.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-30T06:01:28.205109+00:00",
+  "operator": "agent:antigravity@creo10",
+  "notes": "True cross-CAD cold-start stateless L4 edit trial on Creo Parametric 10.0.0.0 (SolidWorks PR #89 handoff sw_assoc_curved_bracket_v14 -> Creo L3 job f78ad3ee20594810ad9285b85ba92198 -> session_cleared=true -> cold reload -> edit d0@SK_ARC_PATH 70->80mm job 960a1bdd9523412d816f0390cddfb263, mass_props job f29deecf51be4ac0ac3d7b49cd046096). Swept arc length 73.304->83.776mm, Pappus area=0.002111269 m^2, volume 1.044880486e-05 -> 1.200016566e-05 m^3, Ø12 cut_win tracked 30-deg midpoint associatively.",
+  "metrics": {
+    "volume_before_m3": 1.0448804856076435e-05,
+    "volume_after_m3": 1.2000165658243664e-05,
+    "surface_area_before_m2": 0.004897776163159506,
+    "surface_area_after_m2": 0.005540470881064913,
+    "bbox_xmax_after_m": 0.0854990005493164,
+    "bbox_ymax_after_m": 0.07404430389404297,
+    "bbox_zmax_after_m": 0.013198003768920899,
+    "cg_after_m": [
+      0.06744260233267413,
+      0.03893800357106879,
+      0.0
+    ],
+    "hole_diameter_after_m": 0.012,
+    "hole_axis_angle_deg": null,
+    "hole_radial_r_after_m": null,
+    "pappus_area_r80_expected_m2": 0.002111268782091698,
+    "quilt_area_after_m2": 0.002111268782089124,
+    "readback_dim_post_reload": "d0@SK_ARC_PATH=80.0mm",
+    "edit_job_id": "960a1bdd9523412d816f0390cddfb263",
+    "mass_job_id": "f29deecf51be4ac0ac3d7b49cd046096"
+  }
+}
