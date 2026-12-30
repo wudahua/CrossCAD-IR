@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 116,
+  "evidence_records": 118,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -253,9 +253,9 @@
     "creo -> solidworks": {
       "source_cad": "creo",
       "target_cad": "solidworks",
-      "total": 7,
+      "total": 9,
       "counts": {
-        "PASS_CORE_STRICT": 7,
+        "PASS_CORE_STRICT": 9,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -264,7 +264,8 @@
       "servers": [
         "MCP_Solidworks_Mechdog 0.30.0",
         "MCP_Solidworks_Mechdog 0.33.1",
-        "MCP_Solidworks_Mechdog 0.33.3"
+        "MCP_Solidworks_Mechdog 0.33.3",
+        "MCP_Solidworks_Mechdog 0.35.1"
       ],
       "fixtures": [
         {
@@ -292,6 +293,12 @@
           "notes": "Analytic SI baseline (density=999.9999999999999); final_reload verified on SolidWorks 32.4.0."
         },
         {
+          "fixture": "handoff/creo/creo_assoc_curved_mount_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T12:46:16.486945+00:00",
+          "notes": "Creo 10.0.0.0 native Profile 1.4 handoff (PR #93: arc_3point.driving_radius R=75 mm + sketch.ref.attach curve_normal/point_on_curve + thicken + through-hole) replayed with final_reload on SolidWorks 32.4.0 vs creo baseline.json; density-matched principal inertia (1000 kg/m3) rel err < 5e-6."
+        },
+        {
           "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T03:07:16.601549+00:00",
@@ -308,6 +315,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T10:02:50.125834+00:00",
           "notes": "PR #39 Creo 10 native stepped bushing assembly replay (2 comps: mount_block + collared_pin, 3 mates: lock + concentric + coincident anti_aligned) vs creo baseline.json; 5/5 nodes COMPLETED in 20.58s, final_reload verified on SolidWorks 32.4.0 with PR #38 assembly_metrics (0.0 m / 0.0 deg pose error, 3/3 solved, machine-precision geometry)."
+        },
+        {
+          "fixture": "handoff/creo/creo_threaded_manifold_block_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T12:46:16.486945+00:00",
+          "notes": "Creo 10.0.0.0 native Profile 1.4 handoff (PR #93: hole.points[] + blind ISO M8x1.25 hole.thread + external blind M20x2.5 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs creo baseline.json; both native CosmeticThread features verified after reload; density-matched principal inertia (1000 kg/m3) rel err < 2e-7."
         }
       ]
     },

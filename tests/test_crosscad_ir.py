@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 122)
+        self.assertEqual(count, 124)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 116)
+            self.assertEqual(m["evidence_records"], 118)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 18)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 5)
@@ -628,7 +628,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 baseline_path = REPO_ROOT / "handoff/catia" / pkg_name / "baseline.json"
                 self.assertEqual(rec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertIn("creo -> solidworks", m["links"])
-            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             creo_asm = json.loads(
@@ -738,7 +738,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertIn("creo -> solidworks", m["links"])
             self.assertIn("hand_authored -> solidworks", m["links"])
             self.assertIn("solidworks -> creo", m["links"])
-            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 7)
+            self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 19)

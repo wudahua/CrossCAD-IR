@@ -431,7 +431,7 @@ class TestRoute2Batch1(unittest.TestCase):
 
     def test_verify_dir_on_trials_root_and_rfc003_draft(self) -> None:
         cnt, errs = cx.edit_trial.verify_dir(REPO_ROOT / "trials", repo_root=REPO_ROOT)
-        self.assertEqual((cnt, errs), (163, []))
+        self.assertEqual((cnt, errs), (164, []))
         self.assertEqual(cli_main(["edit-trial", "verify", str(REPO_ROOT / "trials")]), 0)
 
         rfc_path = REPO_ROOT / "spec/rfc/RFC-003-profile-1.4.md"
