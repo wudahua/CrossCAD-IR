@@ -1,0 +1,36 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_assoc_curved_visor_v14/model.ir.json",
+  "fixture_sha256": "27c58ee6eac61f4ed4e01e136550eb3f6a5f5830e4698e5a745ca0e31363bebf",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_APPROXIMATED",
+  "metrics": {
+    "volume_rel": 0.0007277224253468822,
+    "surface_area_rel": 0.00043265974053017294,
+    "bbox_abs_m": 2.4414062499977796e-06,
+    "cg_dist_m": 5.852385546525896e-06,
+    "principal_inertia_rel": 0.00042943009412223183,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": "0f14e0217158c3ad22af2cfcae058121d0aa716ca8ffd2977944ae33ea47ffdd",
+  "warnings": [
+    "CROSS_KERNEL_CLOSED_SPLINE_INTERPOLATION_DELTA"
+  ],
+  "run_at": "2026-12-30T04:56:45+00:00",
+  "operator": "agent:antigravity@creo10",
+  "job_id": "ba5ff38165154e46945322a267538252",
+  "saved_file_reloaded_and_verified": true,
+  "notes": "PR #88 CATIA V5 Profile 1.4.0 handoff (driving_radius arc_3point + curve_normal/point_on_curve attach + closed periodic spline window cut + combine + mirror_body) replayed with final_reload on Creo Parametric 10.0.0.0 (Creo job ba5ff38165154e46945322a267538252, mass_props job f9f518a1f92a427598d7dbf9a03422c8, saved_file_reloaded_and_verified=true) vs catia baseline.json. Three-kernel comparison on the 6-point through-point closed spline sk_window_cut (no explicit NURBS control_points/knots): Creo Granite (dV=+12.27 mm^3, volume_rel=7.277e-4, PRO_2D_SPLINE_TAN_PERIODIC chordal periodic cubic area 161.895 mm^2) and SolidWorks Parasolid (PR #89 dV=+12.26 mm^3, volume_rel=7.271e-4) agree within 0.01 mm^3, while CATIA CGM CreateClosedSpline yields ~163.43 mm^2 (+1.53 mm^2/side x 4 mm wall x 2 mirrored halves = 12.27 mm^3). All 6 metrics pass approximated tolerances."
+}
