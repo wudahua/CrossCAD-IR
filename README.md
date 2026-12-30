@@ -39,7 +39,7 @@
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个冻结样件：38 件 `1.0–1.2` + 10 件 `1.3` + 10 件 `1.4`，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
-| [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 24 套，含 6 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 8 件（6 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 标准测试样件集） |
+| [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 26 套，含 6 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 8 件（6 零件 + 2 装配）、`handoff/creo/` 5 件（4 零件 + 1 装配）；不计入已冻结 L0 标准测试样件集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 114 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`158/158`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `40/40` [Batch 1 `34/34` + `r2_04_v14` 三端 `6/6` 全闭环：CATIA `2/2` · SW `2/2` · Creo `2/2`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 已随 `v1.4.0` 正式冻结，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |

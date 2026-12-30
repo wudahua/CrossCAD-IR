@@ -350,6 +350,25 @@ class TestProfile14(unittest.TestCase):
             self.assertEqual(ev["verify_mode"], "final_reload")
             self.assertEqual(cx.evidence.verify_file(ep, repo_root=REPO_ROOT), [])
 
+        for pkg_name, exp_nodes in (
+            ("creo_threaded_manifold_block_v14", 7),
+            ("creo_assoc_curved_mount_v14", 6),
+        ):
+            pdir = REPO_ROOT / "handoff/creo" / pkg_name
+            for fn in ("manifest.json", "model.ir.json", "baseline.json"):
+                _assert_utf8_lf(self, pdir / fn)
+            man = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(man["schema_version"], "crosscad-ir/1.4")
+            self.assertEqual(man["source_cad"], "creo")
+            self.assertEqual(man["node_count"], exp_nodes)
+            self.assertEqual(man["ir_sha256"], cx.evidence.sha256_file(pdir / "model.ir.json"))
+            self.assertEqual(man["baseline_sha256"], cx.evidence.sha256_file(pdir / "baseline.json"))
+            ir = json.loads((pdir / "model.ir.json").read_text(encoding="utf-8"))
+            rep = cx.validate(ir, profile="1.4")
+            self.assertTrue(rep.ok, msg=f"{pkg_name}: {rep.errors}")
+            self.assertEqual(rep.gaps, [])
+            self.assertEqual(rep.warnings, [])
+
     def test_stage3_sw_r2_04_v14_receipts(self) -> None:
         rdir = REPO_ROOT / "trials/route2_complex_cases/receipts/solidworks"
         s1_path = rdir / "sw_r2_04_v14_step1_thickness.trial.json"
