@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/associative_arc_sweep_v14.json",
+  "fixture_sha256": "87d8bfc0d6b211cec18781350fd94e67b13c424952b80f58a7fd7650700661b1",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": 0.0,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [
+    "INLINE_OPEN_CHAIN_SWEEP_SECTION"
+  ],
+  "run_at": "2026-12-30T02:50:45.699068+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Creo job 7268348dfc934e4599f7c530f5ded130. Profile 1.4 associative driving_radius arc_3point + curve_normal/point_on_curve sketch attach + open-profile surface_sweep + thicken + combine; final_reload verified on Creo 10."
+}

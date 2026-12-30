@@ -40,9 +40,9 @@
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个：48 件 1.0–1.3 冻结样件 + 10 件 1.4 草案样件，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 20 套，含 6 个装配样板。其中 `handoff/catia/` 11 件（8 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 标准测试样件集） |
-| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 100 份） |
+| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 105 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
-| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`154/154`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `36/36` [Batch 1 `34/34` + `r2_04_v14` CATIA `2/2`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 3/3 签字，Stage 2 已合入 / Stage 3 验证中，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
+| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`156/156`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `38/38` [Batch 1 `34/34` + `r2_04_v14` CATIA `2/2` · Creo `2/2`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 3/3 签字，Stage 2 已合入 / Stage 3 验证中，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
@@ -139,7 +139,7 @@ print(res["verdict"], res["metrics"])
 | `creo -> catia` | 3 | 3 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.8.1, MCP_CATIA_MechDog 1.9.3 |
 | `creo -> solidworks` | 7 | 7 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.0, MCP_Solidworks_Mechdog 0.33.1, MCP_Solidworks_Mechdog 0.33.3 |
 | `hand_authored -> catia` | 18 | 18 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.10.0, MCP_CATIA_MechDog 1.18.0, MCP_CATIA_MechDog 1.3.0 |
-| `hand_authored -> creo` | 16 | 16 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.9+dev (999394ba) |
+| `hand_authored -> creo` | 21 | 21 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.9+dev (999394ba), MCP_CREO_MechDog 0.135.1 |
 | `hand_authored -> solidworks` | 14 | 14 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.0, MCP_Solidworks_Mechdog 0.31.0, MCP_Solidworks_Mechdog 0.34.0+dev (60173fd) |
 | `solidworks -> catia` | 8 | 8 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.4.1, MCP_CATIA_MechDog 1.4.2, MCP_CATIA_MechDog 1.8.1, MCP_CATIA_MechDog 1.9.1 |
 | `solidworks -> creo` | 8 | 8 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.128.1, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.4 |

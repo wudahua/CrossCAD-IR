@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/cosmetic_thread_external_v14.json",
+  "fixture_sha256": "e1bfc3125b15e2148d43ebbce5e13ece785bc5b98562b3a159fe925562034bf9",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.135.1",
+    "crosscad_ir_package": "1.3.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.9766785999592164e-16,
+    "surface_area_rel": 2.184254874203035e-16,
+    "bbox_abs_m": 1.9531250000006523e-06,
+    "cg_dist_m": 1.734723475976807e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "run_at": "2026-12-30T02:53:53.257242+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Creo job 3aaac75653d84b239fded8b8730cabfa. Native ProThread.h external M10x1.5 cosmetic thread (minor diam 8.376mm, depth 12mm from Z=26mm start_face); dV=0 & dA=0; post-reload cosmetic_thread_info={'depth_mm': 12.0, 'thread_diameter_mm': 8.376}."
+}

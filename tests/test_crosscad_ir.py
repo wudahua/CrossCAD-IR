@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 100)
+        self.assertEqual(count, 105)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 94)
+            self.assertEqual(m["evidence_records"], 99)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 18)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
@@ -438,7 +438,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(f6_catia["result"], "PASS_CORE_STRICT")
             self.assertIn("CROSSCAD_OFFSET_FACE_FLIPPED_FRAME_KEPT", f6_catia["warnings"])
             self.assertIn("zero_material_delta", f6_catia["warnings"])
-            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 16)
+            self.assertEqual(m["links"]["hand_authored -> creo"]["counts"]["PASS_CORE_STRICT"], 21)
             for stem in (
                 "draft_neutral_block", "rib_normal_single_side", "rib_parallel_diagonal",
                 "sheet_metal_edge_flange_v13", "surface_offset_open_v13",
