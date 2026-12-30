@@ -1,0 +1,137 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-r2-04-v14-step1-thickness",
+  "case_id": "route2_complex_cases:r2_04_v14_associative_curved_frame",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.34.5",
+    "crosscad_ir_package": "1.4.0-draft (a68778b)"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/model.ir.json",
+    "fixture_sha256": "94a8a7818085d8d4a9181081c282a62b5564601e13b5b44d8b8846911be62c0f",
+    "initial_target_file_sha256": "b0ae84cdd7b50705ca7d3f88238afdbf6333f85757e2dfabba18047981920047",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "solid_visor_half",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "solid_visor_half.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:solid_visor_half",
+      "parameter:thickness",
+      "sw_dim:D1@加厚1@r2_04_v14_step0.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.003,
+    "post_edit_target_file_sha256": "f7391b3b50a85015cf4ea5cbec1898586fc407b05065006c7b0d7ac5727272df",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "wall_thickness_m",
+        "scope": "local_feature",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "scope": "local_feature",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "body_count",
+        "scope": "topology_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "through_windows",
+        "scope": "topology_count",
+        "expected": 2,
+        "actual": 2,
+        "measured_on_state": "post_reload",
+        "passed": true
+      },
+      {
+        "name": "cg_y_m",
+        "scope": "global_mass",
+        "expected": 0.0,
+        "actual": 3.00323144701286e-09,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-30T02:10:00+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "RFC-003 Stage 3 r2_04_v14 Step 1 on live SolidWorks 32.4.0: thicken half-thickness 2->3mm (total wall 4->6mm) on associative trimmed arc-swept visor with closed periodic spline window cut, combined with arm boss and mirrored into 1 solid.",
+  "metrics": {
+    "volume_m3": 2.394905498584461e-05,
+    "surface_area_m2": 0.011503476474981497,
+    "cg_x_m": 0.06910769300078445,
+    "cg_y_m": 3.00323144701286e-09,
+    "cg_z_m": 2.0181643750591536e-10,
+    "bbox_dx_m": 0.068896,
+    "bbox_dy_m": 0.120208,
+    "bbox_dz_m": 0.031572,
+    "body_count": 1,
+    "face_count": 18,
+    "through_windows": 2,
+    "wall_thickness_m": 0.006,
+    "half_thickness_m": 0.003
+  }
+}

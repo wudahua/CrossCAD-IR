@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 154)
-        self.assertEqual(summary["valid_receipts"], 154)
+        self.assertEqual(summary["total_receipts"], 156)
+        self.assertEqual(summary["valid_receipts"], 156)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -760,8 +760,8 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["route2_complex_cases"]["creo"]["total"], 12)
         self.assertEqual(suites["route2_complex_cases"]["creo"]["task_satisfied"], 11)
         self.assertEqual(suites["route2_complex_cases"]["creo"]["explicitly_unsupported"], 1)
-        self.assertEqual(suites["route2_complex_cases"]["solidworks"]["total"], 12)
-        self.assertEqual(suites["route2_complex_cases"]["solidworks"]["task_satisfied"], 11)
+        self.assertEqual(suites["route2_complex_cases"]["solidworks"]["total"], 14)
+        self.assertEqual(suites["route2_complex_cases"]["solidworks"]["task_satisfied"], 13)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["explicitly_unsupported"], 1)
 
         sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
