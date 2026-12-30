@@ -458,6 +458,37 @@ class TestProfile14(unittest.TestCase):
         self.assertAlmostEqual(tr["metrics"]["bbox_max_x_m"], 0.0855, delta=5e-5)
         self.assertAlmostEqual(tr["metrics"]["hole_radial_shift_m"], 0.01, delta=1e-4)
 
+    def test_phase5_catia_creo_v14_cross_cad_l3_and_l4(self) -> None:
+        for ev_name in (
+            "20261230-creo_threaded_manifold_block_v14-creo-catia.json",
+            "20261230-creo_assoc_curved_mount_v14-creo-catia.json",
+        ):
+            ep = REPO_ROOT / "evidence/catia" / ev_name
+            _assert_utf8_lf(self, ep)
+            ev = json.loads(ep.read_text(encoding="utf-8"))
+            self.assertEqual(ev["link"], {"source_cad": "creo", "target_cad": "catia"})
+            self.assertEqual(ev["result"], "PASS_CORE_STRICT")
+            self.assertEqual(ev["verify_mode"], "final_reload")
+            self.assertEqual(ev["target"]["server"], "MCP_CATIA_MechDog 1.20.1")
+            self.assertEqual(ev["target"]["crosscad_ir_package"], "1.4.0")
+            self.assertEqual(cx.evidence.verify_file(ep, repo_root=REPO_ROOT), [])
+
+        tr_path = (
+            REPO_ROOT
+            / "trials/route2_complex_cases/receipts/catia"
+            / "catia_creo_assoc_curved_mount_v14_path_radius.trial.json"
+        )
+        _assert_utf8_lf(self, tr_path)
+        tr = json.loads(tr_path.read_text(encoding="utf-8"))
+        self.assertEqual(cx.edit_trial.verify_dict(tr, repo_root=REPO_ROOT), [])
+        self.assertEqual(tr["link"], {"source_cad": "creo", "target_cad": "catia"})
+        self.assertEqual(tr["verdict"], "task_satisfied")
+        self.assertTrue(tr["session_cleared"])
+        self.assertEqual(tr["targeting"]["candidate_count"], 1)
+        self.assertAlmostEqual(tr["metrics"]["surf_mount_area_m2"], 0.002032457636, delta=1e-7)
+        self.assertAlmostEqual(tr["metrics"]["bbox_max_x_m"], 0.0895, delta=5e-5)
+        self.assertAlmostEqual(tr["metrics"]["hole_radial_shift_m"], 0.01, delta=1e-4)
+
 
 if __name__ == "__main__":
     unittest.main()

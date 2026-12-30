@@ -266,17 +266,17 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 120)
+        self.assertEqual(count, 122)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 114)
+            self.assertEqual(m["evidence_records"], 116)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 18)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
-            self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
+            self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 5)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
-            self.assertEqual(len(catia_files), 31)
+            self.assertEqual(len(catia_files), 33)
             for cf in catia_files:
                 rec = json.loads(cf.read_text(encoding="utf-8"))
                 self.assertIn(
@@ -292,6 +292,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                         "MCP_CATIA_MechDog 1.10.0",
                         "MCP_CATIA_MechDog 1.18.0",
                         "MCP_CATIA_MechDog 1.19.0",
+                        "MCP_CATIA_MechDog 1.20.1",
                     },
                 )
                 self.assertEqual(rec["result"], "PASS_CORE_STRICT")

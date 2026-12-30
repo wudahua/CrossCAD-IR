@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/creo/creo_threaded_manifold_block_v14/model.ir.json",
+  "fixture_sha256": "e449c1195aa7284add1d5b628d87b82ae9a02699486b232c9acc771849b8d3f6",
+  "baseline_sha256": "18d0070d5a43c1477f03a8cdf4a1484ac69f5bc0fd90ba7b0b7fa36497c35dbc",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.20.1",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.6438904870164916e-08,
+    "surface_area_rel": 2.012416004589682e-10,
+    "bbox_abs_m": 1.7763570000000002e-18,
+    "cg_dist_m": 2.986057644552287e-08,
+    "principal_inertia_rel": 1.336706396476758e-06,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T12:23:00+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 5 (#90) cross-CAD Profile 1.4.0 final_reload replay of Creo 10 native package (PR #93) on CATIA V5-6R2020 (B30 SP0): hole.points[] (4x Ø6 through -> 用户阵列.1), hole.thread (M8x1.25 -> 孔.1, ThreadingMode=0), and blind cosmetic_thread (M20x2.5 with start_face -> 螺纹.1). All native tree features preserved after save/close/reopen."
+}
