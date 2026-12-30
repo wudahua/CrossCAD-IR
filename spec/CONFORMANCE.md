@@ -6,7 +6,7 @@
 
 | 级别 | 含义 | 运行环境 | SW | Creo | CATIA |
 |---|---|---|---|---|---|
-| **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验（导出端自检） | 本仓 CI（Ubuntu） / 导出端 | ✅（58/58，含 38 件 1.0–1.2 + 10 件 1.3 + 10 件 1.4 冻结标准测试样件；`handoff/solidworks/` 6/6 通过） | ✅（58/58，含 38 件 1.0–1.2 + 10 件 1.3 + 10 件 1.4 冻结标准测试样件；`handoff/creo/` 3/3 通过） | ✅（58/58，含 38 件 1.0–1.2 + 10 件 1.3 + 10 件 1.4 冻结标准测试样件；`handoff/catia/` 11/11 通过） |
+| **L0** | 通过 `CrossCAD-IR` schema 与 Profile 规则校验（导出端自检） | 本仓 CI（Ubuntu） / 导出端 | ✅（58/58，含 38 件 1.0–1.2 + 10 件 1.3 + 10 件 1.4 冻结标准测试样件；`handoff/solidworks/` 6/6 通过） | ✅（58/58，含 38 件 1.0–1.2 + 10 件 1.3 + 10 件 1.4 冻结标准测试样件；`handoff/creo/` 3/3 通过） | ✅（58/58，含 38 件 1.0–1.2 + 10 件 1.3 + 10 件 1.4 冻结标准测试样件；`handoff/catia/` 13/13 通过） |
 | **L1** | 通过目标端离线校验器 | 各仓 CI（适配器报告） | ✅（`python -m adapters.claude.crosscad_adapter --level L1`，58/58） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L1`，58/58） | ✅（`python -m catia_mcp.crosscad.adapter --level L1`，58/58） |
 | **L2** | 目标端离线编译成功（产出确定性原生计划） | 各仓 CI（适配器报告） | — 架构不适用（边解析边执行） | ✅（`python -m creo_mechdog.crosscad conformance-adapter --level L2`，58/58） | ✅（`python -m catia_mcp.crosscad.adapter --level L2`，58/58，`v13_sheet_metal_edge_flange` 显式报 `GAP_NO_SHEET_METAL_GEOMETRY`） |
 | **L3** | 真机 CAD 执行 + 保存重载 + `baseline` 误差在容差内 | 实机电脑，提交证据 JSON | ✅（见 README 自动矩阵，32/32 `PASS_CORE_STRICT`；另 5/5 `1.4` 正例已完成 `final_reload` 实机核验） | ✅（见 README 自动矩阵，40/40 `PASS_CORE_STRICT`） | ✅（见 README 自动矩阵，29/29 `PASS_CORE_STRICT`） |
