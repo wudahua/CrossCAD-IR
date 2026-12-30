@@ -1,0 +1,182 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "radius": 0.03
+        }
+      ]
+    },
+    {
+      "id": "pad_1",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.012
+    },
+    {
+      "id": "sk_shaft",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.012
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.012
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "radius": 0.012
+        }
+      ]
+    },
+    {
+      "id": "pad_2",
+      "type": "extrude",
+      "sketch": "sk_shaft",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.024
+    },
+    {
+      "id": "pkt_3",
+      "type": "hole",
+      "points": [
+        [
+          0.022,
+          0.0,
+          0.012
+        ],
+        [
+          0.0,
+          0.022,
+          0.012
+        ],
+        [
+          -0.022,
+          0.0,
+          0.012
+        ],
+        [
+          0.0,
+          -0.022,
+          0.012
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.006,
+      "through": true
+    },
+    {
+      "id": "hole_5",
+      "type": "hole",
+      "diameter": 0.0085,
+      "point": [
+        0.0,
+        0.0,
+        0.036
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth": 0.018,
+      "thread": {
+        "standard": "ISO_METRIC",
+        "designation": "M10x1.5",
+        "major_diameter": 0.01,
+        "pitch": 0.0015,
+        "handedness": "right",
+        "depth": 0.014
+      }
+    },
+    {
+      "id": "th_6",
+      "type": "cosmetic_thread",
+      "placement": "external",
+      "face": {
+        "kind": "cylinder",
+        "near": [
+          0.0,
+          0.012,
+          0.024
+        ],
+        "radius": 0.012
+      },
+      "start_face": {
+        "kind": "plane",
+        "near": [
+          0.008,
+          0.0,
+          0.036
+        ],
+        "dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "standard": "ISO_METRIC",
+      "designation": "M24x2",
+      "major_diameter": 0.024,
+      "pitch": 0.002,
+      "depth": 0.018,
+      "handedness": "right"
+    }
+  ],
+  "profile_version": "1.4.0"
+}

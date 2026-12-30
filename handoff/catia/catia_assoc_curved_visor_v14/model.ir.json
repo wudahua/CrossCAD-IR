@@ -1,0 +1,292 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "source_cad": "catia",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_sweep_path",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "arc_3point",
+          "x1": 0.08,
+          "y1": 0.0,
+          "xm": 0.069282032,
+          "ym": 0.04,
+          "x2": 0.04,
+          "y2": 0.069282032,
+          "driving_radius": true,
+          "lock_center": true,
+          "lock_angles": true
+        }
+      ]
+    },
+    {
+      "id": "sk_sweep_prof",
+      "type": "sketch",
+      "ref": {
+        "attach": {
+          "kind": "curve_normal",
+          "curve": "sk_sweep_path",
+          "at": "start"
+        }
+      },
+      "frame": {
+        "origin": [
+          0.08,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "arc_3point",
+          "x1": 0.0,
+          "y1": 0.015,
+          "xm": 0.002,
+          "ym": 0.0,
+          "x2": 0.0,
+          "y2": -0.015
+        }
+      ]
+    },
+    {
+      "id": "surf_visor",
+      "type": "surface_sweep",
+      "sketch": "sk_sweep_prof",
+      "path": "sk_sweep_path"
+    },
+    {
+      "id": "sk_surf_trim_plane",
+      "type": "sketch",
+      "ref": {
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            0.707106781,
+            -0.707106781,
+            0.0
+          ]
+        }
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.2,
+          "height": 0.2
+        }
+      ]
+    },
+    {
+      "id": "surf_trim_plane",
+      "type": "surface_planar",
+      "sketch": "sk_surf_trim_plane"
+    },
+    {
+      "id": "surf_visor_trim",
+      "type": "trim_surface",
+      "surface_bodies": [
+        "surf_visor"
+      ],
+      "trim_tool": "surf_trim_plane",
+      "keep": true,
+      "keep_or_remove": "keep",
+      "mutual": false,
+      "pick_points": [
+        [
+          0.07322826,
+          0.030332138,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "thicken_1",
+      "type": "thicken",
+      "surface": "surf_visor_trim",
+      "thickness": 0.002,
+      "side": "both"
+    },
+    {
+      "id": "sk_window_cut",
+      "type": "sketch",
+      "ref": {
+        "attach": {
+          "kind": "point_on_curve",
+          "curve": "sk_sweep_path",
+          "at": 0.375,
+          "normal_offset": 0.015
+        }
+      },
+      "frame": {
+        "origin": [
+          0.087768556,
+          0.036354926,
+          0.0
+        ],
+        "xdir": [
+          -0.382683432,
+          0.923879533,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "spline",
+          "closed": true,
+          "points": [
+            0.008,
+            0.0,
+            0.005,
+            0.005,
+            -0.005,
+            0.005,
+            -0.008,
+            0.0,
+            -0.005,
+            -0.005,
+            0.005,
+            -0.005
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkt_2",
+      "type": "extrude",
+      "sketch": "sk_window_cut",
+      "operation": "cut",
+      "end": "blind",
+      "reversed": true,
+      "depth": 0.03
+    },
+    {
+      "id": "sk_arm_boss",
+      "type": "sketch",
+      "ref": {
+        "attach": {
+          "kind": "point_on_curve",
+          "curve": "sk_sweep_path",
+          "at": 0.75,
+          "normal_offset": 0.003535534
+        }
+      },
+      "frame": {
+        "origin": [
+          0.060104076,
+          0.056568542,
+          0.0
+        ],
+        "xdir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.004,
+          "height": 0.008
+        }
+      ]
+    },
+    {
+      "id": "pad_1",
+      "type": "extrude",
+      "sketch": "sk_arm_boss",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": true,
+      "depth": 0.044,
+      "merge_result": false
+    },
+    {
+      "id": "comb_3",
+      "type": "combine",
+      "main_body": "pkt_2",
+      "tool_bodies": [
+        "pad_1"
+      ],
+      "combine_type": "add"
+    },
+    {
+      "id": "mirror_4",
+      "type": "mirror_body",
+      "plane": {
+        "datum": "top"
+      },
+      "bodies": [
+        "comb_3"
+      ],
+      "merge_solids": true
+    }
+  ],
+  "profile_version": "1.4.0"
+}
