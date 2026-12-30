@@ -1,0 +1,94 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "document_type": "assembly",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "comp_base",
+      "type": "component",
+      "source": {
+        "path": "parts/base_block.ir.json"
+      },
+      "transform": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "comp_pin",
+      "type": "component",
+      "source": {
+        "path": "parts/slide_pin.ir.json"
+      },
+      "transform": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.005, 1.0],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "mate_lock_base",
+      "type": "mate",
+      "mate_type": "lock",
+      "sides": [
+        {
+          "component": "comp_base",
+          "kind": "component"
+        }
+      ]
+    },
+    {
+      "id": "mate_axis_pin",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "comp_base",
+          "kind": "axis",
+          "anchor": {
+            "kind": "cylinder",
+            "near": [0.006, 0.0, 0.01],
+            "dir": [0.0, 0.0, 1.0],
+            "radius": 0.006
+          }
+        },
+        {
+          "component": "comp_pin",
+          "kind": "axis",
+          "anchor": {
+            "kind": "cylinder",
+            "near": [0.006, 0.0, 0.02],
+            "dir": [0.0, 0.0, 1.0],
+            "radius": 0.006
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_dist_z",
+      "type": "mate",
+      "mate_type": "distance",
+      "value": 0.005,
+      "alignment": "aligned",
+      "sides": [
+        {
+          "component": "comp_base",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [0.0, 0.0, 0.0],
+            "kind": "datum_plane",
+            "dir": [0.0, 0.0, 1.0],
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "comp_pin",
+          "kind": "datum_plane",
+          "anchor": {
+            "near": [0.0, 0.0, 0.0],
+            "kind": "datum_plane",
+            "dir": [0.0, 0.0, 1.0],
+            "origin_anchor_verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
