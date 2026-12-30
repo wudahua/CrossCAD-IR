@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 114,
+  "evidence_records": 116,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -204,19 +204,26 @@
     "creo -> catia": {
       "source_cad": "creo",
       "target_cad": "catia",
-      "total": 3,
+      "total": 5,
       "counts": {
-        "PASS_CORE_STRICT": 3,
+        "PASS_CORE_STRICT": 5,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
+        "MCP_CATIA_MechDog 1.20.1",
         "MCP_CATIA_MechDog 1.8.1",
         "MCP_CATIA_MechDog 1.9.3"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/creo/creo_assoc_curved_mount_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T12:23:00+00:00",
+          "notes": "Phase 5 (#90) cross-CAD Profile 1.4.0 final_reload replay of Creo 10 native package (PR #93) on CATIA V5-6R2020 (B30 SP0): driving_radius R=75 mm arc sweep + curve_normal profile + thicken(both 2.5 mm -> 5 mm total) + point_on_curve(at=0.5, normal_offset=12 mm) Ø10 through hole. surf_mount=0.001797029949 m² (analytic Pappus 0.001797029956 m², err 6.41e-12 m²); solid-only bbox max=[0.0795, 0.06884902, 0.01188] m."
+        },
         {
           "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -234,6 +241,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T10:05:02.141665+00:00",
           "notes": "Pure Layer 1 Creo 10 assembly handoff package replay (crosscad-package/1, 2 components: mount_block + collared_pin, 3 mates: lock + concentric + coincident anti_aligned) vs creo baseline.json; constraints=3/3 solved, poses_mm={'MOUNT_BLOCK.1': [0.0, 0.0, 0.0], 'COLLARED_PIN.1': [0.0, 0.0, 20.0]}, 0.0 m / 0.0 deg pose error, final_reload verified on CATIA V5-6R2020 (B30 SP0) with PR #38 assembly_metrics."
+        },
+        {
+          "fixture": "handoff/creo/creo_threaded_manifold_block_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T12:23:00+00:00",
+          "notes": "Phase 5 (#90) cross-CAD Profile 1.4.0 final_reload replay of Creo 10 native package (PR #93) on CATIA V5-6R2020 (B30 SP0): hole.points[] (4x Ø6 through -> 用户阵列.1), hole.thread (M8x1.25 -> 孔.1, ThreadingMode=0), and blind cosmetic_thread (M20x2.5 with start_face -> 螺纹.1). All native tree features preserved after save/close/reopen."
         }
       ]
     },
