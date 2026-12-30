@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 91,
+  "evidence_records": 94,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -263,9 +263,9 @@
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",
-      "total": 15,
+      "total": 18,
       "counts": {
-        "PASS_CORE_STRICT": 15,
+        "PASS_CORE_STRICT": 18,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -274,9 +274,16 @@
       "servers": [
         "MCP_CATIA_MechDog 1.1.0",
         "MCP_CATIA_MechDog 1.10.0",
+        "MCP_CATIA_MechDog 1.18.0",
         "MCP_CATIA_MechDog 1.3.0"
       ],
       "fixtures": [
+        {
+          "fixture": "conformance/valid/core/cosmetic_thread_external_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T01:54:35+00:00",
+          "notes": "Profile 1.4.0 (RFC-003 Stage 3 P0-A2 Node #40) final_reload replay on CATIA V5-6R2020 (B30 SP0): Ø24x6 flange + Ø10x20 shaft with external M10x1.5 cosmetic thread via ShapeFactory.AddNewThreadWithRef. Reloaded Thread attrs: 螺纹.1 Diameter=10.0 mm, Pitch=1.5 mm, Depth=12.0 mm, Side=0, ΔV=0.0 mm3."
+        },
         {
           "fixture": "conformance/valid/core/draft_neutral_block.json",
           "result": "PASS_CORE_STRICT",
@@ -288,6 +295,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T07:28:33.051839+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T01:54:35+00:00",
+          "notes": "Profile 1.4.0 (RFC-003 Stage 3 P1-A1) final_reload replay on CATIA V5-6R2020 (B30 SP0): 80x50x12 plate with 4x Ø6 through holes via seed pocket + AddNewUserPattern (3 locating points excluding seed). Exact 4x hole volume delta and all 4 holes retained post-reload."
+        },
+        {
+          "fixture": "conformance/valid/core/hole_threaded_blind_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T01:54:35+00:00",
+          "notes": "Profile 1.4.0 (RFC-003 Stage 3 P0-A2) final_reload replay on CATIA V5-6R2020 (B30 SP0): 40x40x20 box with Ø8.5x15 blind M10x1.5 threaded hole (depth 12 mm, right-hand). Reloaded Hole attrs: ThreadingMode=0, ThreadDiameter=10.0 mm, ThreadPitch=1.5 mm, ThreadDepth=12.0 mm, ThreadSide=0, ΔV(threaded-smooth)=0.0 mm3."
         },
         {
           "fixture": "conformance/valid/core/rib_normal_single_side.json",

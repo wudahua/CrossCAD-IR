@@ -2,9 +2,9 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`152`（合法 `152` / 校验错误 `0`）
+- **总回执数**：`154`（合法 `154` / 校验错误 `0`）
 - **静默丢失拦截数**：`6`
-- **去重特征替代声明**：`28`
+- **去重特征替代声明**：`30`
 - **三分类待证条目**：`13`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
@@ -23,7 +23,7 @@
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
-| `route2_complex_cases` | `catia` | 10 | 8/10 | 0/0 | 5 | 0 | `MCP_CATIA_MechDog 1.17.1` |
+| `route2_complex_cases` | `catia` | 12 | 10/12 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0` |
 | `route2_complex_cases` | `creo` | 12 | 11/12 | 0/0 | 7 | 0 | `MCP_CREO_MechDog 0.135.0` |
 | `route2_complex_cases` | `solidworks` | 12 | 11/12 | 0/0 | 7 | 0 | `MCP_Solidworks_Mechdog 0.34.1` |
 
@@ -35,7 +35,7 @@
 | `catia -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
-| `hand_authored -> catia` | 42 | 36 | 33 | 6 | 6 | 2 |
+| `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 45 | 39 | 38 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 45 | 39 | 38 | 6 | 6 | 2 |
 | `solidworks -> catia` | 2 | 2 | 2 | 0 | 0 | 0 |
@@ -65,6 +65,8 @@
 | `pilot_02_bent_pipe` | `solidworks` | `surf_pipe_trimmed` (`trim_surface`) | PLine (分割线1) + DelFace (删除面1) | Parametric sketch dimension edits (R > 0, r > 0) preserving topological face identity | Deleting/replacing sketch segments instead of modifying dimensions, or flipping trim plane angle across torus quadrant |
 | `route2_complex_cases` | `catia` | `mir_bolts_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_bolts_x (dir2=y, count=2, spacing=100.0 mm) | bolt seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing bolt seed Y offset without updating dir2_spacing, or making Y-sides asymmetric |
 | `route2_complex_cases` | `catia` | `mir_cbore_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_cbore_x (dir2=y, count=2, spacing=100.0 mm) | counterbore seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing counterbore seed Y offset without updating dir2_spacing, or decoupling from pat_bolts_x |
+| `route2_complex_cases` | `catia` | `sk_sweep_path` (`sketch`) | Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter) | coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
+| `route2_complex_cases` | `catia` | `sk_sweep_prof,sk_window_cut,sk_arm_boss` (`sketch`) | Lowered ref.attach sketches to associative GSD wireframe (PointOnCurveFromPercent -> PlaneNormal/PlaneOffsetPt -> PointOnPlaneWithReference -> Circle3Points/Spline/Polyline + PadFromRef/PocketFromRef) | single-entity open/closed attached profiles (arc_3point, rectangle, spline, circle) tracking driving curve radius changes | multi-loop profiles or replacing the upstream driving arc with a disconnected curve |
 | `route2_complex_cases` | `catia` | `solid_full_frame` (`mirror_body`) | Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True) | merge_solids=true across canonical origin datum planes (front/top/right) | merge_solids=false or non-zero plane offset |
 | `route2_complex_cases` | `creo` | `mate_coinc_jl_z` (`mate`) | Rewritten nested sub-leaf origin-coplanar face jaw_left_sub/jaw_carrier_1 -> jaw_left_sub FRONT datum plane | Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module | Translating jaw_carrier_1 away from Z=0 inside jaw_module |
 | `route2_complex_cases` | `creo` | `mate_coinc_jr_z` (`mate`) | Rewritten nested sub-leaf origin-coplanar face jaw_right_sub/jaw_carrier_1 -> jaw_right_sub FRONT datum plane | Subassembly jaw_carrier_1 remains locked at identity Z=0 inside jaw_module | Translating jaw_carrier_1 away from Z=0 inside jaw_module |
