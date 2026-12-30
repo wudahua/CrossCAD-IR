@@ -1,4 +1,4 @@
-"""Profile 1.4.0 (RFC-003 Stage 2 draft) contract, validation, conformance & r2_04_v14 tests (MIT)."""
+"""Profile 1.4.0 (RFC-003 frozen) contract, validation, conformance & r2_04_v14 tests (MIT)."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ class TestProfile14(unittest.TestCase):
         p14 = cx.profiles.load("1.4")
         self.assertEqual(p14["profile_version"], "1.4.0")
         self.assertEqual(p14["schema_version"], "crosscad-ir/1.4")
-        self.assertEqual(p14["status"], "draft")
+        self.assertEqual(p14["status"], "frozen")
         self.assertEqual(p14["node_count"], 40)
         self.assertEqual(len(p14["by_type"]), 40)
         self.assertEqual(set(p14["by_type"]) - set(p13["by_type"]), {"cosmetic_thread"})
@@ -247,7 +247,7 @@ class TestProfile14(unittest.TestCase):
         reg_path = REPO_ROOT / "trials/route2_complex_cases/registry_v14.json"
         _assert_utf8_lf(self, reg_path)
         reg = json.loads(reg_path.read_text(encoding="utf-8"))
-        self.assertEqual(reg["status"], "stage2_draft_v14")
+        self.assertEqual(reg["status"], "frozen_v14")
         self.assertEqual(len(reg["cases"]), 1)
         entry = reg["cases"][0]
         ir_path = REPO_ROOT / entry["path"]

@@ -1,6 +1,6 @@
 {
   "registry_schema": "crosscad-route2-cases/0",
-  "status": "stage2_draft_v14",
+  "status": "frozen_v14",
   "profile_target": "1.4.0",
   "schema_version_target": "crosscad-ir/1.4",
   "receipt_schema_required": "crosscad-edit-trial/1",

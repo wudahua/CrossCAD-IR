@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.3.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
+![version](https://img.shields.io/badge/version-1.4.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
 
-当前正式版 **`v1.3.2`**（2026-12-29，零触碰冻结 Profile `1.3.0` 与 48 件 L0）：正式冻结 [RFC-002](spec/rfc/RFC-002-conformance-l4.md) 并将 **`L4` 原位编辑与 AI 无状态连续编辑**纳入正式合规分级（`crosscad-edit-trial/1`，永久兼容 `/0`）；达成 **SolidWorks / Creo / CATIA 三端 `L0–L4` 全列 `✅`**（**`152/152`** 已验真 L4 回执：Pilot #0–#3 **69/69**、MVP-10 非 GAP **24/24 零降级**：SW `9/9` · Creo `8/8` · CATIA `7/8 + 1 GAP`、路线 2 Batch 1 复杂工程件三端 **34/34** 收官），并已在 `main` 合入 [RFC-003（`Profile 1.4.0` 草案）](spec/rfc/RFC-003-profile-1.4.md)（3/3 签字，正推进 Stage 3 三端实机闭环验证）。[更新日志](CHANGELOG.md) · [GitHub Release v1.3.2](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.3.2) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.4.0`**（2026-12-30，零触碰历史冻结 Profile `1.0.0–1.3.0`）：正式冻结 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点：`hole.thread`、`cosmetic_thread`、`driving_radius`、`sketch.ref.attach`、`hole.points[]` 及自由曲面/闭合样条升格）**；完成 **`58/58`** L0–L2 标准测试样件、**`107` 份 L3 实机证据 / `101` 条去重矩阵**（`catia -> solidworks` 与 `catia -> creo` 双双 **`11/11`**）与 **`158/158`** 份已验真 L4 回执（Pilot #0–#3 `69/69`、MVP-10 非 GAP `24/24` 零降级、Route 2 `40/40`，其中 **`r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6 task_satisfied` 闭环**）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.0](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.0) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -35,14 +35,14 @@
 | --- | --- |
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
 | [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`） |
-| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001）、`profile-1.4.0.json`（40 节点，**draft**，RFC-003 Stage 2） |
+| [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001）、`profile-1.4.0.json`（40 节点，**frozen**，RFC-003） |
 | [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
-| [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个：48 件 1.0–1.3 冻结样件 + 10 件 1.4 草案样件，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
+| [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个冻结样件：38 件 `1.0–1.2` + 10 件 `1.3` + 10 件 `1.4`，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 20 套，含 6 个装配样板。其中 `handoff/catia/` 11 件（8 零件 + 3 装配）、`handoff/solidworks/` 6 件（4 零件 + 2 装配）、`handoff/creo/` 3 件（2 零件 + 1 装配）；不计入已冻结 L0 标准测试样件集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 107 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
-| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`158/158`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `40/40` [Batch 1 `34/34` + `r2_04_v14` 三端 `6/6` 全闭环：CATIA `2/2` · SW `2/2` · Creo `2/2`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 3/3 签字，Stage 3 `3/3` 全通关，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
+| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`158/158`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `40/40` [Batch 1 `34/34` + `r2_04_v14` 三端 `6/6` 全闭环：CATIA `2/2` · SW `2/2` · Creo `2/2`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 已随 `v1.4.0` 正式冻结，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
@@ -52,7 +52,7 @@
 | 用途 | 规范写法 |
 | --- | --- |
 | 项目名、规范名、GitHub 仓库名 | **CrossCAD-IR**（`wudahua/CrossCAD-IR`） |
-| IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`、`crosscad-ir/1.4`（draft，保持小写） |
+| IR 文件内 `schema_version` 标识 | `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`、`crosscad-ir/1.4`（保持小写） |
 | 跨机交换包结构标识 | `crosscad-package/1`（保持小写） |
 | L3 实机证据格式标识 | `crosscad-evidence/1`（保持小写） |
 | 正式 L4 原位编辑回执格式标识 | `crosscad-edit-trial/1`（兼容 `/0`，保持小写） |
@@ -68,7 +68,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.3.2"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.0"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -80,7 +80,7 @@ pip install -e ".[dev]"
 crosscad-ir validate conformance/valid/core/dual_verified_plate.json
 
 # 透明归一化旧方言并输出变更清单（再单独 validate）
-crosscad-ir normalize input.ir.json --out normalized.ir.json --target 1.3
+crosscad-ir normalize input.ir.json --out normalized.ir.json --target 1.4
 
 # 量化对比几何基线（支持 core_strict / approximated）
 crosscad-ir baseline compare expected.baseline.json actual.baseline.json --tier core_strict
@@ -111,12 +111,12 @@ crosscad-ir diff-profile --base origin/main --head HEAD
 import crosscad_ir as cx
 
 # 1. 两段强校验（不修改入参，不隐式归一化）
-report = cx.validate(graph, profile="1.3")
+report = cx.validate(graph, profile="1.4")
 if not report.ok:
     print(report.errors, report.gaps)
 
 # 2. 显式透明归一化旧方言
-graph_v13, applied = cx.normalize(graph, target_profile="1.3")
+graph_v14, applied = cx.normalize(graph, target_profile="1.4")
 
 # 3. 几何基线对比（体积 / 面积 / 包围盒 / 质心 / 主惯量与主轴）
 res = cx.baseline.compare(expected_baseline, actual_baseline, tier="core_strict")
@@ -189,7 +189,7 @@ print(res["verdict"], res["metrics"])
 | 对照三方装配配合映射真值表（SW / Creo 10 / CATIA B32/B30） | [spec/MATE_MAPPING.md](spec/MATE_MAPPING.md) |
 | 查阅 Profile 1.3 RFC 提案（`draft` / `rib` / 钣金曲面三方标定） | [spec/rfc/RFC-001-profile-1.3.md](spec/rfc/RFC-001-profile-1.3.md) |
 | 查阅 L4 原位编辑合规分级转正 RFC（已冻结） | [spec/rfc/RFC-002-conformance-l4.md](spec/rfc/RFC-002-conformance-l4.md) |
-| 查阅 Profile 1.4 RFC 提案（`A2`/`A5`/`A1`，3/3 签字 / Stage 2 已合入，Stage 3 验证中） | [spec/rfc/RFC-003-profile-1.4.md](spec/rfc/RFC-003-profile-1.4.md) |
+| 查阅 Profile 1.4 RFC 提案（`A2`/`A5`/`A1`，已随 `v1.4.0` 正式冻结） | [spec/rfc/RFC-003-profile-1.4.md](spec/rfc/RFC-003-profile-1.4.md) |
 | 使用 `extensions_used` / `extensions_required` 扩展声明 | [spec/EXTENSIONS.md](spec/EXTENSIONS.md) |
 | 了解 L0~L4 合规分级、适配器协议与各端状态 | [spec/CONFORMANCE.md](spec/CONFORMANCE.md) |
 | 了解正式 L4 原位编辑规范与认证看板 | [spec/EDIT_TRIAL_L4.md](spec/EDIT_TRIAL_L4.md)、[trials/SUMMARY.md](trials/SUMMARY.md) |
@@ -206,8 +206,8 @@ print(res["verdict"], res["metrics"])
 ## 已知边界
 
 - 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0–L4 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md)、[`trials/SUMMARY.md`](trials/SUMMARY.md) 与上方自动矩阵。
-- Profile `1.0.0–1.3.0` 均已正式冻结（覆盖 39 类草图/实体/曲面/钣金/装配配合节点且完成三方实机认证）；`Profile 1.4.0` 当前为 `draft` 草案（40 节点，含 `A2` / `A5` / `A1`），待 Stage 3 三端实机闭环后正式冻结发版。
-- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.3.2`）锁定依赖；请勿锁定 `main` 分支。
+- Profile `1.0.0–1.4.0` 均已正式冻结（覆盖 40 类草图/实体/曲面/钣金/装配配合/装饰螺纹节点，并完成三方 L0–L4 实机认证）；
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.4.0`）锁定依赖；请勿锁定 `main` 分支。
 - 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`、`crosscad-edit-trial/0`、`crosscad-edit-trial/1`）。
 
 ---
