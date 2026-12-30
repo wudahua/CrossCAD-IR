@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 118,
+  "evidence_records": 144,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -99,6 +99,101 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T04:56:18.776750+00:00",
           "notes": "PR #88 CATIA Profile 1.4.0 handoff package replay on Creo 10.0.0.0 (Creo job 41bfc0fa158947e989702d149dad2d95, mass_props job 6cf81037ef294320b8312278abb9a4f1, saved_file_reloaded_and_verified=true). External SI baseline from handoff/catia/catia_threaded_flanged_hub_v14/baseline.json."
+        }
+      ]
+    },
+    "catia -> freecad": {
+      "source_cad": "catia",
+      "target_cad": "freecad",
+      "total": 13,
+      "counts": {
+        "PASS_CORE_STRICT": 12,
+        "PASS_APPROXIMATED": 1,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_FreeCAD_MechDog 0.1.35"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_assoc_curved_visor_v14/model.ir.json",
+          "result": "PASS_APPROXIMATED",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_assoc_curved_visor_v14 (6-point closed periodic BSpline): ΔV=+17.19 mm³ (vol_rel=1.020e-03, bbox_abs_m=2.433e-09), verdict=PASS_APPROXIMATED."
+        },
+        {
+          "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of catia/catia_block_pin_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+        },
+        {
+          "fixture": "handoff/catia/catia_block_with_var_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_block_with_var_fillet (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_bolt_circle_flange (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_curved_visor_shell_v13/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_curved_visor_shell_v13 (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_drafted_rib_housing_v13/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_drafted_rib_housing_v13 (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_loft_combine_adapter/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_loft_combine_adapter (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_nested_subasm_datum_assembly/assemblies/nested_top.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of catia/catia_nested_subasm_datum_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+        },
+        {
+          "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_plate_with_hole_fillet (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_shelled_rib_bracket (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_stepped_flange_block/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_stepped_flange_block (mode=brep) vs catia baseline.json."
+        },
+        {
+          "fixture": "handoff/catia/catia_tangent_angle_assembly/assemblies/tangent_angle.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of catia/catia_tangent_angle_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+        },
+        {
+          "fixture": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_threaded_flanged_hub_v14 (mode=brep) vs catia baseline.json."
         }
       ]
     },
@@ -247,6 +342,53 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T12:23:00+00:00",
           "notes": "Phase 5 (#90) cross-CAD Profile 1.4.0 final_reload replay of Creo 10 native package (PR #93) on CATIA V5-6R2020 (B30 SP0): hole.points[] (4x Ø6 through -> 用户阵列.1), hole.thread (M8x1.25 -> 孔.1, ThreadingMode=0), and blind cosmetic_thread (M20x2.5 with start_face -> 螺纹.1). All native tree features preserved after save/close/reopen."
+        }
+      ]
+    },
+    "creo -> freecad": {
+      "source_cad": "creo",
+      "target_cad": "freecad",
+      "total": 5,
+      "counts": {
+        "PASS_CORE_STRICT": 5,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_FreeCAD_MechDog 0.1.35"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/creo/creo_assoc_curved_mount_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of creo/creo_assoc_curved_mount_v14 (mode=assoc_sweep) vs creo baseline.json."
+        },
+        {
+          "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of creo/creo_plate_with_hole_fillet (mode=brep) vs creo baseline.json."
+        },
+        {
+          "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of creo/creo_revolved_flanged_shaft (mode=brep) vs creo baseline.json."
+        },
+        {
+          "fixture": "handoff/creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of creo/creo_stepped_bushing_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+        },
+        {
+          "fixture": "handoff/creo/creo_threaded_manifold_block_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of creo/creo_threaded_manifold_block_v14 (mode=brep) vs creo baseline.json."
         }
       ]
     },
@@ -893,6 +1035,71 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T05:54:47.259240+00:00",
           "notes": "PR #89 SolidWorks Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job d35ad7ff442f4f15b26a23fe6649a36b, mass_props job de2630e8e43b4550813589b5261d8c5b, saved_file_reloaded_and_verified=true). External SI baseline from handoff/solidworks/sw_threaded_manifold_plate_v14/baseline.json."
+        }
+      ]
+    },
+    "solidworks -> freecad": {
+      "source_cad": "solidworks",
+      "target_cad": "freecad",
+      "total": 8,
+      "counts": {
+        "PASS_CORE_STRICT": 8,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_FreeCAD_MechDog 0.1.35"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_assoc_curved_bracket_v14 (mode=assoc_sweep) vs solidworks baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_bolt_circle_surface_cut_flange (mode=brep) vs solidworks baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_flanged_bushing_assembly/assemblies/flanged_bushing.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of solidworks/sw_flanged_bushing_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of solidworks/sw_multi_mate_bracket_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_plate_with_hole_fillet (mode=brep) vs solidworks baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_revolved_flanged_shaft/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_revolved_flanged_shaft (mode=brep) vs solidworks baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_stepped_block_with_var_fillet/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_stepped_block_with_var_fillet (mode=brep) vs solidworks baseline.json."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_threaded_manifold_plate_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T23:44:16.323479+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_threaded_manifold_plate_v14 (mode=brep) vs solidworks baseline.json."
         }
       ]
     }

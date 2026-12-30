@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+  "fixture_sha256": "9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.5398038117102773e-10,
+    "surface_area_rel": 1.708887248241911e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.847776508354347e-11,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "eff464f78774913274914c36efb249dd8e6fd122b15b2ad0d7f082215261c032",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of solidworks/sw_multi_mate_bracket_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+}

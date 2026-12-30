@@ -1,0 +1,11 @@
+{
+  "package_schema": "crosscad-package/1",
+  "schema_version": "crosscad-ir/1.4",
+  "source_cad": "freecad",
+  "ir_file": "model.ir.json",
+  "baseline_file": "baseline.json",
+  "ir_sha256": "6218a7966254934816e5f880c8150bd01652b55dee34a017decfc961d9c0c4df",
+  "baseline_sha256": "b903fbeaf80b75324daea82e3633d92d6025b1e9cdc82825460afe6e3af22cb8",
+  "node_count": 7,
+  "gaps": []
+}

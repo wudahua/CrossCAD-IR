@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_revolved_flanged_shaft/model.ir.json",
+  "fixture_sha256": "fcd3719a00a27d25b13e97257e4737fb75bed5286a2c5b8fa073691b2cf82178",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.763939681815234e-16,
+    "surface_area_rel": 2.130166515981105e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 8.680657058877484e-18,
+    "principal_inertia_rel": 6.380938326512778e-15,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": "7518afc03fc7cf1d4452ac9dcafcbbc78db1840e1c40d2574bda3d8e36335688",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_revolved_flanged_shaft (mode=brep) vs solidworks baseline.json."
+}
