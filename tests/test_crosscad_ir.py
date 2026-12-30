@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 95)
+        self.assertEqual(count, 97)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 89)
+            self.assertEqual(m["evidence_records"], 91)
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 15)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 3)
@@ -580,7 +580,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                 self.assertIsNotNone(creo_sweep["metrics"].get(mk), f"creo sweep missing {mk}")
             self.assertNotIn("creo -> creo", m["links"])
             self.assertIn("catia -> solidworks", m["links"])
-            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
+            self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["catia -> solidworks"]["counts"]["UNKNOWN"], 0)
             for fname, pkg_name, exp_comps, exp_mates in (
