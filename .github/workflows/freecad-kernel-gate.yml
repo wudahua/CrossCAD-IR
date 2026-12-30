@@ -1,0 +1,61 @@
+name: freecad-kernel-gate
+
+on:
+  pull_request:
+    paths:
+      - "examples/freecad_adapter/**"
+      - "crosscad_ir/**"
+      - "conformance/**"
+      - "handoff/**"
+      - "profiles/**"
+      - "schema/**"
+      - "tests/test_freecad_adapter_offline.py"
+      - ".github/workflows/freecad-kernel-gate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/freecad_adapter/**"
+      - "crosscad_ir/**"
+      - "conformance/**"
+      - "handoff/**"
+      - "profiles/**"
+      - "schema/**"
+      - "tests/test_freecad_adapter_offline.py"
+      - ".github/workflows/freecad-kernel-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freecad-occt:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Micromamba with FreeCAD (OpenCASCADE)
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: freecad-env
+          init-shell: bash
+          cache-downloads: true
+          create-args: >-
+            python=3.11
+            freecad
+            pytest
+            jsonschema
+            -c conda-forge
+      - name: Install CrossCAD-IR editable (no extra deps)
+        run: python -m pip install --no-deps -e .
+      - name: Report FreeCAD and OCCT versions
+        run: |
+          python -c "import FreeCAD, Part; print('FreeCAD:', FreeCAD.Version()); print('OCCT:', Part.OCC_VERSION)"
+      - name: Run FreeCAD adapter offline L1/L2 tests
+        run: python -m unittest tests/test_freecad_adapter_offline.py -v
+      - name: Run headless FreeCAD 3D B-Rep final_reload verification suite
+        run: python examples/freecad_adapter/freecad_adapter.py --mode verify-suite --report build/freecad_l3_report.json
+      - name: Verify zero drift on conformance runner integration
+        run: |
+          crosscad-ir conformance run --level L1 --cad creo --adapter "python examples/freecad_adapter/freecad_adapter.py" --report build/freecad_l1_conf.json

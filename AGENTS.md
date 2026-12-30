@@ -6,7 +6,7 @@
 
 ## 1. 仓库定位与不可逾越的红线
 
-- **MIT Clean-Room 隔离**：本仓仅存放 Layer 1 交换契约、JSON Schema、合规测试集、只读 `handoff/` 数据包、L3 实机证据与纯 Python 离线工具。**严禁**迁入任何 AGPL-3.0 源码、CAD 执行编译器、COM / Toolkit 胶水代码。
+- **MIT Clean-Room 隔离**：本仓仅存放 Layer 1 交换契约、JSON Schema、合规测试集、只读 `handoff/` 数据包、L3 实机证据与纯 Python 离线工具（以及 `examples/freecad_adapter/` 中零商业许可证、MIT Clean-Room 的开源 `FreeCAD / OCCT` 参考适配器，核心 `crosscad_ir/` 包保持零外部 CAD 依赖）。**严禁**迁入任何 AGPL-3.0 源码或商业 CAD COM / Toolkit 胶水代码。
 - **分支与推送纪律**：**严禁**直接推送 `main`，**严禁**对共享分支使用 `git push --force`。所有改动必须从最新 `origin/main` 切独立分支提 PR。
 - **协议标识保持小写**：项目名/仓库名为 **CrossCAD-IR**；JSON 协议标识 `crosscad-ir/1.0`、`crosscad-ir/1.1`、`crosscad-ir/1.2`、`crosscad-ir/1.3`、`crosscad-package/1`、`crosscad-evidence/1`、`crosscad-edit-trial/0` **严禁**改大小写。
 - **冻结项保护**：未经 RFC 与明确授权，**严禁**改动已冻结的 `profiles/profile-1.{0,1,2,3}.0.json`、`schema/*.json` 及 `conformance/manifest.json` 中的既有 `L0` / `sha256` 字段。

@@ -2,7 +2,7 @@ name: pr-collab-notify
 
 on:
   workflow_run:
-    workflows: ["contract-gate", "evidence-check"]
+    workflows: ["contract-gate", "evidence-check", "freecad-kernel-gate"]
     types: [completed]
   push:
     branches: [main]

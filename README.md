@@ -44,6 +44,7 @@
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`162/162`** 份已验真回执：Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `44/44` [Batch 1 `34/34` + `r2_04_v14` 三端 `6/6` 全闭环：CATIA `2/2` · SW `2/2` · Creo `2/2` + 真跨端 `1.4` L4 实证 `4/4`：`sw -> catia` / `sw -> creo` / `creo -> catia` / `creo -> solidworks`]；[`RFC-003`](spec/rfc/RFC-003-profile-1.4.md) 已随 `v1.4.0` 正式冻结，零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
+| [`examples/freecad_adapter/`](examples/freecad_adapter/) | 开源第 4 星角 **`FreeCAD` / OpenCASCADE (OCCT)** 参考适配器（MIT Clean-Room：支持 58/58 离线 L1/L2 与 Ubuntu CI 无头三维 B-Rep `final_reload` 回归，19 套商业交接包 + 18 个核心/翻转帧/`1.4` 样件） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
 

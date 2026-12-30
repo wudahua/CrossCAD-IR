@@ -1,0 +1,348 @@
+{
+  "suite_schema": "crosscad-freecad-suite/1",
+  "adapter": "FreeCADOCCTReference 0.1.0",
+  "handoff_packages": [
+    {
+      "id": "catia_plate_with_hole_fillet",
+      "source_cad": "catia",
+      "kind": "part",
+      "ir": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
+      "baseline": "handoff/catia/catia_plate_with_hole_fillet/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "catia_stepped_flange_block",
+      "source_cad": "catia",
+      "kind": "part",
+      "ir": "handoff/catia/catia_stepped_flange_block/model.ir.json",
+      "baseline": "handoff/catia/catia_stepped_flange_block/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "catia_bolt_circle_flange",
+      "source_cad": "catia",
+      "kind": "part",
+      "ir": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+      "baseline": "handoff/catia/catia_bolt_circle_flange/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "catia_threaded_flanged_hub_v14",
+      "source_cad": "catia",
+      "kind": "part",
+      "ir": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+      "baseline": "handoff/catia/catia_threaded_flanged_hub_v14/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "catia_block_pin_assembly",
+      "source_cad": "catia",
+      "kind": "assembly",
+      "ir": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
+      "baseline": "handoff/catia/catia_block_pin_assembly/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "catia_tangent_angle_assembly",
+      "source_cad": "catia",
+      "kind": "assembly",
+      "ir": "handoff/catia/catia_tangent_angle_assembly/assemblies/tangent_angle.ir.json",
+      "baseline": "handoff/catia/catia_tangent_angle_assembly/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "catia_nested_subasm_datum_assembly",
+      "source_cad": "catia",
+      "kind": "assembly",
+      "ir": "handoff/catia/catia_nested_subasm_datum_assembly/assemblies/nested_top.ir.json",
+      "baseline": "handoff/catia/catia_nested_subasm_datum_assembly/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_plate_with_hole_fillet",
+      "source_cad": "solidworks",
+      "kind": "part",
+      "ir": "handoff/solidworks/sw_plate_with_hole_fillet/model.ir.json",
+      "baseline": "handoff/solidworks/sw_plate_with_hole_fillet/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_revolved_flanged_shaft",
+      "source_cad": "solidworks",
+      "kind": "part",
+      "ir": "handoff/solidworks/sw_revolved_flanged_shaft/model.ir.json",
+      "baseline": "handoff/solidworks/sw_revolved_flanged_shaft/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_bolt_circle_surface_cut_flange",
+      "source_cad": "solidworks",
+      "kind": "part",
+      "ir": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/model.ir.json",
+      "baseline": "handoff/solidworks/sw_bolt_circle_surface_cut_flange/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_threaded_manifold_plate_v14",
+      "source_cad": "solidworks",
+      "kind": "part",
+      "ir": "handoff/solidworks/sw_threaded_manifold_plate_v14/model.ir.json",
+      "baseline": "handoff/solidworks/sw_threaded_manifold_plate_v14/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_assoc_curved_bracket_v14",
+      "source_cad": "solidworks",
+      "kind": "part",
+      "ir": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+      "baseline": "handoff/solidworks/sw_assoc_curved_bracket_v14/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_flanged_bushing_assembly",
+      "source_cad": "solidworks",
+      "kind": "assembly",
+      "ir": "handoff/solidworks/sw_flanged_bushing_assembly/assemblies/flanged_bushing.ir.json",
+      "baseline": "handoff/solidworks/sw_flanged_bushing_assembly/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "sw_multi_mate_bracket_assembly",
+      "source_cad": "solidworks",
+      "kind": "assembly",
+      "ir": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+      "baseline": "handoff/solidworks/sw_multi_mate_bracket_assembly/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "creo_plate_with_hole_fillet",
+      "source_cad": "creo",
+      "kind": "part",
+      "ir": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+      "baseline": "handoff/creo/creo_plate_with_hole_fillet/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "creo_revolved_flanged_shaft",
+      "source_cad": "creo",
+      "kind": "part",
+      "ir": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+      "baseline": "handoff/creo/creo_revolved_flanged_shaft/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "creo_threaded_manifold_block_v14",
+      "source_cad": "creo",
+      "kind": "part",
+      "ir": "handoff/creo/creo_threaded_manifold_block_v14/model.ir.json",
+      "baseline": "handoff/creo/creo_threaded_manifold_block_v14/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "creo_assoc_curved_mount_v14",
+      "source_cad": "creo",
+      "kind": "part",
+      "ir": "handoff/creo/creo_assoc_curved_mount_v14/model.ir.json",
+      "baseline": "handoff/creo/creo_assoc_curved_mount_v14/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    },
+    {
+      "id": "creo_stepped_bushing_assembly",
+      "source_cad": "creo",
+      "kind": "assembly",
+      "ir": "handoff/creo/creo_stepped_bushing_assembly/assemblies/stepped_bushing.ir.json",
+      "baseline": "handoff/creo/creo_stepped_bushing_assembly/baseline.json",
+      "expected_verdict": "PASS_CORE_STRICT"
+    }
+  ],
+  "conformance_3d_checks": [
+    {
+      "id": "core_dual_verified_plate",
+      "ir": "conformance/valid/core/dual_verified_plate.json",
+      "expect": {
+        "volume_m3": 9.439057504855295e-05,
+        "volume_rel_tol": 1e-4,
+        "tight_bbox_m": {"min": [-0.04, -0.03, 0.0], "max": [0.04, 0.03, 0.02]},
+        "bbox_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "associative_arc_sweep_v14",
+      "ir": "conformance/valid/core/associative_arc_sweep_v14.json",
+      "expect": {
+        "body_count": 1,
+        "min_volume_m3": 5e-06,
+        "cg_z_m": 0.0,
+        "cg_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "closed_spline_boss_v14",
+      "ir": "conformance/valid/core/closed_spline_boss_v14.json",
+      "expect": {
+        "body_count": 1,
+        "min_volume_m3": 5e-06,
+        "tight_bbox_z": [0.0, 0.01],
+        "bbox_abs_tol": 1e-5,
+        "cg_xy_zero": true
+      }
+    },
+    {
+      "id": "cosmetic_thread_external_v14",
+      "ir": "conformance/valid/core/cosmetic_thread_external_v14.json",
+      "expect": {
+        "volume_m3": 4.285132379496548e-06,
+        "volume_rel_tol": 1e-6,
+        "tight_bbox_m": {"min": [-0.012, -0.012, 0.0], "max": [0.012, 0.012, 0.026]},
+        "bbox_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "hole_multipoint_plate_v14",
+      "ir": "conformance/valid/core/hole_multipoint_plate_v14.json",
+      "expect": {
+        "volume_m3": 4.664283197351748e-05,
+        "volume_rel_tol": 1e-6,
+        "tight_bbox_m": {"min": [-0.04, -0.025, 0.0], "max": [0.04, 0.025, 0.012]},
+        "bbox_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "hole_threaded_blind_v14",
+      "ir": "conformance/valid/core/hole_threaded_blind_v14.json",
+      "expect": {
+        "volume_m3": 3.1148824753363864e-05,
+        "volume_rel_tol": 1e-6,
+        "tight_bbox_m": {"min": [-0.02, -0.02, 0.0], "max": [0.02, 0.02, 0.02]},
+        "bbox_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "surface_offset_open_v13",
+      "ir": "conformance/valid/core/surface_offset_open_v13.json",
+      "expect": {
+        "open_surface": true,
+        "surface_area_m2": 0.0016,
+        "area_rel_tol": 1e-6,
+        "tight_bbox_m": {"min": [-0.02, -0.02, 0.005], "max": [0.02, 0.02, 0.005]},
+        "bbox_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "sweep_non_adjacent_sketch",
+      "ir": "conformance/valid/core/sweep_non_adjacent_sketch.json",
+      "expect": {
+        "volume_m3": 3.926990816987242e-06,
+        "volume_rel_tol": 1e-6,
+        "tight_bbox_m": {"min": [-0.005, -0.005, 0.0], "max": [0.005, 0.005, 0.05]},
+        "bbox_abs_tol": 1e-5
+      }
+    },
+    {
+      "id": "sw08_f1",
+      "ir": "conformance/valid/frame/F1_creo_sketchframe_flipped_revFalse.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.0, -0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [-0.02, 0.0]
+      }
+    },
+    {
+      "id": "sw08_f2",
+      "ir": "conformance/valid/frame/F2_creo_sketchframe_flipped_revTrue.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.0, 0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [0.0, 0.02]
+      }
+    },
+    {
+      "id": "sw08_f3",
+      "ir": "conformance/valid/frame/F3_sw_canonical_flipped_revFalse.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.0, 0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [0.0, 0.02]
+      }
+    },
+    {
+      "id": "sw08_f4",
+      "ir": "conformance/valid/frame/F4_control_normal_revFalse.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.0, 0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [0.0, 0.02]
+      }
+    },
+    {
+      "id": "sw08_f5",
+      "ir": "conformance/valid/frame/F5_backface_creo_sketchframe_revFalse.ir.json",
+      "expect": {
+        "volume_m3": 1.02e-04,
+        "volume_rel_tol": 1e-6,
+        "tight_bbox_z": [-0.025, 0.01]
+      }
+    },
+    {
+      "id": "sw08_f6",
+      "ir": "conformance/valid/frame/F6_backface_sw_canonical_revTrue.ir.json",
+      "expect": {
+        "volume_m3": 9.6e-05,
+        "volume_rel_tol": 1e-6,
+        "tight_bbox_z": [-0.01, 0.01]
+      }
+    },
+    {
+      "id": "br03_n1",
+      "ir": "conformance/valid/frame/N1_sketchframe_aligned_revTrue.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.005, -0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [-0.02, 0.0]
+      }
+    },
+    {
+      "id": "br03_n2",
+      "ir": "conformance/valid/frame/N2_canonical_aligned_revFalse.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.005, 0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [0.0, 0.02]
+      }
+    },
+    {
+      "id": "br03_n3",
+      "ir": "conformance/valid/frame/N3_canonical_aligned_revTrue.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, 0.005, -0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [-0.02, 0.0]
+      }
+    },
+    {
+      "id": "br03_n4",
+      "ir": "conformance/valid/frame/N4_canonical_flipped_revTrue.ir.json",
+      "expect": {
+        "volume_m3": 4.8e-05,
+        "volume_rel_tol": 1e-6,
+        "center_of_mass_m": [0.01, -0.005, -0.01],
+        "cg_abs_tol": 1e-5,
+        "tight_bbox_z": [-0.02, 0.0]
+      }
+    }
+  ]
+}
