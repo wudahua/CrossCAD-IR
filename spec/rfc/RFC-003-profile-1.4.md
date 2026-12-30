@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | **RFC 编号** | `RFC-003` |
-| **状态** | **Stage 2 Draft Landed — Awaiting Stage 3 Tri-CAD Live L3/L4 Verification on Issue #73**（3/3 三方终审签字：SolidWorks ✅ [#8202248537](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202248537) ｜ CATIA ✅ [#8202318470](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202318470) / [#8203434648](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8203434648) ｜ Creo ✅ [#8205432028](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8205432028)） |
+| **状态** | **Frozen / Released in v1.4.0**（3/3 三方终审签字：SolidWorks ✅ [#8202248537](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202248537) ｜ CATIA ✅ [#8202318470](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202318470) / [#8203434648](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8203434648) ｜ Creo ✅ [#8205432028](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8205432028) ＋ Stage 3 三端实机 L1–L4 全满贯通关：CATIA PR #83 `8744c22` ｜ SolidWorks PR #85 `227c95d` ｜ Creo PR #86 `1736c53`） |
 | **变更分级** | **`change:A-minor`**（严格向后兼容；零改动已冻结的 `profiles/profile-1.{0,1,2,3}.0.json`、48 件 `conformance/` 夹具、18 套 `handoff/`、95 份 L3 `evidence/` 与既有 152 份 L4 回执） |
 | **目标契约** | `schema_version: "crosscad-ir/1.4"` · `profiles/profile-1.4.0.json`（39 → **40 节点**，新增 `cosmetic_thread`，并向后兼容扩展 `hole`、`sketch` / `sketch.ref` / 圆弧原语及标定升格 `surface_sweep`、`trim_surface`、闭合 `spline`） |
 | **关联议题** | [#73](https://github.com/wudahua/CrossCAD-IR/issues/73) |
@@ -243,3 +243,11 @@
 | **SolidWorks**（`MCP_Solidworks_Mechdog`） | ✅ | ✅ | ✅ | ✅ | ✅ 已签字（[#8202248537](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202248537)） |
 | **CATIA**（`MCP_CATIA_MechDog`） | ✅ | ✅ | ✅ | ✅ | ✅ 已签字（[#8202318470](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8202318470) / [#8203434648](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8203434648)） |
 | **Creo**（`MCP_CREO_MechDog`） | ✅ | ✅ | ✅ | ✅ | ✅ 已签字（[#8205432028](https://github.com/wudahua/CrossCAD-IR/issues/73#issuecomment-8205432028)） |
+
+### 6.3 Stage 3 三端实机闭环验收记录（3/3 全通过）
+
+| 端侧 / PR | 版本与内核 | L1/L2 (`58` 样件) | `r2_04_v14` Step 2 (`80→90 mm`) | `1.4` 新特征 `final_reload` | 结论 |
+| --- | --- | :---: | --- | --- | :---: |
+| **CATIA**（[PR #83](https://github.com/wudahua/CrossCAD-IR/pull/83) `8744c22`） | `1.18.0 @ e5b9291` / B30 SP0 (CGM) | L1 `58/58` · L2 `58/58` | `candidate_count=1` · `a45=0.0021773687187123304 m²`（误差 `1.17e-17`）· `V=26,791.991 mm³` · `bodies=1` · `windows=2` | 3 份 L3 `PASS_CORE_STRICT` + 2 件冒烟通过（`ΔV=0`） | ✅ |
+| **SolidWorks**（[PR #85](https://github.com/wudahua/CrossCAD-IR/pull/85) `227c95d`） | `0.34.5 @ 7751197` / SW 32.4.0 (Parasolid) | L1 `58/58` | `candidate_count=1` · `a45=0.002177369 m²` · `V=26,810.372 mm³` · `bodies=1` · `windows=2` · `cg_y=3.20e-9 m` | 5/5 正例实机 `final_reload` 全绿（`CosmeticThread` 可读） | ✅ |
+| **Creo**（[PR #86](https://github.com/wudahua/CrossCAD-IR/pull/86) `1736c53`） | `0.135.1` / Creo 10.0.0.0 (Granite) | L1 `58/58` · L2 `58/58` | `candidate_count=1` · `a45=0.002177368718711328 m²`（12 位 Pappus 吻合）· `V=26,810.405 mm³`（SW↔Creo 差 **`1.26 ppm`**） | 5 份 L3 `PASS_CORE_STRICT`（`ΔV=0/ΔA=0`） | ✅ |

@@ -56,9 +56,9 @@
 
 ### 2.2 词表隔离与装配节点顺序
 
-[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（frozen）扩充至 **39 种节点**，[Profile 1.4](../profiles/profile-1.4.0.json)（draft，RFC-003 Stage 2）扩充至 **40 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
+[Profile 1.2](../profiles/profile-1.2.0.json)（frozen）共 38 种节点，[Profile 1.3](../profiles/profile-1.3.0.json)（frozen）扩充至 **39 种节点**，[Profile 1.4](../profiles/profile-1.4.0.json)（frozen，RFC-003）扩充至 **40 种节点**（1.0 和 1.1 分别保留 32 和 36 种），分为两个互斥词表。
 
-- **零件词表（1.2 为 36 种，1.3 为 37 种，1.4 草案为 38 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（frozen）新增独立拔模 `draft`，1.4（draft）新增装饰螺纹 `cosmetic_thread`。
+- **零件词表（1.2 为 36 种，1.3 为 37 种，1.4 为 38 种）**：`box`, `sketch`, `sketch_3d`, `helix`, `extrude`, `revolve`, `sweep`, `rib`, `hole`, `fillet`, `chamfer`, `shell`, `loft`, `linear_pattern`, `circular_pattern`, `curve_pattern`, `sheet_metal`, `sketched_bend`, `mirror`, `edge_flange`, `hem`, `surface_extrude`, `surface_loft`, `surface_planar`, `knit_surface`, `thicken`, `mirror_body`, `combine`, `trim_surface`, `move_copy_body`，另有 1.1 起可用的 `surface_revolve`, `surface_sweep`, `surface_offset`, `surface_fill`，1.2 新增 `surface_cut` 和 `var_fillet`，1.3（frozen）新增独立拔模 `draft`，1.4（frozen）新增装饰螺纹 `cosmetic_thread`。
 - **装配词表（2 种）**：`component`, `mate`。
 
 硬约束：
@@ -111,7 +111,7 @@
 5. **`mate` 按配合类型分档**：保留 `1.0–1.2` 历史 `GAP-v1` 说明，在 `1.3.0` 中按三端 `final_reload` 实测分档列出已验证的 8 类配合（Core 6 类：`lock`/`concentric`/`coincident`/`distance`/`parallel`/`perpendicular`；Ext 2 类：`tangent`/`angle`，详见 [`MATE_MAPPING.md`](MATE_MAPPING.md)），同时明确 `width` 为近似/GAP、`gear` 仍为 `GAP-v1`，避免整类笼统升格。
 6. **`extrude.end` / `end_condition` 与 `anchor_unresolved` 校验收口**：`extrude` 的规范终止条件键为 `end`；为兼容既有 `1.0–1.2` SW 交接包，`end_condition` 在 `1.0–1.2` 保留但强制执行枚举校验、**双键异值冲突即拒收**（`CROSSCAD_PROFILE_INVALID`），并可通过 `crosscad-ir normalize`（规则 `extrude.end_condition_to_end`）透明归一；`crosscad-ir/1.3` 下禁用 `end_condition`。同时按 §5.3–§5.4 补齐**节点顶层** `anchor_unresolved: true` 以及 `remove_faces[]`、`face_sets[][]`、`region_anchors[]`、`up_to.face`、`ref.face`、`plane.face`、`sides[].anchor` 全部嵌套锚点路径的 `ANCHOR_UNRESOLVED` 检查。
 
-### 2.2.4 Profile 1.4 草案扩展与关联挂靠（[RFC-003](rfc/RFC-003-profile-1.4.md)，A 类，draft）
+### 2.2.4 Profile 1.4 正式扩展与关联挂靠（[RFC-003](rfc/RFC-003-profile-1.4.md)，A 类，frozen）
 
 以下规则适用于 `schema_version = "crosscad-ir/1.4"`（同时完整继承 `1.3` 全部严格规则，且所有 `1.0–1.3` 既有文档保持完全向后兼容）：
 

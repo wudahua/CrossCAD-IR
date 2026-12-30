@@ -3,6 +3,28 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.0] - 2026-12-30
+
+> **Frozen `Profile 1.4.0` (`change:A-minor`, [RFC-003](spec/rfc/RFC-003-profile-1.4.md))**: unanimously signed 3/3 by SolidWorks, CATIA, and Creo on [Issue #73](https://github.com/wudahua/CrossCAD-IR/issues/73) and verified across all three live CAD kernels (`L1–L4` closure: CATIA [PR #83](https://github.com/wudahua/CrossCAD-IR/pull/83) `8744c22`, SolidWorks [PR #85](https://github.com/wudahua/CrossCAD-IR/pull/85) `227c95d`, Creo [PR #86](https://github.com/wudahua/CrossCAD-IR/pull/86) `1736c53`). **All historical frozen Profile `1.0.0–1.3.0` JSON files and the original 48 L0 conformance fixtures remain untouched.**
+
+### Added
+- **Frozen `Profile 1.4.0` (40 nodes, `profiles/profile-1.4.0.json`, `schema/crosscad-ir.schema.json`, `crosscad_ir/validate.py`, `crosscad_ir/normalize.py`)**:
+  - **`P0-A2` volume-neutral thread metadata (`ΔV = 0`, `ΔA = 0`)**: inline `hole.thread` (tap drill stays `hole.diameter`; requires `major_diameter > hole.diameter`, `pitch > 0`, and mutually exclusive `through_thread` / `depth <= hole.depth`) plus new node #40 **`cosmetic_thread`** (`external`/`internal`, cylindrical `face`, planar `start_face` mandatory on blind depth per 3/3 consensus).
+  - **`P0-A5` parametric editability & associative sketch attachment**: explicit `driving_radius: true` on `arc`/`arc_3point` (eliminating ambiguous/missing arc radius parameters), `sketch.ref.attach` (`curve_normal` / `point_on_curve` + optional `normal_offset` with `1e-5 m` / `1e-4` snapshot validation), and formal `Ext` promotions for `spline(closed: true)`, coplanar-chain `surface_sweep`, and non-planar `trim_surface` chaining into solids.
+  - **`P1-A1` multi-point holes (`hole.points[]`)**: coplanar, axis-orthogonal multi-center hole sets sharing a single diameter/depth/thread definition (mutually exclusive with `hole.point`).
+- **10 frozen `1.4` L0 conformance fixtures (`conformance/manifest.json` `48 → 58`)**: 5 valid (`hole_threaded_blind_v14`, `cosmetic_thread_external_v14`, `hole_multipoint_plate_v14`, `associative_arc_sweep_v14`, `closed_spline_boss_v14`) and 5 negative guards.
+- **Route 2 Batch 1 (`34/34` `/1` receipts, PR #74–#77) & `r2_04_v14` tri-CAD closure (`6/6 task_satisfied`, PR #83/#85/#86)**:
+  - All 3 kernels resolved `r2_04_v14` Step 2 (`80 → 90 mm` stateless second edit) with **`candidate_count = 1`**, associative downstream tracking, `body_count = 1`, `through_windows = 2`, `cg_y ≈ 0`, and exact Pappus 45° trimmed area (`0.002177369 m²`; SW ↔ Creo solid volume delta `1.26 ppm`).
+  - Total verified L4 receipts: **`158/158`** (`Pilot #0–#3` `69/69`, `MVP-10` `49/49` [non-GAP `24/24` zero degradation], `Route 2` `40/40`).
+- **CATIA `1.3` native handoffs & symmetric cross-CAD L3 replay (PR #78, #80, #84)**: archived `catia_drafted_rib_housing_v13` and `catia_curved_visor_shell_v13` (`handoff/` `18 → 20`), both `PASS_CORE_STRICT` on SW and Creo (`catia -> solidworks` & `catia -> creo` both **`11/11`**); plus 8 new `1.4` `final_reload` L3 evidences (`evidence/` **`107` files**, `matrix/` **`101` deduplicated records**).
+- **Minimalist star-topology architecture diagram (`docs/assets/crosscad-ir-architecture.svg`, PR #82)**: embedded in `README.md` alongside refreshed `L0–L4` README and GitHub `About` metadata.
+
+### Fixed
+- `crosscad_ir/edit_trial.py` (PR #79): tightened `verify_dir()` from `rglob("*.json")` to `rglob("*.trial.json")` so `crosscad-ir edit-trial verify trials/` cleanly validates all `160` trial JSON files without tripping on benchmark `spec.json`/`registry*.json` files.
+
+### Changed
+- Promoted `profiles/profile-1.4.0.json` and `trials/route2_complex_cases/registry_v14.json` from `draft` to `frozen` / `frozen_v14`; bumped `$id` in `schema/crosscad-ir.schema.json` and `__version__` to `1.4.0`; updated `spec/rfc/RFC-003-profile-1.4.md`, `spec/EXCHANGE_PROFILE.md`, `spec/CONFORMANCE.md` (`58/58` L0–L2), and `README.md`.
+
 ## [1.3.2] - 2026-12-29
 
 > Formal **`L4`** conformance release implementing [RFC-002](spec/rfc/RFC-002-conformance-l4.md) (unanimously signed 3/3 by CATIA, SolidWorks, and Creo on [Issue #69](https://github.com/wudahua/CrossCAD-IR/issues/69)) and staging the Phase 4 Route 2 complex engineering stress-test framework. **All frozen Profile `1.0.0–1.3.0` JSON files, `crosscad-ir` / `crosscad-evidence` schemas, 48 L0 conformance fixtures, 18 `handoff/` packages, 95 L3 evidences, and `matrix/` remain completely untouched.**
