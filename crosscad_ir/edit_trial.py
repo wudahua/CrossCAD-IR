@@ -374,6 +374,9 @@ def summarize_trials(
     for sname in sorted(suites.keys()):
         ordered_suites[sname] = {cad: suites[sname][cad] for cad in sorted(suites[sname].keys())}
 
+    extra_cads = sorted({cad for sdata in ordered_suites.values() for cad in sdata.keys() if cad not in _TARGET_CADS})
+    target_cads = list(_TARGET_CADS) + extra_cads
+
     ordered_links = {k: by_link[k] for k in sorted(by_link.keys())}
 
     feature_substitutions = [
@@ -413,7 +416,7 @@ def summarize_trials(
                 "explicitly_unsupported": 0,
                 "failed_or_silent_loss": 0,
             }
-            for cad in _TARGET_CADS
+            for cad in target_cads
         }
         total_applicable = 0
         total_tested = 0
@@ -486,7 +489,7 @@ def summarize_trials(
         }
 
     l4_certification: dict[str, dict[str, Any]] = {}
-    for cad in _TARGET_CADS:
+    for cad in target_cads:
         pilot_main = sum(
             int(suites.get(s, {}).get(cad, {}).get("task_satisfied", 0))
             for s in _DEFAULT_PILOT_SUITES
@@ -575,12 +578,14 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
     ]
 
     suites: dict[str, dict[str, dict[str, Any]]] = summary["suites"]
+    extra_cads = sorted({cad for sdata in suites.values() for cad in sdata.keys() if cad not in _TARGET_CADS})
+    render_cads = list(_TARGET_CADS) + extra_cads
     pilot_names = list(_DEFAULT_PILOT_SUITES) + [
         s for s in sorted(suites.keys()) if s not in _DEFAULT_PILOT_SUITES and s != "mvp_10_tasks"
     ]
     for sname in pilot_names:
         sdata = suites.get(sname, {})
-        for cad in _TARGET_CADS:
+        for cad in render_cads:
             st = sdata.get(cad)
             if not st:
                 lines.append(f"| `{sname}` | `{cad}` | 未测 | — | — | — | — | — |")
@@ -663,7 +668,9 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
                 "| --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |",
             ]
         )
-        for cad in _TARGET_CADS:
+        for cad in render_cads:
+            if cad not in mvp["by_cad"]:
+                continue
             cs = mvp["by_cad"][cad]
             app = cs["applicable_tasks"]
             tst = cs["tested_tasks"]
@@ -687,7 +694,9 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
                 "| --- | --- | --- | --- | --- | --- |",
             ]
         )
-        for cad in _TARGET_CADS:
+        for cad in render_cads:
+            if cad not in l4_cert:
+                continue
             lc = l4_cert[cad]
             disc = f"{lc['mvp_explicitly_unsupported']} GAP / {lc['mvp_geometry_only']} 仅几何"
             mark = f"✅ `{lc['badge']}`" if lc["certified"] else f"⬜ `{lc['badge']}`"

@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.4.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA-orange)
+![version](https://img.shields.io/badge/version-1.4.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
 
-当前正式版 **`v1.4.0`**（2026-12-30，零触碰历史冻结 Profile `1.0.0–1.3.0`）：正式冻结 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点：`hole.thread`、`cosmetic_thread`、`driving_radius`、`sketch.ref.attach`、`hole.points[]` 及自由曲面/闭合样条升格）**；完成 **`58/58`** L0–L2 标准测试样件、**`124` 份 L3 实机证据 / `118` 条去重矩阵**（`catia -> solidworks` **`13`** [12 严格 + 1 近似]、`catia -> creo` **`13`** [12 严格 + 1 近似]、`solidworks -> catia` **`10/10`**、`solidworks -> creo` **`10/10`**、`creo -> catia` **`5/5`** 与 `creo -> solidworks` **`9/9`**，**6 条有向跨端链 `Profile 1.4` L3 `12/12` 大满贯**）与 **`162/162`** 份已验真 L4 回执（Pilot #0–#3 `69/69`、MVP-10 非 GAP `24/24` 零降级、Route 2 `44/44`，含 **`r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6 task_satisfied` 闭环**及跨端 `1.4` L4 实证 `4/4`：`sw -> catia`、`sw -> creo`、`creo -> catia`、`creo -> solidworks`）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.0](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.0) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.4.1`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对商用三端 `@v1.4.0` 100% 向后兼容）：在 Schema、CLI、归一化、合规测试器与编辑回执汇总中新增第 4 端 **`"freecad"`** 枚举，支持开源第 4 星角 [`MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) 按 [Issue #96](https://github.com/wudahua/CrossCAD-IR/issues/96) 回交 `evidence/freecad/`、`handoff/freecad/` 与 `trials/` PR；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，商用三端已完成 **`58/58`** L0–L2 标准测试样件、**`124` 份 L3 实机证据 / `118` 条去重矩阵**（**6 条有向跨端链 `Profile 1.4` L3 `12/12` 大满贯**）与 **`162/162`** 份已验真 L4 回执（Pilot #0–#3 `69/69`、MVP-10 非 GAP `24/24` 零降级、Route 2 `44/44`，含 **`r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6 task_satisfied` 闭环**及跨端 `1.4` L4 实证 `4/4`：`sw -> catia`、`sw -> creo`、`creo -> catia`、`creo -> solidworks`）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.1) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -68,7 +68,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.0"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.1"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -207,7 +207,7 @@ print(res["verdict"], res["metrics"])
 
 - 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0–L4 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md)、[`trials/SUMMARY.md`](trials/SUMMARY.md) 与上方自动矩阵。
 - Profile `1.0.0–1.4.0` 均已正式冻结（覆盖 40 类草图/实体/曲面/钣金/装配配合/装饰螺纹节点，并完成三方 L0–L4 实机认证）；
-- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.4.0`）锁定依赖；请勿锁定 `main` 分支。
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.4.1`）锁定依赖；请勿锁定 `main` 分支。
 - 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`、`crosscad-edit-trial/0`、`crosscad-edit-trial/1`）。
 
 ---

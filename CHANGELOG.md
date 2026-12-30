@@ -3,6 +3,24 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.1] - 2026-12-31
+
+> Non-breaking patch release enabling **`"freecad"`** as the 4th CAD enum across CrossCAD-IR schemas, CLI, normalizer, conformance runner, and edit-trial summary tooling so standalone open-source repository [`wudahua/MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) can submit `evidence/freecad/`, `handoff/freecad/`, and `trials/` PRs against [Issue #96](https://github.com/wudahua/CrossCAD-IR/issues/96). **100% backward compatible with commercial tri-CAD `@v1.4.0` locks (no forced re-lock). All frozen `profiles/profile-1.{0,1,2,3,4}.0.json`, 58 `conformance/` fixtures & `manifest.json`, `handoff/`, `evidence/`, `matrix/`, and `trials/` remain completely untouched.**
+
+### Added
+- **4th CAD enum `"freecad"`**:
+  - `schema/crosscad-ir.schema.json`: bumped `$id` to `v1.4.1` and added `"freecad"` to `source_cad` enum.
+  - `schema/crosscad-evidence.schema.json` & `schema/crosscad-edit-trial.schema.json`: added `"freecad"` to `link.source_cad` and `link.target_cad` enums.
+  - `crosscad_ir/normalize.py`: added `"freecad": "sketch_frame"` to `_SOURCE_CAD_BASIS_DEFAULTS`.
+  - `crosscad_ir/cli.py`: added `"freecad"` to `conformance run --cad` choices (`sw`, `creo`, `catia`, `freecad`).
+  - `crosscad_ir/conformance.py`: added `_resolve_cad_expect()` fallback for `cad == "freecad"` across all 58 frozen fixtures without editing `conformance/manifest.json` (`L1`: `valid -> accept`, `invalid:* -> reject`; `L2`: `invalid:* -> reject`, `v13_sheet_metal_edge_flange -> gap:GAP_NO_SHEET_METAL_GEOMETRY`, `core_surface_1_1_revolve -> gap:GAP_EXT_PRECONDITION_FAILED`, others `compiled`).
+  - `crosscad_ir/edit_trial.py`: dynamically computes `extra_cads` from `suites` in `summarize_trials()` and `render_summary_markdown()` so `trials/SUMMARY.md` stays zero-drift today and automatically includes `freecad` once receipts arrive.
+- **Regression tests (`tests/test_freecad_enum_v141.py`)**: covers `__version__`, schema self-check, `validate`/`normalize` with `source_cad="freecad"`, evidence/edit-trial schema validation & dynamic `freecad` summary rendering in a temp directory, `run_conformance(level="L1"|"L2", cad="freecad")` on all 58 fixtures (`skipped == 0`), and `cli.main(["conformance", "run", "--level", "L1", "--cad", "freecad", ...])`.
+
+### Changed
+- `crosscad_ir/__init__.py` & `pyproject.toml`: bumped `__version__` to `1.4.1` and added `"freecad"` keyword.
+- `README.md`, `spec/CONFORMANCE.md`, and `AGENTS.md`: updated version badges / `@v1.4.1` install links, added the `FreeCAD` column (L0 `✅` pending `handoff/freecad/`, L1/L2 `◐`, L3/L4 `🚧` until official PR reports arrive), and added `[TO:FREECAD]` / `[FROM:FREECAD]` routing rules.
+
 ## [1.4.0] - 2026-12-30
 
 > **Frozen `Profile 1.4.0` (`change:A-minor`, [RFC-003](spec/rfc/RFC-003-profile-1.4.md))**: unanimously signed 3/3 by SolidWorks, CATIA, and Creo on [Issue #73](https://github.com/wudahua/CrossCAD-IR/issues/73) and verified across all three live CAD kernels (`L1–L4` closure: CATIA [PR #83](https://github.com/wudahua/CrossCAD-IR/pull/83) `8744c22`, SolidWorks [PR #85](https://github.com/wudahua/CrossCAD-IR/pull/85) `227c95d`, Creo [PR #86](https://github.com/wudahua/CrossCAD-IR/pull/86) `1736c53`). **All historical frozen Profile `1.0.0–1.3.0` JSON files and the original 48 L0 conformance fixtures remain untouched.**
