@@ -22,7 +22,7 @@ class TestPhase3Foundation(unittest.TestCase):
         ev_dir = REPO_ROOT / "evidence"
         full_view = cx.matrix.build_version_view(ev_dir)
         self.assertEqual(full_view["view_schema"], "crosscad-matrix-view/1")
-        self.assertEqual(full_view["total_matched_records"], 101)
+        self.assertEqual(full_view["total_matched_records"], 108)
         self.assertEqual(len(full_view["links"]), 9)
         for info in full_view["links"].values():
             self.assertEqual(info["untested_fixtures_count"], 0)

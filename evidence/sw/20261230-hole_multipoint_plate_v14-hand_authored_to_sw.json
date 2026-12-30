@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
+  "fixture_sha256": "691b4ba8f54fe54bd6a408a80b985ff9ec285d5794047aeead5e3608e4042405",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.0",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.452798488278465e-16,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.124140000930874e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "notes": "4-point coplanar through hole.points[] plate (80x50x12mm - 4x D6mm); final_reload vs exact analytic baseline on SolidWorks 32.4.0.",
+  "run_at": "2026-12-30T04:56:17.183395+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

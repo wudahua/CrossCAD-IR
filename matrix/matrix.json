@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 101,
+  "evidence_records": 108,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -93,10 +93,10 @@
     "catia -> solidworks": {
       "source_cad": "catia",
       "target_cad": "solidworks",
-      "total": 11,
+      "total": 13,
       "counts": {
-        "PASS_CORE_STRICT": 11,
-        "PASS_APPROXIMATED": 0,
+        "PASS_CORE_STRICT": 12,
+        "PASS_APPROXIMATED": 1,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
@@ -105,9 +105,16 @@
         "MCP_Solidworks_Mechdog 0.30.1",
         "MCP_Solidworks_Mechdog 0.33.0+dev",
         "MCP_Solidworks_Mechdog 0.33.3",
-        "MCP_Solidworks_Mechdog 0.34.3"
+        "MCP_Solidworks_Mechdog 0.34.3",
+        "MCP_Solidworks_Mechdog 0.35.0"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/catia/catia_assoc_curved_visor_v14/model.ir.json",
+          "result": "PASS_APPROXIMATED",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "CATIA V5 B30 SP0 native Profile 1.4 handoff (PR #88: driving_radius arc_3point + curve_normal/point_on_curve attach + closed periodic spline window cut + combine + mirror_body) replayed with final_reload on SolidWorks 32.4.0 vs catia baseline.json. Outer visor shell & tight bbox match CATIA to 7.6e-8 m (consistent with v13 visor 8.99e-8); delta (dV=+12.26 mm^3, 0.0727% part / 0.935% cutout) is solely from SW CreateSpline3 vs CATIA AddNewSpline knot parameterization on through-point spline(closed=true). All 6 metrics within approximated tolerances."
+        },
         {
           "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -173,6 +180,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T07:56:42.998413+00:00",
           "notes": "PR #40 Phase-2 advanced assembly replay (3 comps, 7 mates incl. tangent + angle + datum_plane dir-inferred + concentric + coincident + 1-side lock) vs catia baseline.json; 10/10 nodes COMPLETED in 24.58s, final_reload verified on SolidWorks 32.4.0 with PR #38 assembly_metrics (0.0 m / 0.0 deg pose error, 7/7 solved)."
+        },
+        {
+          "fixture": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "CATIA V5 B30 SP0 native Profile 1.4 handoff (PR #88: hole.points[] + blind ISO M10x1.5 hole.thread + external blind M24x2 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs catia baseline.json; 2 native CosmeticThread features created."
         }
       ]
     },
@@ -551,9 +564,9 @@
     "hand_authored -> solidworks": {
       "source_cad": "hand_authored",
       "target_cad": "solidworks",
-      "total": 14,
+      "total": 19,
       "counts": {
-        "PASS_CORE_STRICT": 14,
+        "PASS_CORE_STRICT": 19,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -562,9 +575,28 @@
       "servers": [
         "MCP_Solidworks_Mechdog 0.30.0",
         "MCP_Solidworks_Mechdog 0.31.0",
-        "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)"
+        "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)",
+        "MCP_Solidworks_Mechdog 0.35.0"
       ],
       "fixtures": [
+        {
+          "fixture": "conformance/valid/core/associative_arc_sweep_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "Profile 1.4 associative driving_radius arc_3point + curve_normal/point_on_curve attach + surface_sweep + thicken + combine; final_reload self-consistency verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/core/closed_spline_boss_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "Profile 1.4 promoted closed=true periodic cubic spline boss extrude (CreateSpline3 SimulateNaturalEnds=false); final_reload self-consistency verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/core/cosmetic_thread_external_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "External blind ISO M10x1.5 cosmetic_thread (minor 8.376mm, depth 12mm, start_face Z=26mm); final_reload vs exact analytic baseline on SolidWorks 32.4.0; native CosmeticThread present."
+        },
         {
           "fixture": "conformance/valid/core/draft_neutral_block.json",
           "result": "PASS_CORE_STRICT",
@@ -576,6 +608,18 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:59:22.811962+00:00",
           "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "4-point coplanar through hole.points[] plate (80x50x12mm - 4x D6mm); final_reload vs exact analytic baseline on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "conformance/valid/core/hole_threaded_blind_v14.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-30T04:56:17.183395+00:00",
+          "notes": "ISO M10x1.5 blind tapped hole (tap drill 8.5mm, depth 15mm, thread depth 12mm); final_reload vs exact analytic baseline on SolidWorks 32.4.0; native CosmeticThread present."
         },
         {
           "fixture": "conformance/valid/core/rib_normal_single_side.json",

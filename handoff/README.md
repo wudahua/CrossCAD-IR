@@ -47,7 +47,7 @@ handoff/
 
 ### `handoff/solidworks/`
 
-- **原件来源**：`wudahua/MCP_Solidworks_Mechdog@v0.30.1`（前 2 件）及 `v0.31.0`（后 2 件，SolidWorks 2024 SP4 `32.4.0` 原生构建并通过 `final_reload` 6 项全量基准采集与回环核验；经 `crosscad_export.tighten_ir_to_profile()` 导出并通过 `crosscad-ir validate` 0 错误 0 缺口）
+- **原件来源**：`wudahua/MCP_Solidworks_Mechdog@v0.30.1`（前 2 件）、`v0.31.0`（中间 2 件）及 `v0.35.0`（后 2 件 Profile `1.4.0` 原生零件包，SolidWorks 2024 SP4 `32.4.0` 原生构建并通过 `final_reload` 6 项全量基准采集与回环核验；经 `crosscad_export.tighten_ir_to_profile()` 导出并通过 `crosscad-ir@1.4.0 validate` 0 错误 0 缺口）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
@@ -55,6 +55,8 @@ handoff/
 | [`sw_stepped_block_with_var_fillet`](solidworks/sw_stepped_block_with_var_fillet/) | `crosscad-ir/1.2` | `7567588ed83eada2c2b6cf643bd77d9f061de9216b21935b88a7cdaafb33b933` | `48b773a7182b40a2e94cb38516baaea1682e73cefb8fdb2e89eeea1dc4ce15d3` |
 | [`sw_revolved_flanged_shaft`](solidworks/sw_revolved_flanged_shaft/) | `crosscad-ir/1.1` | `fcd3719a00a27d25b13e97257e4737fb75bed5286a2c5b8fa073691b2cf82178` | `7518afc03fc7cf1d4452ac9dcafcbbc78db1840e1c40d2574bda3d8e36335688` |
 | [`sw_bolt_circle_surface_cut_flange`](solidworks/sw_bolt_circle_surface_cut_flange/) | `crosscad-ir/1.2` | `54ebbb979039da92d3a38687c07746568290dbb13a3922e2f4db4fbdfa610bd1` | `b819a9282d5e5ab07a1753f00f7a3ae54dda997f590fc87f41ad364087d01cf1` |
+| [`sw_threaded_manifold_plate_v14`](solidworks/sw_threaded_manifold_plate_v14/) | `crosscad-ir/1.4` | `21c87da71e4886c769b9563f2eaa8c914f189a2658426356fe9de8e431bf458d` | `caae887d3f1fcb191a4567ab2185bbb70b5db692a0ce592babd58026ca10ad5b` |
+| [`sw_assoc_curved_bracket_v14`](solidworks/sw_assoc_curved_bracket_v14/) | `crosscad-ir/1.4` | `239c80b43971790a2317e58993cceab967d302dd2f0a0e6a79b8d730c07f1e6c` | `b5d21bf99a0e2c7fc327e50b3f1465dd33a0c9e1feff56f4c104307599a25f2e` |
 
 #### 装配交接包（`crosscad-package/1`，纯 Layer 1）
 

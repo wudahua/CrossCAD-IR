@@ -377,6 +377,37 @@ class TestProfile14(unittest.TestCase):
         self.assertEqual(s2["metrics"]["through_windows"], 2)
         self.assertAlmostEqual(s2["metrics"]["cg_y_m"], 0.0, delta=1e-5)
 
+        for ev_name, want_result in (
+            ("20261230-hole_threaded_blind_v14-hand_authored_to_sw.json", "PASS_CORE_STRICT"),
+            ("20261230-cosmetic_thread_external_v14-hand_authored_to_sw.json", "PASS_CORE_STRICT"),
+            ("20261230-hole_multipoint_plate_v14-hand_authored_to_sw.json", "PASS_CORE_STRICT"),
+            ("20261230-associative_arc_sweep_v14-hand_authored_to_sw.json", "PASS_CORE_STRICT"),
+            ("20261230-closed_spline_boss_v14-hand_authored_to_sw.json", "PASS_CORE_STRICT"),
+            ("20261230-catia_threaded_flanged_hub_v14-catia_to_sw.json", "PASS_CORE_STRICT"),
+            ("20261230-catia_assoc_curved_visor_v14-catia_to_sw.json", "PASS_APPROXIMATED"),
+        ):
+            ep = REPO_ROOT / "evidence/sw" / ev_name
+            _assert_utf8_lf(self, ep)
+            ev = json.loads(ep.read_text(encoding="utf-8"))
+            self.assertEqual(ev["result"], want_result)
+            self.assertEqual(ev["verify_mode"], "final_reload")
+            self.assertEqual(cx.evidence.verify_file(ep, repo_root=REPO_ROOT), [])
+
+        for pkg_name, exp_nodes in (
+            ("sw_threaded_manifold_plate_v14", 7),
+            ("sw_assoc_curved_bracket_v14", 6),
+        ):
+            pdir = REPO_ROOT / "handoff/solidworks" / pkg_name
+            for fn in ("manifest.json", "model.ir.json", "baseline.json"):
+                _assert_utf8_lf(self, pdir / fn)
+            man = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(man["schema_version"], "crosscad-ir/1.4")
+            self.assertEqual(man["source_cad"], "solidworks")
+            self.assertEqual(man["node_count"], exp_nodes)
+            ir = json.loads((pdir / "model.ir.json").read_text(encoding="utf-8"))
+            rep = cx.validate(ir, profile="1.4")
+            self.assertTrue(rep.ok, msg=f"{pkg_name}: {rep.errors}")
+
 
 if __name__ == "__main__":
     unittest.main()

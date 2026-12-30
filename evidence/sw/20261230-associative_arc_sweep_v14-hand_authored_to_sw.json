@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/associative_arc_sweep_v14.json",
+  "fixture_sha256": "87d8bfc0d6b211cec18781350fd94e67b13c424952b80f58a7fd7650700661b1",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.0",
+    "crosscad_ir_package": "1.4.0"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": 0.0,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "notes": "Profile 1.4 associative driving_radius arc_3point + curve_normal/point_on_curve attach + surface_sweep + thicken + combine; final_reload self-consistency verified on SolidWorks 32.4.0.",
+  "run_at": "2026-12-30T04:56:17.183395+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
