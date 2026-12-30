@@ -270,6 +270,45 @@ class TestProfile14(unittest.TestCase):
             delta=1e-12,
         )
 
+    def test_stage3_catia_r2_04_v14_and_l3_evidence(self) -> None:
+        rdir = REPO_ROOT / "trials/route2_complex_cases/receipts/catia"
+        s1_path = rdir / "catia_r2_04_v14_step1_wall_thickness.trial.json"
+        s2_path = rdir / "catia_r2_04_v14_step2_path_radius.trial.json"
+        for p in (s1_path, s2_path):
+            _assert_utf8_lf(self, p)
+        s1 = json.loads(s1_path.read_text(encoding="utf-8"))
+        s2 = json.loads(s2_path.read_text(encoding="utf-8"))
+        self.assertEqual(cx.edit_trial.verify_dict(s1, repo_root=REPO_ROOT), [])
+        self.assertEqual(cx.edit_trial.verify_dict(s2, repo_root=REPO_ROOT), [])
+        self.assertEqual(s1["verdict"], "task_satisfied")
+        self.assertEqual(s2["verdict"], "task_satisfied")
+        self.assertTrue(s2["session_cleared"])
+        self.assertEqual(s2["targeting"]["candidate_count"], 1)
+        self.assertEqual(s2["previous_trial_id"], s1["trial_id"])
+        self.assertEqual(
+            s2["source_baseline"]["initial_target_file_sha256"],
+            s1["native_write"]["post_edit_target_file_sha256"],
+        )
+        self.assertAlmostEqual(s2["metrics"]["surf_visor_trimmed_45deg_area_m2"], 0.0021773687187123187, delta=1e-7)
+        self.assertAlmostEqual(s2["metrics"]["wall_thickness_m"], 0.006, delta=1e-5)
+        self.assertAlmostEqual(s2["metrics"]["bbox_dx_m"], 0.07182485578727797, delta=5e-5)
+        self.assertAlmostEqual(s2["metrics"]["bbox_dy_m"], 0.13435028842544405, delta=5e-5)
+        self.assertEqual(s2["metrics"]["body_count"], 1)
+        self.assertEqual(s2["metrics"]["through_windows"], 2)
+        self.assertAlmostEqual(s2["metrics"]["cg_y_m"], 0.0, delta=1e-6)
+
+        for ev_name in (
+            "20261230-hole_threaded_blind_v14-hand_authored-catia.json",
+            "20261230-cosmetic_thread_external_v14-hand_authored-catia.json",
+            "20261230-hole_multipoint_plate_v14-hand_authored-catia.json",
+        ):
+            ep = REPO_ROOT / "evidence/catia" / ev_name
+            _assert_utf8_lf(self, ep)
+            ev = json.loads(ep.read_text(encoding="utf-8"))
+            self.assertEqual(ev["result"], "PASS_CORE_STRICT")
+            self.assertEqual(ev["verify_mode"], "final_reload")
+            self.assertEqual(cx.evidence.verify_file(ep, repo_root=REPO_ROOT), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,199 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-r2-04-v14-step1-wall-thickness",
+  "case_id": "route2_complex_cases:r2_04_v14_associative_curved_frame",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.18.0",
+    "crosscad_ir_package": "1.3.2-draft (a68778b)"
+  },
+  "source_baseline": {
+    "fixture": "trials/route2_complex_cases/cases/r2_04_v14_associative_curved_frame/model.ir.json",
+    "fixture_sha256": "94a8a7818085d8d4a9181081c282a62b5564601e13b5b44d8b8846911be62c0f",
+    "initial_target_file_sha256": "1c3bbf6ed043b7f83d96618eb99dc1602ae1ca072b50a2f16e4d7cf78efab93b",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "solid_visor_half",
+    "parameter": "thickness",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "solid_visor_half.thickness"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:solid_visor_half",
+      "parameter:thickness",
+      "catia_params:R2_04_V14\\零件几何体\\加厚曲面.1\\第一偏移,R2_04_V14\\零件几何体\\加厚曲面.1\\第二偏移"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 2,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "6624268bab7a5fa1ef7d68380d039ae282c3e5df7588b979e7cb7e569097fb31",
+    "previous_file_preserved": true,
+    "readback_after": 0.003
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sk_sweep_path",
+        "source_type": "sketch",
+        "target_op": "Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter)",
+        "valid_edit_domain": "coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true",
+        "breaks_on": "multi-segment mixed sketch profile or oblique 3D non-canonical path plane"
+      },
+      {
+        "source_node_id": "sk_sweep_prof,sk_window_cut,sk_arm_boss",
+        "source_type": "sketch",
+        "target_op": "Lowered ref.attach sketches to associative GSD wireframe (PointOnCurveFromPercent -> PlaneNormal/PlaneOffsetPt -> PointOnPlaneWithReference -> Circle3Points/Spline/Polyline + PadFromRef/PocketFromRef)",
+        "valid_edit_domain": "single-entity open/closed attached profiles (arc_3point, rectangle, spline, circle) tracking driving curve radius changes",
+        "breaks_on": "multi-loop profiles or replacing the upstream driving arc with a disconnected curve"
+      },
+      {
+        "source_node_id": "solid_full_frame",
+        "source_type": "mirror_body",
+        "target_op": "Lowered to whole-body catia_mirror(plane='zx', allow_body_mirror=True)",
+        "valid_edit_domain": "merge_solids=true across canonical origin datum planes (front/top/right)",
+        "breaks_on": "merge_solids=false or non-zero plane offset"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "surf_visor_trimmed_45deg_area_m2",
+        "expected": 0.001938966596963484,
+        "actual": 0.0019389665969635054,
+        "unit": "m2",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.06889592359914345,
+        "actual": 0.06889592400000001,
+        "unit": "meters",
+        "tol": 5e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "bbox_dy_m",
+        "expected": 0.1202081528017131,
+        "actual": 0.12020816000000001,
+        "unit": "meters",
+        "tol": 5e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "through_windows",
+        "expected": 2,
+        "actual": 2,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_y_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "meters",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_sweep_path.profile[0].arc_radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-30T01:54:35+00:00",
+  "operator": "MCP_CATIA_MechDog:b30-sp0-live",
+  "notes": "RFC-003 Stage 3 live CATIA B30 SP0 r2_04_v14 Step 1: symmetric thicken half-thickness 2 -> 3 mm (total wall 4 -> 6 mm); solid-only bbox verified with construction surfaces hidden; both mirrored through-windows verified via pocket inactivation dV=1966.6221 mm3 (1.5x of Step 0 dV=1311.0768 mm3).",
+  "metrics": {
+    "volume_m3": 2.3930671e-05,
+    "surface_area_m2": 0.0114995933,
+    "cg_y_m": 0.0,
+    "cg_m": [
+      0.0691028,
+      0.0,
+      0.0
+    ],
+    "bbox_dx_m": 0.06889592400000001,
+    "bbox_dy_m": 0.12020816000000001,
+    "bbox_dz_m": 0.03157206,
+    "body_count": 1,
+    "through_windows": 2,
+    "window_cut_delta_volume_mm3": 1966.6221,
+    "surf_visor_60deg_area_m2": 0.00258528879595132,
+    "surf_visor_trimmed_45deg_area_m2": 0.0019389665969635054,
+    "wall_thickness_m": 0.006,
+    "t1_mm": 3.0,
+    "t2_mm": 3.0,
+    "main_body_shapes": [
+      "加厚曲面.1",
+      "凹槽.1",
+      "添加.1",
+      "镜像.1"
+    ]
+  }
+}
