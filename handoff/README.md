@@ -69,12 +69,14 @@ handoff/
 
 ### `handoff/creo/`
 
-- **原件来源**：`wudahua/MCP_CREO_MechDog@v0.128.2`（Creo Parametric 10.0.0.0 原生构建并通过 `final_reload` 按密度 `1000 kg/m³` 采集 6/6 全指标、`inertia_product_sign="physics"`；经原生 `export_ir_source(include_history_anchors=true)` → `normalize_creo_ir_source()` 导出，并通过 `crosscad-ir validate` 0 错误 0 缺口、`extensions_required` 为空，确保 CATIA / SolidWorks 直接回放）
+- **原件来源**：`wudahua/MCP_CREO_MechDog@v0.128.2`（前 2 件）及 `0.135.1`（commit `50dfd3b9`，后 2 件 Profile `1.4.0` 原生零件包）（Creo Parametric 10.0.0.0 原生构建并通过 `final_reload` 按密度 `1000 kg/m³` 采集 6/6 全指标、`inertia_product_sign="physics"`，独立 `final_reload` 自回放 6 项指标全 `0.0` `PASS_CORE_STRICT`；通过 `crosscad-ir@1.4.0 validate` 0 错误 0 缺口、`extensions_required` 为空，确保 CATIA / SolidWorks 直接回放）
 
 | 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
 | --- | --- | --- | --- |
 | [`creo_plate_with_hole_fillet`](creo/creo_plate_with_hole_fillet/) | `crosscad-ir/1.1` | `d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c` | `4d1a48ba96932e42c4675bf132c1402ab6f0dad4fd788b8e30c56daf968bfd78` |
 | [`creo_revolved_flanged_shaft`](creo/creo_revolved_flanged_shaft/) | `crosscad-ir/1.2` | `5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2` | `0ad96ffa0bfe71a1d8e2259550bc15149ffe6a61dd4c8524b3eb932146942860` |
+| [`creo_threaded_manifold_block_v14`](creo/creo_threaded_manifold_block_v14/) | `crosscad-ir/1.4` | `e449c1195aa7284add1d5b628d87b82ae9a02699486b232c9acc771849b8d3f6` | `18d0070d5a43c1477f03a8cdf4a1484ac69f5bc0fd90ba7b0b7fa36497c35dbc` |
+| [`creo_assoc_curved_mount_v14`](creo/creo_assoc_curved_mount_v14/) | `crosscad-ir/1.4` | `7dc2deaca6b1a7a6f4f658df41c1d30c9d2f283427a6045c1db9037e13600b3d` | `7f7acdd369c1b95cedcb1d3360e8e01f2b28af5cd857767060fe42d93d736e4f` |
 
 #### 装配交接包（纯 Layer 1）
 

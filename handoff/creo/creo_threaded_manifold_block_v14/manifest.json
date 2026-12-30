@@ -1,0 +1,11 @@
+{
+  "package_schema": "crosscad-package/1",
+  "schema_version": "crosscad-ir/1.4",
+  "source_cad": "creo",
+  "ir_file": "model.ir.json",
+  "baseline_file": "baseline.json",
+  "ir_sha256": "e449c1195aa7284add1d5b628d87b82ae9a02699486b232c9acc771849b8d3f6",
+  "baseline_sha256": "18d0070d5a43c1477f03a8cdf4a1484ac69f5bc0fd90ba7b0b7fa36497c35dbc",
+  "node_count": 7,
+  "gaps": []
+}

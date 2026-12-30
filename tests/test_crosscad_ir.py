@@ -873,7 +873,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
         sw_ir_files = sorted((handoff_root / "solidworks").rglob("model.ir.json"))
         self.assertEqual(len(sw_ir_files), 6)
         creo_ir_files = sorted((handoff_root / "creo").rglob("model.ir.json"))
-        self.assertEqual(len(creo_ir_files), 2)
+        self.assertEqual(len(creo_ir_files), 4)
         for creo_ir in creo_ir_files:
             creo_doc = json.loads(creo_ir.read_text(encoding="utf-8-sig"))
             self.assertFalse(

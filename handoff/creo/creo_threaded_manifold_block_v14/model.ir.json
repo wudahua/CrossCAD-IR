@@ -1,0 +1,183 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "source_cad": "creo",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.072,
+          "height": 0.052
+        }
+      ]
+    },
+    {
+      "id": "pad_base",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.014
+    },
+    {
+      "id": "sk_boss",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.014
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.014
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "radius": 0.01
+        }
+      ]
+    },
+    {
+      "id": "pad_boss",
+      "type": "extrude",
+      "sketch": "sk_boss",
+      "operation": "boss",
+      "end": "blind",
+      "reversed": false,
+      "depth": 0.02
+    },
+    {
+      "id": "holes_mount",
+      "type": "hole",
+      "points": [
+        [
+          0.027,
+          0.017,
+          0.014
+        ],
+        [
+          -0.027,
+          0.017,
+          0.014
+        ],
+        [
+          -0.027,
+          -0.017,
+          0.014
+        ],
+        [
+          0.027,
+          -0.017,
+          0.014
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.006,
+      "through": true
+    },
+    {
+      "id": "hole_port",
+      "type": "hole",
+      "diameter": 0.0068,
+      "point": [
+        0.0,
+        0.0,
+        0.034
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth": 0.016,
+      "thread": {
+        "standard": "ISO_METRIC",
+        "designation": "M8x1.25",
+        "major_diameter": 0.008,
+        "pitch": 0.00125,
+        "handedness": "right",
+        "depth": 0.012
+      }
+    },
+    {
+      "id": "ext_thread_boss",
+      "type": "cosmetic_thread",
+      "placement": "external",
+      "face": {
+        "kind": "cylinder",
+        "near": [
+          0.007071068,
+          0.007071068,
+          0.024
+        ],
+        "radius": 0.01
+      },
+      "start_face": {
+        "kind": "plane",
+        "near": [
+          0.007,
+          0.0,
+          0.034
+        ],
+        "dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "standard": "ISO_METRIC",
+      "designation": "M20x2.5",
+      "major_diameter": 0.02,
+      "pitch": 0.0025,
+      "depth": 0.016,
+      "handedness": "right"
+    }
+  ]
+}
