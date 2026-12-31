@@ -1,0 +1,40 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+  "fixture_sha256": "5d86b12551fc0f03d31ec353247042fd7822443f8918ba1a9298c78492dffaac",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "94ef93b659fc662f75444e6dfd49484213c9dd5e5bbc5d7f6fa6277042f58c12",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Phase 6.5 (#114) open-sheet pilot s06a_knit_two_sheets_zero_gap final_reload verified on SolidWorks 32.4.0 (MCP 0.35.4, crosscad-ir 1.4.2); solid_bodies=0, area_centroid=[0.0, 0.0, 0.0], free_edge_count=4.",
+  "run_at": "2026-12-31T07:46:52.687426+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "output_kind": "open_sheet",
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  }
+}
