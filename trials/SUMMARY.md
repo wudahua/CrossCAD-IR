@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`162`（合法 `162` / 校验错误 `0`）
-- **静默丢失拦截数**：`6`
-- **去重特征替代声明**：`39`
-- **三分类待证条目**：`13`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `10` / `verification_gap`: `2`）
+- **总回执数**：`172`（合法 `172` / 校验错误 `0`）
+- **静默丢失拦截数**：`7`
+- **去重特征替代声明**：`42`
+- **三分类待证条目**：`15`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `11` / `verification_gap`: `3`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -14,18 +14,23 @@
 | `pilot_00_ab_hole_plate` | `catia` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_CATIA_MechDog 1.13.0` |
 | `pilot_00_ab_hole_plate` | `creo` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_00_ab_hole_plate` | `solidworks` | 8 | 4/4 | 4/4 | 3 | 1 | `MCP_Solidworks_Mechdog 0.34.0` |
+| `pilot_00_ab_hole_plate` | `freecad` | 8 | 4/4 | 4/4 | 2 | 1 | `MCP_FreeCAD_MechDog 0.1.35` |
 | `pilot_01_mounting_plate` | `catia` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_01_mounting_plate` | `solidworks` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_Solidworks_Mechdog 0.34.0` |
+| `pilot_01_mounting_plate` | `freecad` | 未测 | — | — | — | — | — |
 | `pilot_02_bent_pipe` | `catia` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_02_bent_pipe` | `creo` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.2` |
 | `pilot_02_bent_pipe` | `solidworks` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
+| `pilot_02_bent_pipe` | `freecad` | 未测 | — | — | — | — | — |
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
+| `pilot_03_adjustable_asm` | `freecad` | 未测 | — | — | — | — | — |
 | `route2_complex_cases` | `catia` | 14 | 12/14 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
 | `route2_complex_cases` | `creo` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
 | `route2_complex_cases` | `solidworks` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1` |
+| `route2_complex_cases` | `freecad` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_FreeCAD_MechDog 0.1.35` |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
 
@@ -34,12 +39,15 @@
 | `catia -> creo` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `catia -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 5 | 5 | 5 | 0 | 0 | 0 |
+| `creo -> freecad` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `creo -> solidworks` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
+| `hand_authored -> freecad` | 8 | 4 | 4 | 4 | 4 | 1 |
 | `hand_authored -> solidworks` | 47 | 41 | 40 | 6 | 6 | 2 |
 | `solidworks -> catia` | 3 | 3 | 3 | 0 | 0 | 0 |
 | `solidworks -> creo` | 3 | 3 | 3 | 0 | 0 | 0 |
+| `solidworks -> freecad` | 1 | 1 | 1 | 0 | 0 | 0 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
@@ -53,6 +61,7 @@
 | `mvp_10_tasks` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(RELATION_LINKED_PLANAR_OFFSET) | Planar rectangle with linked sketch dimensions and datum Z. | Nonplanar offsets or changes to boundary topology. |
 | `pilot_00_ab_hole_plate` | `catia` | `cut_hole` (`extrude`) | Pocket.1 (LimitMode=0 blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `creo` | `cut_hole` (`extrude`) | cut_hole (depth_type=blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
+| `pilot_00_ab_hole_plate` | `freecad` | `cut_hole` (`extrude`) | PartDesign::Pocket (Type=Length blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `solidworks` | `cut_hole` (`extrude`) | Cut-Extrude1 (blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_01_mounting_plate` | `catia` | `mir_cbore_row2` (`mirror`) | RectPattern.2 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | synchronized edits to RectPattern.1 & RectPattern.2 spacing/count plus pad_base.depth via Z formulas | editing only RectPattern.1 without updating RectPattern.2, or deleting assoc_sk_cbore_seed_*_z formulas |
 | `pilot_01_mounting_plate` | `catia` | `mir_row2` (`mirror`) | RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits | moving mir_row2 plane away from y=0 without recomputing dir2_spacing |
@@ -80,6 +89,8 @@
 | `route2_complex_cases` | `creo` | `surf_bracket` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory start (FEAT-260); trajectory remains associatively linked to SK_ARC_PATH | Editing SK_ARC_PATH driving arc radius (70->80 mm) propagates to swept surface, thicken, and point_on_curve(at=0.5) Ø12 cut_win hole | Editing standalone sk_sec_arc independently without updating sweep section |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260) | Editing downstream thicken/cuts preserves the swept visor surface | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260); trajectory remains associatively linked to SK_SWEEP_PATH | Editing SK_SWEEP_PATH driving arc radius (80->90 mm) and downstream thicken/cuts preserves the swept visor surface and Pappus area | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
+| `route2_complex_cases` | `freecad` | `sk_arc_path` (`sketch`) | Constrained Sketcher arc_3point with fixed center/angles and single named Radius constraint sk_arc_path__arc_radius | coplanar single arc_3point on canonical XY plane with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
+| `route2_complex_cases` | `freecad` | `surf_sweep,thicken,hole_attach` (`surface_sweep`) | AttachmentSupport NormalToEdge/FrenetTB + Part::Sweep + paired Part::Offset expression (= -2 * thk_neg.Value) + Part::Extrusion + Part::Cut | single open arc section swept along driving arc path with symmetric thicken and point_on_curve cylindrical hole | replacing the upstream driving arc with a disconnected curve or switching thicken side from both |
 | `route2_complex_cases` | `solidworks` | `sk_arc_path` (`sketch`) | Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension D1@草图1 | coplanar single arc/arc_3point sketch profile with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
 | `route2_complex_cases` | `solidworks` | `sk_sec_arc,sk_mount_hole` (`sketch`) | Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / point_on_curve offset RefPlane + anchor_to_ref_point | single-entity open/closed attached profiles tracking driving curve radius changes | replacing the upstream driving curve with a disconnected entity |
 | `route2_complex_cases` | `solidworks` | `sk_sweep_path` (`sketch`) | Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension | single arc/arc_3point sketch profile with driving_radius=true | multi-segment mixed sketch profile |
@@ -93,6 +104,8 @@
 | `catia-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m (LimitMode=0) |
 | `creo-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True |
 | `creo-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole:through_all_flattened_to_blind |
+| `freecad-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `freecad` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True; error=Invalid non-positive requested value: 0.0 |
+| `freecad-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `freecad` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all |
 | `sw-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | modify_dimension(0.0 m) rejected/quarantined: COMPLETED \| state_version=78 \| document=guard03_failed_regen.SLDPRT \| sketch=None \| features=[] \| result_geometry={"dimension": "D1@\u51f8\u53f0-\u62c9\u4f381@guard03_failed_regen.Part", "requested": 0.0, "effective": 0.02} |
 | `sw-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m |
 | `catia-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m) |
@@ -112,6 +125,7 @@
 | `catia` | 8 | 8 | 0 | 7/8 (88%) ｜ 7/8 (88%) | 7/8 (88%) ｜ 7/8 (88%) | 0 | 1 | 0 |
 | `creo` | 8 | 8 | 0 | 8/8 (100%) ｜ 8/8 (100%) | 8/8 (100%) ｜ 8/8 (100%) | 0 | 0 | 0 |
 | `solidworks` | 9 | 9 | 0 | 9/9 (100%) ｜ 9/9 (100%) | 9/9 (100%) ｜ 9/9 (100%) | 0 | 0 | 0 |
+| `freecad` | 0 | 0 | 0 | — ｜ — | — ｜ — | 0 | 0 | 0 |
 
 ## 6. 正式 L4 合规认证核验（RFC-002）
 
@@ -120,3 +134,4 @@
 | `catia` | 17/17 | 6/6 | 7/8 (88%) | 1 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 7/8, 1 GAP)` |
 | `creo` | 17/17 | 6/6 | 8/8 (100%) | 0 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 8/8)` |
 | `solidworks` | 17/17 | 6/6 | 9/9 (100%) | 0 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 9/9)` |
+| `freecad` | 4/17 | 4/6 | — | 0 GAP / 0 仅几何 | ⬜ `NOT CERTIFIED` |

@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 162)
-        self.assertEqual(summary["valid_receipts"], 162)
+        self.assertEqual(summary["total_receipts"], 172)
+        self.assertEqual(summary["valid_receipts"], 172)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -742,6 +742,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["pilot_00_ab_hole_plate"]["catia"]["total"], 8)
         self.assertEqual(suites["pilot_00_ab_hole_plate"]["creo"]["total"], 8)
         self.assertEqual(suites["pilot_00_ab_hole_plate"]["solidworks"]["total"], 8)
+        self.assertEqual(suites["pilot_00_ab_hole_plate"]["freecad"]["total"], 8)
         self.assertEqual(suites["pilot_01_mounting_plate"]["catia"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["creo"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["solidworks"]["total"], 10)
@@ -763,6 +764,8 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["total"], 15)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["task_satisfied"], 14)
         self.assertEqual(suites["route2_complex_cases"]["solidworks"]["explicitly_unsupported"], 1)
+        self.assertEqual(suites["route2_complex_cases"]["freecad"]["total"], 2)
+        self.assertEqual(suites["route2_complex_cases"]["freecad"]["task_satisfied"], 2)
 
         sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
         self.assertIn("mir_row2", sub_nodes)
@@ -774,7 +777,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_semantic": 1, "B_adapter_codec": 10, "verification_gap": 2},
+            {"A_protocol_semantic": 1, "B_adapter_codec": 11, "verification_gap": 3},
         )
 
         mvp = summary["mvp_10_scoreboard"]

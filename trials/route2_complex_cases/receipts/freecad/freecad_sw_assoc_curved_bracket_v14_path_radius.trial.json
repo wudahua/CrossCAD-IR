@@ -1,0 +1,181 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-sw-assoc-curved-bracket-v14-path-radius",
+  "case_id": "route2_complex_cases:sw_assoc_curved_bracket_v14",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
+    "fixture_sha256": "239c80b43971790a2317e58993cceab967d302dd2f0a0e6a79b8d730c07f1e6c",
+    "initial_target_file_sha256": "c01d7bf4340695b6edf4d39162d249154950998d498cfad23b54c4eaa9490d85",
+    "l3_evidence_ref": "evidence/freecad/20261231-sw_assoc_curved_bracket_v14-solidworks-freecad.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_arc_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.07,
+    "requested_value": 0.08,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_arc_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_arc_path",
+      "parameter:profile[0].arc_radius",
+      "freecad_constraint:sk_arc_path__arc_radius"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.07000000062678552
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "b4125cf23072623cbb9d8388aa296246c24ba9ec07f343993a415a2b5adc0da4",
+    "previous_file_preserved": true,
+    "readback_after": 0.08
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sk_arc_path",
+        "source_type": "sketch",
+        "target_op": "Constrained Sketcher arc_3point with fixed center/angles and single named Radius constraint sk_arc_path__arc_radius",
+        "valid_edit_domain": "coplanar single arc_3point on canonical XY plane with driving_radius=true",
+        "breaks_on": "multi-segment mixed sketch profile or oblique 3D non-canonical path plane"
+      },
+      {
+        "source_node_id": "surf_sweep,thicken,hole_attach",
+        "source_type": "surface_sweep",
+        "target_op": "AttachmentSupport NormalToEdge/FrenetTB + Part::Sweep + paired Part::Offset expression (= -2 * thk_neg.Value) + Part::Extrusion + Part::Cut",
+        "valid_edit_domain": "single open arc section swept along driving arc path with symmetric thicken and point_on_curve cylindrical hole",
+        "breaks_on": "replacing the upstream driving arc with a disconnected curve or switching thicken side from both"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "surf_bracket_area_m2",
+        "expected": 0.002111268782091698,
+        "actual": 0.002111268755464351,
+        "unit": "m2",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "bbox_max_x_m",
+        "expected": 0.0855,
+        "actual": 0.08549999947321447,
+        "unit": "meters",
+        "tol": 5e-05,
+        "passed": true
+      },
+      {
+        "name": "hole_radial_shift_m",
+        "expected": 0.009999999999999995,
+        "actual": 0.010015124763904482,
+        "unit": "meters",
+        "tol": 0.0001,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_z_m",
+        "expected": 0.0,
+        "actual": -3.536562707854135e-11,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "global_mass"
+      },
+      {
+        "name": "hole_radius_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "hole_angle_deg",
+        "expected": 30.0,
+        "actual": 29.99999987523119,
+        "unit": "deg",
+        "tol": 0.05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "thk_bracket.thickness"
+    ]
+  },
+  "metrics": {
+    "surf_bracket_area_m2": 0.002111268755464351,
+    "bbox_max_x_m": 0.08549999947321447,
+    "volume_before_m3": 1.0448799594420825e-05,
+    "volume_after_m3": 1.2000159602821253e-05,
+    "wall_thickness_m": 0.006,
+    "body_count": 1,
+    "cg_z_m": -3.536562707854135e-11,
+    "hole_cylinder_count": 1,
+    "hole_centroid_m": [
+      0.07108737939361254,
+      0.041042317422484896,
+      2.154654543673473e-11
+    ],
+    "hole_radial_shift_m": 0.010015124763904482,
+    "hole_angle_deg": 29.99999987523119
+  },
+  "verdict": "task_satisfied",
+  "run_at": "2026-12-30T23:58:57.244815+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "TRUE cross-CAD stateless L4 edit (source_cad=solidworks -> target_cad=freecad) on FreeCAD 26.3.0 (OCCT 8.0.2): driving_radius edited 70 -> 80 mm (candidate_count=1). volume_after=12000.1596 mm3 (CATIA CGM 12,000.1608 mm3 (0.10 ppm), Creo Granite 12,000.1657 mm3 (0.51 ppm)); dr=10.0151 mm, angle=30.0000 deg.",
+  "silent_loss_detected": false,
+  "diagnostics": []
+}
