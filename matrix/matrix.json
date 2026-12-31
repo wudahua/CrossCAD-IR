@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 150,
+  "evidence_records": 156,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -557,9 +557,9 @@
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",
-      "total": 18,
+      "total": 24,
       "counts": {
-        "PASS_CORE_STRICT": 18,
+        "PASS_CORE_STRICT": 24,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -569,6 +569,7 @@
         "MCP_CATIA_MechDog 1.1.0",
         "MCP_CATIA_MechDog 1.10.0",
         "MCP_CATIA_MechDog 1.18.0",
+        "MCP_CATIA_MechDog 1.21.0",
         "MCP_CATIA_MechDog 1.3.0"
       ],
       "fixtures": [
@@ -679,6 +680,42 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T07:31:55.512005+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:57:00+00:00",
+          "notes": "Phase 6.5 (#114) S01 final_reload on CATIA V5-6R2020 (B30 SP0): bounded XY 40x20 mm planar sheet (zero solid). Area=800.0000000000001 mm^2, tight_bbox=[-20,-10,0]..[20,10,0] mm, COG=[0,0,0] mm, normal=[0,0,1], STL topology: 1 boundary loop / 1 connected component."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:57:00+00:00",
+          "notes": "Phase 6.5 (#114) S02a final_reload on CATIA V5-6R2020 (B30 SP0): open surface_offset +5 mm along +Z (reversed=false, closed=false). Area=800.0000000000001 mm^2, tight_bbox=[-20,-10,5]..[20,10,5] mm, COG=[0,0,5] mm, signed_shift_m=+0.005 m (err=0.0), normal=[0,0,1], 1 loop / 1 component."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:57:00+00:00",
+          "notes": "Phase 6.5 (#114) S02b final_reload on CATIA V5-6R2020 (B30 SP0): open surface_offset -5 mm along -Z (reversed=true, closed=false). Area=800.0000000000001 mm^2, tight_bbox=[-20,-10,-5]..[20,10,-5] mm, COG=[0,0,-5] mm, signed_shift_m=-0.005 m (err=0.0), normal=[0,0,1], zero sign inversion vs S02a, 1 loop / 1 component."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:57:00+00:00",
+          "notes": "Phase 6.5 (#114) S03 final_reload on CATIA V5-6R2020 (B30 SP0): open 40 mm line surface_extrude depth 20 mm along +Z (zero solid). Area=800.0000000000001 mm^2, tight_bbox=[-20,0,0]..[20,0,20] mm, COG=[0,0,10] mm, STL topology: 1 boundary loop / 1 connected component."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:57:00+00:00",
+          "notes": "Phase 6.5 (#114) S06a final_reload on CATIA V5-6R2020 (B30 SP0): two adjacent coplanar 20x20 mm sheets joined with HybridShapeAssemble.SetDeviation(0.01) mm & SetConnex(false). Area=800.0000000000001 mm^2, tight_bbox=[-20,-10,0]..[20,10,0] mm, normal=[0,0,1], cleanly stitched to 1 boundary loop / 1 connected component."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:57:00+00:00",
+          "notes": "Phase 6.5 (#114) S06b fail-closed counterexample final_reload on CATIA V5-6R2020 (B30 SP0): 0.02 mm gap exceeds exact SetDeviation(0.01) mm (never auto-widened). Area=800.0000000000001 mm^2, tight_bbox=[-20.01,-10,0]..[20.01,10,0] mm, normal=[0,0,1], correctly remained 2 boundary loops / 2 connected components."
         }
       ]
     },

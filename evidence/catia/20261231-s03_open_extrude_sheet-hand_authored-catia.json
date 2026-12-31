@@ -1,0 +1,38 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+  "fixture_sha256": "8aeda8657a515a7fba7ecfa79079e7e050f15feafb6776ee5734a7b6b0f5f6f3",
+  "baseline_sha256": "ac155fac779ff74d4bf66dd2d85151ed2ea5f981f479ab52038ec43919f31cee",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.21.0",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "open_sheet",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 1.3552527156068805e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-31T07:57:00+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 6.5 (#114) S03 final_reload on CATIA V5-6R2020 (B30 SP0): open 40 mm line surface_extrude depth 20 mm along +Z (zero solid). Area=800.0000000000001 mm^2, tight_bbox=[-20,0,0]..[20,0,20] mm, COG=[0,0,10] mm, STL topology: 1 boundary loop / 1 connected component."
+}
