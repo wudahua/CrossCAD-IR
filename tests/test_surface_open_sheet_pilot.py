@@ -29,8 +29,13 @@ class TestSurfaceOpenSheetPilot(unittest.TestCase):
         for p in files:
             _assert_utf8_lf(self, p)
         _assert_utf8_lf(self, TASK_CARD)
-        # No .trial.json receipts yet so SUMMARY.md stays untouched at 209/209
-        self.assertEqual(list(PILOT_DIR.rglob("*.trial.json")), [])
+        # All pilot receipts under PILOT_DIR must be UTF-8 LF and pass edit_trial.verify_file
+        pilot_receipts = sorted(PILOT_DIR.rglob("*.trial.json"))
+        self.assertGreaterEqual(len(pilot_receipts), 6)
+        for rp in pilot_receipts:
+            self.assertEqual(cx.edit_trial.verify_file(rp, repo_root=REPO_ROOT), [], str(rp))
+        sw_receipts = sorted((PILOT_DIR / "receipts" / "solidworks").glob("*.trial.json"))
+        self.assertEqual(len(sw_receipts), 6)
 
     def test_spec_hashes_validation_and_open_sheet_baselines(self) -> None:
         spec = json.loads((PILOT_DIR / "spec.json").read_text(encoding="utf-8"))
@@ -89,7 +94,32 @@ class TestSurfaceOpenSheetPilot(unittest.TestCase):
 
     def test_trials_summary_unchanged(self) -> None:
         cnt, errs = cx.edit_trial.verify_dir(REPO_ROOT / "trials", repo_root=REPO_ROOT)
-        self.assertEqual((cnt, errs), (211, []))
+        self.assertEqual((cnt, errs), (217, []))
+
+    def test_phase65_sw_open_sheet_evidence_strict_completeness(self) -> None:
+        sw_dir = REPO_ROOT / "evidence" / "sw"
+        names = [
+            "20261231-s01_planar_sheet-hand_authored-sw.json",
+            "20261231-s02a_offset_pos5-hand_authored-sw.json",
+            "20261231-s02b_offset_neg5-hand_authored-sw.json",
+            "20261231-s03_open_extrude_sheet-hand_authored-sw.json",
+            "20261231-s06a_knit_two_sheets_zero_gap-hand_authored-sw.json",
+            "20261231-s06b_knit_gap_0p02_fail_closed-hand_authored-sw.json",
+            "20261231-v13_surface_offset_open-hand_authored_to_sw.json",
+        ]
+        for nm in names:
+            p = sw_dir / nm
+            self.assertTrue(p.is_file(), f"Missing {p}")
+            _assert_utf8_lf(self, p)
+            self.assertEqual(
+                cx.evidence.verify_file(p, repo_root=REPO_ROOT, strict_completeness=True),
+                [],
+                nm,
+            )
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(obj["output_kind"], "open_sheet", nm)
+            self.assertEqual(obj["result"], "PASS_CORE_STRICT", nm)
+            self.assertIsInstance(obj.get("open_sheet_metrics"), dict, nm)
 
 
 if __name__ == "__main__":

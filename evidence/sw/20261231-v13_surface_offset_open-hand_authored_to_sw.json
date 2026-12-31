@@ -1,0 +1,40 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/surface_offset_open_v13.json",
+  "fixture_sha256": "b17bbe3811474a63d79ba6bafe772574aa163fc242af94ee375cbcb5e5432e7b",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 5.5879354962651284e-11,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "notes": "Refreshed complete open-sheet record superseding legacy 20261228 missing cg_dist_m: solid_bodies=0, surface_bodies=2 (source z=0 + offset z=0.005), total_area=0.003200 m2, combined area_centroid=[0.0, 0.0, 0.002499999944120645]; final_reload on SolidWorks 32.4.0 with --strict-completeness PASS.",
+  "run_at": "2026-12-31T07:47:31.056455+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "output_kind": "open_sheet",
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 2,
+    "connected_components": 2,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  }
+}

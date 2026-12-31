@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 150,
+  "evidence_records": 156,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -832,9 +832,9 @@
     "hand_authored -> solidworks": {
       "source_cad": "hand_authored",
       "target_cad": "solidworks",
-      "total": 19,
+      "total": 25,
       "counts": {
-        "PASS_CORE_STRICT": 19,
+        "PASS_CORE_STRICT": 25,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -844,7 +844,8 @@
         "MCP_Solidworks_Mechdog 0.30.0",
         "MCP_Solidworks_Mechdog 0.31.0",
         "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)",
-        "MCP_Solidworks_Mechdog 0.35.0"
+        "MCP_Solidworks_Mechdog 0.35.0",
+        "MCP_Solidworks_Mechdog 0.35.4"
       ],
       "fixtures": [
         {
@@ -916,8 +917,8 @@
         {
           "fixture": "conformance/valid/core/surface_offset_open_v13.json",
           "result": "PASS_CORE_STRICT",
-          "run_at": "2026-12-28T15:32:00.769418+00:00",
-          "notes": "Profile 1.3 surface_offset_open_v13 (closed=false open sheet body): solid_bodies=0, surface_bodies=2 (sf_1 z=0.0 area=0.0016 m2, sf_off z=0.005 area=0.0016 m2, total=0.0032 m2, both normal [0,0,1]); final_reload verified on SolidWorks 2024 SP4 (32.4.0)."
+          "run_at": "2026-12-31T07:47:31.056455+00:00",
+          "notes": "Refreshed complete open-sheet record superseding legacy 20261228 missing cg_dist_m: solid_bodies=0, surface_bodies=2 (source z=0 + offset z=0.005), total_area=0.003200 m2, combined area_centroid=[0.0, 0.0, 0.002499999944120645]; final_reload on SolidWorks 32.4.0 with --strict-completeness PASS."
         },
         {
           "fixture": "conformance/valid/core/sweep_non_adjacent_sketch.json",
@@ -960,6 +961,42 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T16:45:10.593866+00:00",
           "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:46:33.766686+00:00",
+          "notes": "Phase 6.5 (#114) open-sheet pilot s01_planar_sheet final_reload verified on SolidWorks 32.4.0 (MCP 0.35.4, crosscad-ir 1.4.2); solid_bodies=0, area_centroid=[0.0, 0.0, 0.0], free_edge_count=4."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:47:02.231194+00:00",
+          "notes": "Phase 6.5 (#114) open-sheet pilot s02a_offset_pos5 final_reload verified on SolidWorks 32.4.0: offset body '曲面-等距1' area_centroid=[0.0, 0.0, 0.005], signed_shift_m=0.005000 (source sf_base remains intact at z=0)."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:47:11.258871+00:00",
+          "notes": "Phase 6.5 (#114) open-sheet pilot s02b_offset_neg5 final_reload verified on SolidWorks 32.4.0: offset body '曲面-等距1' area_centroid=[0.0, 0.0, -0.005], signed_shift_m=-0.005000 (source sf_base remains intact at z=0)."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:46:40.298720+00:00",
+          "notes": "Phase 6.5 (#114) open-sheet pilot s03_open_extrude_sheet final_reload verified on SolidWorks 32.4.0 (MCP 0.35.4, crosscad-ir 1.4.2); solid_bodies=0, area_centroid=[0.0, 0.0, 0.00999999977648258], free_edge_count=4."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:46:52.687426+00:00",
+          "notes": "Phase 6.5 (#114) open-sheet pilot s06a_knit_two_sheets_zero_gap final_reload verified on SolidWorks 32.4.0 (MCP 0.35.4, crosscad-ir 1.4.2); solid_bodies=0, area_centroid=[0.0, 0.0, 0.0], free_edge_count=4."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:47:22.026619+00:00",
+          "notes": "Phase 6.5 (#114) open-sheet fail-closed counterexample s06b_knit_gap_0p02_fail_closed: sf_knit rejected with KNIT_TOLERANCE_EXCEEDED (pre-check gap 2e-5 m > explicit knit_tolerance 1e-5 m; did NOT widen SW InsertSewRefSurface tolerance). Reloaded state preserved 2 unmerged sheet bodies, boundary_loops=2, free_edge_count=8."
         }
       ]
     },

@@ -1,0 +1,132 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-s01-planar-sheet-width",
+  "case_id": "surface_open_sheet_pilot:s01_planar_sheet",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+    "fixture_sha256": "d81dfb22efcb5d0900adc3456b93dc56dd1c98a61790a51b3310bb1ea5840fa9",
+    "initial_target_file_sha256": "d60a356245a9dd43d473eeb861e66c1360768c516cbc763683aa46e4b99c91cf",
+    "l3_evidence_ref": "evidence/sw/20261231-s01_planar_sheet-hand_authored-sw.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_rect",
+    "parameter": "profile[0].width",
+    "expected_before": 0.04,
+    "requested_value": 0.06,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_rect.profile[0].width"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_rect",
+      "parameter:profile[0].width",
+      "sw_dim:D1@草图1@l4_s01_init.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "c3b98d5ad4650d5b1b7d339ce1ba37397de16746061c367a9c9c4f0700293a37",
+    "previous_file_preserved": true,
+    "readback_after": 0.06
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "bbox_dx_m",
+        "expected": 0.06,
+        "actual": 0.06,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "bbox_dy_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "sk_rect.profile[0].height"
+    ]
+  },
+  "metrics": {
+    "surface_area_m2": 0.0012,
+    "bbox_dx_m": 0.06,
+    "bbox_dy_m": 0.02,
+    "area_centroid_m": [
+      0.009999999776482582,
+      0,
+      0
+    ]
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T07:53:21.962994+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "Phase 6.5 (#114) S01 open-sheet stateless L4 edit: width 40->60 mm, area 0.0008->0.0012 m2."
+}

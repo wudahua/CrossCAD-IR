@@ -1,0 +1,129 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-s03-open-extrude-sheet-depth",
+  "case_id": "surface_open_sheet_pilot:s03_open_extrude_sheet",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+    "fixture_sha256": "8aeda8657a515a7fba7ecfa79079e7e050f15feafb6776ee5734a7b6b0f5f6f3",
+    "initial_target_file_sha256": "e5271a336a61181c3a996a0fec71e6030f2eb63bd2158bc5445eea4eeb76d5a7",
+    "l3_evidence_ref": "evidence/sw/20261231-s03_open_extrude_sheet-hand_authored-sw.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sf_ext",
+    "parameter": "depth",
+    "expected_before": 0.02,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sf_ext.depth"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sf_ext",
+      "parameter:depth",
+      "sw_dim:D1@曲面-拉伸1@l4_s03_init.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "6acf513ce162c81bbfb8f2e7413fbfe1d0af2af4d06b7dcfd57cbe58f1c39ee1",
+    "previous_file_preserved": true,
+    "readback_after": 0.03
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "bbox_dz_m",
+        "expected": 0.03,
+        "actual": 0.03,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "area_centroid_z_m",
+        "expected": 0.015,
+        "actual": 0.014999999664723871,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "sk_line.profile[0].length"
+    ]
+  },
+  "metrics": {
+    "surface_area_m2": 0.0012,
+    "bbox_dz_m": 0.03,
+    "area_centroid_m": [
+      0.0,
+      0.0,
+      0.014999999664723871
+    ]
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T07:54:25.851291+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "Phase 6.5 (#114) S03 open-extrude stateless L4 edit: depth 20->30 mm, area 0.0008->0.0012 m2, area_centroid_z=0.015 m."
+}
