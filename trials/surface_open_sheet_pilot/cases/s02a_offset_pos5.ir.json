@@ -1,0 +1,55 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_rect",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.04,
+          "height": 0.02
+        }
+      ]
+    },
+    {
+      "id": "sf_base",
+      "type": "surface_planar",
+      "sketch": "sk_rect"
+    },
+    {
+      "id": "sf_off",
+      "type": "surface_offset",
+      "surface": "sf_base",
+      "distance": 0.005,
+      "reversed": false,
+      "closed": false
+    }
+  ]
+}

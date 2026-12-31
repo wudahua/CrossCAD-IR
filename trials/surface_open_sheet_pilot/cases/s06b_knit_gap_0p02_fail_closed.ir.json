@@ -1,0 +1,95 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_left",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": -0.01001,
+          "cy": 0.0,
+          "width": 0.02,
+          "height": 0.02
+        }
+      ]
+    },
+    {
+      "id": "sf_left",
+      "type": "surface_planar",
+      "sketch": "sk_left"
+    },
+    {
+      "id": "sk_right",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.01001,
+          "cy": 0.0,
+          "width": 0.02,
+          "height": 0.02
+        }
+      ]
+    },
+    {
+      "id": "sf_right",
+      "type": "surface_planar",
+      "sketch": "sk_right"
+    },
+    {
+      "id": "sf_knit",
+      "type": "knit_surface",
+      "surfaces": [
+        "sf_left",
+        "sf_right"
+      ],
+      "knit_tolerance": 1e-05
+    }
+  ]
+}

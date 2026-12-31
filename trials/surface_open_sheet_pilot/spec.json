@@ -1,0 +1,146 @@
+{
+  "spec_schema": "crosscad-open-sheet-pilot/1",
+  "suite_id": "surface_open_sheet_pilot",
+  "profile_version": "1.4.0",
+  "notes": "Tier-2 minimal open-sheet pilot derived from the v2.0 dialectical surface strategy. Reuses existing evidence/ and trials/ layout (no parallel surface_trials/ directory).",
+  "l3_acceptance": {
+    "verify_mode": "final_reload",
+    "output_kind": "open_sheet",
+    "strict_completeness": true,
+    "required_metrics": [
+      "surface_area_rel",
+      "bbox_abs_m",
+      "cg_dist_m"
+    ],
+    "required_open_sheet_metrics": [
+      "solid_count",
+      "boundary_loops",
+      "connected_components",
+      "max_normal_deg",
+      "normal_reversed"
+    ]
+  },
+  "cases": {
+    "s01_planar_sheet": {
+      "code": "S01",
+      "description": "Bounded XY planar sheet (40x20 mm, zero solid)",
+      "output_kind": "open_sheet",
+      "ir_path": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+      "ir_sha256_lf": "d81dfb22efcb5d0900adc3456b93dc56dd1c98a61790a51b3310bb1ea5840fa9",
+      "baseline_path": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.baseline.json",
+      "baseline_sha256_lf": "94ef93b659fc662f75444e6dfd49484213c9dd5e5bbc5d7f6fa6277042f58c12",
+      "edit_targets": [
+        {
+          "target_node_id": "sk_rect",
+          "parameter": "profile[0].width",
+          "before_m": 0.04,
+          "after_m": 0.06,
+          "expected_area_m2": 0.0012
+        }
+      ]
+    },
+    "s02a_offset_pos5": {
+      "code": "S02a",
+      "description": "Open surface offset +5 mm along +Z (reversed=false, closed=false)",
+      "output_kind": "open_sheet",
+      "ir_path": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+      "ir_sha256_lf": "bef2aeab08b5a99e9838de32e5a0323a6f23a04bbdfbe8a4309aad51c2f20c1c",
+      "baseline_path": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.baseline.json",
+      "baseline_sha256_lf": "272788932c774525597245fd2e88ab509f7bc81bfc99ca3081c415f7e2959627",
+      "edit_targets": [
+        {
+          "target_node_id": "sf_off",
+          "parameter": "distance",
+          "before_m": 0.005,
+          "after_m": 0.012,
+          "expected_signed_shift_m": 0.012
+        },
+        {
+          "target_node_id": "sk_rect",
+          "parameter": "profile[0].width",
+          "before_m": 0.04,
+          "after_m": 0.06,
+          "expected_area_m2": 0.0012
+        }
+      ]
+    },
+    "s02b_offset_neg5": {
+      "code": "S02b",
+      "description": "Open surface offset -5 mm along -Z (reversed=true, closed=false)",
+      "output_kind": "open_sheet",
+      "ir_path": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+      "ir_sha256_lf": "cc71704139cdc5ca55e14e223eef8b98a25789a17a07ea0bd31709609bb11c56",
+      "baseline_path": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.baseline.json",
+      "baseline_sha256_lf": "1f8c6a9b69945c3bd99848454f6eb6fc8861fed7d9d5fe91af1e0f703b842633",
+      "edit_targets": [
+        {
+          "target_node_id": "sf_off",
+          "parameter": "distance",
+          "before_m": 0.005,
+          "after_m": 0.012,
+          "expected_signed_shift_m": -0.012
+        },
+        {
+          "target_node_id": "sk_rect",
+          "parameter": "profile[0].width",
+          "before_m": 0.04,
+          "after_m": 0.06,
+          "expected_area_m2": 0.0012
+        }
+      ]
+    },
+    "s03_open_extrude_sheet": {
+      "code": "S03",
+      "description": "Open line surface extrude (40 mm line x 20 mm depth along +Z)",
+      "output_kind": "open_sheet",
+      "ir_path": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+      "ir_sha256_lf": "8aeda8657a515a7fba7ecfa79079e7e050f15feafb6776ee5734a7b6b0f5f6f3",
+      "baseline_path": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.baseline.json",
+      "baseline_sha256_lf": "ac155fac779ff74d4bf66dd2d85151ed2ea5f981f479ab52038ec43919f31cee",
+      "edit_targets": [
+        {
+          "target_node_id": "sf_ext",
+          "parameter": "depth",
+          "before_m": 0.02,
+          "after_m": 0.03,
+          "expected_area_m2": 0.0012
+        }
+      ]
+    },
+    "s06a_knit_two_sheets_zero_gap": {
+      "code": "S06a",
+      "description": "Two adjacent coplanar 20x20 mm sheets knitted with zero gap (tol 0.01 mm)",
+      "output_kind": "open_sheet",
+      "ir_path": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+      "ir_sha256_lf": "5d86b12551fc0f03d31ec353247042fd7822443f8918ba1a9298c78492dffaac",
+      "baseline_path": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.baseline.json",
+      "baseline_sha256_lf": "94ef93b659fc662f75444e6dfd49484213c9dd5e5bbc5d7f6fa6277042f58c12",
+      "edit_targets": []
+    },
+    "s06b_knit_gap_0p02_fail_closed": {
+      "code": "S06b",
+      "description": "Fail-closed knit counterexample: 0.02 mm gap exceeds 0.01 mm knit_tolerance (must NOT auto-widen)",
+      "output_kind": "open_sheet",
+      "ir_path": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+      "ir_sha256_lf": "ae51796ccbdb74711b82e602c06a8ff7b934253cd20d67a2fc989f3c294732cb",
+      "baseline_path": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.baseline.json",
+      "baseline_sha256_lf": "17f0ba3312032634fea200519c84ac76c80313631a333b5335688a8261b04bd8",
+      "edit_targets": []
+    }
+  },
+  "s12_visor_attribution": {
+    "fixture": "handoff/catia/catia_assoc_curved_visor_v14/model.ir.json",
+    "purpose": "Isolate the earliest step causing +12.26/+12.27/+17.19 mm^3 delta without relaxing global core_strict tolerances.",
+    "stations": [
+      "after_surface_sweep",
+      "after_trim_surface",
+      "after_thicken",
+      "after_window_cut_and_mirror"
+    ],
+    "variants": [
+      "no_window",
+      "circular_window",
+      "periodic_6pt_spline_window"
+    ]
+  }
+}
