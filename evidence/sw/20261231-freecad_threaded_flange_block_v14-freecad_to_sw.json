@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/freecad/freecad_threaded_flange_block_v14/model.ir.json",
+  "fixture_sha256": "6218a7966254934816e5f880c8150bd01652b55dee34a017decfc961d9c0c4df",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.2",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.819829257273941e-16,
+    "surface_area_rel": 6.920831234183017e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 3.004927327573126e-18,
+    "principal_inertia_rel": 5.056754823514787e-16,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": "b903fbeaf80b75324daea82e3633d92d6025b1e9cdc82825460afe6e3af22cb8",
+  "warnings": [],
+  "notes": "FreeCAD 26.3 (OCCT 8.0.2) native Profile 1.4 handoff (PR #101: hole.points[] + blind ISO M12x1.75 hole.thread + external blind M30x2 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs freecad baseline.json; IEEE-754 machine-precision match (vol_rel=2.82e-16, bbox=0.0 m, pm_rel=5.06e-16); both native CosmeticThread features preserved after reload.",
+  "run_at": "2026-12-31T04:54:21.167684+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}

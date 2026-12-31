@@ -2,7 +2,7 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`206`（合法 `206` / 校验错误 `0`）
+- **总回执数**：`207`（合法 `207` / 校验错误 `0`）
 - **静默丢失拦截数**：`8`
 - **去重特征替代声明**：`51`
 - **三分类待证条目**：`17`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `13` / `verification_gap`: `3`）
@@ -29,7 +29,7 @@
 | `pilot_03_adjustable_asm` | `freecad` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_FreeCAD_MechDog 0.2.0` |
 | `route2_complex_cases` | `catia` | 14 | 12/14 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
 | `route2_complex_cases` | `creo` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
-| `route2_complex_cases` | `solidworks` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1` |
+| `route2_complex_cases` | `solidworks` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1`、`MCP_Solidworks_Mechdog 0.35.2` |
 | `route2_complex_cases` | `freecad` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_FreeCAD_MechDog 0.1.35` |
 
 ## 2. 链路维度汇总（源 CAD → 目标 CAD）
@@ -42,6 +42,7 @@
 | `creo -> catia` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `creo -> freecad` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `creo -> solidworks` | 5 | 5 | 5 | 0 | 0 | 0 |
+| `freecad -> solidworks` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
 | `hand_authored -> freecad` | 32 | 26 | 25 | 6 | 6 | 2 |

@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/freecad/freecad_assoc_curved_bracket_v14/model.ir.json",
+  "fixture_sha256": "18c5e4394899524077b58c647d244ebde7e78968bcd4053a8ecde84ef0a63800",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.2",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 4.9511665377415386e-06,
+    "surface_area_rel": 9.306488650088892e-07,
+    "bbox_abs_m": 9.000000000000001e-10,
+    "cg_dist_m": 6.43557848086702e-08,
+    "principal_inertia_rel": 2.04641272784184e-05,
+    "principal_axis_deg": 7.738788193963014e-05
+  },
+  "gaps": [],
+  "baseline_sha256": "4e0ea4448ce7cd362801cde48ff45c6ab051f6a8089520b11c79ab2662855e1b",
+  "warnings": [],
+  "notes": "FreeCAD 26.3 (OCCT 8.0.2) native Profile 1.4 handoff (PR #101: arc_3point.driving_radius R=65 mm + sketch.ref.attach curve_normal/point_on_curve + thicken 6 mm + Ø12 through-hole) replayed with final_reload on SolidWorks 32.4.0 vs freecad baseline.json.",
+  "run_at": "2026-12-31T04:54:21.167684+00:00",
+  "operator": "agent:antigravity@sw2024-sp4"
+}
