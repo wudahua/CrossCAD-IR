@@ -42,7 +42,7 @@
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 28 套，含 6 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 8 件（6 零件 + 2 装配）、`handoff/creo/` 5 件（4 零件 + 1 装配）、`handoff/freecad/` 2 件（2 零件，Profile 1.4.0）；不计入已冻结 L0 标准测试样件集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 150 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
-| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`187/187`** 份已验真回执：商用三端 Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `44/44` [含 `r2_04_v14` 三端 `6/6` + 商用跨端 `1.4` `4/4`]；FreeCAD Pilot #0–#3 **`23/23`** [`17/17` 主改参 + `6/6` 反例] + Route 2 跨端 `1.4` `2/2` [`sw -> freecad` / `creo -> freecad`]；零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
+| [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`206/206`** 份已验真回执，**四端 `L4 ✅ CERTIFIED` 全满贯**：商用三端 Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `44/44` [含 `r2_04_v14` 三端 `6/6` + 商用跨端 `1.4` `4/4`]；FreeCAD Pilot #0–#3 `23/23` + MVP-10 **`19/19`** [`9/10` 通过 + `1` 显式 GAP] + Route 2 跨端 `1.4` `2/2` [`sw -> freecad` / `creo -> freecad`]；零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、20 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |

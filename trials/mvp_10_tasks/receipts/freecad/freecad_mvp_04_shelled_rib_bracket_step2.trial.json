@@ -1,0 +1,130 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-04-shelled-rib-bracket-step2",
+  "case_id": "mvp_10_tasks:mvp_04_shelled_rib_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/catia/catia_shelled_rib_bracket/model.ir.json",
+    "fixture_sha256": "51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96",
+    "initial_target_file_sha256": "503210fa6ae8c6bab672bbea9ea3363f113f263be1026b26dbcb789f5e1b0dd1",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "freecad-mvp-04-shelled-rib-bracket-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "rib_3",
+    "parameter": "thickness",
+    "expected_before": 0.003,
+    "requested_value": 0.005,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "rib_3.thickness"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:rib_3",
+      "parameter:thickness",
+      "freecad_prop:rib_3.thickness"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "7350e80a82da03cef12c5567c054af7cb2b5733aa4eb7a3e1d17c5f7bfe6fc8c",
+    "previous_file_preserved": true,
+    "readback_after": 0.005
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "shell_2",
+        "source_type": "shell",
+        "target_op": "Spreadsheet::Sheet Params.shell_thk driving outer Part::Box + Part::Fillet(R2) minus inner Part::Box cavity + Part::Fuse rib",
+        "valid_edit_domain": "0 < shell_thickness < 12mm and 0 < rib_thickness < 50mm",
+        "breaks_on": "non-box outer geometry or adding inner corner fillets"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.6293079632679486e-05,
+        "actual": 2.6293079632679496e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 2.6293079632679486e-05,
+        "actual": 2.6293079632679496e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_x_symmetry_m",
+        "expected": 0.0,
+        "actual": -1.3452519780975231e-18,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "shell_2.thickness",
+      "rib_3.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:07:03.833589+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 2.6293079632679496e-05,
+    "surface_area_m2": 0.013713646003293847,
+    "cg_x_m": -1.3452519780975231e-18,
+    "cg_y_m": -3.19184093366096e-05,
+    "cg_z_m": 0.009622893131697752,
+    "body_count": 1
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_04_shelled_rib_bracket step 2 (rib_3.thickness) with cold .FCStd reload verification."
+}

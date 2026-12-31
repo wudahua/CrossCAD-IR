@@ -1,0 +1,121 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-03-creo-hole-plate-step2",
+  "case_id": "mvp_10_tasks:mvp_03_creo_hole_plate",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/creo/creo_plate_with_hole_fillet/model.ir.json",
+    "fixture_sha256": "d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c",
+    "initial_target_file_sha256": "b8ce7f25b698813bfde27b5805a186f1503d17c9c6cf94cd11e95b3a80684ff2",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "freecad-mvp-03-creo-hole-plate-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n4",
+    "parameter": "radius",
+    "expected_before": 0.003,
+    "requested_value": 0.006,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n4.radius"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n4",
+      "parameter:radius",
+      "freecad_prop:n4.radius"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "349826a66572fe7f09d4ac30d739cd7c0bf6b75f738246474fd15d37336254fc",
+    "previous_file_preserved": true,
+    "readback_after": 0.006
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.0001414120355262769,
+        "actual": 0.00014141203552627693,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.0001414120355262769,
+        "actual": 0.00014141203552627693,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "through_hole",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n2.depth",
+      "n4.radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:06:57.404025+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 0.00014141203552627693,
+    "surface_area_m2": 0.018692690169985142,
+    "cg_x_m": -0.0003966003956818188,
+    "cg_y_m": -4.697251955972213e-05,
+    "cg_z_m": 0.015,
+    "body_count": 1,
+    "through_hole": true
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_03_creo_hole_plate step 2 (n4.radius) with cold .FCStd reload verification."
+}

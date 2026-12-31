@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`187`（合法 `187` / 校验错误 `0`）
+- **总回执数**：`206`（合法 `206` / 校验错误 `0`）
 - **静默丢失拦截数**：`8`
-- **去重特征替代声明**：`47`
-- **三分类待证条目**：`16`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `12` / `verification_gap`: `3`）
+- **去重特征替代声明**：`51`
+- **三分类待证条目**：`17`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `13` / `verification_gap`: `3`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -37,17 +37,18 @@
 | 方向链路 | 总回执 | 主改参 | 满足任务 | 反例 | 拒写达标 | 静默丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `catia -> creo` | 4 | 4 | 4 | 0 | 0 | 0 |
+| `catia -> freecad` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `catia -> solidworks` | 4 | 4 | 4 | 0 | 0 | 0 |
 | `creo -> catia` | 5 | 5 | 5 | 0 | 0 | 0 |
-| `creo -> freecad` | 1 | 1 | 1 | 0 | 0 | 0 |
+| `creo -> freecad` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `creo -> solidworks` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
-| `hand_authored -> freecad` | 23 | 17 | 17 | 6 | 6 | 2 |
+| `hand_authored -> freecad` | 32 | 26 | 25 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 47 | 41 | 40 | 6 | 6 | 2 |
 | `solidworks -> catia` | 3 | 3 | 3 | 0 | 0 | 0 |
 | `solidworks -> creo` | 3 | 3 | 3 | 0 | 0 | 0 |
-| `solidworks -> freecad` | 1 | 1 | 1 | 0 | 0 | 0 |
+| `solidworks -> freecad` | 3 | 3 | 3 | 0 | 0 | 0 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
@@ -59,6 +60,10 @@
 | `mvp_10_tasks` | `creo` | `hole_2` (`hole`) | sketch+extrude(cut) | Simple cylindrical drilled holes with fixed axis/origin; diameter and blind depth edits remain equivalent. | Adding counterbore, countersink, standard thread, or hole-callout semantics; moving placement face without re-anchoring sketch plane. |
 | `mvp_10_tasks` | `creo` | `rib_3` (`rib`) | extrude(add, thin, both_sides) | Symmetric interior web rib thickness edits within the shelled cavity. | Changing rib profile to sloped/open trajectory requiring Creo native profile rib. |
 | `mvp_10_tasks` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(RELATION_LINKED_PLANAR_OFFSET) | Planar rectangle with linked sketch dimensions and datum Z. | Nonplanar offsets or changes to boundary topology. |
+| `mvp_10_tasks` | `freecad` | `mate_distance_3` (`mate`) | Spreadsheet::Sheet MateParams.mate_val_1 bound to spacer_1.Placement.Base.z (derived from nearest planar face normal of base_1) | mate_distance_3.value >= 0 along +Z axis without flipping sign | editing spacer_1.Placement.Base.z directly or deleting MateParams.mate_val_1 |
+| `mvp_10_tasks` | `freecad` | `rib_diag` (`rib`) | PartDesign::Pad (Midplane=True, closed triangular web in XZ_Plane) | rib_thickness > 0 and L-bracket depth > rib_thickness | detaching L-bracket inner corner or converting bracket to non-planar contour |
+| `mvp_10_tasks` | `freecad` | `sf_off` (`surface_offset`) | Part::Face (from sk_sf) -> Part::Offset (Fill=False) | offset distance > 0 and positive rectangle width/height in sk_sf | converting open offset sheet to closed solid (Fill=True) |
+| `mvp_10_tasks` | `freecad` | `shell_2` (`shell`) | Spreadsheet::Sheet Params.shell_thk driving outer Part::Box + Part::Fillet(R2) minus inner Part::Box cavity + Part::Fuse rib | 0 < shell_thickness < 12mm and 0 < rib_thickness < 50mm | non-box outer geometry or adding inner corner fillets |
 | `pilot_00_ab_hole_plate` | `catia` | `cut_hole` (`extrude`) | Pocket.1 (LimitMode=0 blind depth=0.01 m; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `creo` | `cut_hole` (`extrude`) | cut_hole (depth_type=blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
 | `pilot_00_ab_hole_plate` | `freecad` | `cut_hole` (`extrude`) | PartDesign::Pocket (Type=Length blind depth=10 mm; simulated faulty lowering) | plate_thickness <= 0.01 m | plate_thickness > 0.01 m (leaves blind floor instead of through_all) |
@@ -106,6 +111,7 @@
 | 回执 ID | 试点 | 端侧 | 类型 | 判定 | 归属分类 | 静默丢失 | 摘要 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `catia-mvp-08-sheet-metal-flange-step1` | `mvp_10_tasks` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation has no Sheet Metal geometry API (sheet_metal/edge_flange). |
+| `freecad-mvp-08-sheet-metal-flange-step1` | `mvp_10_tasks` | `freecad` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: FreeCAD stock Part/PartDesign kernel does not include native sheet_metal/edge_flange bending operators (adapter L2 rejects offline). |
 | `catia-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m (LimitMode=0) |
 | `creo-pilot00-guard-03-stale-or-failed-regen` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `verification_gap` | 否 | REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True |
 | `creo-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole:through_all_flattened_to_blind |
@@ -124,14 +130,14 @@
 
 ## 5. 10 项真实改型任务 MVP（`P3-D` 冻结分母看板）
 
-- **冻结分母**：`10` 项独立任务 / `25` 个任务×方向（已测 `25` / 未测 `0`，未测保留在分母内）
+- **冻结分母**：`10` 项独立任务 / `35` 个任务×方向（已测 `35` / 未测 `0`，未测保留在分母内）
 
 | 目标 CAD | 适用任务分母 | 已测 | 未测 | 原位 L4 通过（端到端｜已测子集） | AI 连续编辑通过（端到端｜已测子集） | 仅几何满足 | 显式不支持(GAP) | 失败或静默丢失 |
 | --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | `catia` | 8 | 8 | 0 | 7/8 (88%) ｜ 7/8 (88%) | 7/8 (88%) ｜ 7/8 (88%) | 0 | 1 | 0 |
 | `creo` | 8 | 8 | 0 | 8/8 (100%) ｜ 8/8 (100%) | 8/8 (100%) ｜ 8/8 (100%) | 0 | 0 | 0 |
 | `solidworks` | 9 | 9 | 0 | 9/9 (100%) ｜ 9/9 (100%) | 9/9 (100%) ｜ 9/9 (100%) | 0 | 0 | 0 |
-| `freecad` | 0 | 0 | 0 | — ｜ — | — ｜ — | 0 | 0 | 0 |
+| `freecad` | 10 | 10 | 0 | 9/10 (90%) ｜ 9/10 (90%) | 9/10 (90%) ｜ 9/10 (90%) | 0 | 1 | 0 |
 
 ## 6. 正式 L4 合规认证核验（RFC-002）
 
@@ -140,4 +146,4 @@
 | `catia` | 17/17 | 6/6 | 7/8 (88%) | 1 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 7/8, 1 GAP)` |
 | `creo` | 17/17 | 6/6 | 8/8 (100%) | 0 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 8/8)` |
 | `solidworks` | 17/17 | 6/6 | 9/9 (100%) | 0 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 9/9)` |
-| `freecad` | 17/17 | 6/6 | — | 0 GAP / 0 仅几何 | ⬜ `NOT CERTIFIED` |
+| `freecad` | 17/17 | 6/6 | 9/10 (90%) | 1 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 9/10, 1 GAP)` |

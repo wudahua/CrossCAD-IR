@@ -1,0 +1,120 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-05-diag-rib-bracket-step1",
+  "case_id": "mvp_10_tasks:mvp_05_diag_rib_bracket",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp05_rib_bracket_v13.ir.json",
+    "fixture_sha256": "432257ffb0d3c0ffaddfad165f0d8abdf00194a29870285a54b012d8b90a436e",
+    "initial_target_file_sha256": "86de4278d7a2737cb7cbdf31305c7ecfa3203c837c9672845d46a81954203ab7",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "rib_diag",
+    "parameter": "thickness",
+    "expected_before": 0.004,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "rib_diag.thickness"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:rib_diag",
+      "parameter:thickness",
+      "freecad_prop:rib_diag.thickness"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.004
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "340db3acf6faf5b2fff925d003d3f4a4c7d410a0a55313633b912844bc558333",
+    "previous_file_preserved": true,
+    "readback_after": 0.008
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "rib_diag",
+        "source_type": "rib",
+        "target_op": "PartDesign::Pad (Midplane=True, closed triangular web in XZ_Plane)",
+        "valid_edit_domain": "rib_thickness > 0 and L-bracket depth > rib_thickness",
+        "breaks_on": "detaching L-bracket inner corner or converting bracket to non-planar contour"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.35e-05,
+        "actual": 1.35e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 1.35e-05,
+        "actual": 1.35e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "rib_diag.thickness",
+      "pad_l.depth"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:07:07.788687+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 1.35e-05,
+    "surface_area_m2": 0.005822409987036265,
+    "cg_x_m": 0.013055555555555558,
+    "cg_y_m": -1.2968720747502867e-18,
+    "cg_z_m": 0.01074074074074074,
+    "body_count": 1
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_05_diag_rib_bracket step 1 (rib_diag.thickness) with cold .FCStd reload verification."
+}
