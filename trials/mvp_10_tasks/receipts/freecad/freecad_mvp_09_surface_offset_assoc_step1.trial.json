@@ -1,0 +1,126 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-09-surface-offset-assoc-step1",
+  "case_id": "mvp_10_tasks:mvp_09_surface_offset_assoc",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp09_surface_offset_assoc_v13.ir.json",
+    "fixture_sha256": "b17bbe3811474a63d79ba6bafe772574aa163fc242af94ee375cbcb5e5432e7b",
+    "initial_target_file_sha256": "260fbcdae271055d495d81662b9acbc3675b495f2a5e0558c700727b2ed522f2",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sf_off",
+    "parameter": "distance",
+    "expected_before": 0.005,
+    "requested_value": 0.012,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sf_off.distance"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sf_off",
+      "parameter:distance",
+      "freecad_prop:sf_off.distance"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.005
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "2455a7d0db8aebb682c72bd592f74c8d52a0627552e7c4073bfbf04d5b074259",
+    "previous_file_preserved": true,
+    "readback_after": 0.012
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sf_off",
+        "source_type": "surface_offset",
+        "target_op": "Part::Face (from sk_sf) -> Part::Offset (Fill=False)",
+        "valid_edit_domain": "offset distance > 0 and positive rectangle width/height in sk_sf",
+        "breaks_on": "converting open offset sheet to closed solid (Fill=True)"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "offset_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "open_sheet",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "offset_surface_area_m2",
+        "expected": 0.0016,
+        "actual": 0.0015999999999999996,
+        "unit": "m2",
+        "tol": 1e-07,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "offset_z_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "meters",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sf_off.distance",
+      "sk_sf.width"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:07:26.333721+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "open_sheet": true,
+    "offset_surface_area_m2": 0.0015999999999999996,
+    "offset_z_m": 0.012,
+    "body_count": 0
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_09_surface_offset_assoc step 1 (sf_off.distance) with cold .FCStd reload verification."
+}

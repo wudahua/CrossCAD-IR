@@ -1,0 +1,112 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-01-flanged-shaft-step2",
+  "case_id": "mvp_10_tasks:mvp_01_flanged_shaft",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/creo/creo_revolved_flanged_shaft/model.ir.json",
+    "fixture_sha256": "5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2",
+    "initial_target_file_sha256": "6b288c83536b15391638c0a62807bd051faab634dbd18d4d87ff89bae6d31bf2",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "freecad-mvp-01-flanged-shaft-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n4",
+    "parameter": "radius",
+    "expected_before": 0.002,
+    "requested_value": 0.003,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n4.radius"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n4",
+      "parameter:radius",
+      "freecad_prop:n4.radius"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.002
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "bc5da42d49be4357a6f5b46779594625d00b7ead1186b3a81ae4c0735e1e5535",
+    "previous_file_preserved": true,
+    "readback_after": 0.003
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 3.833353290459016e-05,
+        "actual": 3.833353290459015e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 3.833353290459016e-05,
+        "actual": 3.833353290459015e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n3.distance",
+      "n4.radius"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:06:44.614999+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 3.833353290459015e-05,
+    "surface_area_m2": 0.008062794261938754,
+    "cg_x_m": -7.592264070512723e-19,
+    "cg_y_m": 2.1276548973773416e-18,
+    "cg_z_m": 0.014481107208779544,
+    "body_count": 1
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_01_flanged_shaft step 2 (n4.radius) with cold .FCStd reload verification."
+}

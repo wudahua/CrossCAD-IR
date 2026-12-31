@@ -1,0 +1,144 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-10-sw-multi-mate-asm-step1",
+  "case_id": "mvp_10_tasks:mvp_10_sw_multi_mate_asm",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_multi_mate_bracket_assembly/assemblies/multi_mate_bracket.ir.json",
+    "fixture_sha256": "9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902",
+    "initial_target_file_sha256": "1d7dd02e2c180906b5e95bd15102c0ab693b566d884ad66ece51b1427d1899a4",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_distance_3",
+    "parameter": "value",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "mate_distance_3.value"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_distance_3",
+      "parameter:value",
+      "freecad_prop:mate_distance_3.value"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "e2434e0b87954e4ae4c39dc176e5481e058d0377e7d6a3de1493d8ac0c2379fc",
+    "previous_file_preserved": true,
+    "readback_after": 0.02
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mate_distance_3",
+        "source_type": "mate",
+        "target_op": "Spreadsheet::Sheet MateParams.mate_val_1 bound to spacer_1.Placement.Base.z (derived from nearest planar face normal of base_1)",
+        "valid_edit_domain": "mate_distance_3.value >= 0 along +Z axis without flipping sign",
+        "breaks_on": "editing spacer_1.Placement.Base.z directly or deleting MateParams.mate_val_1"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "spacer_origin_z_m",
+        "expected": 0.035,
+        "actual": 0.035,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "base_origin_locked",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      },
+      {
+        "name": "stop_origin_locked",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      },
+      {
+        "name": "interference_volume_m3",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "m3",
+        "tol": 1e-12,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      },
+      {
+        "name": "component_count",
+        "expected": 3,
+        "actual": 3,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_distance_3.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:07:32.433890+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "spacer_origin_z_m": 0.035,
+    "base_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stop_origin_m": [
+      0.035,
+      0.0,
+      0.015
+    ],
+    "constraints_solved": 7,
+    "interference_volume_m3": 0.0,
+    "interference": false,
+    "total_volume_m3": 0.00011628230137046658
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_10_sw_multi_mate_asm step 1 (mate_distance_3.value) with cold .FCStd reload verification."
+}

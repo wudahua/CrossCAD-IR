@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 187)
-        self.assertEqual(summary["valid_receipts"], 187)
+        self.assertEqual(summary["total_receipts"], 206)
+        self.assertEqual(summary["valid_receipts"], 206)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -758,6 +758,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["mvp_10_tasks"]["catia"]["total"], 15)
         self.assertEqual(suites["mvp_10_tasks"]["creo"]["total"], 16)
         self.assertEqual(suites["mvp_10_tasks"]["solidworks"]["total"], 18)
+        self.assertEqual(suites["mvp_10_tasks"]["freecad"]["total"], 19)
         self.assertEqual(suites["route2_complex_cases"]["catia"]["total"], 14)
         self.assertEqual(suites["route2_complex_cases"]["catia"]["task_satisfied"], 12)
         self.assertEqual(suites["route2_complex_cases"]["catia"]["explicitly_unsupported"], 2)
@@ -780,13 +781,13 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_semantic": 1, "B_adapter_codec": 12, "verification_gap": 3},
+            {"A_protocol_semantic": 1, "B_adapter_codec": 13, "verification_gap": 3},
         )
 
         mvp = summary["mvp_10_scoreboard"]
         self.assertIsNotNone(mvp)
-        self.assertEqual(mvp["total_applicable_pairs"], 25)
-        self.assertEqual(mvp["total_tested_pairs"], 25)
+        self.assertEqual(mvp["total_applicable_pairs"], 35)
+        self.assertEqual(mvp["total_tested_pairs"], 35)
         self.assertEqual(mvp["total_untested_pairs"], 0)
         self.assertEqual(mvp["by_cad"]["catia"]["applicable_tasks"], 8)
         self.assertEqual(mvp["by_cad"]["catia"]["tested_tasks"], 8)
@@ -811,6 +812,14 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(mvp["by_cad"]["solidworks"]["geometry_only"], 0)
         self.assertEqual(mvp["by_cad"]["solidworks"]["explicitly_unsupported"], 0)
         self.assertEqual(mvp["by_cad"]["solidworks"]["failed_or_silent_loss"], 0)
+        self.assertEqual(mvp["by_cad"]["freecad"]["applicable_tasks"], 10)
+        self.assertEqual(mvp["by_cad"]["freecad"]["tested_tasks"], 10)
+        self.assertEqual(mvp["by_cad"]["freecad"]["untested_tasks"], 0)
+        self.assertEqual(mvp["by_cad"]["freecad"]["in_place_l4_passed"], 9)
+        self.assertEqual(mvp["by_cad"]["freecad"]["ai_stateless_passed"], 9)
+        self.assertEqual(mvp["by_cad"]["freecad"]["geometry_only"], 0)
+        self.assertEqual(mvp["by_cad"]["freecad"]["explicitly_unsupported"], 1)
+        self.assertEqual(mvp["by_cad"]["freecad"]["failed_or_silent_loss"], 0)
 
         md_rendered = cx.edit_trial.render_summary_markdown(summary)
         md_disk = (trials_dir / "SUMMARY.md").read_text(encoding="utf-8")
@@ -820,9 +829,11 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertTrue(l4_cert["solidworks"]["certified"])
         self.assertTrue(l4_cert["creo"]["certified"])
         self.assertTrue(l4_cert["catia"]["certified"])
+        self.assertTrue(l4_cert["freecad"]["certified"])
         self.assertEqual(l4_cert["solidworks"]["badge"], "L4 CERTIFIED (MVP-10: 9/9)")
         self.assertEqual(l4_cert["creo"]["badge"], "L4 CERTIFIED (MVP-10: 8/8)")
         self.assertEqual(l4_cert["catia"]["badge"], "L4 CERTIFIED (MVP-10: 7/8, 1 GAP)")
+        self.assertEqual(l4_cert["freecad"]["badge"], "L4 CERTIFIED (MVP-10: 9/10, 1 GAP)")
 
         r2_reg = json.loads((REPO_ROOT / "trials/route2_complex_cases/registry.template.json").read_text(encoding="utf-8"))
         self.assertEqual(r2_reg["registry_schema"], "crosscad-route2-cases/0")
@@ -945,7 +956,7 @@ class TestPhase3Foundation(unittest.TestCase):
         for tid in ids:
             self.assertFalse(tid.startswith(("pilot_00", "pilot_01", "pilot_02", "pilot_03")))
 
-        counts = {"catia": 0, "creo": 0, "solidworks": 0}
+        counts = {"catia": 0, "creo": 0, "solidworks": 0, "freecad": 0}
         for t in tasks:
             src = t["source_cad"]
             targets = t["applicable_targets"]
@@ -968,8 +979,8 @@ class TestPhase3Foundation(unittest.TestCase):
                 rep = cx.validate(doc)
                 self.assertTrue(rep.ok, msg=f"{t['task_id']}: {rep.to_dict()}")
 
-        self.assertEqual(counts, {"catia": 8, "creo": 8, "solidworks": 9})
-        self.assertEqual(sum(counts.values()), 25)
+        self.assertEqual(counts, {"catia": 8, "creo": 8, "solidworks": 9, "freecad": 10})
+        self.assertEqual(sum(counts.values()), 35)
 
     def test_mvp_10_creo_receipts_valid_and_analytic(self) -> None:
         rdir = REPO_ROOT / "trials/mvp_10_tasks/receipts/creo"
@@ -1071,6 +1082,51 @@ class TestPhase3Foundation(unittest.TestCase):
             self.assertFalse(r_gap["compiled"])
             self.assertIn("GAP_UNSUPPORTED_NODE_V1", {g["code"] for g in r_gap["gaps"]})
             self.assertFalse(r_gap["native_called"])
+
+    def test_mvp_10_freecad_receipts_valid_and_analytic(self) -> None:
+        receipt_dir = REPO_ROOT / "trials/mvp_10_tasks/receipts/freecad"
+        count, errors = cx.edit_trial.verify_dir(receipt_dir, repo_root=REPO_ROOT)
+        self.assertEqual((count, errors), (19, []))
+
+        reg = json.loads((REPO_ROOT / "trials/mvp_10_tasks/registry.json").read_text(encoding="utf-8"))
+        by_task = {t["task_id"]: t for t in reg["tasks"]}
+        docs = {
+            d["trial_id"]: d
+            for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(receipt_dir.glob("*.json")))
+        }
+        satisfied = [d for d in docs.values() if d["verdict"] == "task_satisfied"]
+        unsupported = [d for d in docs.values() if d["verdict"] == "explicitly_unsupported"]
+        self.assertEqual(len(satisfied), 18)
+        self.assertEqual(len(unsupported), 1)
+        gap_doc = unsupported[0]
+        self.assertEqual(gap_doc["trial_id"], "freecad-mvp-08-sheet-metal-flange-step1")
+        self.assertFalse(gap_doc["native_write"]["write_called"])
+        self.assertEqual(gap_doc["metrics"]["gap_code"], "GAP_NO_SHEET_METAL_GEOMETRY")
+
+        for tid, t_spec in by_task.items():
+            if tid == "mvp_08_sheet_metal_flange":
+                continue
+            pfx = f"freecad-{tid.replace('_', '-')}"
+            s1, s2 = docs[f"{pfx}-step1"], docs[f"{pfx}-step2"]
+            self.assertEqual(s1["trial_schema"], "crosscad-edit-trial/1")
+            self.assertEqual(s2["trial_schema"], "crosscad-edit-trial/1")
+            self.assertEqual(s1["link"], {"source_cad": t_spec["source_cad"], "target_cad": "freecad"})
+            self.assertEqual(s2["previous_trial_id"], s1["trial_id"])
+            self.assertEqual(
+                s2["source_baseline"]["initial_target_file_sha256"],
+                s1["native_write"]["post_edit_target_file_sha256"],
+            )
+            for idx, doc in ((0, s1), (1, s2)):
+                exp = t_spec["steps"][idx]["expected_metrics"]
+                if "volume_m3" in exp:
+                    self.assertAlmostEqual(doc["metrics"]["volume_m3"], exp["volume_m3"], delta=1e-8)
+                if "offset_surface_area_m2" in exp:
+                    self.assertTrue(doc["metrics"]["open_sheet"])
+                    self.assertAlmostEqual(doc["metrics"]["offset_surface_area_m2"], exp["offset_surface_area_m2"], delta=1e-7)
+                    self.assertAlmostEqual(doc["metrics"]["offset_z_m"], exp["offset_z_m"], delta=1e-6)
+                if "spacer_origin_z_m" in exp:
+                    self.assertAlmostEqual(doc["metrics"]["spacer_origin_z_m"], exp["spacer_origin_z_m"], delta=1e-6)
+                    self.assertFalse(doc["metrics"]["interference"])
 
 
 if __name__ == "__main__":

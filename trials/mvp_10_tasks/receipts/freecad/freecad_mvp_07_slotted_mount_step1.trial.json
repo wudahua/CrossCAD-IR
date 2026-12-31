@@ -1,0 +1,121 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-07-slotted-mount-step1",
+  "case_id": "mvp_10_tasks:mvp_07_slotted_mount",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp07_slotted_mount_v13.ir.json",
+    "fixture_sha256": "3b3e10b1b68caa43f65a777aa5c2c2241e7fc8acab06d0d0c2c472b09c5ec913",
+    "initial_target_file_sha256": "be733f8a672bc4e2a5fde657052b5921ee30168f0923727106b4ef6acc77f6ce",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.012,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "freecad_prop:pad_base.depth"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.012
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "397ad5dcc1522d700ffc4be96471394100f5a9cc39ea7d0e910f8cb5bc3430eb",
+    "previous_file_preserved": true,
+    "readback_after": 0.02
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.00010612743399111789,
+        "actual": 0.0001061274339911179,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.00010612743399111789,
+        "actual": 0.0001061274339911179,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "through_slot",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "sk_slot.width"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:07:19.836433+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 0.0001061274339911179,
+    "surface_area_m2": 0.020372035285122065,
+    "cg_x_m": 1.0283803170242068e-18,
+    "cg_y_m": -5.492544629850664e-19,
+    "cg_z_m": 0.01,
+    "body_count": 1,
+    "through_slot": true
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_07_slotted_mount step 1 (pad_base.depth) with cold .FCStd reload verification."
+}

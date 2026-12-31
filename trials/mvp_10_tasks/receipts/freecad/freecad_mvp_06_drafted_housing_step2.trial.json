@@ -1,0 +1,112 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-06-drafted-housing-step2",
+  "case_id": "mvp_10_tasks:mvp_06_drafted_housing",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/mvp_10_tasks/tasks/mvp06_drafted_housing_v13.ir.json",
+    "fixture_sha256": "09556fe6c2883d420a608400fc80577b8838adaeb144ec36fb944ff9c186e4ae",
+    "initial_target_file_sha256": "d912af4042f698a770153a8724923c56f5c6aa180c3c3fb45a652ce6c6a44dbb",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "freecad-mvp-06-drafted-housing-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "shell_1",
+    "parameter": "thickness",
+    "expected_before": 0.003,
+    "requested_value": 0.004,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "shell_1.thickness"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:shell_1",
+      "parameter:thickness",
+      "freecad_prop:shell_1.thickness"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.003
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "a7a128fecafd0de1a84f574993d8fd0b8b2c64b524c5e7a23edea4b5a160bb07",
+    "previous_file_preserved": true,
+    "readback_after": 0.004
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.707702187181312e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 2.7077021872378622e-05,
+        "actual": 2.707702187181312e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "draft_1.angle",
+      "shell_1.thickness"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:07:15.761065+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 2.707702187181312e-05,
+    "surface_area_m2": 0.014219632243134835,
+    "cg_x_m": -2.8600171962014984e-18,
+    "cg_y_m": 2.374458569929124e-18,
+    "cg_z_m": 0.01133274761017559,
+    "body_count": 1
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_06_drafted_housing step 2 (shell_1.thickness) with cold .FCStd reload verification."
+}

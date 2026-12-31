@@ -1,0 +1,122 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-mvp-02-bolt-circle-flange-step1",
+  "case_id": "mvp_10_tasks:mvp_02_bolt_circle_flange",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/catia/catia_bolt_circle_flange/model.ir.json",
+    "fixture_sha256": "3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243",
+    "initial_target_file_sha256": "570f78f2fe59d381c4c983bc856c84c65e4ef1b94ccdcacca2704d174d9f0d94",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_1",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.016,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_1.depth"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_1",
+      "parameter:depth",
+      "freecad_prop:pad_1.depth"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "47017a6f3c196c8a53d07d252c89ac9574093946725f0eb13bea26c28acc29d6",
+    "previous_file_preserved": true,
+    "readback_after": 0.016
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 4.34293768432253e-05,
+        "actual": 4.34293768432253e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 4.34293768432253e-05,
+        "actual": 4.34293768432253e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "through_holes",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_1.depth",
+      "cpat_3.count"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T04:06:48.607296+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 4.34293768432253e-05,
+    "surface_area_m2": 0.009650972631827844,
+    "cg_x_m": -5.399089737052266e-19,
+    "cg_y_m": -2.7224500977136275e-19,
+    "cg_z_m": 0.007999999999999998,
+    "body_count": 1,
+    "hole_count": 4,
+    "through_holes": true
+  },
+  "notes": "FreeCAD 26.3 MVP-10 mvp_02_bolt_circle_flange step 1 (pad_1.depth) with cold .FCStd reload verification."
+}

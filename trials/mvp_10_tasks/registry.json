@@ -4,11 +4,12 @@
   "status": "frozen_denominator",
   "units": "SI (meters, radians, m3, m2)",
   "task_count": 10,
-  "total_applicable_pairs": 25,
+  "total_applicable_pairs": 35,
   "denominator_by_cad": {
     "catia": 8,
     "creo": 8,
-    "solidworks": 9
+    "solidworks": 9,
+    "freecad": 10
   },
   "tasks": [
     {
@@ -20,7 +21,8 @@
       "fixture_sha256": "5e7dd59ab4f8281bb429b296d76aff3ddb668e982e2bebccddbb5a2847203ed2",
       "applicable_targets": [
         "catia",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -63,7 +65,8 @@
       "fixture_sha256": "3f84273eb33fc262ab4dfb0ff2b12ca0ecac56bde863cc9884e8de0ea6cca243",
       "applicable_targets": [
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -108,7 +111,8 @@
       "fixture_sha256": "d418ae88fb0598db2613579688c190c157e2aab65d72dc612dab30ae0ba9b09c",
       "applicable_targets": [
         "catia",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -153,7 +157,8 @@
       "fixture_sha256": "51c15c5c5ac25fbda422300d91cfb7169674c40c8986ba70767763f52f1e8c96",
       "applicable_targets": [
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -200,7 +205,8 @@
       "applicable_targets": [
         "catia",
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -244,7 +250,8 @@
       "applicable_targets": [
         "catia",
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -288,7 +295,8 @@
       "applicable_targets": [
         "catia",
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -334,10 +342,12 @@
       "applicable_targets": [
         "catia",
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "expected_gaps": {
-        "catia": "GAP_NO_SHEET_METAL_GEOMETRY"
+        "catia": "GAP_NO_SHEET_METAL_GEOMETRY",
+        "freecad": "GAP_NO_SHEET_METAL_GEOMETRY"
       },
       "required_steps": 2,
       "baseline_expectation": {
@@ -384,7 +394,8 @@
       "applicable_targets": [
         "catia",
         "creo",
-        "solidworks"
+        "solidworks",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
@@ -434,7 +445,8 @@
       "fixture_sha256": "9f095accf48d293e00eedca8ab315c550c3dc3be87f48e5682c9c1d2a0977902",
       "applicable_targets": [
         "catia",
-        "creo"
+        "creo",
+        "freecad"
       ],
       "required_steps": 2,
       "baseline_expectation": {
