@@ -1,0 +1,144 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-s01-sheet-step1",
+  "case_id": "surface_open_sheet_pilot:s01_planar_sheet",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.4.0",
+    "crosscad_ir_package": "1.4.2",
+    "cad_adapter_version": "0.4.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+    "fixture_sha256": "d81dfb22efcb5d0900adc3456b93dc56dd1c98a61790a51b3310bb1ea5840fa9",
+    "initial_target_file_sha256": "ce2557685bc9edae6212027765ed245eadcee03de32eecb9bf445d56e74bcd20",
+    "l3_evidence_ref": "evidence/freecad/20261231-s01_planar_sheet-hand_authored-freecad.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_rect",
+    "parameter": "profile[0].width",
+    "expected_before": 0.04,
+    "requested_value": 0.06,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "sk_rect.profile[0].width"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "canonical:sk_rect.width"
+    ],
+    "resolved_native_target": "sk_rect.width",
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "29d121c0a64b9b31506c92c0a4b07322296922acd1f4fb69816d93f26383fdc9",
+    "readback_after": 0.06
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "sk_rect.profile[0].width",
+        "expected": 0.06,
+        "actual": 0.06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "connected_components",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T08:55:46.198231+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "solid_count": 0,
+    "surface_area_m2": 0.0012,
+    "area_centroid_m": [
+      -3.608224830031759e-19,
+      3.552713678800501e-19,
+      0.0
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.03,
+        -0.01,
+        0.0
+      ],
+      "max": [
+        0.03,
+        0.01,
+        0.0
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "notes": "Cold-start stateless FreeCADCmd L4 edit (step 1) on s01_planar_sheet via MCP_FreeCAD_MechDog 0.4.0 (sk_rect.width: 0.04 -> 0.06 m), verified post_reload."
+}

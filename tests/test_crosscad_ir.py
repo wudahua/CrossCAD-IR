@@ -266,30 +266,38 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 175)
+        self.assertEqual(count, 181)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 168)
+            self.assertEqual(m["evidence_records"], 174)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["freecad -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_APPROXIMATED"], 1)
             self.assertEqual(m["links"]["solidworks -> freecad"]["counts"]["PASS_CORE_STRICT"], 8)
             self.assertEqual(m["links"]["creo -> freecad"]["counts"]["PASS_CORE_STRICT"], 5)
+            self.assertEqual(m["links"]["hand_authored -> freecad"]["counts"]["PASS_CORE_STRICT"], 6)
             freecad_files = sorted((REPO_ROOT / "evidence/freecad").glob("*.json"))
-            self.assertEqual(len(freecad_files), 26)
+            self.assertEqual(len(freecad_files), 32)
             for ff in freecad_files:
                 frec = json.loads(ff.read_text(encoding="utf-8"))
-                self.assertEqual(frec["target"]["crosscad_ir_package"], "1.4.1")
+                self.assertIn(frec["target"]["crosscad_ir_package"], {"1.4.1", "1.4.2"})
                 self.assertEqual(frec["verify_mode"], "final_reload")
                 self.assertIn(frec["result"], {"PASS_CORE_STRICT", "PASS_APPROXIMATED"})
-                self.assertEqual(frec["gaps"], [])
-                baseline_path = (REPO_ROOT / frec["fixture"]).parent
-                if baseline_path.name == "assemblies":
-                    baseline_path = baseline_path.parent
-                baseline_path = baseline_path / "baseline.json"
+                if "s06b_knit_gap_0p02_fail_closed" in ff.name:
+                    self.assertEqual(frec["gaps"], ["GAP_EXT_PRECONDITION_FAILED"])
+                else:
+                    self.assertEqual(frec["gaps"], [])
+                fixture_p = REPO_ROOT / frec["fixture"]
+                if "surface_open_sheet_pilot/cases/" in frec["fixture"]:
+                    baseline_path = fixture_p.with_name(fixture_p.name.replace(".ir.json", ".baseline.json"))
+                else:
+                    baseline_path = fixture_p.parent
+                    if baseline_path.name == "assemblies":
+                        baseline_path = baseline_path.parent
+                    baseline_path = baseline_path / "baseline.json"
                 self.assertEqual(frec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 24)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 10)

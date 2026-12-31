@@ -1,0 +1,75 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+  "fixture_sha256": "bef2aeab08b5a99e9838de32e5a0323a6f23a04bbdfbe8a4309aad51c2f20c1c",
+  "baseline_sha256": "272788932c774525597245fd2e88ab509f7bc81bfc99ca3081c415f7e2959627",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.4.0",
+    "crosscad_ir_package": "1.4.2",
+    "commit": "e5fbf36d8976bd72d540525d50ba4bd488710c29"
+  },
+  "level": "L3",
+  "output_kind": "open_sheet",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 2.710505431213761e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.5021383168150947e-19,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false,
+    "signed_shift_abs_m": 0.0
+  },
+  "measurements": {
+    "solid_count": 0,
+    "surface_area_m2": 0.0007999999999999998,
+    "area_centroid_m": [
+      -6.93889390390723e-20,
+      1.332267629550188e-19,
+      0.005
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.02,
+        -0.01,
+        0.005
+      ],
+      "max": [
+        0.02,
+        0.01,
+        0.005
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false,
+    "signed_shift_m": 0.005,
+    "source_area_m2": 0.0007999999999999998
+  },
+  "target_file_sha256": "4d9788a3790b8718b4561627ed3b24ad3c76bd3e168ab63862ec837d82262505",
+  "run_at": "2026-12-31T08:55:37.833556+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "gaps": [],
+  "warnings": [],
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s02a_offset_pos5 (parametric_mode=open_surface, transfer_tier=feature). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering."
+}
