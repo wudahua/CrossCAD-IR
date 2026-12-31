@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.4.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
+![version](https://img.shields.io/badge/version-1.4.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
 
-当前正式版 **`v1.4.1`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对商用三端 `@v1.4.0` 100% 向后兼容）：在 Schema、CLI、归一化、合规测试器与编辑回执汇总中新增第 4 端 **`"freecad"`** 枚举，开源第 4 星角 [`MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) 已完成 **`L0–L4 ✅` 认证**（**四核全列 `L0–L4 ✅` 大满贯**）；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`156` 份 L3 实机证据 / `150` 条去重矩阵**（**`15` 条有向链 = 四核 $K_4$ 100% 双向完全图**：6 条商用链 `Profile 1.4` L3 `12/12` + FreeCAD `26/26` 全量商业交接包回放 + `freecad -> solidworks/creo/catia` **`6/6`**）与 **`209/209`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`49/49`**，含 `r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6` 及跨端 `1.4` L4 实证 `9/9`，FreeCAD 共 `44` 份回执）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.1) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.4.2`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对 `@v1.4.0` / `@v1.4.1` 100% 向后兼容）：里程碑收官 **四核 $K_4$ 100% 双向完全图（`15` 条有向链：12 条 CAD↔CAD + 3 条 `hand_authored`）** 与 **四核全列 `L0–L4 ✅` 大满贯**，内置 **AI 建模 Skill**（[`skills/crosscad-ir-author/`](skills/crosscad-ir-author/)）及 **第 1 档曲面卫生护栏与开放片体比较器**（`surface_offset.reverse_to_reversed`、`THICKEN_SIDE_OMITTED`、G1/G2 Fail-Closed、`output_kind` / `open_sheet_metrics`）；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`156` 份 L3 实机证据 / `150` 条去重矩阵**（6 条商用链 `Profile 1.4` L3 `12/12` + FreeCAD `26/26` 全量商业交接包回放 + `freecad -> solidworks/creo/catia` **`6/6`**）与 **`209/209`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`49/49`**，含 `r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6` 及跨端 `1.4` L4 实证 `9/9`，FreeCAD 共 `44` 份回执）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.2](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.2) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA、FreeCAD 四个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -36,7 +36,7 @@
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
 | [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`） |
 | [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001）、`profile-1.4.0.json`（40 节点，**frozen**，RFC-003） |
-| [`codes/codes.json`](codes/codes.json) | 33 项统一错误码、GAP 码与告警码注册表 |
+| [`codes/codes.json`](codes/codes.json) | 34 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个冻结样件：38 件 `1.0–1.2` + 10 件 `1.3` + 10 件 `1.4`，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 28 套，含 6 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 8 件（6 零件 + 2 装配）、`handoff/creo/` 5 件（4 零件 + 1 装配）、`handoff/freecad/` 2 件（2 零件，Profile 1.4.0）；不计入已冻结 L0 标准测试样件集） |
@@ -44,7 +44,7 @@
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`209/209`** 份已验真回执，**四端 `L4 ✅ CERTIFIED` 全满贯**：商用三端 Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `47/47` [含 `r2_04_v14` 三端 `6/6` + 跨端 `1.4` `7/7` 含 `freecad -> solidworks/creo/catia`]；FreeCAD Pilot #0–#3 `23/23` + MVP-10 **`19/19`** [`9/10` 通过 + `1` 显式 GAP] + Route 2 跨端 `1.4` `2/2` [`sw -> freecad` / `creo -> freecad`]；零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
-| [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、20 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
+| [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、21 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
 | [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
 
@@ -69,7 +69,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.1"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.2"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -215,8 +215,8 @@ print(res["verdict"], res["metrics"])
 ## 已知边界
 
 - 本仓库**不包含**任何 CAD 执行编译器，也不会在 CI 中启动真实 CAD；各建模端当前 L0–L4 真实状态见 [spec/CONFORMANCE.md](spec/CONFORMANCE.md)、[`trials/SUMMARY.md`](trials/SUMMARY.md) 与上方自动矩阵。
-- Profile `1.0.0–1.4.0` 均已正式冻结（覆盖 40 类草图/实体/曲面/钣金/装配配合/装饰螺纹节点，并完成三方 L0–L4 实机认证）；
-- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.4.1`）锁定依赖；请勿锁定 `main` 分支。
+- Profile `1.0.0–1.4.0` 均已正式冻结（覆盖 40 类草图/实体/曲面/钣金/装配配合/装饰螺纹节点，并完成四核 L0–L4 实机认证）；
+- 本期暂不发布到 PyPI，请通过 GitHub Tag 直链（如 `@v1.4.2`）锁定依赖；请勿锁定 `main` 分支。
 - 严禁修改 IR 文件内的协议标识大小写（`crosscad-ir/1.x`、`crosscad-package/1`、`crosscad-evidence/1`、`crosscad-edit-trial/0`、`crosscad-edit-trial/1`）。
 
 ---

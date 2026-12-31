@@ -3,6 +3,26 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.2] - 2026-12-31
+
+> Milestone non-breaking patch release completing **four-kernel $K_4$ full bidirectional connectivity (`15` directed links = 12 CAD↔CAD + 3 `hand_authored`)**, **four-kernel `L0–L4 ✅` certification**, the **AI modeling Skill**, and **Tier-1 surface hygiene & open-sheet comparator/evidence guards**. **100% backward compatible with `@v1.4.0` / `@v1.4.1`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**
+
+### Added
+- **Four-Kernel $K_4$ Bidirectional Connectivity & `L0–L4 ✅` Grand Slam (PR #100–#106, #108, #109, #111)**:
+  - Open-source 4th kernel [`MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) achieved full **`L0–L4 ✅` certification** (`58/58` L1/L2, `26/26` commercial handoff L3 replays, `2` native `Profile 1.4.0` handoffs, Pilot #0–#3 `23/23`, MVP-10 `9/10` + `1` explicit GAP, `2/2` cross-CAD `1.4` L4 edits).
+  - Commercial tri-CAD reverse replay of `handoff/freecad/` closed the final 3 links (`freecad -> solidworks` [PR #108], `freecad -> creo` [PR #109], `freecad -> catia` [PR #111]): **`156` L3 evidences / `150` deduplicated matrix records / `15` directed links / `28` handoffs / `209/209` verified L4 receipts**.
+  - Four-kernel cold-start stateless L4 cross-check (`freecad_assoc_curved_bracket_v14`, `R = 65 → 75 mm`, `candidate_count = 1`, `task_satisfied`): CATIA (CGM) **`11,224.4870 mm³`**, Creo (Granite) **`11,224.4918 mm³`** (`0.43 ppm` vs CATIA), SolidWorks (Parasolid) **`11,224.5279 mm³`** (`3.65 ppm` vs CATIA).
+- **AI Authoring Skill (`skills/crosscad-ir-author/`, PR #99)**: `SKILL.md`, 40-node Profile `1.4.0` catalog, 21-code self-heal playbook, offline repair script `self_heal_check.py`, and 6 CI-verified golden `1.4` Few-Shot examples.
+- **Tier-1 Surface Hygiene Guards & Open-Sheet Comparator/Evidence Unification (PR #110)**:
+  - `surface_offset.reverse_to_reversed` transparent normalization rule (`1.3/1.4` rejects legacy `reverse`; conflicting booleans fail closed across all versions).
+  - `THICKEN_SIDE_OMITTED` warning code (`codes/codes.json`, `validate.py`) and `ADVISORY_THICKEN_SIDE_OMITTED` (`self_heal_check.py`); `normalize` never guesses omitted `thicken.side`.
+  - Fail-closed `GAP_EXT_PRECONDITION_FAILED` guard on `loft` / `surface_loft` / `surface_fill` for uncalibrated G1/G2/tangent/curvature continuity requests.
+  - Shared `output_kind` (`solid` / `open_sheet` / `assembly`) graph-based inference in `crosscad_ir/baseline.py` (eliminating filename-token reliance in `matrix.py`), open-sheet strict comparison (zero volume, fake-solid rejection, normal-reversal failure, missing-metric `UNKNOWN`), backward-compatible `output_kind` & `open_sheet_metrics` in `crosscad-evidence/1`, `audit_evidence_completeness()`, and CLI flags `baseline compare --output-kind` & `evidence verify --strict-completeness`.
+
+### Changed
+- `crosscad_ir/__init__.py`, `schema/crosscad-ir.schema.json`, `schema/crosscad-evidence.schema.json`: bumped version / `$id` to `1.4.2`.
+- `README.md` & `tests/test_freecad_enum_v141.py`: bumped badges, `@v1.4.2` install link, directory counts (`codes/codes.json` 34 entries, `skills/crosscad-ir-author/` 21 validator codes), and version assertions.
+
 ## [1.4.1] - 2026-12-31
 
 > Non-breaking patch release enabling **`"freecad"`** as the 4th CAD enum across CrossCAD-IR schemas, CLI, normalizer, conformance runner, and edit-trial summary tooling so standalone open-source repository [`wudahua/MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) can submit `evidence/freecad/`, `handoff/freecad/`, and `trials/` PRs against [Issue #96](https://github.com/wudahua/CrossCAD-IR/issues/96). **100% backward compatible with commercial tri-CAD `@v1.4.0` locks (no forced re-lock). All frozen `profiles/profile-1.{0,1,2,3,4}.0.json`, 58 `conformance/` fixtures & `manifest.json`, `handoff/`, `evidence/`, `matrix/`, and `trials/` remain completely untouched.**
