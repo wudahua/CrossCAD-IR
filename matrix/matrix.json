@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 162,
+  "evidence_records": 168,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -722,9 +722,9 @@
     "hand_authored -> creo": {
       "source_cad": "hand_authored",
       "target_cad": "creo",
-      "total": 21,
+      "total": 27,
       "counts": {
-        "PASS_CORE_STRICT": 21,
+        "PASS_CORE_STRICT": 27,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -735,7 +735,8 @@
         "MCP_CREO_MechDog 0.127.0",
         "MCP_CREO_MechDog 0.128.2",
         "MCP_CREO_MechDog 0.128.9+dev (999394ba)",
-        "MCP_CREO_MechDog 0.135.1"
+        "MCP_CREO_MechDog 0.135.1",
+        "MCP_CREO_MechDog 0.143.0"
       ],
       "fixtures": [
         {
@@ -863,6 +864,42 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T10:41:20.025147+00:00",
           "notes": "Creo job b53eae4b4c1d4e13884058ea6fdb77c9. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:56:20.809363+00:00",
+          "notes": "Creo job f888ff1299e54106b2ffecff7767452e. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:56:40.550245+00:00",
+          "notes": "Creo job 25533fe6fba34f6d8472b09b503e7280. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. SF_OFF only. Measured shift relative to retained SF_BASE. Relation-linked translated fill, no native offset feature. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:56:45.523521+00:00",
+          "notes": "Creo job 56b3e4d4d0bd4492af5292075c8a4bae. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. SF_OFF only. Measured shift relative to retained SF_BASE. Relation-linked translated fill, no native offset feature. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:56:49.804102+00:00",
+          "notes": "Creo job 0a1c3b98f9e54b3facd77ed3cf162649. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. Baseline omits a normal. Angular deviation and reversal are relative to the first measured boundary frame. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:56:54.581417+00:00",
+          "notes": "Creo job 98f7ae20ff5944d6a24619b672324231. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. JOIN checked the measured edge separation against 0.01 mm before merging, without changing kernel accuracy. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete. Measured result quilt 82 only. Consumed tool 127 has no measurable region after JOIN."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:56:59.438267+00:00",
+          "notes": "Creo job e8534e85e5f744109967d74466f57995. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. L2 refused the over-limit JOIN. Saved and reloaded both unjoined inputs. Separate native JOIN guard job f9bb6c4fca4f4c969dbc59219e112140 refused the 0.02 mm separation at the requested 0.01 mm limit. Verdict compares the retained two sheets against the negative fixture. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete. The refused job has no final_reload. The reported reload and hash belong to the preserved two-sheet part."
         }
       ]
     },

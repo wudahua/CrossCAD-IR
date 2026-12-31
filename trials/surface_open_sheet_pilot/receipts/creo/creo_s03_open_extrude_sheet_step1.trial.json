@@ -1,0 +1,147 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-s03-sheet-step1",
+  "case_id": "surface_open_sheet_pilot:s03_open_extrude_sheet",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.143.0",
+    "crosscad_ir_package": "1.4.2",
+    "cad_adapter_version": "0.143.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+    "fixture_sha256": "8aeda8657a515a7fba7ecfa79079e7e050f15feafb6776ee5734a7b6b0f5f6f3",
+    "initial_target_file_sha256": "5b3bcd4a65d1a219b628279d05136cd9b200344bafa549d149c3762baceab379",
+    "l3_evidence_ref": "evidence/creo/20261231-s03_open_extrude_sheet-hand_authored-creo.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "sf_ext",
+    "parameter": "depth",
+    "expected_before": 0.02,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "sf_ext.depth"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "owner:SF_EXT",
+      "dimensions:[14]",
+      "absolute scale:1",
+      "Extrusion-owned depth after matching the complete SK_LINE dimension sequence."
+    ],
+    "resolved_native_target": "SF_EXT.depth",
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "8d9bba3fc6451e03631ee45ccde94b24d5e7b1f99ffac48c911f0e3da62685ae",
+    "readback_after": 0.03
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "sf_ext.depth",
+        "expected": 0.03,
+        "actual": 0.03,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "connected_components",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T07:58:46+00:00",
+  "operator": "MCP_CREO_MechDog:Codex@creo10",
+  "metrics": {
+    "solid_count": 0,
+    "surface_area_m2": 0.0012,
+    "area_centroid_m": [
+      0.0,
+      0.0,
+      0.015
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.02,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.02,
+        0.0,
+        0.03
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "notes": "Creo job 44443d6a18e449d49d8a1e013bf1e718. Same model ea1c75f5cc8b431ca1373c9eb1f62e7e r1 to r2. Output quilt after final reload."
+}

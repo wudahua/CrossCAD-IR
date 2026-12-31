@@ -2,9 +2,9 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`215`（合法 `215` / 校验错误 `0`）
+- **总回执数**：`221`（合法 `221` / 校验错误 `0`）
 - **静默丢失拦截数**：`8`
-- **去重特征替代声明**：`52`
+- **去重特征替代声明**：`53`
 - **三分类待证条目**：`17`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `13` / `verification_gap`: `3`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
@@ -32,7 +32,7 @@
 | `route2_complex_cases` | `solidworks` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1`、`MCP_Solidworks_Mechdog 0.35.2` |
 | `route2_complex_cases` | `freecad` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_FreeCAD_MechDog 0.1.35` |
 | `surface_open_sheet_pilot` | `catia` | 未测 | — | — | — | — | — |
-| `surface_open_sheet_pilot` | `creo` | 未测 | — | — | — | — | — |
+| `surface_open_sheet_pilot` | `creo` | 6 | 6/6 | 0/0 | 2 | 0 | `MCP_CREO_MechDog 0.143.0` |
 | `surface_open_sheet_pilot` | `solidworks` | 6 | 6/6 | 0/0 | 0 | 0 | `MCP_Solidworks_Mechdog 0.35.4` |
 | `surface_open_sheet_pilot` | `freecad` | 未测 | — | — | — | — | — |
 
@@ -50,7 +50,7 @@
 | `freecad -> creo` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `freecad -> solidworks` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
-| `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
+| `hand_authored -> creo` | 53 | 47 | 46 | 6 | 6 | 2 |
 | `hand_authored -> freecad` | 32 | 26 | 25 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 53 | 47 | 46 | 6 | 6 | 2 |
 | `solidworks -> catia` | 3 | 3 | 3 | 0 | 0 | 0 |
@@ -113,6 +113,7 @@
 | `route2_complex_cases` | `solidworks` | `sk_sec_arc,sk_mount_hole` (`sketch`) | Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / point_on_curve offset RefPlane + anchor_to_ref_point | single-entity open/closed attached profiles tracking driving curve radius changes | replacing the upstream driving curve with a disconnected entity |
 | `route2_complex_cases` | `solidworks` | `sk_sweep_path` (`sketch`) | Lowered driving_radius arc_3point with lock_arc_polar (fixed center + fixed polar rays) + single driving radius dimension | single arc/arc_3point sketch profile with driving_radius=true | multi-segment mixed sketch profile |
 | `route2_complex_cases` | `solidworks` | `sk_sweep_prof,sk_window_cut,sk_arm_boss` (`sketch`) | Lowered ref.attach to RefPoint(AlongCurvePercentage 0..100 or endpoint) + curve_normal / parallel_through_point (tilted orient plane + target_normal_json offset sign) + anchor_to_ref_point | single arc, 4-line rectangle, or closed spline profiles tracking driving curve radius changes | replacing the upstream driving curve with a disconnected entity |
+| `surface_open_sheet_pilot` | `creo` | `sf_off` (`surface_offset`) | sketch+surface_fill(RELATION_LINKED_PLANAR_OFFSET) | Linked planar rectangle on a translated datum. | Nonplanar inputs or changes to boundary topology. |
 
 ## 4. 三分类待证看板（A / B / Verification-Gap）
 
