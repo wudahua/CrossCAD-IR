@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
-  <title id="title">CrossCAD-IR 星形互通架构</title>
-  <desc id="desc">CrossCAD-IR 作为中心公共特征图契约中枢，以 120 度星形拓扑连接 SolidWorks、Creo Parametric 与 CATIA V5 三个独立建模 MCP 仓库，双向导出 IR JSON 并重建可编辑特征树。</desc>
+  <title id="title">CrossCAD-IR 四核星形互通架构</title>
+  <desc id="desc">CrossCAD-IR 作为中心公共特征图契约中枢，以四核星形拓扑连接 SolidWorks、CATIA V5、Creo Parametric 与 FreeCAD 四个独立建模 MCP 仓库，双向导出 IR JSON 并重建可编辑特征树。</desc>
   <defs>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
@@ -22,9 +22,10 @@
     <filter id="pillShadow" x="-3%" y="-20%" width="106%" height="160%">
       <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
     </filter>
-        <clipPath id="clip_sw"><rect x="462.00" y="100.00" width="276" height="92" rx="14"/></clipPath>
-    <clipPath id="clip_creo"><rect x="198.70" y="510.00" width="276" height="92" rx="14"/></clipPath>
-    <clipPath id="clip_catia"><rect x="725.30" y="510.00" width="276" height="92" rx="14"/></clipPath>
+    <clipPath id="clip_sw"><rect x="120.00" y="120.00" width="276" height="92" rx="14"/></clipPath>
+    <clipPath id="clip_catia"><rect x="804.00" y="120.00" width="276" height="92" rx="14"/></clipPath>
+    <clipPath id="clip_creo"><rect x="120.00" y="496.00" width="276" height="92" rx="14"/></clipPath>
+    <clipPath id="clip_freecad"><rect x="804.00" y="496.00" width="276" height="92" rx="14"/></clipPath>
   </defs>
 
   <!-- Outer light-neutral canvas -->
@@ -33,74 +34,90 @@
 
   <!-- Minimal Header -->
   <text x="600" y="44" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="#0F172A">CrossCAD-IR 星形互通架构</text>
-  <text x="600" y="72" text-anchor="middle" class="sans" font-size="13" fill="#64748B">中心契约解耦  ·  三大 CAD 内核双向重建可编辑特征树</text>
+  <text x="600" y="72" text-anchor="middle" class="sans" font-size="13" fill="#64748B">中心契约解耦  ·  四大 CAD 内核双向重建可编辑特征树</text>
 
   <!-- Orbit Ring & Soft Halo -->
-  <circle cx="600" cy="404" r="151" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 6"/>
-  <circle cx="600" cy="404" r="108" fill="#6366F1" fill-opacity="0.09" stroke="#C7D2FE" stroke-opacity="0.75" stroke-width="1.4"/>
+  <circle cx="600" cy="354" r="182" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 6"/>
+  <circle cx="600" cy="354" r="106" fill="#6366F1" fill-opacity="0.09" stroke="#C7D2FE" stroke-opacity="0.75" stroke-width="1.4"/>
 
   <!-- Bidirectional Star Rays -->
-    <line x1="607.00" y1="304.25" x2="607.00" y2="210.00" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
-  <polygon points="607.00,202.00 613.00,211.50 601.00,211.50" fill="#4F46E5"/>
-  <line x1="593.00" y1="202.00" x2="593.00" y2="296.25" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
-  <polygon points="593.00,304.25 587.00,294.75 599.00,294.75" fill="#059669"/>
-  <line x1="510.11" y1="447.82" x2="426.65" y2="496.00" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
-  <polygon points="419.72,500.00 424.95,490.05 430.95,500.45" fill="#4F46E5"/>
-  <line x1="447.72" y1="500.00" x2="510.18" y2="463.94" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
-  <polygon points="517.11,459.94 511.88,469.89 505.88,459.49" fill="#059669"/>
-  <line x1="682.89" y1="459.94" x2="745.35" y2="496.00" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
-  <polygon points="752.28,500.00 741.05,500.45 747.05,490.05" fill="#4F46E5"/>
-  <line x1="780.28" y1="500.00" x2="696.82" y2="451.82" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
-  <polygon points="689.89,447.82 701.12,447.37 695.12,457.76" fill="#059669"/>
+  <line x1="517.71" y1="300.78" x2="381.41" y2="225.85" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="374.40,222.00 385.43,221.67 380.03,231.48" fill="#4F46E5"/>
+  <line x1="345.34" y1="222.00" x2="503.96" y2="309.19" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="510.97,313.05 499.94,313.38 505.34,303.56" fill="#059669"/>
+  <line x1="689.03" y1="313.05" x2="847.65" y2="225.85" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="854.66,222.00 849.03,231.48 843.64,221.67" fill="#4F46E5"/>
+  <line x1="825.60" y1="222.00" x2="689.30" y2="296.92" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="682.29,300.78 687.92,291.29 693.31,301.11" fill="#059669"/>
+  <line x1="510.97" y1="394.95" x2="352.35" y2="482.15" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="345.34,486.00 350.97,476.52 356.36,486.33" fill="#4F46E5"/>
+  <line x1="374.40" y1="486.00" x2="510.70" y2="411.08" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="517.71,407.22 512.08,416.71 506.69,406.89" fill="#059669"/>
+  <line x1="682.29" y1="407.22" x2="818.59" y2="482.15" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="825.60,486.00 814.57,486.33 819.97,476.52" fill="#4F46E5"/>
+  <line x1="854.66" y1="486.00" x2="696.04" y2="398.81" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="689.03,394.95 700.06,394.62 694.66,404.44" fill="#059669"/>
 
   <!-- Center Hub -->
   <g filter="url(#hubShadow)">
-    <circle cx="600" cy="404" r="90" fill="url(#hubGrad)"/>
+    <circle cx="600" cy="354" r="88" fill="url(#hubGrad)"/>
   </g>
-  <circle cx="600" cy="404" r="84" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.2"/>
-    <line x1="600.0" y1="359.0" x2="600.00" y2="346.00" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="600.00" cy="346.00" r="3.2" fill="#A5B4FC"/>
-  <line x1="600.0" y1="359.0" x2="588.74" y2="365.50" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="588.74" cy="365.50" r="3.2" fill="#A5B4FC"/>
-  <line x1="600.0" y1="359.0" x2="611.26" y2="365.50" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="611.26" cy="365.50" r="3.2" fill="#A5B4FC"/>
-  <circle cx="600.0" cy="359.0" r="4.2" fill="#FFFFFF"/>
-  <text x="600" y="406" text-anchor="middle" class="sans" font-size="21" font-weight="700" fill="#FFFFFF">CrossCAD-IR</text>
-  <text x="600" y="429" text-anchor="middle" class="sans" font-size="12.6" fill="#E0E7FF">公共特征图契约</text>
-  <rect x="537" y="443" width="126" height="22" rx="11" fill="#1E1B4B" fill-opacity="0.62" stroke="#818CF8" stroke-opacity="0.82" stroke-width="1.1"/>
-  <text x="600" y="457.5" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#C7D2FE">MIT · L0–L4 中枢</text>
+  <circle cx="600" cy="354" r="82" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.2"/>
+  <line x1="600.0" y1="309.0" x2="590.81" y2="299.81" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="590.81" cy="299.81" r="3.0" fill="#A5B4FC"/>
+  <line x1="600.0" y1="309.0" x2="609.19" y2="299.81" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="609.19" cy="299.81" r="3.0" fill="#A5B4FC"/>
+  <line x1="600.0" y1="309.0" x2="609.19" y2="318.19" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="609.19" cy="318.19" r="3.0" fill="#A5B4FC"/>
+  <line x1="600.0" y1="309.0" x2="590.81" y2="318.19" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/><circle cx="590.81" cy="318.19" r="3.0" fill="#A5B4FC"/>
+  <circle cx="600.0" cy="309.0" r="4.0" fill="#FFFFFF"/>
+  <text x="600" y="356" text-anchor="middle" class="sans" font-size="20.5" font-weight="700" fill="#FFFFFF">CrossCAD-IR</text>
+  <text x="600" y="379" text-anchor="middle" class="sans" font-size="12.6" fill="#E0E7FF">公共特征图契约</text>
+  <rect x="537" y="393" width="126" height="22" rx="11" fill="#1E1B4B" fill-opacity="0.62" stroke="#818CF8" stroke-opacity="0.82" stroke-width="1.1"/>
+  <text x="600" y="407.5" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#C7D2FE">MIT · L0–L4 中枢</text>
 
-  <!-- 3 Outer CAD Cards -->
-    <g filter="url(#cardShadow)">
-    <rect x="462.00" y="100.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  </g>
-  <g clip-path="url(#clip_sw)"><rect x="462.00" y="100.00" width="276" height="4.5" fill="#DC2626"/></g>
-  <rect x="478.00" y="116.00" width="36" height="22" rx="6" fill="#DC2626"/>
-  <text x="496.00" y="131.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">SW</text>
-  <text x="522.00" y="132.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">SOLIDWORKS</text>
-  <rect x="652.00" y="117.00" width="72" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
-  <text x="688.00" y="130.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#B45309">AGPL-3.0</text>
-  <text x="478.00" y="157.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_Solidworks_Mechdog</text>
-  <text x="478.00" y="178.00" class="sans" font-size="11.4" fill="#64748B">Parasolid · 导出 / 重建 / 改参</text>
+  <!-- 4 Outer CAD Cards -->
   <g filter="url(#cardShadow)">
-    <rect x="198.70" y="510.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="120.00" y="120.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   </g>
-  <g clip-path="url(#clip_creo)"><rect x="198.70" y="510.00" width="276" height="4.5" fill="#2563EB"/></g>
-  <rect x="214.70" y="526.00" width="42" height="22" rx="6" fill="#2563EB"/>
-  <text x="235.70" y="541.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">Creo</text>
-  <text x="264.70" y="542.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">Creo Parametric</text>
-  <rect x="414.70" y="527.00" width="46" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
-  <text x="437.70" y="540.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#047857">MIT</text>
-  <text x="214.70" y="567.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_CREO_MechDog</text>
-  <text x="214.70" y="588.00" class="sans" font-size="11.4" fill="#64748B">Granite · 导出 / 重建 / 改参</text>
+  <g clip-path="url(#clip_sw)"><rect x="120.00" y="120.00" width="276" height="4.5" fill="#DC2626"/></g>
+  <rect x="136.00" y="136.00" width="36" height="22" rx="6" fill="#DC2626"/>
+  <text x="154.00" y="151.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">SW</text>
+  <text x="180.00" y="152.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">SOLIDWORKS</text>
+  <rect x="308.00" y="137.00" width="72" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="344.00" y="150.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#B45309">AGPL-3.0</text>
+  <text x="136.00" y="177.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_Solidworks_Mechdog</text>
+  <text x="136.00" y="198.00" class="sans" font-size="11.4" fill="#64748B">Parasolid · 导出 / 重建 / 改参</text>
   <g filter="url(#cardShadow)">
-    <rect x="725.30" y="510.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="804.00" y="120.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   </g>
-  <g clip-path="url(#clip_catia)"><rect x="725.30" y="510.00" width="276" height="4.5" fill="#0D9488"/></g>
-  <rect x="741.30" y="526.00" width="34" height="22" rx="6" fill="#0D9488"/>
-  <text x="758.30" y="541.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">V5</text>
-  <text x="783.30" y="542.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">CATIA V5</text>
-  <rect x="941.30" y="527.00" width="46" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
-  <text x="964.30" y="540.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#047857">MIT</text>
-  <text x="741.30" y="567.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_CATIA_MechDog</text>
-  <text x="741.30" y="588.00" class="sans" font-size="11.4" fill="#64748B">CGM · 导出 / 重建 / 改参</text>
+  <g clip-path="url(#clip_catia)"><rect x="804.00" y="120.00" width="276" height="4.5" fill="#0D9488"/></g>
+  <rect x="820.00" y="136.00" width="34" height="22" rx="6" fill="#0D9488"/>
+  <text x="837.00" y="151.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">V5</text>
+  <text x="862.00" y="152.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">CATIA V5</text>
+  <rect x="1018.00" y="137.00" width="46" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="1041.00" y="150.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#047857">MIT</text>
+  <text x="820.00" y="177.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_CATIA_MechDog</text>
+  <text x="820.00" y="198.00" class="sans" font-size="11.4" fill="#64748B">CGM · 导出 / 重建 / 改参</text>
+  <g filter="url(#cardShadow)">
+    <rect x="120.00" y="496.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  </g>
+  <g clip-path="url(#clip_creo)"><rect x="120.00" y="496.00" width="276" height="4.5" fill="#2563EB"/></g>
+  <rect x="136.00" y="512.00" width="42" height="22" rx="6" fill="#2563EB"/>
+  <text x="157.00" y="527.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">Creo</text>
+  <text x="186.00" y="528.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">Creo Parametric</text>
+  <rect x="334.00" y="513.00" width="46" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="357.00" y="526.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#047857">MIT</text>
+  <text x="136.00" y="553.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_CREO_MechDog</text>
+  <text x="136.00" y="574.00" class="sans" font-size="11.4" fill="#64748B">Granite · 导出 / 重建 / 改参</text>
+  <g filter="url(#cardShadow)">
+    <rect x="804.00" y="496.00" width="276" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  </g>
+  <g clip-path="url(#clip_freecad)"><rect x="804.00" y="496.00" width="276" height="4.5" fill="#EA580C"/></g>
+  <rect x="820.00" y="512.00" width="34" height="22" rx="6" fill="#EA580C"/>
+  <text x="837.00" y="527.00" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF">FC</text>
+  <text x="862.00" y="528.00" class="sans" font-size="14.2" font-weight="700" fill="#0F172A">FreeCAD</text>
+  <rect x="1018.00" y="513.00" width="46" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="1041.00" y="526.50" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#047857">MIT</text>
+  <text x="820.00" y="553.00" class="mono" font-size="12.2" font-weight="700" fill="#334155">MCP_FreeCAD_MechDog</text>
+  <text x="820.00" y="574.00" class="sans" font-size="11.4" fill="#64748B">OpenCASCADE · 导出 / 重建 / 改参</text>
 
   <!-- Bottom Single-Line Legend Pill -->
   <g filter="url(#pillShadow)">
