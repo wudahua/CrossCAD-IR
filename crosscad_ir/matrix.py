@@ -7,17 +7,14 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from crosscad_ir.baseline import (
+    STANDARD_METRICS,
+    infer_fixture_output_kind,
+    not_applicable_metrics_for_kind,
+)
+
 MARKER_START = "<!-- MATRIX:START -->"
 MARKER_END = "<!-- MATRIX:END -->"
-STANDARD_METRICS: tuple[str, ...] = (
-    "volume_rel",
-    "surface_area_rel",
-    "bbox_abs_m",
-    "cg_dist_m",
-    "principal_inertia_rel",
-    "principal_axis_deg",
-)
-_OPEN_SURFACE_TOKENS: tuple[str, ...] = ("surface_offset_open", "surface_1_1_", "surface_fill")
 
 
 def _load_all_evidence(evidence_dir: Path) -> list[dict[str, Any]]:
@@ -43,18 +40,22 @@ def _load_latest_evidence(evidence_dir: Path) -> list[dict[str, Any]]:
     return list(latest.values())
 
 
-def classify_metric_states(fixture: str, metrics: dict[str, Any]) -> dict[str, str]:
+def classify_metric_states(
+    fixture: str,
+    metrics: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
+    output_kind: str | None = None,
+) -> dict[str, str]:
     """Classify each standard metric into measured / not_applicable / unmeasured."""
-    is_open_surface = any(tok in fixture for tok in _OPEN_SURFACE_TOKENS)
-    is_assembly = "/assemblies/" in fixture
+    kind = infer_fixture_output_kind(fixture, repo_root=repo_root, explicit_kind=output_kind)
+    na = set(not_applicable_metrics_for_kind(kind))
     states: dict[str, str] = {}
     for key in STANDARD_METRICS:
         val = metrics.get(key)
         if val is not None:
             states[key] = "measured"
-        elif is_open_surface and key in ("volume_rel", "principal_inertia_rel", "principal_axis_deg"):
-            states[key] = "not_applicable"
-        elif is_assembly and key in ("principal_inertia_rel", "principal_axis_deg"):
+        elif key in na:
             states[key] = "not_applicable"
         else:
             states[key] = "unmeasured"
@@ -70,6 +71,7 @@ def build_version_view(
     fixture_sha256: str | None = None,
     link: str | None = None,
     include_history: bool = False,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Build a version/package/hash-filtered matrix view exposing untested fixtures explicitly."""
     all_entries = _load_all_evidence(evidence_dir)
@@ -134,7 +136,12 @@ def build_version_view(
         records: list[dict[str, Any]] = []
         for it in sorted(items, key=lambda x: (x["fixture"], str(x.get("run_at", "")))):
             counts[it["result"]] = counts.get(it["result"], 0) + 1
-            mstates = classify_metric_states(it["fixture"], it.get("metrics") or {})
+            eff_kind = infer_fixture_output_kind(
+                it["fixture"], repo_root=repo_root, explicit_kind=it.get("output_kind")
+            )
+            mstates = classify_metric_states(
+                it["fixture"], it.get("metrics") or {}, repo_root=repo_root, output_kind=eff_kind
+            )
             vals = set(mstates.values())
             if "unmeasured" in vals:
                 completeness["with_unmeasured_null"] += 1
@@ -153,6 +160,7 @@ def build_version_view(
                 {
                     "fixture": it["fixture"],
                     "fixture_sha256": it.get("fixture_sha256"),
+                    "output_kind": eff_kind,
                     "result": it["result"],
                     "verify_mode": it.get("verify_mode"),
                     "server": vkey[0],

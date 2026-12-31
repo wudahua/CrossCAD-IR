@@ -81,6 +81,7 @@ def _cmd_baseline(args: argparse.Namespace) -> int:
         _load_json(Path(args.actual)),
         tier=args.tier,
         approximated=args.approximated,
+        output_kind=args.output_kind,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     if res["verdict"].startswith("PASS"):
@@ -106,7 +107,7 @@ def _cmd_conformance(args: argparse.Namespace) -> int:
 
 
 def _cmd_evidence(args: argparse.Namespace) -> int:
-    count, errors = verify_dir(Path(args.dir))
+    count, errors = verify_dir(Path(args.dir), strict_completeness=bool(args.strict_completeness))
     print(f"EVIDENCE VERIFY | files={count} errors={len(errors)}")
     for e in errors:
         print(f"  ERROR {e}")
@@ -239,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     p_bl_cmp.add_argument("actual")
     p_bl_cmp.add_argument("--tier", default="core_strict", choices=["core_strict", "approximated"])
     p_bl_cmp.add_argument("--approximated", action="store_true")
+    p_bl_cmp.add_argument("--output-kind", default=None, choices=["solid", "open_sheet", "assembly"])
     p_bl_cmp.set_defaults(fn=_cmd_baseline)
 
     p_conf = sub.add_parser("conformance", help="Conformance runner")
@@ -255,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     ev_sub = p_ev.add_subparsers(dest="subcmd", required=True)
     p_ev_ver = ev_sub.add_parser("verify", help="Verify evidence directory")
     p_ev_ver.add_argument("dir")
+    p_ev_ver.add_argument("--strict-completeness", action="store_true")
     p_ev_ver.set_defaults(fn=_cmd_evidence)
 
     p_mat = sub.add_parser("matrix", help="Capability matrix operations")

@@ -41,6 +41,7 @@
     "level": { "const": "L3" },
     "verify_mode": { "type": "string", "enum": ["final_reload", "memory", "every_step_reload"] },
     "transfer_tier": { "type": "string", "enum": ["feature", "hybrid", "brep"] },
+    "output_kind": { "type": "string", "enum": ["solid", "open_sheet", "assembly"] },
     "result": {
       "type": "string",
       "enum": ["PASS_CORE_STRICT", "PASS_APPROXIMATED", "GAP", "FAIL", "UNKNOWN"]
@@ -54,6 +55,18 @@
         "cg_dist_m": { "type": ["number", "null"], "minimum": 0 },
         "principal_inertia_rel": { "type": ["number", "null"], "minimum": 0 },
         "principal_axis_deg": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "open_sheet_metrics": {
+      "type": ["object", "null"],
+      "description": "Optional open-sheet L3 verification invariants (backward-compatible crosscad-evidence/1 extension).",
+      "properties": {
+        "solid_count": { "type": "integer", "minimum": 0 },
+        "boundary_loops": { "type": "integer", "minimum": 0 },
+        "connected_components": { "type": "integer", "minimum": 0 },
+        "max_normal_deg": { "type": "number", "minimum": 0 },
+        "normal_reversed": { "type": "boolean" },
+        "signed_shift_abs_m": { "type": "number", "minimum": 0 }
       }
     },
     "assembly_metrics": {

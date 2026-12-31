@@ -10,7 +10,14 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from crosscad_ir._paths import repo_root_or_cwd
-from crosscad_ir.baseline import APPROX_TOLERANCES, DEFAULT_CORE_TOLERANCES
+from crosscad_ir.baseline import (
+    APPROX_TOLERANCES,
+    DEFAULT_CORE_TOLERANCES,
+    STANDARD_METRICS,
+    infer_fixture_output_kind,
+    not_applicable_metrics_for_kind,
+    required_metrics_for_kind,
+)
 from crosscad_ir.profiles import load_schema
 
 
@@ -138,7 +145,79 @@ def _verify_assembly_metrics(
     return errors
 
 
-def verify_file(evidence_path: Path, *, repo_root: Path | None = None) -> list[str]:
+def audit_evidence_completeness(
+    data: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
+    """Audit metric completeness of an evidence dict without failing legacy records."""
+    root = repo_root or repo_root_or_cwd()
+    fixture_rel = str(data.get("fixture") or "")
+    inferred = infer_fixture_output_kind(fixture_rel, repo_root=root)
+    explicit = data.get("output_kind")
+    eff_kind = explicit if isinstance(explicit, str) else inferred
+    na = set(not_applicable_metrics_for_kind(eff_kind))
+    req = required_metrics_for_kind(eff_kind)
+    metrics = data.get("metrics") or {}
+    states = {
+        key: ("measured" if metrics.get(key) is not None else ("not_applicable" if key in na else "unmeasured"))
+        for key in STANDARD_METRICS
+    }
+    missing_req = [key for key in req if metrics.get(key) is None]
+    return {
+        "output_kind": eff_kind,
+        "inferred_output_kind": inferred,
+        "metric_states": states,
+        "missing_required": missing_req,
+        "has_unmeasured_required": bool(missing_req),
+    }
+
+
+def _verify_open_sheet_metrics(
+    evidence_path: Path,
+    data: dict[str, Any],
+    eff_kind: str,
+) -> list[str]:
+    osm = data.get("open_sheet_metrics")
+    if not isinstance(osm, dict):
+        return []
+    errors: list[str] = []
+    if eff_kind != "open_sheet":
+        errors.append(
+            f"{evidence_path}: open_sheet_metrics is only valid for output_kind='open_sheet' (got {eff_kind!r})"
+        )
+        return errors
+    res = data["result"]
+    if res in ("PASS_CORE_STRICT", "PASS_APPROXIMATED"):
+        tol = DEFAULT_CORE_TOLERANCES if res == "PASS_CORE_STRICT" else APPROX_TOLERANCES
+        if osm.get("solid_count") is not None and int(osm["solid_count"]) > 0:
+            errors.append(
+                f"{evidence_path}: claims {res} on open_sheet but open_sheet_metrics.solid_count={osm['solid_count']} > 0"
+            )
+        if osm.get("normal_reversed") is True:
+            errors.append(
+                f"{evidence_path}: claims {res} on open_sheet but open_sheet_metrics.normal_reversed=true"
+            )
+        max_n = osm.get("max_normal_deg")
+        n_limit = 0.5 if res == "PASS_CORE_STRICT" else 2.0
+        if max_n is not None and float(max_n) > n_limit:
+            errors.append(
+                f"{evidence_path}: claims {res} on open_sheet but open_sheet_metrics.max_normal_deg={max_n} exceeds {n_limit}"
+            )
+        shift_abs = osm.get("signed_shift_abs_m")
+        if shift_abs is not None and float(shift_abs) > tol.cg_dist_m:
+            errors.append(
+                f"{evidence_path}: claims {res} on open_sheet but open_sheet_metrics.signed_shift_abs_m={shift_abs} exceeds {tol.cg_dist_m}"
+            )
+    return errors
+
+
+def verify_file(
+    evidence_path: Path,
+    *,
+    repo_root: Path | None = None,
+    strict_completeness: bool = False,
+) -> list[str]:
     """Verify one crosscad-evidence/1 JSON file. Returns list of error messages ([] == valid)."""
     root = repo_root or repo_root_or_cwd()
     errors: list[str] = []
@@ -167,6 +246,14 @@ def verify_file(evidence_path: Path, *, repo_root: Path | None = None) -> list[s
                 f"{evidence_path}: fixture_sha256 mismatch (recorded={data['fixture_sha256']}, actual={actual_sha})"
             )
 
+    inferred_kind = infer_fixture_output_kind(fixture_rel, repo_root=root)
+    explicit_kind = data.get("output_kind")
+    if explicit_kind is not None and fixture_file.is_file() and explicit_kind != inferred_kind:
+        errors.append(
+            f"{evidence_path}: output_kind={explicit_kind!r} disagrees with inferred fixture output_kind={inferred_kind!r}"
+        )
+    eff_kind = explicit_kind if explicit_kind is not None else inferred_kind
+
     # Verify result vs metrics self-consistency
     res = data["result"]
     metrics = data.get("metrics") or {}
@@ -174,14 +261,13 @@ def verify_file(evidence_path: Path, *, repo_root: Path | None = None) -> list[s
         tol = DEFAULT_CORE_TOLERANCES if res == "PASS_CORE_STRICT" else APPROX_TOLERANCES
         if data.get("verify_mode") == "memory" and res == "PASS_CORE_STRICT":
             errors.append(f"{evidence_path}: PASS_CORE_STRICT cannot use verify_mode='memory' (requires final_reload)")
-        for key in (
-            "volume_rel",
-            "surface_area_rel",
-            "bbox_abs_m",
-            "cg_dist_m",
-            "principal_inertia_rel",
-            "principal_axis_deg",
-        ):
+        if explicit_kind is not None or strict_completeness:
+            for req_key in required_metrics_for_kind(eff_kind):
+                if metrics.get(req_key) is None:
+                    errors.append(
+                        f"{evidence_path}: claims {res} for output_kind='{eff_kind}' but required metrics.{req_key} is missing (must be UNKNOWN)"
+                    )
+        for key in STANDARD_METRICS:
             val = metrics.get(key)
             limit = getattr(tol, key)
             if val is not None and float(val) > limit:
@@ -189,14 +275,20 @@ def verify_file(evidence_path: Path, *, repo_root: Path | None = None) -> list[s
                     f"{evidence_path}: claims {res} but metrics.{key}={val} exceeds {tol.name} limit {limit}"
                 )
 
+    errors.extend(_verify_open_sheet_metrics(evidence_path, data, eff_kind))
     errors.extend(_verify_assembly_metrics(evidence_path, data, fixture_file, root))
     return errors
 
 
-def verify_dir(evidence_dir: Path, *, repo_root: Path | None = None) -> tuple[int, list[str]]:
+def verify_dir(
+    evidence_dir: Path,
+    *,
+    repo_root: Path | None = None,
+    strict_completeness: bool = False,
+) -> tuple[int, list[str]]:
     """Verify all *.json evidence files under evidence_dir. Returns (file_count, errors)."""
     files = sorted(p for p in evidence_dir.rglob("*.json") if p.is_file())
     all_errors: list[str] = []
     for f in files:
-        all_errors.extend(verify_file(f, repo_root=repo_root))
+        all_errors.extend(verify_file(f, repo_root=repo_root, strict_completeness=strict_completeness))
     return len(files), all_errors

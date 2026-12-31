@@ -48,6 +48,30 @@ EXTRUDE_END_CONDITIONS = frozenset({
     "blind", "through_all", "mid_plane", "up_to_surface",
     "offset_from_surface", "up_to_body", "up_to_next", "through_all_both",
 })
+_CONTINUITY_KEYS = (
+    "continuity",
+    "start_continuity",
+    "end_continuity",
+    "boundary_continuity",
+    "tangency",
+    "start_tangency",
+    "end_tangency",
+)
+_TRIVIAL_CONTINUITY_VALUES = frozenset({"", "none", "free", "g0", "position"})
+
+
+def _requests_uncalibrated_continuity(val: Any) -> bool:
+    if val is None or val is False:
+        return False
+    if val is True:
+        return True
+    if isinstance(val, str):
+        return val.strip().lower() not in _TRIVIAL_CONTINUITY_VALUES
+    if isinstance(val, list):
+        return any(_requests_uncalibrated_continuity(x) for x in val)
+    if isinstance(val, dict):
+        return any(_requests_uncalibrated_continuity(v) for v in val.values())
+    return True
 
 
 @dataclass
@@ -1029,10 +1053,52 @@ def validate(
                 _add(errors, code="INVALID_ENUM", path=f"{npath}.length_type", node_id=nid_ok,
                      message=f"edge_flange.length_type must be one of ['outer_virtual_sharp', 'inner_virtual_sharp', 'tangent_bend'] (got {ltype!r}).")
 
-        if ntype == "surface_offset" and prof_key in ("1.3", "1.4"):
-            if node.get("closed") is True:
+        if ntype == "surface_offset":
+            if "reversed" in node and node.get("reversed") is not None and not isinstance(node["reversed"], bool):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reversed", node_id=nid_ok,
+                     message=f"surface_offset.reversed must be a boolean (got {node['reversed']!r}).")
+            if "reverse" in node:
+                rev_alias = node.get("reverse")
+                if not isinstance(rev_alias, bool):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
+                         message=f"surface_offset.reverse must be a boolean (got {rev_alias!r}).")
+                elif "reversed" in node and isinstance(node.get("reversed"), bool) and node["reversed"] != rev_alias:
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
+                         message=f"Conflicting surface_offset direction keys: reversed={node['reversed']!r} disagrees with legacy reverse={rev_alias!r}.")
+                elif prof_key in ("1.3", "1.4"):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
+                         message=f"Profile {prof_key} surface_offset forbids legacy 'reverse'; use canonical 'reversed' (or run crosscad-ir normalize --target {prof_key}).")
+                else:
+                    _add(warnings, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
+                         message="Legacy surface_offset.reverse alias detected; use canonical 'reversed' (run crosscad-ir normalize to migrate cleanly).")
+            if prof_key in ("1.3", "1.4") and node.get("closed") is True:
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.closed", node_id=nid_ok,
                      message=f"Profile {prof_key} surface_offset represents an open offset surface sheet (closed must be false, not a closed thickened box).")
+
+        if ntype == "thicken":
+            if "side" in node and node.get("side") is not None:
+                if node["side"] not in ("side1", "side2", "both"):
+                    _add(errors, code="INVALID_ENUM", path=f"{npath}.side", node_id=nid_ok,
+                         message=f"thicken.side must be one of ['side1', 'side2', 'both'] (got {node['side']!r}).")
+            else:
+                _add(
+                    warnings,
+                    code="THICKEN_SIDE_OMITTED",
+                    path=f"{npath}.side",
+                    node_id=nid_ok,
+                    message="thicken omits explicit 'side'; adapter defaults diverge (Creo defaults to 'both'=2T while SW/CATIA/FreeCAD default to 'side1'=T). Always export explicit 'side'.",
+                )
+
+        if ntype in ("loft", "surface_loft", "surface_fill"):
+            for ckey in _CONTINUITY_KEYS:
+                if ckey in node and _requests_uncalibrated_continuity(node[ckey]):
+                    _add(
+                        gaps,
+                        code="GAP_EXT_PRECONDITION_FAILED",
+                        path=f"{npath}.{ckey}",
+                        node_id=nid_ok,
+                        message=f"Profile {prof_key} has not calibrated cross-CAD G1/G2 continuity on '{ntype}'; adapters must fail closed rather than silently downgrading G2 to G1.",
+                    )
 
         if ntype == "surface_revolve":
             axis_val = node.get("axis")
