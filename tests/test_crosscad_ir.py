@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 163)
+        self.assertEqual(count, 169)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 156)
+            self.assertEqual(m["evidence_records"], 162)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["freecad -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
@@ -291,11 +291,11 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                     baseline_path = baseline_path.parent
                 baseline_path = baseline_path / "baseline.json"
                 self.assertEqual(frec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
-            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 18)
+            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 24)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 5)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
-            self.assertEqual(len(catia_files), 35)
+            self.assertEqual(len(catia_files), 41)
             for cf in catia_files:
                 rec = json.loads(cf.read_text(encoding="utf-8"))
                 self.assertIn(
@@ -312,11 +312,15 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                         "MCP_CATIA_MechDog 1.18.0",
                         "MCP_CATIA_MechDog 1.19.0",
                         "MCP_CATIA_MechDog 1.20.1",
+                        "MCP_CATIA_MechDog 1.21.0",
                     },
                 )
                 self.assertEqual(rec["result"], "PASS_CORE_STRICT")
                 if "surface_offset_open_v13" in rec["fixture"]:
                     req_mks: tuple[str, ...] = ("surface_area_rel", "cg_dist_m")
+                elif rec.get("output_kind") == "open_sheet":
+                    req_mks = ("surface_area_rel", "bbox_abs_m", "cg_dist_m")
+                    self.assertEqual(rec["open_sheet_metrics"]["solid_count"], 0)
                 else:
                     req_mks = ("volume_rel", "surface_area_rel", "bbox_abs_m", "cg_dist_m")
                     if "/assemblies/" not in rec["fixture"]:

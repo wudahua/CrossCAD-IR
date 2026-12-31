@@ -121,6 +121,30 @@ class TestSurfaceOpenSheetPilot(unittest.TestCase):
             self.assertEqual(obj["result"], "PASS_CORE_STRICT", nm)
             self.assertIsInstance(obj.get("open_sheet_metrics"), dict, nm)
 
+    def test_phase65_catia_open_sheet_evidence_strict_completeness(self) -> None:
+        catia_dir = REPO_ROOT / "evidence" / "catia"
+        names = [
+            "20261231-s01_planar_sheet-hand_authored-catia.json",
+            "20261231-s02a_offset_pos5-hand_authored-catia.json",
+            "20261231-s02b_offset_neg5-hand_authored-catia.json",
+            "20261231-s03_open_extrude_sheet-hand_authored-catia.json",
+            "20261231-s06a_knit_two_sheets_zero_gap-hand_authored-catia.json",
+            "20261231-s06b_knit_gap_0p02_fail_closed-hand_authored-catia.json",
+        ]
+        for nm in names:
+            p = catia_dir / nm
+            self.assertTrue(p.is_file(), f"Missing {p}")
+            _assert_utf8_lf(self, p)
+            self.assertEqual(
+                cx.evidence.verify_file(p, repo_root=REPO_ROOT, strict_completeness=True),
+                [],
+                nm,
+            )
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(obj["output_kind"], "open_sheet", nm)
+            self.assertEqual(obj["result"], "PASS_CORE_STRICT", nm)
+            self.assertIsInstance(obj.get("open_sheet_metrics"), dict, nm)
+
 
 if __name__ == "__main__":
     unittest.main()

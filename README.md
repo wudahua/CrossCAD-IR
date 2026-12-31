@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-1.4.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
 
-当前正式版 **`v1.4.2`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对 `@v1.4.0` / `@v1.4.1` 100% 向后兼容）：里程碑收官 **四核 $K_4$ 100% 双向完全图（`15` 条有向链：12 条 CAD↔CAD + 3 条 `hand_authored`）** 与 **四核全列 `L0–L4 ✅` 大满贯**，内置 **AI 建模 Skill**（[`skills/crosscad-ir-author/`](skills/crosscad-ir-author/)）及 **第 1 档曲面卫生护栏与开放片体比较器**（`surface_offset.reverse_to_reversed`、`THICKEN_SIDE_OMITTED`、G1/G2 Fail-Closed、`output_kind` / `open_sheet_metrics`）；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`163` 份 L3 实机证据 / `156` 条去重矩阵**（6 条商用链 `Profile 1.4` L3 `12/12` + FreeCAD `26/26` 全量商业交接包回放 + `freecad -> solidworks/creo/catia` **`6/6`** + Phase 6.5 开放片体试点 SW **`6/6`**）与 **`215/215`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`49/49`**，含 `r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6` 及跨端 `1.4` L4 实证 `9/9`，FreeCAD 共 `44` 份回执）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.2](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.2) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.4.2`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对 `@v1.4.0` / `@v1.4.1` 100% 向后兼容）：里程碑收官 **四核 $K_4$ 100% 双向完全图（`15` 条有向链：12 条 CAD↔CAD + 3 条 `hand_authored`）** 与 **四核全列 `L0–L4 ✅` 大满贯**，内置 **AI 建模 Skill**（[`skills/crosscad-ir-author/`](skills/crosscad-ir-author/)）及 **第 1 档曲面卫生护栏与开放片体比较器**（`surface_offset.reverse_to_reversed`、`THICKEN_SIDE_OMITTED`、G1/G2 Fail-Closed、`output_kind` / `open_sheet_metrics`）；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`169` 份 L3 实机证据 / `162` 条去重矩阵**（6 条商用链 `Profile 1.4` L3 `12/12` + FreeCAD `26/26` 全量商业交接包回放 + `freecad -> solidworks/creo/catia` **`6/6`** + Phase 6.5 开放片体试点 SW **`6/6`** + CATIA **`6/6`**）与 **`215/215`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`49/49`**，含 `r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6` 及跨端 `1.4` L4 实证 `9/9`，FreeCAD 共 `44` 份回执）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.2](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.2) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA、FreeCAD 四个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -40,7 +40,7 @@
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个冻结样件：38 件 `1.0–1.2` + 10 件 `1.3` + 10 件 `1.4`，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 28 套，含 6 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 8 件（6 零件 + 2 装配）、`handoff/creo/` 5 件（4 零件 + 1 装配）、`handoff/freecad/` 2 件（2 零件，Profile 1.4.0）；不计入已冻结 L0 标准测试样件集） |
-| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 163 份） |
+| [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 169 份） |
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`215/215`** 份已验真回执，**四端 `L4 ✅ CERTIFIED` 全满贯**：商用三端 Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `47/47` + Phase 6.5 开放片体试点 SW `6/6`；FreeCAD Pilot #0–#3 `23/23` + MVP-10 **`19/19`** [`9/10` 通过 + `1` 显式 GAP] + Route 2 跨端 `1.4` `2/2`；零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
@@ -144,7 +144,7 @@ print(res["verdict"], res["metrics"])
 | `freecad -> catia` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.20.1 |
 | `freecad -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.141.0, MCP_CREO_MechDog 0.141.1 |
 | `freecad -> solidworks` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.35.2 |
-| `hand_authored -> catia` | 18 | 18 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.10.0, MCP_CATIA_MechDog 1.18.0, MCP_CATIA_MechDog 1.3.0 |
+| `hand_authored -> catia` | 24 | 24 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.10.0, MCP_CATIA_MechDog 1.18.0, MCP_CATIA_MechDog 1.21.0, MCP_CATIA_MechDog 1.3.0 |
 | `hand_authored -> creo` | 21 | 21 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.9+dev (999394ba), MCP_CREO_MechDog 0.135.1 |
 | `hand_authored -> solidworks` | 25 | 25 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.0, MCP_Solidworks_Mechdog 0.31.0, MCP_Solidworks_Mechdog 0.34.0+dev (60173fd), MCP_Solidworks_Mechdog 0.35.0, MCP_Solidworks_Mechdog 0.35.4 |
 | `solidworks -> catia` | 10 | 10 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.19.0, MCP_CATIA_MechDog 1.4.1, MCP_CATIA_MechDog 1.4.2, MCP_CATIA_MechDog 1.8.1, MCP_CATIA_MechDog 1.9.1 |

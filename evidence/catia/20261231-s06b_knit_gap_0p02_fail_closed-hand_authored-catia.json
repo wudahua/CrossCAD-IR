@@ -1,0 +1,40 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+  "fixture_sha256": "ae51796ccbdb74711b82e602c06a8ff7b934253cd20d67a2fc989f3c294732cb",
+  "baseline_sha256": "17f0ba3312032634fea200519c84ac76c80313631a333b5335688a8261b04bd8",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.21.0",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "open_sheet",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 1.3552527156068805e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 5.791747391095408e-19,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 2,
+    "connected_components": 2,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-31T07:57:00+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 6.5 (#114) S06b fail-closed counterexample final_reload on CATIA V5-6R2020 (B30 SP0): 0.02 mm gap exceeds exact SetDeviation(0.01) mm (never auto-widened). Area=800.0000000000001 mm^2, tight_bbox=[-20.01,-10,0]..[20.01,10,0] mm, normal=[0,0,1], correctly remained 2 boundary loops / 2 connected components."
+}

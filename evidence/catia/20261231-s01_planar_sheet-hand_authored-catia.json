@@ -1,0 +1,40 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+  "fixture_sha256": "d81dfb22efcb5d0900adc3456b93dc56dd1c98a61790a51b3310bb1ea5840fa9",
+  "baseline_sha256": "94ef93b659fc662f75444e6dfd49484213c9dd5e5bbc5d7f6fa6277042f58c12",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.21.0",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "open_sheet",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 1.3552527156068805e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-31T07:57:00+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 6.5 (#114) S01 final_reload on CATIA V5-6R2020 (B30 SP0): bounded XY 40x20 mm planar sheet (zero solid). Area=800.0000000000001 mm^2, tight_bbox=[-20,-10,0]..[20,10,0] mm, COG=[0,0,0] mm, normal=[0,0,1], STL topology: 1 boundary loop / 1 connected component."
+}
