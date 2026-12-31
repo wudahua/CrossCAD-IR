@@ -217,11 +217,11 @@ class TestRoute2Batch1(unittest.TestCase):
     def test_route2_batch1_catia_receipts_valid_and_analytic(self) -> None:
         rdir = R2_DIR / "receipts/catia"
         files = sorted(rdir.glob("*.trial.json"))
-        self.assertEqual(len(files), 14)
+        self.assertEqual(len(files), 15)
         for fpath in files:
             _assert_utf8_lf(self, fpath)
         cnt, errs = cx.edit_trial.verify_dir(rdir, repo_root=REPO_ROOT)
-        self.assertEqual((cnt, errs), (14, []))
+        self.assertEqual((cnt, errs), (15, []))
 
         docs = {
             d["trial_id"]: d
@@ -230,6 +230,7 @@ class TestRoute2Batch1(unittest.TestCase):
                 "route2_complex_cases:r2_04_v14_associative_curved_frame",
                 "route2_complex_cases:sw_assoc_curved_bracket_v14",
                 "route2_complex_cases:creo_assoc_curved_mount_v14",
+                "route2_complex_cases:freecad_assoc_curved_bracket_v14",
             )
         }
         self.assertEqual(len(docs), 10)
@@ -432,7 +433,7 @@ class TestRoute2Batch1(unittest.TestCase):
 
     def test_verify_dir_on_trials_root_and_rfc003_draft(self) -> None:
         cnt, errs = cx.edit_trial.verify_dir(REPO_ROOT / "trials", repo_root=REPO_ROOT)
-        self.assertEqual((cnt, errs), (210, []))
+        self.assertEqual((cnt, errs), (211, []))
         self.assertEqual(cli_main(["edit-trial", "verify", str(REPO_ROOT / "trials")]), 0)
 
         rfc_path = REPO_ROOT / "spec/rfc/RFC-003-profile-1.4.md"
