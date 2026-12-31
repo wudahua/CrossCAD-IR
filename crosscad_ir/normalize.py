@@ -223,6 +223,33 @@ def normalize(
                             }
                         )
 
+            # surface_offset.reverse (legacy CATIA alias) -> canonical reversed
+            if ntype == "surface_offset" and "reverse" in node:
+                raw_rev = node.get("reverse")
+                has_canon = "reversed" in node and node.get("reversed") is not None
+                if isinstance(raw_rev, bool):
+                    if not has_canon:
+                        node.pop("reverse")
+                        node["reversed"] = raw_rev
+                        applied.append(
+                            {
+                                "rule": "surface_offset.reverse_to_reversed",
+                                "path": f"$.nodes[{idx}].reversed",
+                                "from": {"reverse": raw_rev},
+                                "to": {"reversed": raw_rev},
+                            }
+                        )
+                    elif isinstance(node.get("reversed"), bool) and node["reversed"] == raw_rev:
+                        node.pop("reverse")
+                        applied.append(
+                            {
+                                "rule": "surface_offset.reverse_to_reversed",
+                                "path": f"$.nodes[{idx}].reversed",
+                                "from": {"reversed": raw_rev, "reverse": raw_rev},
+                                "to": {"reversed": raw_rev},
+                            }
+                        )
+
             # var_fillet.radii -> control_points (SW 2-float list or Creo draft object list)
             if (
                 ntype == "var_fillet"

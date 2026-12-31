@@ -34,6 +34,7 @@
     {"code": "PATTERN_DIRECTION_MISMATCH", "layer": "runtime", "severity": "error", "meaning": "Patterned bounding box span or COG shift disagrees with expected axis.", "ai_action": "Verify target CAD pattern axis mapping."},
     {"code": "ASSEMBLY_CONSTRAINT_UNRESOLVED", "layer": "runtime", "severity": "error", "meaning": "Assembly constraint status != 0 after Update or pose mismatches expectation.", "ai_action": "Inspect constraint references and fall back to fixed placement if needed."},
     {"code": "ANGLE_SIGN_UNVERIFIED", "layer": "acceptance", "severity": "error", "meaning": "Read-back angle sign disagrees with requested angle mate.", "ai_action": "Verify signed angle convention on target CAD before marking PASS."},
-    {"code": "NOT_SAVED_RELOADED", "layer": "acceptance", "severity": "error", "meaning": "Model was not verified after save-close-reload.", "ai_action": "Re-run with verify_mode='final_reload'."}
+    {"code": "NOT_SAVED_RELOADED", "layer": "acceptance", "severity": "error", "meaning": "Model was not verified after save-close-reload.", "ai_action": "Re-run with verify_mode='final_reload'."},
+    {"code": "THICKEN_SIDE_OMITTED", "layer": "profile", "severity": "warning", "meaning": "thicken node omits explicit side ('side1'|'side2'|'both'); target CAD defaults diverge (Creo defaults to 'both'=2T while SW/CATIA/FreeCAD default to 'side1'=T).", "ai_action": "Always declare explicit side ('side1'|'side2'|'both') on thicken nodes; do not rely on implicit adapter defaults."}
   ]
 }

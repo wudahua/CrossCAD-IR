@@ -147,6 +147,12 @@ def _fix_for_issue(issue: dict[str, Any], can_norm: bool) -> tuple[str, bool]:
             return "Use explicit rib.direction with in-plane unit material_direction/thickness_direction; remove mode/flip_material.", can_norm
         if "surface_offset" in ml and "closed" in ml:
             return "Set surface_offset.closed to false (or omit) for open offset surface sheet.", False
+        if "surface_offset" in ml and "reverse" in ml:
+            if "conflicting" in ml:
+                return "Resolve conflicting surface_offset.reversed vs legacy reverse and keep only canonical boolean 'reversed'.", False
+            return "Rename legacy surface_offset.reverse to canonical boolean 'reversed'.", can_norm
+        if code == "GAP_EXT_PRECONDITION_FAILED" and "continuity" in ml:
+            return "Cross-CAD G1/G2 continuity is not yet calibrated; remove uncalibrated continuity request or fail closed with explicit GAP (never silently downgrade G2 to G1).", False
         if "surface_revolve" in ml and "axis" in ml:
             return "Provide non-degenerate 2D surface_revolve.axis {x1, y1, x2, y2} in sketch coordinates.", False
         if "hole.thread" in ml:
@@ -158,6 +164,9 @@ def _fix_for_issue(issue: dict[str, Any], can_norm: bool) -> tuple[str, bool]:
         if "ref.attach" in path or "curve_normal" in ml or "point_on_curve" in ml:
             return "Keep sketch.ref.attach exclusive from datum/face/plane, omit normal_offset for curve_normal, and match frame.origin (<=1e-5 m) & normal (<=1e-4) to curve evaluation.", False
         return "Inspect message and path against references/node_catalog_1_4.md and fix the reported constraint.", False
+
+    if code == "GAP_EXT_PRECONDITION_FAILED" and "continuity" in msg.lower():
+        return "Cross-CAD G1/G2 continuity is not yet calibrated; remove uncalibrated continuity request or fail closed with explicit GAP (never silently downgrade G2 to G1).", False
 
     return "Inspect message and references/error_self_heal_playbook.md to fix this issue.", False
 
@@ -267,6 +276,17 @@ def _collect_advisories(graph: Any) -> list[dict[str, Any]]:
                                 "message": f"Sweep path arc in '{pref}' lacks driving_radius=true; add it in Profile 1.4 for unambiguous L4 radius edits.",
                             }
                         )
+
+        # 6. thicken omitting explicit side (Creo defaults to both=2T vs SW/CATIA/FC side1=T)
+        if ntype == "thicken" and not node.get("side"):
+            advisories.append(
+                {
+                    "code": "ADVISORY_THICKEN_SIDE_OMITTED",
+                    "path": f"{npath}.side",
+                    "node_id": nid,
+                    "message": "thicken omits explicit 'side'; adapter defaults diverge (Creo='both'=2T vs SW/CATIA/FreeCAD='side1'=T). Always set 'side' explicitly.",
+                }
+            )
 
     return advisories
 

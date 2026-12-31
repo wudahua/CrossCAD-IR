@@ -98,7 +98,8 @@
   - `normal_to_sketch`（竖筋）：可选 `material_direction` 共线于 `±sketch_normal`（缺省 `-sketch_normal`）；当 `thickness_side ∈ {"side1", "side2"}` 时必填草图面内单位向量 `thickness_direction`（`|dot(v, n_sk)| <= 1e-4`），且 **`thickness_direction` 始终直接指向实际增厚侧，不因 `thickness_side` 写作 `"side1"` 或 `"side2"` 而二次取反**（单侧厚推荐统一写作 `"side1"`）。
 - **钣金与曲面 `C1` 参数消歧**：
   - `edge_flange` 新增可选 `bend_position ∈ {"material_inside", "material_outside", "bend_outside"}` 与 `length_type ∈ {"outer_virtual_sharp", "inner_virtual_sharp", "tangent_bend"}`：在 `80×50×2, R=2, 90°, L=25` 样件上，`"material_inside"` 折边外侧面齐平原边界（总长 `80 mm`、`10,171.2389 mm³`）、`"material_outside"` 折边内侧面齐平原边界（总长 `82 mm`、`10,371.2389 mm³`）、`"bend_outside"` 折弯起始切线在原边界外侧（总长 `84 mm`、`10,571.2389 mm³`）。`edge_flange` / `sketched_bend` 定位于 SW ↔ Creo 双端 C1（CATIA V5 COM 无对应创建 API，显式报 GAP）。
-  - `surface_offset` 在 `1.3` 下明确为开放偏移片体（可选 `closed` 必须为 `false`，禁止静默输出封闭 6 面加厚盒）。
+  - `surface_offset` 在 `1.3` / `1.4` 下明确为开放偏移片体（可选 `closed` 必须为 `false`，禁止静默输出封闭 6 面加厚盒）。**方向字段唯一规范键为 `reversed`（布尔）**：禁止使用旧别名 `reverse`（历史 `1.1/1.2` 仅发告警，可通过 `crosscad-ir normalize` 规则 `surface_offset.reverse_to_reversed` 透明归一；`reversed` 与 `reverse` 同时存在且布尔值冲突时一律 Fail-Closed 拒收）。
+  - **跨端 `G1`/`G2` 连续性 Fail-Closed 守卫**：`loft` / `surface_loft` / `surface_fill` 若携带未标定的非平凡连续性请求（`continuity` / `start_continuity` / `end_continuity` / `boundary_continuity` / `tangency` 等，非 `none`/`free`/`g0`/`position`），校验器直接上报 `GAP_EXT_PRECONDITION_FAILED`；各适配器严禁将 `G2`/`curvature` 静默降级为 `G1`/`tangent` 后仍报成功。
 
 ### 2.2.3 Profile 1.3 契约表勘误与历史冻结表差异说明
 
@@ -172,10 +173,11 @@
 
 ### 3.6 曲面增厚与移动/复制实体的厚度/变换口径（D6 / D7）
 
-- **D6 `thicken(side="both")` 厚度口径（P2 源码与实测记录核对并修正）**：
+- **D6 `thicken(side="both")` 厚度口径与显式 `side` 要求（P2 源码与实测记录核对并修正）**：
   - 源端 SW `FeatureBossThicken(thickness=T, side="both")` 实测口径为**两侧各 `T`、总厚 `2T`**。
   - Creo 原生 `thicken` 的 `side="symmetric"`（`PRO_THICKEN_BOTH_SIDES`）中 `thickness` 字段表示**总壁厚**（即每侧 `thickness/2`；实机标定 `T=2 mm` 得外径 `R+1`、内径 `R-1` 球壳及面积×2 体积）。
   - 因此 C1 编译映射为：`side="both"` → Creo `side="symmetric"` 且 **`thickness_mm = m_to_mm(T) * 2`**；`side="side1"` / `"side2"` → `side="positive"` / `"negative"` 且 `thickness_mm = m_to_mm(T)`（单侧厚不变）。
+  - **显式 `side` 护栏（防缺省分歧）**：省略 `side` 时 Creo 默取 `"both"`（总厚 `2T`）而 SW / CATIA / FreeCAD 默取 `"side1"`（总厚 `T`）。所有新导出**必须显式写入 `side ∈ {"side1", "side2", "both"}`**；校验器对缺省 `side` 发出 `THICKEN_SIDE_OMITTED` 告警，`normalize` **绝不**静默猜测补填。
 - **D7 `move_copy_body` 欧拉角顺序与 `geometry_transform` 对应关系**：
   - IR `rotate=[rx, ry, rz]` 为**弧度**（`rot_x, rot_y, rot_z`），源端 lowering 转为 `rot_x_deg / rot_y_deg / rot_z_deg`（`deg = degrees(rad)`）；源端 C# 内部把参数按 `(raz, ray, rax)` 传给 `InsertMoveCopyBody2` 的 `(RotZ, RotY, RotX)` 槽位只是 SW API 槽位命名怪癖，不改变用户入参 `(rot_x, rot_y, rot_z)` 语义。
   - Creo `geometry_transform` 的 `rotation` 为**度数** `[rx_deg, ry_deg, rz_deg]`，原生执行顺序为绕固定 `coordinate_system` 轴依次 `XROT → YROT → ZROT` 再 `XMOVE → YMOVE → ZMOVE`（列向量等价矩阵 `R = Rz(z) · Ry(y) · Rx(x)`），平移单位为 mm。`GeometryTransformOp` 还要求每个分量在 `(-180, 180]` 度内。

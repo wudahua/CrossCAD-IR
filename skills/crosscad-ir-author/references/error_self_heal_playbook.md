@@ -27,6 +27,7 @@
 | `MIXED_VOCABULARY` | Error | 同一张图混用零件节点与装配节点（`component`/`mate`） | 拆分为独立零件 `.ir.json` 与装配 `.ir.json`（用 `crosscad-package/1` 目录组织） | 否 |
 | `SKETCH_NOT_PRECEDING` | Error | 8 类紧邻草图消费节点（`extrude`/`revolve`/`rib`/`helix`/`sheet_metal`/`sketched_bend`/`surface_extrude`/`surface_revolve`）未紧跟所引用 `sketch` | 调整节点顺序，使 `sketch` 紧邻位于消费节点前一位（`idx - 1`） | 否 |
 | `TOPOLOGY_INDEX_IN_EXCHANGE` | Error | Layer 1 节点或锚点包含禁用拓扑选择器（`face_index`/`edge_index`/`edge_indices`/`edge_conditions`/`select_all_edges`） | 删除全部拓扑索引，改用 `{kind, near, dir?, length?, radius?}` 几何锚点 | 否 |
+| `THICKEN_SIDE_OMITTED` | Warning | `thicken` 省略显式 `side`（Creo 默取 `both=2T`，SW/CATIA/FreeCAD 默取 `side1=T`） | 显式声明 `"side": "side1" \| "side2" \| "both"`；`normalize` 不会代猜 | 否 |
 | `TRANSFORM_NOT_ORTHONORMAL` | Error | `component.transform` 不是 13 元组、旋转阵非正交（`>1e-5`）、`det(R) != +1` 或 `scale != 1.0` | 修复行优先 3×3 正交旋转阵并确保 `transform[12] == 1.0` | 否 |
 | `UNKNOWN_NODE_TYPE` | Error | 节点 `type` 不在目标 Profile 注册表内（或低版本用了高版本节点如 `1.3` 用 `cosmetic_thread`） | 删除非 Layer 1 节点，或升级至 `"crosscad-ir/1.4"` | 否 |
 | `UNSUPPORTED_SCHEMA_VERSION` | Error | 顶层 `schema_version` 不在允许白名单内 | 设为 `"crosscad-ir/1.4"`（`0.8.0-draft` 可先 normalize） | 仅别名 |
@@ -42,6 +43,7 @@
 | `var_fillet` + `radii` / 混用 | 禁用 `radii`；禁止混用 `control_points` 与 `start_radius`+`end_radius` | 保留其一，删去冲突字段 | 部分 |
 | `rib` + `mode` / `flip_material` / 向量缺失 | `1.3/1.4` 禁用旧键；缺方向单位向量 | 改写为 `direction` + 面内单位 `material_direction` 或 `thickness_direction` | 部分 |
 | `surface_offset` + `closed` | `1.3/1.4` 开放曲面片不允许 `closed: true` | 改为 `"closed": false` 或省略 | 否 |
+| `surface_offset` + `reverse` | `1.3/1.4` 禁用旧别名 `reverse`；冲突布尔值直接拒收 | 统一使用规范布尔键 `"reversed"`（无冲突时可 normalize） | 是（单义时） |
 | `surface_revolve` + `axis` | `1.3/1.4` 必填非退化 2D `axis` | 补充 `axis: {x1, y1, x2, y2}` 且两点不重合 | 否 |
 | `hole.thread` | `major_diameter ≤ diameter`、`depth > hole.depth`、或混用 `through_thread` 与 `depth` | 核对底孔径 < 螺纹大径；盲螺纹 `0 < depth ≤ hole.depth`，通孔 `through: true` + `through_thread: true`（删 `depth`） | 否 |
 | `hole.points` | 与 `point` 混用、重复点（`≤1e-6 m`）、或与 `axis` 不共面垂直（`>1e-5 m`） | 删去 `point`；去重并确保所有孔口中心在同一垂面上 | 否 |
@@ -56,7 +58,7 @@
 | 码 | 阶段 | 含义与建议动作 |
 | --- | --- | --- |
 | `GAP_NO_SHEET_METAL_GEOMETRY` | 编译（L2/L3） | CATIA V5 与 FreeCAD 无原生钣金折弯/法兰 API：不要用普通拉伸冒充，明确保留 GAP，或对跨四端通用件改用实体方案 |
-| `GAP_EXT_PRECONDITION_FAILED` | 编译（L2/L3） | 扩展节点超出某端支持子集（如 `surface_revolve` 在 FreeCAD、非共面三维扫掠等）：拆解特征或明确上报 GAP |
+| `GAP_EXT_PRECONDITION_FAILED` | 编译（L2/L3） | 扩展节点超出某端支持子集（如 `surface_revolve` 在 FreeCAD、非共面三维扫掠、`loft`/`surface_loft`/`surface_fill` 未标定的 G1/G2 连续性请求等）：拆解特征或明确上报 GAP，严禁静默降级 |
 | `GAP_UNSUPPORTED_NODE_V1` | 编译（L2/L3） | 节点超出确定性编译器子集（如 `hem`）：fail-closed 保留 GAP |
 | `ZERO_MATERIAL` | 实机（L3/L4） | 拉伸增料体积增量为 0：核对 `extrude_direction_basis`、`reversed` 与 `sketch.frame` 法向 |
 | `PATTERN_DIRECTION_MISMATCH` | 实机（L3/L4） | 阵列包围盒/质心漂移方向与预期不符：核对目标端阵列方向映射 |
