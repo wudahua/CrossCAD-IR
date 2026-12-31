@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_threaded_flanged_hub_v14/model.ir.json",
+  "fixture_sha256": "eb6ee8bcb3b0a9fc5d0072a542e46b61f5febd5d8fa7608fcab50ef2d9972864",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 7.481360102064874e-10,
+    "surface_area_rel": 4.105290964194613e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 8.117343115385256e-09,
+    "principal_inertia_rel": 2.0882917175360654e-06,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": "78763835e2017273272de0b99d37c61f3ed36dcd580d4df1086fe764f1d58923",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_threaded_flanged_hub_v14 (mode=brep) vs catia baseline.json."
+}

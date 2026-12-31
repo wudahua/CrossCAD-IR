@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_block_pin_assembly/assemblies/block_pin.ir.json",
+  "fixture_sha256": "db1d1fbf217d3df840d764f8554486a65930d2697f0541405a3396b5fd31a3a7",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.180618719832431e-09,
+    "surface_area_rel": 9.470328110803644e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 3.3541052730373666e-08,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "d08db835d471bfad2220ea118b97ec927fa6bf89b6bee2cd6fc085fcfcdb20af",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of catia/catia_block_pin_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+}

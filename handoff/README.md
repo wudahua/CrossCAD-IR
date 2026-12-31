@@ -89,6 +89,15 @@ handoff/
 | [parts/collared_pin.ir.json](creo/creo_stepped_bushing_assembly/parts/collared_pin.ir.json) | `94f13eb91f19445feacc2d4deafcb9c63e6e2bf9fd85d8cc40b6dd277f9d0eee` |
 | [baseline.json](creo/creo_stepped_bushing_assembly/baseline.json) | `8c3ad517e1d9de2362dbe359cd986d7352fdf8c24fd664b6019cbbb8f6d55e4d` |
 
+### `handoff/freecad/`
+
+- **原件来源**：`wudahua/MCP_FreeCAD_MechDog` `0.1.35`（FreeCAD `26.3.0` / OCCT `8.0.2` 原生构建并通过双轮 `final_reload` 按密度 `1000 kg/m³` 采集 6/6 全指标、`inertia_product_sign="physics"`，独立 `final_reload` 自回放 6 项指标全 `PASS_CORE_STRICT`；通过 `crosscad-ir@1.4.1 validate` 0 错误 0 缺口、`extensions_required` 为空）
+
+| 交接包 | `schema_version` | `model.ir.json` LF SHA-256 | `baseline.json` LF SHA-256 |
+| --- | --- | --- | --- |
+| [`freecad_threaded_flange_block_v14`](freecad/freecad_threaded_flange_block_v14/) | `crosscad-ir/1.4` | `6218a7966254934816e5f880c8150bd01652b55dee34a017decfc961d9c0c4df` | `b903fbeaf80b75324daea82e3633d92d6025b1e9cdc82825460afe6e3af22cb8` |
+| [`freecad_assoc_curved_bracket_v14`](freecad/freecad_assoc_curved_bracket_v14/) | `crosscad-ir/1.4` | `18c5e4394899524077b58c647d244ebde7e78968bcd4053a8ecde84ef0a63800` | `4e0ea4448ce7cd362801cde48ff45c6ab051f6a8089520b11c79ab2662855e1b` |
+
 ## MIT Clean-Room 边界与冻结约束
 
 1. **纯数据声明隔离**：本目录仅存放只读声明式 `crosscad-package/1` 测试数据包（JSON 特征图、清单与 SI 几何基准），**严禁**包含任何 CAD 执行编译器、COM/Toolkit 胶水代码或 AGPL-3.0 实现源码。

@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_tangent_angle_assembly/assemblies/tangent_angle.ir.json",
+  "fixture_sha256": "0e766a3c2f306ba4faffe95e281d9428cfb3feea6b40fae6672f89bafb71f79f",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.1763351940895441e-09,
+    "surface_area_rel": 7.631680144962495e-09,
+    "bbox_abs_m": 3.227906407443637e-09,
+    "cg_dist_m": 3.781877713657467e-08,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "e3f7ba5c0b12d4ee206279eba8249b36b31cab1a7d41dae90daa5d3157864cc4",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload assembly replay of catia/catia_tangent_angle_assembly; components placed from Layer 1 IR transforms and measured after save/close/reopen."
+}

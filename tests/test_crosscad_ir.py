@@ -266,12 +266,29 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 124)
+        self.assertEqual(count, 150)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 118)
+            self.assertEqual(m["evidence_records"], 144)
+            self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
+            self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_APPROXIMATED"], 1)
+            self.assertEqual(m["links"]["solidworks -> freecad"]["counts"]["PASS_CORE_STRICT"], 8)
+            self.assertEqual(m["links"]["creo -> freecad"]["counts"]["PASS_CORE_STRICT"], 5)
+            freecad_files = sorted((REPO_ROOT / "evidence/freecad").glob("*.json"))
+            self.assertEqual(len(freecad_files), 26)
+            for ff in freecad_files:
+                frec = json.loads(ff.read_text(encoding="utf-8"))
+                self.assertEqual(frec["target"]["crosscad_ir_package"], "1.4.1")
+                self.assertEqual(frec["verify_mode"], "final_reload")
+                self.assertIn(frec["result"], {"PASS_CORE_STRICT", "PASS_APPROXIMATED"})
+                self.assertEqual(frec["gaps"], [])
+                baseline_path = (REPO_ROOT / frec["fixture"]).parent
+                if baseline_path.name == "assemblies":
+                    baseline_path = baseline_path.parent
+                baseline_path = baseline_path / "baseline.json"
+                self.assertEqual(frec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
             self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 18)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 5)
@@ -875,6 +892,20 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
         self.assertEqual(len(sw_ir_files), 6)
         creo_ir_files = sorted((handoff_root / "creo").rglob("model.ir.json"))
         self.assertEqual(len(creo_ir_files), 4)
+        freecad_ir_files = sorted((handoff_root / "freecad").rglob("model.ir.json"))
+        self.assertEqual(len(freecad_ir_files), 2)
+        for fc_ir in freecad_ir_files:
+            fc_doc = json.loads(fc_ir.read_text(encoding="utf-8-sig"))
+            self.assertEqual(fc_doc["source_cad"], "freecad")
+            self.assertFalse(
+                fc_doc.get("extensions_required"),
+                msg=f"{fc_ir} must have empty/absent extensions_required",
+            )
+            mf = json.loads((fc_ir.parent / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(mf["package_schema"], "crosscad-package/1")
+            self.assertEqual(mf["source_cad"], "freecad")
+            self.assertEqual(mf["ir_sha256"], cx.evidence.sha256_file(fc_ir))
+            self.assertEqual(mf["baseline_sha256"], cx.evidence.sha256_file(fc_ir.parent / mf["baseline_file"]))
         for creo_ir in creo_ir_files:
             creo_doc = json.loads(creo_ir.read_text(encoding="utf-8-sig"))
             self.assertFalse(

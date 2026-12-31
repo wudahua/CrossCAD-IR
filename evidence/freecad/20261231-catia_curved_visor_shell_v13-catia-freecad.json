@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_curved_visor_shell_v13/model.ir.json",
+  "fixture_sha256": "342f0b07f88712aa793ded01090ef25fe5106eb66dc38d13c544d47d3554c215",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 6.804374337450892e-07,
+    "surface_area_rel": 9.752991177447517e-08,
+    "bbox_abs_m": 5.672489908348233e-10,
+    "cg_dist_m": 1.7020685737412517e-08,
+    "principal_inertia_rel": 6.37880079158161e-07,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": "be4c2ab6e436b93885cfc827879658012fb5adcb54aea3b8a3a20916b3dc2ad7",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_curved_visor_shell_v13 (mode=brep) vs catia baseline.json."
+}

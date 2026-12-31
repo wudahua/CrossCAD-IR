@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/creo/creo_threaded_manifold_block_v14/model.ir.json",
+  "fixture_sha256": "e449c1195aa7284add1d5b628d87b82ae9a02699486b232c9acc771849b8d3f6",
+  "link": {
+    "source_cad": "creo",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.701487590185996e-08,
+    "surface_area_rel": 3.887241790265648e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.983139082979316e-11,
+    "principal_inertia_rel": 1.2313018159196625e-07,
+    "principal_axis_deg": 0.0
+  },
+  "baseline_sha256": "18d0070d5a43c1477f03a8cdf4a1484ac69f5bc0fd90ba7b0b7fa36497c35dbc",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of creo/creo_threaded_manifold_block_v14 (mode=brep) vs creo baseline.json."
+}

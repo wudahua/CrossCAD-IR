@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json",
+  "fixture_sha256": "bcd37c3708e1e713f7c5bfa98f8a493dbad5b82e4485386656f6fc24121cd548",
+  "link": {
+    "source_cad": "catia",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 4.514925329223799e-10,
+    "surface_area_rel": 2.850555704278972e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.4576090510488897e-08,
+    "principal_inertia_rel": 4.981930016585562e-07,
+    "principal_axis_deg": 1.5963120138649533e-07
+  },
+  "baseline_sha256": "cd4334f46161562d46aa383c37bdbbb777bb99e03fea1c335f38e91cb1a273fc",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-30T23:44:16.323479+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of catia/catia_plate_with_hole_fillet (mode=brep) vs catia baseline.json."
+}
