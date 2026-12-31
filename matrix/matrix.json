@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 148,
+  "evidence_records": 150,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -463,6 +463,35 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T12:46:16.486945+00:00",
           "notes": "Creo 10.0.0.0 native Profile 1.4 handoff (PR #93: hole.points[] + blind ISO M8x1.25 hole.thread + external blind M20x2.5 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs creo baseline.json; both native CosmeticThread features verified after reload; density-matched principal inertia (1000 kg/m3) rel err < 2e-7."
+        }
+      ]
+    },
+    "freecad -> catia": {
+      "source_cad": "freecad",
+      "target_cad": "catia",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CATIA_MechDog 1.20.1"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/freecad/freecad_assoc_curved_bracket_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:19:00+00:00",
+          "notes": "Phase 6 (#107) cross-CAD Profile 1.4.0 final_reload replay of FreeCAD native package on CATIA V5-6R2020 (B30 SP0): driving_radius R=65 mm arc sweep + curve_normal profile + thicken(both 3 mm -> 6 mm total) + point_on_curve(at=0.5, normal_offset=12 mm) Ø12 through hole. surf_bracket=0.001723462323 m² (analytic Pappus 0.001723462326 m², err 2.87e-12 m²); solid-only bbox max=[0.0705, 0.06105479, 0.013198] m."
+        },
+        {
+          "fixture": "handoff/freecad/freecad_threaded_flange_block_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T07:19:00+00:00",
+          "notes": "Phase 6 (#107) cross-CAD Profile 1.4.0 final_reload replay of FreeCAD native package on CATIA V5-6R2020 (B30 SP0): hole.points[] (4x Ø6.6 through -> 用户阵列.1), hole.thread (M12x1.75 -> 孔.1, ThreadingMode=0), and blind external cosmetic_thread (M30x2 with start_face -> 螺纹.1). All native tree features preserved after save/close/reopen."
         }
       ]
     },

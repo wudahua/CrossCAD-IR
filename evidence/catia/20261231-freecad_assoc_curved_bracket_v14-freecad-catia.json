@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/freecad/freecad_assoc_curved_bracket_v14/model.ir.json",
+  "fixture_sha256": "18c5e4394899524077b58c647d244ebde7e78968bcd4053a8ecde84ef0a63800",
+  "baseline_sha256": "4e0ea4448ce7cd362801cde48ff45c6ab051f6a8089520b11c79ab2662855e1b",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.20.1",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.062759759998988e-06,
+    "surface_area_rel": 4.84888939870167e-07,
+    "bbox_abs_m": 3.4277870177706893e-09,
+    "cg_dist_m": 5.546541712467129e-08,
+    "principal_inertia_rel": 1.1078169816523732e-06,
+    "principal_axis_deg": 5.3663089951512755e-05
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2026-12-31T07:19:00+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 6 (#107) cross-CAD Profile 1.4.0 final_reload replay of FreeCAD native package on CATIA V5-6R2020 (B30 SP0): driving_radius R=65 mm arc sweep + curve_normal profile + thicken(both 3 mm -> 6 mm total) + point_on_curve(at=0.5, normal_offset=12 mm) Ø12 through hole. surf_bracket=0.001723462323 m² (analytic Pappus 0.001723462326 m², err 2.87e-12 m²); solid-only bbox max=[0.0705, 0.06105479, 0.013198] m."
+}

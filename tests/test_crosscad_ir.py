@@ -266,13 +266,14 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 154)
+        self.assertEqual(count, 156)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 148)
+            self.assertEqual(m["evidence_records"], 150)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
+            self.assertEqual(m["links"]["freecad -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_APPROXIMATED"], 1)
             self.assertEqual(m["links"]["solidworks -> freecad"]["counts"]["PASS_CORE_STRICT"], 8)
@@ -294,7 +295,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 10)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 5)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
-            self.assertEqual(len(catia_files), 33)
+            self.assertEqual(len(catia_files), 35)
             for cf in catia_files:
                 rec = json.loads(cf.read_text(encoding="utf-8"))
                 self.assertIn(

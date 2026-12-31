@@ -1,0 +1,181 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-freecad-assoc-curved-bracket-v14-path-radius",
+  "case_id": "route2_complex_cases:freecad_assoc_curved_bracket_v14",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2020 (B30 SP0)",
+    "server": "MCP_CATIA_MechDog 1.20.1",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "handoff/freecad/freecad_assoc_curved_bracket_v14/model.ir.json",
+    "fixture_sha256": "18c5e4394899524077b58c647d244ebde7e78968bcd4053a8ecde84ef0a63800",
+    "initial_target_file_sha256": "ffe9f579eed08593fda70620211cbf4537193a6a3c0195806998ad7e3e17e411",
+    "l3_evidence_ref": "evidence/catia/20261231-freecad_assoc_curved_bracket_v14-freecad-catia.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_arc_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.065,
+    "requested_value": 0.075,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_arc_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_arc_path",
+      "parameter:profile[0].arc_radius",
+      "catia_params:FreeCAD_Assoc_Curved_Bracket_v14\\GSD_Set\\sk_arc_path\\半径"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.065000001
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "ccebeda849cd7fd78b874635b198bdd6f171e427cb86baa10337f66fe65c88fd",
+    "previous_file_preserved": true,
+    "readback_after": 0.075
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "sk_arc_path",
+        "source_type": "sketch",
+        "target_op": "Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter)",
+        "valid_edit_domain": "coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true",
+        "breaks_on": "multi-segment mixed sketch profile or oblique 3D non-canonical path plane"
+      },
+      {
+        "source_node_id": "sk_sec_arc,sk_mount_hole",
+        "source_type": "sketch",
+        "target_op": "Lowered ref.attach sketches to associative GSD wireframe (PointOnCurveFromPercent -> PlaneNormal/PlaneOffsetPt -> PointOnPlaneWithReference -> Circle3Points/CircleCtrRad + PocketFromRef)",
+        "valid_edit_domain": "single-entity open/closed attached profiles tracking driving curve radius changes",
+        "breaks_on": "multi-loop profiles or replacing the upstream driving arc with a disconnected curve"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "surf_bracket_area_m2",
+        "expected": 0.0019819999633911532,
+        "actual": 0.0019819999303578206,
+        "unit": "m2",
+        "tol": 1e-07,
+        "passed": true
+      },
+      {
+        "name": "bbox_max_x_m",
+        "expected": 0.0805,
+        "actual": 0.0805,
+        "unit": "meters",
+        "tol": 5e-05,
+        "passed": true
+      },
+      {
+        "name": "hole_radial_shift_m",
+        "expected": 0.01,
+        "actual": 0.010017294,
+        "unit": "meters",
+        "tol": 0.0001,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "wall_thickness_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "cg_z_m",
+        "expected": 0.0,
+        "actual": -0.0,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "global_mass"
+      },
+      {
+        "name": "hole_radius_m",
+        "expected": 0.006,
+        "actual": 0.006,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "hole_angle_deg",
+        "expected": 30.0,
+        "actual": 30.000022,
+        "unit": "deg",
+        "tol": 0.05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "thk_bracket.thickness"
+    ]
+  },
+  "metrics": {
+    "surf_bracket_area_m2": 0.0019819999303578206,
+    "bbox_max_x_m": 0.0805,
+    "volume_before_m3": 9.673097e-06,
+    "volume_after_m3": 1.1224487e-05,
+    "wall_thickness_m": 0.006,
+    "body_count": 1,
+    "cg_z_m": -0.0,
+    "hole_cylinder_count": 1,
+    "hole_centroid_m": [
+      0.0667511,
+      0.0385388,
+      -0.0
+    ],
+    "hole_radial_shift_m": 0.010017294
+  },
+  "verdict": "task_satisfied",
+  "run_at": "2026-12-31T07:19:00+00:00",
+  "operator": "agent:antigravity@catia-b30",
+  "notes": "Phase 6 (#107) TRUE cross-CAD stateless L4 edit (source_cad=freecad -> target_cad=catia): freecad_assoc_curved_bracket_v14 opened in a fresh CATIAMCPServer session (session_cleared=true), driving_radius edited 65 -> 75 mm (candidate_count=1). Completes 4-kernel K4 full connectivity (15 directed links). surf_bracket Pappus area matched to 3.30e-11 m²; solid-only bbox max_x shifted 0.0705 -> 0.0805 m; V=9,673.0971 -> 11,224.4872 mm³ (within 0.41 ppm of Creo 11,224.4918 mm³ and 3.63 ppm of SW 11,224.5279 mm³); attached Ø12 through-hole tracked radially along 30° bisector from r=67.060 mm to r=77.078 mm (Δr=10.017 mm, θ=30.0000°).",
+  "silent_loss_detected": false,
+  "diagnostics": []
+}
