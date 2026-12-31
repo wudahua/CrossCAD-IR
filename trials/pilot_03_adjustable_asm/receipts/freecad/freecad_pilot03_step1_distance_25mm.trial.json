@@ -1,0 +1,149 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot03-step1",
+  "case_id": "pilot_03_adjustable_asm:adjustable_slider",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_03_adjustable_asm/assemblies/adjustable_slider.ir.json",
+    "fixture_sha256": "ac25e591c86b8a44c1394abeff089b6965415324b6096dbdd87d39ad4e954431",
+    "initial_target_file_sha256": "ea1b2b23d1a7aef041ee0744ace0f2ec5753ba0d08ca51450b25115d06f47781",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mate_dist_x",
+    "parameter": "value",
+    "expected_before": 0.01,
+    "requested_value": 0.025,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "mate_dist_x.value"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:mate_dist_x",
+      "parameter:value",
+      "freecad_prop:MateParams.mate_val_1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "22b967cb330f3961cf774df7f63d0b3afc2b66fe81eeac8ea1dbc894b281867d",
+    "previous_file_preserved": true,
+    "readback_after": 0.025
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mate_dist_x",
+        "source_type": "mate",
+        "target_op": "Spreadsheet::Sheet MateParams.mate_val_1 bound to slider_block_1.Placement.Base.x",
+        "valid_edit_domain": "mate_dist_x.value >= 0 along +X axis without flipping sign",
+        "breaks_on": "removing Placement.Base.x expression or editing slider_block_1 placement directly without updating MateParams"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "slider_origin_x_m",
+        "expected": 0.025,
+        "actual": 0.025,
+        "unit": "meters",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": -0.0036363636363636394,
+        "actual": -0.003636363636363631,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "slider_no_flip_positive_x",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      },
+      {
+        "name": "interference_volume_m3",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "m3",
+        "tol": 1e-12,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "assembly_dof"
+      },
+      {
+        "name": "component_count",
+        "expected": 2,
+        "actual": 2,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "mate_dist_x.value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T01:03:13.408751+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "mate_dist_x_m": 0.025,
+    "fixed_base_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "slider_origin_m": [
+      0.025,
+      0.0,
+      0.0
+    ],
+    "total_volume_m3": 2.1999999999999996e-05,
+    "total_surface_area_m2": 0.006999999999999998,
+    "cg_m": [
+      -0.003636363636363631,
+      6.01539020615085e-20,
+      0.005
+    ],
+    "interference_volume_m3": 0.0,
+    "interference": false
+  },
+  "notes": "FreeCAD 26.3 Pilot #3 step 1 (distance_25mm) via MateParams spreadsheet-driven distance mate; cold .FCStd reload verified positive +X origin and zero interference."
+}

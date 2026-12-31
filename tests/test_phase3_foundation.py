@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 172)
-        self.assertEqual(summary["valid_receipts"], 172)
+        self.assertEqual(summary["total_receipts"], 187)
+        self.assertEqual(summary["valid_receipts"], 187)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -746,12 +746,15 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["pilot_01_mounting_plate"]["catia"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["creo"]["total"], 10)
         self.assertEqual(suites["pilot_01_mounting_plate"]["solidworks"]["total"], 10)
+        self.assertEqual(suites["pilot_01_mounting_plate"]["freecad"]["total"], 10)
         self.assertEqual(suites["pilot_02_bent_pipe"]["catia"]["total"], 2)
         self.assertEqual(suites["pilot_02_bent_pipe"]["creo"]["total"], 2)
         self.assertEqual(suites["pilot_02_bent_pipe"]["solidworks"]["total"], 2)
+        self.assertEqual(suites["pilot_02_bent_pipe"]["freecad"]["total"], 2)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["catia"]["total"], 3)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["creo"]["total"], 3)
         self.assertEqual(suites["pilot_03_adjustable_asm"]["solidworks"]["total"], 3)
+        self.assertEqual(suites["pilot_03_adjustable_asm"]["freecad"]["total"], 3)
         self.assertEqual(suites["mvp_10_tasks"]["catia"]["total"], 15)
         self.assertEqual(suites["mvp_10_tasks"]["creo"]["total"], 16)
         self.assertEqual(suites["mvp_10_tasks"]["solidworks"]["total"], 18)
@@ -777,7 +780,7 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertIn("verification_gap", issue_classes)
         self.assertEqual(
             summary["triage_counts_by_class"],
-            {"A_protocol_semantic": 1, "B_adapter_codec": 11, "verification_gap": 3},
+            {"A_protocol_semantic": 1, "B_adapter_codec": 12, "verification_gap": 3},
         )
 
         mvp = summary["mvp_10_scoreboard"]

@@ -1,0 +1,156 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot01-base-step4",
+  "case_id": "pilot_01_mounting_plate:mounting_plate_base",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+    "fixture_sha256": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+    "initial_target_file_sha256": "30a1963a4b7b553082c439bc6b283b67a288e8cd84b32650b51977910186102a",
+    "l3_evidence_ref": null
+  },
+  "step_index": 4,
+  "previous_trial_id": "freecad-pilot01-base-step3",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_hole_seed",
+    "parameter": "profile[0].diameter",
+    "expected_before": 0.006,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_hole_seed",
+      "parameter:profile[0].diameter",
+      "freecad_prop:sk_hole_seed.diameter"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.006
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "8bbf98f9668e7b716a51a5ab6940d7488211de1959b265cdf72426a0636a228f",
+    "previous_file_preserved": true,
+    "readback_after": 0.008
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "PartDesign::LinearPattern (pat_row1_lp, 2D: dir1 linked to Params.pat_count/Params.pat_spacing, dir2 Occurrences2=2 Length2=50.0mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along dir1 via Params spreadsheet, and seed hole diameter edits",
+        "breaks_on": "moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 Length2"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.0003115466319040468,
+        "actual": 0.00031154663190404683,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.045195637485909705,
+        "actual": 0.04519563748590972,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.0,
+        "actual": 2.495992221977711e-19,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "cg_y_symmetry_m",
+        "expected": 0.0,
+        "actual": -4.203776373857197e-19,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.0003115466319040468,
+        "actual": 0.00031154663190404683,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "hole_count",
+        "expected": 8,
+        "actual": 8,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "pat_row1.spacing",
+      "pat_row1.count",
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T01:02:47.017955+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.00031154663190404683,
+    "surface_area_m2": 0.04519563748590972,
+    "cg_x_m": 2.495992221977711e-19,
+    "cg_y_m": -4.203776373857197e-19,
+    "hole_count": 8,
+    "hole_x_positions_m": [
+      -0.045,
+      -0.015,
+      0.015,
+      0.045
+    ],
+    "hole_diameter_m": 0.008,
+    "body_count": 1
+  },
+  "notes": "FreeCAD 26.3 Pilot #1 (base) step 4 (diameter) with native 2D PartDesign::LinearPattern mirror substitution and cold .FCStd reload verification."
+}

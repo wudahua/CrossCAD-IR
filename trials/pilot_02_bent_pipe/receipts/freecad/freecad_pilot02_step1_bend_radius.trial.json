@@ -1,0 +1,137 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot02-step1",
+  "case_id": "pilot_02_bent_pipe:bent_pipe_full",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_02_bent_pipe/bent_pipe_full.ir.json",
+    "fixture_sha256": "876f552b855dcf0f8bc48ad37439d750bb921426cd22e9b81d175f9955698c01",
+    "initial_target_file_sha256": "322f114a64c34b954e8c2c442ce84ef4c95a3056e30214a3f1a034b174d93be6",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_path",
+    "parameter": "profile[0].arc_radius",
+    "expected_before": 0.06,
+    "requested_value": 0.075,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_path.profile[0].arc_radius"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_path",
+      "parameter:profile[0].arc_radius",
+      "freecad_constraint:sk_path__arc_radius"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.05999999999999998
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "e6e8025b771627c5ff96afeb2adc17e945080cb9b2e6a4a10d2df02b0fe75a9c",
+    "previous_file_preserved": true,
+    "readback_after": 0.075
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "surf_pipe_trimmed",
+        "source_type": "trim_surface",
+        "target_op": "Part::Cut (60 deg radial Part::Box cutter on Part::Sweep) + Part::Offset (Value=-2.0mm outward)",
+        "valid_edit_domain": "bend_radius > section_radius > 0 and wall_thickness > 0 within 400mm cutter envelope",
+        "breaks_on": "changing trim angle away from 60 deg without rotating trim_cutter_60deg, or reversing offset sign (inward thicken)"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.0856564841198293e-05,
+        "actual": 1.0856564853725273e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.011133024994714193,
+        "actual": 0.011133024994724591,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "outward_thicken_volume_m3",
+        "expected": 1.0856564841198293e-05,
+        "actual": 1.0856564853725273e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "not_inward_thicken",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk_path.profile[0].arc_radius",
+      "sk_section.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T01:03:07.929313+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "volume_m3": 1.0856564853725273e-05,
+    "surface_area_m2": 0.011133024994724591,
+    "bend_radius_m": 0.075,
+    "inner_radius_m": 0.01,
+    "outer_radius_m": 0.012,
+    "wall_thickness_m": 0.002,
+    "body_count": 1
+  },
+  "notes": "FreeCAD 26.3 Pilot #2 step 1 (bend_radius) via native associative sk_path (arc) -> sk_section (NormalToEdge) -> Part::Sweep -> 60deg trim -> Part::Offset (-2.0mm outward)."
+}
