@@ -4,11 +4,11 @@
 
 当前正式版 **`v1.4.1`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对商用三端 `@v1.4.0` 100% 向后兼容）：在 Schema、CLI、归一化、合规测试器与编辑回执汇总中新增第 4 端 **`"freecad"`** 枚举，支持开源第 4 星角 [`MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) 按 [Issue #96](https://github.com/wudahua/CrossCAD-IR/issues/96) 回交 `evidence/freecad/`、`handoff/freecad/` 与 `trials/` PR；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，商用三端与 FreeCAD 已完成 **`58/58`** L0–L2 标准测试样件、**`150` 份 L3 实机证据 / `144` 条去重矩阵**（**6 条商用有向链 `Profile 1.4` L3 `12/12` 大满贯 + FreeCAD `26/26` 全量商业交接包回放**）与 **`172/172`** 份已验真 L4 回执（商用三端 Pilot #0–#3 `69/69`、MVP-10 非 GAP `24/24` 零降级、Route 2 `44/44`；FreeCAD Pilot #0 `8/8` + Route 2 跨端 `1.4` `2/2`：`sw -> freecad`、`creo -> freecad`）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.1) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
-> 让 SolidWorks、Creo、CATIA 三个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
+> 让 SolidWorks、Creo、CATIA、FreeCAD 四个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
-**CrossCAD-IR** 是由 **[机械狗社区](https://mechdog.cn/about.html)** 发起并开源的跨 CAD 特征图交换协议与合规治理仓。它为 **SolidWorks / Creo / CATIA** 三个建模 MCP 提供中立、可离线校验、可量化验收的 Layer 1 交换契约，并沉淀统一 JSON Schema、合规测试集、实机 L3 证据与自动生成的能力矩阵。
+**CrossCAD-IR** 是由 **[机械狗社区](https://mechdog.cn/about.html)** 发起并开源的跨 CAD 特征图交换协议与合规治理仓。它为 **SolidWorks / Creo / CATIA / FreeCAD** 四个建模 MCP 提供中立、可离线校验、可量化验收的 Layer 1 交换契约，并沉淀统一 JSON Schema、合规测试集、实机 L3 证据与自动生成的能力矩阵。
 
-- **适合**：跨 CAD 特征级互通规范制定、导出器/执行器离线强校验与归一化、几何基线防「静默拉反」验收、以实机证据驱动维护三方互通能力矩阵。
+- **适合**：跨 CAD 特征级互通规范制定、导出器/执行器离线强校验与归一化、几何基线防「静默拉反」验收、以实机证据驱动维护四方互通能力矩阵。
 - **不适合**：直接在本仓内寻找各家 CAD 的执行编译器或 COM/Toolkit 源码——本仓**只放契约与纯 Python 离线工具**，不含任何 AGPL-3.0 源码（详见 [NOTICE.md](NOTICE.md)）。
 
 ---
@@ -149,7 +149,7 @@ print(res["verdict"], res["metrics"])
 | `solidworks -> freecad` | 8 | 8 | 0 | 0 | 0 | 0 | MCP_FreeCAD_MechDog 0.1.35 |
 <!-- MATRIX:END -->
 
-> L0 – L4 完整合规认证状态以 [`spec/CONFORMANCE.md`](spec/CONFORMANCE.md) 与 [`trials/SUMMARY.md`](trials/SUMMARY.md) 为准（SolidWorks / Creo / CATIA 三端均已完成官方合规认证并全列点亮 `✅`）。
+> L0 – L4 完整合规认证状态以 [`spec/CONFORMANCE.md`](spec/CONFORMANCE.md) 与 [`trials/SUMMARY.md`](trials/SUMMARY.md) 为准（SolidWorks / Creo / CATIA 三端已全列点亮 `L0–L4 ✅`；FreeCAD 已完成 `L0–L3 ✅` 与 `L4 ◐`）。
 
 ---
 
@@ -180,6 +180,7 @@ print(res["verdict"], res["metrics"])
 | **SOLIDWORKS 仿真** | [Solidworks_ClashMate_MechDog](https://github.com/wudahua/Solidworks_ClashMate_MechDog) | 本机自动运行 Motion Analysis 运动仿真与姿态核验 | MIT |
 | **SOLIDWORKS 工程图** | [Solidworks_AssetMate_MechDog](https://github.com/wudahua/Solidworks_AssetMate_MechDog) | 一条命令出工程图，覆盖出图、标注、自检与原生 BOM 明细表 | MIT |
 | **CATIA V5 建模** | [MCP_CATIA_MechDog](https://github.com/wudahua/MCP_CATIA_MechDog) | 一句话生成可编辑原生特征树，COM Automation 驱动 | MIT |
+| **FreeCAD 建模** | [MCP_FreeCAD_MechDog](https://github.com/wudahua/MCP_FreeCAD_MechDog) | 开源免费第 4 核，基于 OpenCASCADE（OCCT）实现可编辑参数化建模与跨核互通 | MIT |
 
 ---
 
