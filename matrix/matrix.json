@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 144,
+  "evidence_records": 146,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -463,6 +463,35 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T12:46:16.486945+00:00",
           "notes": "Creo 10.0.0.0 native Profile 1.4 handoff (PR #93: hole.points[] + blind ISO M8x1.25 hole.thread + external blind M20x2.5 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs creo baseline.json; both native CosmeticThread features verified after reload; density-matched principal inertia (1000 kg/m3) rel err < 2e-7."
+        }
+      ]
+    },
+    "freecad -> solidworks": {
+      "source_cad": "freecad",
+      "target_cad": "solidworks",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.35.2"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/freecad/freecad_assoc_curved_bracket_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T04:54:21.167684+00:00",
+          "notes": "FreeCAD 26.3 (OCCT 8.0.2) native Profile 1.4 handoff (PR #101: arc_3point.driving_radius R=65 mm + sketch.ref.attach curve_normal/point_on_curve + thicken 6 mm + Ø12 through-hole) replayed with final_reload on SolidWorks 32.4.0 vs freecad baseline.json."
+        },
+        {
+          "fixture": "handoff/freecad/freecad_threaded_flange_block_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T04:54:21.167684+00:00",
+          "notes": "FreeCAD 26.3 (OCCT 8.0.2) native Profile 1.4 handoff (PR #101: hole.points[] + blind ISO M12x1.75 hole.thread + external blind M30x2 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs freecad baseline.json; IEEE-754 machine-precision match (vol_rel=2.82e-16, bbox=0.0 m, pm_rel=5.06e-16); both native CosmeticThread features preserved after reload."
         }
       ]
     },
