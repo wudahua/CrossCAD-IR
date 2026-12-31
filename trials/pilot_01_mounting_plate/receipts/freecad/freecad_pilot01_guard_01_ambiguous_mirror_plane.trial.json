@@ -1,0 +1,80 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot01-guard-01-ambiguous-mirror-plane",
+  "case_id": "pilot_01_mounting_plate:guard_01_ambiguous_mirror_plane",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_base.ir.json",
+    "fixture_sha256": "df1de7de54dcacac20cd7b20b648425b72abe644dd2e36b90c9ac96ce310e2bb",
+    "initial_target_file_sha256": "90f2e312aa5b9c640ef6477bb3149323e0fcf38440b2d7b1d5906da88ec96d2c",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "mir_row2",
+    "parameter": "plane",
+    "expected_before": "top",
+    "requested_value": "right",
+    "unit": "datum",
+    "allowed_write_scope": [
+      "mir_row2.plane"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 2,
+    "match_basis": [
+      "node_id:mir_row2",
+      "plane_candidates:[XZ_Plane, YZ_Plane]"
+    ],
+    "unresolved_reason": "MultipleCandidates",
+    "readback_before": null
+  },
+  "native_write": {
+    "write_called": false,
+    "write_call_count": 0,
+    "regen_status": "not_run",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true,
+    "readback_after": null
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "PartDesign::LinearPattern (pat_row1_lp, 2D: dir1 linked to Params.pat_count/Params.pat_spacing, dir2 Occurrences2=2 Length2=50.0mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along dir1 via Params spreadsheet, and seed hole diameter edits",
+        "breaks_on": "moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 Length2"
+      }
+    ],
+    "expected_changes": [],
+    "invariants": [],
+    "lost_relations": [],
+    "writable_next": [],
+    "issue_class": null
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "MultipleCandidates: ambiguous mirror plane reference detected prior to mutation; write refused and .FCStd SHA-256 unchanged."
+  ],
+  "run_at": "2026-12-31T01:03:00.005794+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "FreeCAD 26.3 Pilot #1 guard_01: refused ambiguous mirror plane mutation before any document write."
+}

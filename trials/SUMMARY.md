@@ -2,10 +2,10 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`172`（合法 `172` / 校验错误 `0`）
-- **静默丢失拦截数**：`7`
-- **去重特征替代声明**：`42`
-- **三分类待证条目**：`15`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `11` / `verification_gap`: `3`）
+- **总回执数**：`187`（合法 `187` / 校验错误 `0`）
+- **静默丢失拦截数**：`8`
+- **去重特征替代声明**：`47`
+- **三分类待证条目**：`16`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `12` / `verification_gap`: `3`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
 
@@ -18,15 +18,15 @@
 | `pilot_01_mounting_plate` | `catia` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_01_mounting_plate` | `creo` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_01_mounting_plate` | `solidworks` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_Solidworks_Mechdog 0.34.0` |
-| `pilot_01_mounting_plate` | `freecad` | 未测 | — | — | — | — | — |
+| `pilot_01_mounting_plate` | `freecad` | 10 | 8/8 | 2/2 | 6 | 1 | `MCP_FreeCAD_MechDog 0.2.0` |
 | `pilot_02_bent_pipe` | `catia` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_02_bent_pipe` | `creo` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.2` |
 | `pilot_02_bent_pipe` | `solidworks` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
-| `pilot_02_bent_pipe` | `freecad` | 未测 | — | — | — | — | — |
+| `pilot_02_bent_pipe` | `freecad` | 2 | 2/2 | 0/0 | 1 | 0 | `MCP_FreeCAD_MechDog 0.2.0` |
 | `pilot_03_adjustable_asm` | `catia` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CATIA_MechDog 1.13.1` |
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
-| `pilot_03_adjustable_asm` | `freecad` | 未测 | — | — | — | — | — |
+| `pilot_03_adjustable_asm` | `freecad` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_FreeCAD_MechDog 0.2.0` |
 | `route2_complex_cases` | `catia` | 14 | 12/14 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
 | `route2_complex_cases` | `creo` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
 | `route2_complex_cases` | `solidworks` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1` |
@@ -43,7 +43,7 @@
 | `creo -> solidworks` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
-| `hand_authored -> freecad` | 8 | 4 | 4 | 4 | 4 | 1 |
+| `hand_authored -> freecad` | 23 | 17 | 17 | 6 | 6 | 2 |
 | `hand_authored -> solidworks` | 47 | 41 | 40 | 6 | 6 | 2 |
 | `solidworks -> catia` | 3 | 3 | 3 | 0 | 0 | 0 |
 | `solidworks -> creo` | 3 | 3 | 3 | 0 | 0 | 0 |
@@ -67,11 +67,16 @@
 | `pilot_01_mounting_plate` | `catia` | `mir_row2` (`mirror`) | RectPattern.1 (2D: dir1=x count=3 spacing=25mm, dir2=y count=2 spacing=50mm) | plate_thickness > 0, hole pattern spacing/count edits along X and seed diameter edits | moving mir_row2 plane away from y=0 without recomputing dir2_spacing |
 | `pilot_01_mounting_plate` | `creo` | `mir_cbore_row2` (`mirror`) | linear_pattern (pat_cbore_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
 | `pilot_01_mounting_plate` | `creo` | `mir_row2` (`mirror`) | linear_pattern (pat_row1, 2D: dir1 count=3 spacing=25.0mm, dir2 count2=2 spacing2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 spacing2 |
+| `pilot_01_mounting_plate` | `freecad` | `mir_cbore_row2` (`mirror`) | PartDesign::LinearPattern (pat_cbore_lp, 2D: dir1 linked to Params.pat_count/Params.pat_spacing, dir2 Occurrences2=2 Length2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1 via Params spreadsheet, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 Length2 |
+| `pilot_01_mounting_plate` | `freecad` | `mir_row2` (`mirror`) | PartDesign::LinearPattern (pat_row1_lp, 2D: dir1 linked to Params.pat_count/Params.pat_spacing, dir2 Occurrences2=2 Length2=50.0mm) | plate_thickness > 0, hole pattern spacing/count edits along dir1 via Params spreadsheet, and seed hole diameter edits | moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 Length2 |
 | `pilot_02_bent_pipe` | `catia` | `sk_path` (`sketch`) | HybridShapeCircleCtrRad (AddNewCircleCtrRadWithAngles 0..90 deg on xy) | R > 0 bend radius edits via Part1\GSD_Set\sk_path\半径 | non-canonical tilted sweep plane or multi-segment path |
 | `pilot_02_bent_pipe` | `catia` | `surf_pipe` (`surface_sweep`) | HybridShapeSweepCircle (Mode=6 Center+Radius) | circular cross-section centered at (0,0); section radius edits via Part1\GSD_Set\surf_pipe\半径 | non-circular sweep section profiles (B30 AddNewSweepExplicit freezes swept radius on guide edits) |
 | `pilot_02_bent_pipe` | `creo` | `surf_pipe` (`surface_sweep`) | sweep(mode='surface', trajectory='sk_path', inline PRO_SEC_SKETCH circle, profile_frame omitted per BUG-366) | Bend radius R > 0 via sk_path remains associative; circular section radius r > 0 must be edited on surf_pipe's embedded section in Creo unless rebuilt from IR. | INLINE_SWEEP_SECTION: editing standalone sk_section will not update surf_pipe directly; live L4 must disclose this substitution or report geometry_only. |
+| `pilot_02_bent_pipe` | `freecad` | `surf_pipe_trimmed` (`trim_surface`) | Part::Cut (60 deg radial Part::Box cutter on Part::Sweep) + Part::Offset (Value=-2.0mm outward) | bend_radius > section_radius > 0 and wall_thickness > 0 within 400mm cutter envelope | changing trim angle away from 60 deg without rotating trim_cutter_60deg, or reversing offset sign (inward thicken) |
 | `pilot_02_bent_pipe` | `solidworks` | `sk_section` (`sketch`) | auto_dimension circle sketch 草图2 (D1=diameter, D2=offset X from origin; not pierced to sk_path) | Editing section diameter D1@草图2 independently, or co-editing D2@草图2 with D1@草图1 when bend radius R changes | Changing D1@草图1 bend radius R alone without co-updating D2@草图2 offset |
 | `pilot_02_bent_pipe` | `solidworks` | `surf_pipe_trimmed` (`trim_surface`) | PLine (分割线1) + DelFace (删除面1) | Parametric sketch dimension edits (R > 0, r > 0) preserving topological face identity | Deleting/replacing sketch segments instead of modifying dimensions, or flipping trim plane angle across torus quadrant |
+| `pilot_03_adjustable_asm` | `freecad` | `mate_dist_x` (`mate`) | Spreadsheet::Sheet MateParams.mate_val_1 bound to slider_block_1.Placement.Base.x | mate_dist_x.value >= 0 along +X axis without flipping sign | removing Placement.Base.x expression or editing slider_block_1 placement directly without updating MateParams |
+| `pilot_03_adjustable_asm` | `freecad` | `mate_dist_x` (`mate`) | Suppress/unsuppress via clearing & restoring slider_block_1.Placement.Base.x expression bound to MateParams.mate_val_1 | translation_x degree of freedom while Y/Z/RX/RY/RZ remain locked | deleting MateParams.mate_val_1 alias or editing slider_block_1 placement permanently without restoring expression |
 | `route2_complex_cases` | `catia` | `mir_bolts_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_bolts_x (dir2=y, count=2, spacing=100.0 mm) | bolt seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing bolt seed Y offset without updating dir2_spacing, or making Y-sides asymmetric |
 | `route2_complex_cases` | `catia` | `mir_cbore_y` (`mirror`) | Fused into 2D catia_rect_pattern on pat_cbore_x (dir2=y, count=2, spacing=100.0 mm) | counterbore seed diameter/depth and dir1_spacing edits preserving Y-symmetry at y=+-50 mm | changing counterbore seed Y offset without updating dir2_spacing, or decoupling from pat_bolts_x |
 | `route2_complex_cases` | `catia` | `sk_arc_path` (`sketch`) | Lowered driving_radius arc_3point to associative GSD AddNewCircleCtrRadWithAngles (exposes single unique Radius parameter) | coplanar single arc/arc_3point on canonical XY/YZ/ZX frame with driving_radius=true | multi-segment mixed sketch profile or oblique 3D non-canonical path plane |
@@ -110,6 +115,7 @@
 | `sw-pilot00-guard-04-through-flattened-to-blind` | `pilot_00_ab_hole_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | cut_hole.end:through_all silently flattened to blind depth=0.01 m |
 | `catia-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `catia` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007 m instead of 0.017 m) |
 | `creo-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `creo` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face (z remained pinned at 0.010 m -> bottom_z=0.007000 m instead of 0.017000 m) |
+| `freecad-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `freecad` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed AttachmentOffset.Base.z decoupled from pad_base.Length (pinned at 0.010 m -> buried bottom_z=0.007 m instead of 0.017 m) |
 | `sw-pilot01-guard-02-counterbore-decoupled` | `pilot_01_mounting_plate` | `solidworks` | `guard_negative` | `guard_refused_as_expected` | `B_adapter_codec` | 是 | sk_cbore_seed decoupled from top face via fixed RefPlane z=0.010 m (bottom_z=0.007 m instead of 0.017 m) |
 | `catia-r2-02-step1-gap-sheet-metal` | `route2_complex_cases` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | GAP_NO_SHEET_METAL_GEOMETRY: CATIA V5 Automation exposes no Sheet Metal geometry API (nodes=['wall_1', 'flange_pos_x', 'flange_neg_x', 'flange_top_ret']). |
 | `catia-r2-04-step2-path-radius` | `route2_complex_cases` | `catia` | `main_edit` | `explicitly_unsupported` | `B_adapter_codec` | 否 | B_adapter_codec: lower_sketch emits arc_3point without a driving radius+center constraint, so sk_sweep_path exposes 0 editable arc_radius parameters in catia_inspect_editable_parameters (retroactive AddMonoEltCst(14)=90 probe left surf_visor area unchanged at 0.002585288791279859 m2). |
@@ -134,4 +140,4 @@
 | `catia` | 17/17 | 6/6 | 7/8 (88%) | 1 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 7/8, 1 GAP)` |
 | `creo` | 17/17 | 6/6 | 8/8 (100%) | 0 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 8/8)` |
 | `solidworks` | 17/17 | 6/6 | 9/9 (100%) | 0 GAP / 0 仅几何 | ✅ `L4 CERTIFIED (MVP-10: 9/9)` |
-| `freecad` | 4/17 | 4/6 | — | 0 GAP / 0 仅几何 | ⬜ `NOT CERTIFIED` |
+| `freecad` | 17/17 | 6/6 | — | 0 GAP / 0 仅几何 | ⬜ `NOT CERTIFIED` |

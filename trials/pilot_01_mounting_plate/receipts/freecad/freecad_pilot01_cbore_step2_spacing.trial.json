@@ -1,0 +1,176 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot01-cbore-step2",
+  "case_id": "pilot_01_mounting_plate:mounting_plate_counterbore",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.2.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_01_mounting_plate/mounting_plate_counterbore.ir.json",
+    "fixture_sha256": "5fed37fda30cd8c522092404d963d6fb7ca2abcbd885d7ac3806bcabcfb92fc8",
+    "initial_target_file_sha256": "4d6f01e585ae269d2b9bb45e2dbf4ae2a2e353c39edd77f1a3a5a03316ae244f",
+    "l3_evidence_ref": null
+  },
+  "step_index": 2,
+  "previous_trial_id": "freecad-pilot01-cbore-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pat_row1",
+    "parameter": "spacing",
+    "expected_before": 0.025,
+    "requested_value": 0.03,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pat_row1.spacing"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pat_row1",
+      "parameter:spacing",
+      "freecad_prop:pat_row1.spacing"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.025
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "aaed2016afb5b060667f3737f9815502d2372b95ab94c9c1ba54e7b7bd960adc",
+    "previous_file_preserved": true,
+    "readback_after": 0.03
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "mir_row2",
+        "source_type": "mirror",
+        "target_op": "PartDesign::LinearPattern (pat_row1_lp, 2D: dir1 linked to Params.pat_count/Params.pat_spacing, dir2 Occurrences2=2 Length2=50.0mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along dir1 via Params spreadsheet, and seed hole diameter edits",
+        "breaks_on": "moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 Length2"
+      },
+      {
+        "source_node_id": "mir_cbore_row2",
+        "source_type": "mirror",
+        "target_op": "PartDesign::LinearPattern (pat_cbore_lp, 2D: dir1 linked to Params.pat_count/Params.pat_spacing, dir2 Occurrences2=2 Length2=50.0mm)",
+        "valid_edit_domain": "plate_thickness > 0, hole pattern spacing/count edits along dir1 via Params spreadsheet, and seed hole diameter edits",
+        "breaks_on": "moving mirror plane away from origin or shifting seed center perpendicular to mirror plane without recomputing dir2 Length2"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.00031466937500171523,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0442405933192184,
+        "actual": 0.0442405933192184,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "cg_x_m",
+        "expected": 0.00023451920426772397,
+        "actual": 0.00023451920426772118,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "cg_y_symmetry_m",
+        "expected": 0.0,
+        "actual": -1.0838694206037336e-18,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "volume_matches_analytic_m3",
+        "expected": 0.000314669375001715,
+        "actual": 0.00031466937500171523,
+        "unit": "m3",
+        "tol": 1e-08,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "hole_count",
+        "expected": 6,
+        "actual": 6,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "counterbore_bottom_z_m",
+        "expected": 0.017,
+        "actual": 0.017,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth",
+      "pat_row1.spacing",
+      "pat_row1.count",
+      "sk_hole_seed.profile[0].diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T01:02:53.775341+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_m3": 0.00031466937500171523,
+    "surface_area_m2": 0.0442405933192184,
+    "cg_x_m": 0.00023451920426772118,
+    "cg_y_m": -1.0838694206037336e-18,
+    "hole_count": 6,
+    "hole_x_positions_m": [
+      -0.045,
+      -0.015,
+      0.015
+    ],
+    "hole_diameter_m": 0.006,
+    "body_count": 1,
+    "counterbore_count": 6,
+    "counterbore_diameter_m": 0.012,
+    "counterbore_depth_m": 0.003,
+    "counterbore_bottom_z_m": 0.017
+  },
+  "notes": "FreeCAD 26.3 Pilot #1 (counterbore) step 2 (spacing) with native 2D PartDesign::LinearPattern mirror substitution and cold .FCStd reload verification."
+}
