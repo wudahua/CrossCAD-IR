@@ -3,7 +3,7 @@
 | 项 | 内容 |
 | --- | --- |
 | **适用阶段** | Phase 8（2.0「设计意图全保真」首战） |
-| **治理基线** | `wudahua/CrossCAD-IR`（Step 8.1 落地 `crosscad-ir.schema.json`、`validate.py`、`export_verify.py` 与 `design_intent_metrics`；合入发版 `v1.4.3` 后四端升锁消费） |
+| **治理基线** | `wudahua/CrossCAD-IR` **`@v1.4.3`**（Step 8.1 已合入 PR #123 并正式发布 `v1.4.3`：落地 `crosscad-ir.schema.json`、`validate.py`、`export_verify.py` 与 `design_intent_metrics`，四端直接升锁 `@v1.4.3` 消费） |
 | **黄金验收靶标** | **`8Bar_Elevator` 八杆升降机构**（13 个零件 / 19 张草图 / 150 个实体［arc 44 / circle 26 / line 80］/ 至少 44 个源驱动尺寸） |
 | **通信总线** | 唯一活跃 `collab-board` Issue（仅通过主仓 Issue 回帖同步，禁止跳过 L0/L3/L4 核验） |
 
