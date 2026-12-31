@@ -3,6 +3,25 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.3] - 2027-01-01
+
+> Non-breaking **2.0 Design-Intent Fidelity** patch release introducing the optional **2D sketch geometric constraint & driving-dimension layer**, **`crosscad-ir export-verify` exporter pre-flight gate**, and **`design_intent_metrics`** audit blocks, alongside archiving **Phase 6.5 open-sheet surface pilot closure (`16` directed links / `181` L3 / `227` L4)** and **Phase 7 & 7.5 1,000-model headless benchmark results (`931/962 = 96.78%` clean S4, `FreeCAD-library 238/267 = 89.14%`)**. **100% backward compatible with `@v1.4.0`–`@v1.4.2`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**
+
+### Added
+- **2D Sketch Design-Intent Fidelity Layer & Anti-Silent-Intent-Loss Guards (Phase 8 Step 8.1, PR #123)**:
+  - `schema/crosscad-ir.schema.json`: added optional `$defs` (`sketchEntityRef`, `sketchConstraint`, `sketchDimension`, `sketchIntentSummary`) and optional `sketch` properties (`profile[].eid`, `sketch_mode` [`coordinate_locked` / `constraint_driven` / `hybrid`], `constraints[]` with 15 constraint types and sub-point `refs[]` supporting `whole|start|end|center|mid|*_tangent` & `@origin` plus Creo `FEAT-235` `entity_index*` compatibility, `dimensions[]` with 8 SI types in `m`/`rad`, `driving`, `name`, `position`, and `intent_summary`).
+  - `codes/codes.json` (`34 → 36`): added **`SKETCH_INTENT_DRIFT`** (`error`, enforcing `1e-5 m` / `1e-4 rad` coordinate-vs-intent consistency, `eid` uniqueness, and `refs[]` closure in `crosscad_ir/validate.py`) and **`SKETCH_INTENT_UNEXPORTED`** (`warning`, flagging silent constraint/dimension drops against `intent_summary`).
+  - `crosscad_ir/export_verify.py`, `crosscad_ir/__init__.py`, and `crosscad_ir/cli.py`: added exporter pre-flight self-check API `crosscad_ir.verify_export()` and CLI command `crosscad-ir export-verify <ir_or_package.json> [--strict-intent] [--report out.json]`.
+  - `schema/crosscad-evidence.schema.json` & `schema/crosscad-edit-trial.schema.json`: added optional `design_intent_metrics` audit object (`sketches_total`, `fully_defined_sketches`, `constraints_*`, `dimensions_*`, `dropped_external_relations`).
+  - Updated `spec/EXCHANGE_PROFILE.md` §8, `skills/crosscad-ir-author/references/{node_catalog_1_4.md,error_self_heal_playbook.md}`, `docs/tasks/任务卡_Phase8_草图几何约束与驱动尺寸无损互通及导出自检门禁.md`, and `tests/test_phase8_sketch_intent.py` (`unittest 118/118`).
+- **Phase 6.5 Open-Sheet Surface Pilot Closure & Phase 7 / 7.5 1,000-Model Benchmark Evidence (PR #113–#122)**:
+  - All 4 kernels (`SolidWorks`, `CATIA`, `Creo`, `FreeCAD`) completed the `S01/S02a/S02b/S03/S06a/S06b` open-sheet pilot (`24/24` L3 `--strict-completeness` zero errors + `18/18` L4 `task_satisfied` + `S12` spline root-cause attribution), unlocking the **16th directed link** (`hand_authored -> freecad`; **`181` L3 evidences / `174` deduplicated matrix records / `16` links / `227/227` verified L4 receipts**).
+  - Standalone neutral referee [`wudahua/CrossCAD-IR-Bench`](https://github.com/wudahua/CrossCAD-IR-Bench) completed the 1,000-model open-source parametric headless stress benchmark: effective `S4` pass rate **`931/962 = 96.78%`** (`S1–S3 960/962 = 99.79%`, `0` `L0_EXPORT_INVALID`): `DeepCAD 500/500 = 100.00%`, `Fusion 360 193/195 = 98.97%`, wild community `FreeCAD-library 238/267 = 89.14%` (up `+74.10 pp` from `15.04%`), `B_transpiler_or_exporter: 212 → 2 (-99.06%)`, and **`A_protocol_semantic = 0`**.
+
+### Changed
+- `crosscad_ir/__init__.py`, `schema/crosscad-ir.schema.json`, `schema/crosscad-evidence.schema.json`: bumped version / `$id` to `1.4.3`.
+- `README.md`, `tests/test_freecad_enum_v141.py`, `tests/test_crosscad_ir.py`: bumped version badge, `@v1.4.3` install link, release link, navigation link to the Phase 8 task card, and accepted version assertions.
+
 ## [1.4.2] - 2026-12-31
 
 > Milestone non-breaking patch release completing **four-kernel $K_4$ full bidirectional connectivity (`15` directed links = 12 CAD↔CAD + 3 `hand_authored`)**, **four-kernel `L0–L4 ✅` certification**, the **AI modeling Skill**, and **Tier-1 surface hygiene & open-sheet comparator/evidence guards**. **100% backward compatible with `@v1.4.0` / `@v1.4.1`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**
