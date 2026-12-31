@@ -18,6 +18,7 @@ from crosscad_ir.edit_trial import render_summary_markdown, summarize_trials
 from crosscad_ir.edit_trial import verify_dir as verify_edit_trial_dir
 from crosscad_ir.edit_trial import verify_file as verify_edit_trial_file
 from crosscad_ir.evidence import verify_dir
+from crosscad_ir.export_verify import verify_export
 from crosscad_ir.matrix import build_matrix, build_version_view, render_version_view_markdown
 from crosscad_ir.normalize import normalize
 from crosscad_ir.profiles import diff_profile_dicts, load_schema
@@ -179,6 +180,72 @@ def _cmd_edit_trial_summary(args: argparse.Namespace) -> int:
     return 0 if summary["invalid_receipts"] == 0 else 1
 
 
+def _cmd_export_verify(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    src_sum = _load_json(Path(args.source_summary)) if args.source_summary else None
+    exp_bl = _load_json(Path(args.expected_baseline)) if args.expected_baseline else None
+    reb_bl = _load_json(Path(args.rebuilt_baseline)) if args.rebuilt_baseline else None
+
+    if target.is_dir():
+        files = sorted(target.glob("parts/*.ir.json")) + sorted(target.glob("assemblies/*.ir.json"))
+        if not files:
+            print(f"No .ir.json files found in package directory: {target}", file=sys.stderr)
+            return 2
+        overall_ok = True
+        reports = {}
+        for f in files:
+            res = verify_export(
+                _load_json(f),
+                profile=args.profile,
+                source_summary=src_sum,
+                expected_baseline=exp_bl,
+                rebuilt_baseline=reb_bl,
+                strict_intent=bool(args.strict_intent),
+            )
+            reports[str(f.relative_to(target))] = res
+            if not res["ok"]:
+                overall_ok = False
+        if args.json:
+            print(json.dumps({"ok": overall_ok, "files": reports}, ensure_ascii=False, indent=2))
+        else:
+            for rel, res in reports.items():
+                status = "OK" if res["ok"] else "FAIL"
+                ia = res["intent_audit"]
+                print(
+                    f"[{status}] {rel} | code={res['code']} | "
+                    f"intent=({ia['constraints_exported']}c/{ia['dimensions_exported']}d)"
+                )
+                for e in res["errors"]:
+                    print(f"  ERROR {e}")
+                for w in res["warnings"]:
+                    print(f"  WARN  {w}")
+        return 0 if overall_ok else 1
+
+    res = verify_export(
+        _load_json(target),
+        profile=args.profile,
+        source_summary=src_sum,
+        expected_baseline=exp_bl,
+        rebuilt_baseline=reb_bl,
+        strict_intent=bool(args.strict_intent),
+    )
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        status = "OK" if res["ok"] else "FAIL"
+        ia = res["intent_audit"]
+        print(
+            f"EXPORT-VERIFY {status} | code={res['code']} | "
+            f"sketches={ia['sketches_total']} intent=({ia['constraints_exported']}c/{ia['dimensions_exported']}d) | "
+            f"errors={len(res['errors'])} warnings={len(res['warnings'])}"
+        )
+        for e in res["errors"]:
+            print(f"  ERROR {e}")
+        for w in res["warnings"]:
+            print(f"  WARN  {w}")
+    return 0 if res["ok"] else 1
+
+
 def _cmd_schema_selfcheck(_args: argparse.Namespace) -> int:
     for name in ("crosscad-ir.schema.json", "crosscad-evidence.schema.json", "crosscad-edit-trial.schema.json"):
         Draft202012Validator.check_schema(load_schema(name))
@@ -259,6 +326,16 @@ def main(argv: list[str] | None = None) -> int:
     p_ev_ver.add_argument("dir")
     p_ev_ver.add_argument("--strict-completeness", action="store_true")
     p_ev_ver.set_defaults(fn=_cmd_evidence)
+
+    p_exp = sub.add_parser("export-verify", help="Run outbound exporter self-check (L0 + intent audit + coverage/baseline)")
+    p_exp.add_argument("path")
+    p_exp.add_argument("--profile", default=None)
+    p_exp.add_argument("--source-summary", default=None)
+    p_exp.add_argument("--expected-baseline", default=None)
+    p_exp.add_argument("--rebuilt-baseline", default=None)
+    p_exp.add_argument("--strict-intent", action="store_true")
+    p_exp.add_argument("--json", action="store_true")
+    p_exp.set_defaults(fn=_cmd_export_verify)
 
     p_mat = sub.add_parser("matrix", help="Capability matrix operations")
     mat_sub = p_mat.add_subparsers(dest="subcmd", required=True)

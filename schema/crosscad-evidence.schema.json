@@ -69,6 +69,23 @@
         "signed_shift_abs_m": { "type": "number", "minimum": 0 }
       }
     },
+    "design_intent_metrics": {
+      "type": ["object", "null"],
+      "description": "Optional Phase 8 sketch design-intent retention metrics (backward-compatible crosscad-evidence/1 extension).",
+      "properties": {
+        "sketches_total": { "type": "integer", "minimum": 0 },
+        "fully_defined_sketches": { "type": "integer", "minimum": 0 },
+        "constraints_source": { "type": "integer", "minimum": 0 },
+        "constraints_exported": { "type": "integer", "minimum": 0 },
+        "constraints_retained": { "type": "integer", "minimum": 0 },
+        "constraints_rolled_back": { "type": "integer", "minimum": 0 },
+        "dimensions_source": { "type": "integer", "minimum": 0 },
+        "dimensions_exported": { "type": "integer", "minimum": 0 },
+        "dimensions_retained": { "type": "integer", "minimum": 0 },
+        "dimensions_rolled_back": { "type": "integer", "minimum": 0 },
+        "dropped_external_relations": { "type": "integer", "minimum": 0 }
+      }
+    },
     "assembly_metrics": {
       "type": ["object", "null"],
       "description": "Optional assembly-level L3 verification metrics (backward-compatible crosscad-evidence/1 extension).",

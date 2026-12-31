@@ -58,6 +58,22 @@ _CONTINUITY_KEYS = (
     "end_tangency",
 )
 _TRIVIAL_CONTINUITY_VALUES = frozenset({"", "none", "free", "g0", "position"})
+_SKETCH_MODES = frozenset({"geometry_first", "design_intent", "hybrid", "profile_only"})
+_SKETCH_CONSTRAINT_TYPES = frozenset({
+    "coincident", "tangent", "horizontal", "vertical", "parallel", "perpendicular",
+    "equal_length", "equal_radius", "equal", "concentric", "collinear",
+    "midpoint", "point_on", "symmetric", "fix",
+})
+_SKETCH_DIM_TYPES = frozenset({
+    "length", "radius", "diameter", "distance",
+    "horizontal_distance", "vertical_distance", "line_distance", "angle",
+})
+_SKETCH_POINT_ROLES = frozenset({
+    "whole", "start", "end", "center", "mid",
+    "left_tangent", "right_tangent", "top_tangent", "bottom_tangent",
+})
+_INTENT_LINEAR_TOL_M = 1e-5
+_INTENT_ANGLE_TOL_RAD = 1e-4
 
 
 def _requests_uncalibrated_continuity(val: Any) -> bool:
@@ -414,6 +430,581 @@ def _eval_open_curve_node(
     return None, p3, t3
 
 
+def _prim_line_geom(prim: dict[str, Any] | None) -> tuple[float, float, float, float, float, float, float] | None:
+    if not isinstance(prim, dict) or prim.get("kind") != "line":
+        return None
+    vals = [prim.get(k) for k in ("x1", "y1", "x2", "y2")]
+    if not all(is_finite_number(v) for v in vals):
+        return None
+    x1, y1, x2, y2 = (float(v) for v in vals)
+    length = math.hypot(x2 - x1, y2 - y1)
+    if length <= 1e-12:
+        return None
+    return x1, y1, x2, y2, (x2 - x1) / length, (y2 - y1) / length, length
+
+
+def _prim_circle_geom(prim: dict[str, Any] | None) -> tuple[float, float, float, float | None] | None:
+    """Return (cx, cy, radius, sweep_abs_rad_or_None) for circle/arc/arc_3point."""
+    if not isinstance(prim, dict):
+        return None
+    pk = prim.get("kind")
+    if pk == "circle":
+        cx = float(prim.get("cx", 0.0)) if is_finite_number(prim.get("cx", 0.0)) else None
+        cy = float(prim.get("cy", 0.0)) if is_finite_number(prim.get("cy", 0.0)) else None
+        rad = None
+        if is_finite_number(prim.get("diameter")) and float(prim["diameter"]) > 0.0:
+            rad = 0.5 * float(prim["diameter"])
+        elif is_finite_number(prim.get("radius")) and float(prim["radius"]) > 0.0:
+            rad = float(prim["radius"])
+        if cx is None or cy is None or rad is None:
+            return None
+        return cx, cy, rad, 2.0 * math.pi
+    if pk == "arc":
+        vals = [prim.get(k) for k in ("cx", "cy", "x1", "y1", "x2", "y2")]
+        dir_v = prim.get("dir")
+        if not all(is_finite_number(v) for v in vals) or dir_v not in (1, -1):
+            return None
+        cx, cy, x1, y1, x2, y2 = (float(v) for v in vals)
+        r1 = math.hypot(x1 - cx, y1 - cy)
+        r2 = math.hypot(x2 - cx, y2 - cy)
+        if r1 <= 1e-12:
+            return None
+        rad = 0.5 * (r1 + r2)
+        th1 = math.atan2(y1 - cy, x1 - cx)
+        th2 = math.atan2(y2 - cy, x2 - cx)
+        tau = 2.0 * math.pi
+        dth = ((th2 - th1) % tau) if dir_v == 1 else ((th1 - th2) % tau)
+        return cx, cy, rad, dth
+    if pk == "arc_3point":
+        err, params = _arc_3point_params(prim)
+        if err or params is None:
+            return None
+        cx, cy, rad, _th1, dth, _length = params
+        return cx, cy, rad, abs(dth)
+    return None
+
+
+def _prim_point_2d(prim: dict[str, Any] | None, role: str, *, is_origin: bool = False) -> tuple[float, float] | None:
+    if is_origin:
+        return (0.0, 0.0)
+    if not isinstance(prim, dict):
+        return None
+    pk = prim.get("kind")
+    if pk == "point":
+        if is_finite_number(prim.get("x")) and is_finite_number(prim.get("y")):
+            return (float(prim["x"]), float(prim["y"]))
+        return None
+    if pk == "rectangle":
+        cx = float(prim.get("cx", 0.0)) if is_finite_number(prim.get("cx", 0.0)) else None
+        cy = float(prim.get("cy", 0.0)) if is_finite_number(prim.get("cy", 0.0)) else None
+        return (cx, cy) if (cx is not None and cy is not None and role in ("center", "whole")) else None
+    if pk == "line":
+        lg = _prim_line_geom(prim)
+        if lg is None:
+            return None
+        x1, y1, x2, y2, _ux, _uy, _l = lg
+        if role == "start":
+            return (x1, y1)
+        if role == "end":
+            return (x2, y2)
+        if role in ("mid", "center", "whole"):
+            return (0.5 * (x1 + x2), 0.5 * (y1 + y2))
+        return None
+    cg = _prim_circle_geom(prim)
+    if cg is not None:
+        cx, cy, rad, _sw = cg
+        if role in ("center", "whole"):
+            return (cx, cy)
+        if role == "left_tangent":
+            return (cx - rad, cy)
+        if role == "right_tangent":
+            return (cx + rad, cy)
+        if role == "top_tangent":
+            return (cx, cy + rad)
+        if role == "bottom_tangent":
+            return (cx, cy - rad)
+        if pk == "arc":
+            if role == "start" and is_finite_number(prim.get("x1")) and is_finite_number(prim.get("y1")):
+                return (float(prim["x1"]), float(prim["y1"]))
+            if role == "end" and is_finite_number(prim.get("x2")) and is_finite_number(prim.get("y2")):
+                return (float(prim["x2"]), float(prim["y2"]))
+            if role == "mid":
+                th1 = math.atan2(float(prim["y1"]) - cy, float(prim["x1"]) - cx)
+                th2 = math.atan2(float(prim["y2"]) - cy, float(prim["x2"]) - cx)
+                tau = 2.0 * math.pi
+                dth = ((th2 - th1) % tau) if prim.get("dir") == 1 else -((th1 - th2) % tau)
+                amid = th1 + 0.5 * dth
+                return (cx + rad * math.cos(amid), cy + rad * math.sin(amid))
+        elif pk == "arc_3point":
+            if role == "start" and is_finite_number(prim.get("x1")) and is_finite_number(prim.get("y1")):
+                return (float(prim["x1"]), float(prim["y1"]))
+            if role == "end" and is_finite_number(prim.get("x2")) and is_finite_number(prim.get("y2")):
+                return (float(prim["x2"]), float(prim["y2"]))
+            if role == "mid" and is_finite_number(prim.get("xm")) and is_finite_number(prim.get("ym")):
+                return (float(prim["xm"]), float(prim["ym"]))
+    return None
+
+
+def _point_to_inf_line_dist(pt: tuple[float, float], lg: tuple[float, float, float, float, float, float, float]) -> float:
+    x1, y1, _x2, _y2, ux, uy, _l = lg
+    return abs((pt[0] - x1) * uy - (pt[1] - y1) * ux)
+
+
+def _check_sketch_design_intent(
+    node: dict[str, Any],
+    npath: str,
+    nid_ok: str | None,
+    errors: list[dict[str, Any]],
+    warnings: list[dict[str, Any]],
+) -> None:
+    profile = node.get("profile") if isinstance(node.get("profile"), list) else []
+    has_eid = any(isinstance(p, dict) and "eid" in p for p in profile)
+    has_mode = "sketch_mode" in node
+    has_constrs = "constraints" in node
+    has_dims = "dimensions" in node
+    has_summary = "intent_summary" in node
+    if not (has_eid or has_mode or has_constrs or has_dims or has_summary):
+        return
+
+    # 1. Validate profile[i].eid uniqueness & pattern
+    profile_by_eid: dict[str, tuple[int, dict[str, Any]]] = {}
+    for pidx, prim in enumerate(profile):
+        if not isinstance(prim, dict) or "eid" not in prim:
+            continue
+        eid = prim.get("eid")
+        if not isinstance(eid, str) or not NODE_ID_RE.match(eid):
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{npath}.profile[{pidx}].eid",
+                node_id=nid_ok,
+                message=f"Sketch entity eid {eid!r} must match ^[a-z][a-z0-9_]{{0,27}}$.",
+            )
+        elif eid in profile_by_eid:
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{npath}.profile[{pidx}].eid",
+                node_id=nid_ok,
+                message=f"Duplicate sketch entity eid '{eid}' in sketch '{nid_ok}'.",
+            )
+        else:
+            profile_by_eid[eid] = (pidx, prim)
+
+    # 2. Validate sketch_mode
+    if has_mode and node.get("sketch_mode") not in _SKETCH_MODES:
+        _add(
+            errors,
+            code="INVALID_ENUM",
+            path=f"{npath}.sketch_mode",
+            node_id=nid_ok,
+            message=f"sketch_mode must be one of {sorted(_SKETCH_MODES)} (got {node.get('sketch_mode')!r}).",
+        )
+
+    def _resolve_intent_refs(
+        item: dict[str, Any],
+        ipath: str,
+        *,
+        is_constraint: bool,
+    ) -> list[tuple[bool, int | None, dict[str, Any] | None, str]] | None:
+        """Return list of (is_origin, profile_idx, prim, point_role), or None on error."""
+        raw_refs = item.get("refs")
+        idx_keys = ("entity_index", "entity_index1", "entity_index2") if is_constraint else ("entity_index", "entity_index2")
+        if raw_refs is not None:
+            if not isinstance(raw_refs, list) or not (1 <= len(raw_refs) <= 3):
+                _add(
+                    errors,
+                    code="CROSSCAD_PROFILE_INVALID",
+                    path=f"{ipath}.refs",
+                    node_id=nid_ok,
+                    message="refs must be an array of 1 to 3 entity reference objects.",
+                )
+                return None
+            resolved: list[tuple[bool, int | None, dict[str, Any] | None, str]] = []
+            ok = True
+            for ridx, r in enumerate(raw_refs):
+                rpath = f"{ipath}.refs[{ridx}]"
+                if not isinstance(r, dict) or not isinstance(r.get("eid"), str):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=rpath, node_id=nid_ok,
+                         message="Entity ref requires string 'eid'.")
+                    ok = False
+                    continue
+                reid = r["eid"]
+                role = r.get("point", "whole")
+                if role not in _SKETCH_POINT_ROLES:
+                    _add(errors, code="INVALID_ENUM", path=f"{rpath}.point", node_id=nid_ok,
+                         message=f"Unknown sketch point role {role!r}; allowed: {sorted(_SKETCH_POINT_ROLES)}.")
+                    ok = False
+                    continue
+                if reid == "@origin":
+                    resolved.append((True, None, None, "center"))
+                elif reid in profile_by_eid:
+                    p_i, p_obj = profile_by_eid[reid]
+                    resolved.append((False, p_i, p_obj, str(role)))
+                else:
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.eid", node_id=nid_ok,
+                         message=f"Sketch entity ref eid '{reid}' does not exist in profile[].")
+                    ok = False
+            if not ok:
+                return None
+            # Cross-check optional compatibility entity_index* fields against refs[]
+            idx_checks: list[tuple[str, int]] = []
+            if "entity_index" in item:
+                idx_checks.append(("entity_index", 0))
+            if is_constraint and "entity_index1" in item:
+                idx_checks.append(("entity_index1", 0))
+            if "entity_index2" in item:
+                idx_checks.append(("entity_index2", 1))
+            for kname, pos in idx_checks:
+                ival = item.get(kname)
+                if isinstance(ival, bool) or not isinstance(ival, int) or not (0 <= ival < len(profile)):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{ipath}.{kname}", node_id=nid_ok,
+                         message=f"{kname} must be an integer in [0, {len(profile) - 1}] (got {ival!r}).")
+                    return None
+                if pos < len(resolved) and not resolved[pos][0] and resolved[pos][1] != ival:
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{ipath}.{kname}", node_id=nid_ok,
+                         message=f"{kname}={ival} disagrees with refs[{pos}] pointing to profile[{resolved[pos][1]}].")
+                    return None
+            return resolved
+
+        # Fallback: bare entity_index* (legacy SW lowering compatibility)
+        indices: list[tuple[str, int]] = []
+        for kname in idx_keys:
+            if kname in item and item.get(kname) is not None:
+                ival = item.get(kname)
+                if isinstance(ival, bool) or not isinstance(ival, int) or not (0 <= ival < len(profile)):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{ipath}.{kname}", node_id=nid_ok,
+                         message=f"{kname} must be an integer in [0, {len(profile) - 1}] (got {ival!r}).")
+                    return None
+                indices.append((kname, ival))
+        if not indices:
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=ipath, node_id=nid_ok,
+                 message="Sketch constraint/dimension requires 'refs' or valid 'entity_index*'.")
+            return None
+        return [(False, iv, profile[iv] if isinstance(profile[iv], dict) else None, "whole") for _, iv in indices]
+
+    # 3. Validate constraints[]
+    constrs = node.get("constraints")
+    if has_constrs:
+        if not isinstance(constrs, list):
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.constraints", node_id=nid_ok,
+                 message="sketch.constraints must be an array.")
+            constrs = []
+        for k, con in enumerate(constrs):
+            cpath = f"{npath}.constraints[{k}]"
+            if not isinstance(con, dict):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=cpath, node_id=nid_ok,
+                     message="Each constraint must be an object.")
+                continue
+            ctype = con.get("type")
+            if ctype not in _SKETCH_CONSTRAINT_TYPES:
+                _add(errors, code="INVALID_ENUM", path=f"{cpath}.type", node_id=nid_ok,
+                     message=f"Unsupported sketch constraint type {ctype!r}; allowed: {sorted(_SKETCH_CONSTRAINT_TYPES)}.")
+                continue
+            resolved = _resolve_intent_refs(con, cpath, is_constraint=True)
+            if resolved is None:
+                continue
+            has_explicit_refs = con.get("refs") is not None
+            n_refs = len(resolved)
+            if ctype == "fix" and n_refs != 1:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=cpath, node_id=nid_ok,
+                     message=f"Constraint 'fix' requires exactly 1 ref (got {n_refs}).")
+                continue
+            if ctype in ("horizontal", "vertical") and n_refs not in (1, 2):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=cpath, node_id=nid_ok,
+                     message=f"Constraint '{ctype}' requires 1 line ref or 2 point refs (got {n_refs}).")
+                continue
+            if ctype == "symmetric" and n_refs != 3:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=cpath, node_id=nid_ok,
+                     message=f"Constraint 'symmetric' requires exactly 3 refs [ent1, ent2, axis_line] (got {n_refs}).")
+                continue
+            if ctype not in ("fix", "horizontal", "vertical", "symmetric") and n_refs != 2:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=cpath, node_id=nid_ok,
+                     message=f"Constraint '{ctype}' requires exactly 2 refs (got {n_refs}).")
+                continue
+
+            # Geometry consistency checks (only skip ambiguous curve roles on legacy index-only input)
+            drift_msg: str | None = None
+            if ctype == "horizontal":
+                if n_refs == 1:
+                    lg = _prim_line_geom(resolved[0][2])
+                    if lg is not None and abs(lg[3] - lg[1]) > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"horizontal line |dy|={abs(lg[3] - lg[1]):.2e} m > 1e-5 m."
+                else:
+                    p1 = _prim_point_2d(resolved[0][2], resolved[0][3], is_origin=resolved[0][0])
+                    p2 = _prim_point_2d(resolved[1][2], resolved[1][3], is_origin=resolved[1][0])
+                    if p1 is not None and p2 is not None and abs(p1[1] - p2[1]) > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"horizontal points |dy|={abs(p1[1] - p2[1]):.2e} m > 1e-5 m."
+            elif ctype == "vertical":
+                if n_refs == 1:
+                    lg = _prim_line_geom(resolved[0][2])
+                    if lg is not None and abs(lg[2] - lg[0]) > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"vertical line |dx|={abs(lg[2] - lg[0]):.2e} m > 1e-5 m."
+                else:
+                    p1 = _prim_point_2d(resolved[0][2], resolved[0][3], is_origin=resolved[0][0])
+                    p2 = _prim_point_2d(resolved[1][2], resolved[1][3], is_origin=resolved[1][0])
+                    if p1 is not None and p2 is not None and abs(p1[0] - p2[0]) > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"vertical points |dx|={abs(p1[0] - p2[0]):.2e} m > 1e-5 m."
+            elif ctype == "coincident" and has_explicit_refs:
+                r0, r1 = resolved[0], resolved[1]
+                r0_is_pt = r0[0] or (isinstance(r0[2], dict) and r0[2].get("kind") == "point") or r0[3] != "whole"
+                r1_is_pt = r1[0] or (isinstance(r1[2], dict) and r1[2].get("kind") == "point") or r1[3] != "whole"
+                if r0_is_pt and r1_is_pt:
+                    p1 = _prim_point_2d(r0[2], r0[3], is_origin=r0[0])
+                    p2 = _prim_point_2d(r1[2], r1[3], is_origin=r1[0])
+                    if p1 is not None and p2 is not None:
+                        d = math.hypot(p1[0] - p2[0], p1[1] - p2[1])
+                        if d > _INTENT_LINEAR_TOL_M:
+                            drift_msg = f"coincident points distance={d:.2e} m > 1e-5 m."
+                elif r0_is_pt != r1_is_pt:
+                    pt_r, cv_r = (r0, r1) if r0_is_pt else (r1, r0)
+                    pt = _prim_point_2d(pt_r[2], pt_r[3], is_origin=pt_r[0])
+                    lg = _prim_line_geom(cv_r[2])
+                    cg = _prim_circle_geom(cv_r[2])
+                    if pt is not None and lg is not None:
+                        d = _point_to_inf_line_dist(pt, lg)
+                        if d > _INTENT_LINEAR_TOL_M:
+                            drift_msg = f"coincident point-to-line distance={d:.2e} m > 1e-5 m."
+                    elif pt is not None and cg is not None:
+                        d = abs(math.hypot(pt[0] - cg[0], pt[1] - cg[1]) - cg[2])
+                        if d > _INTENT_LINEAR_TOL_M:
+                            drift_msg = f"coincident point-to-circle distance={d:.2e} m > 1e-5 m."
+            elif ctype == "point_on" and has_explicit_refs:
+                r0, r1 = resolved[0], resolved[1]
+                pt = _prim_point_2d(r0[2], r0[3], is_origin=r0[0])
+                lg = _prim_line_geom(r1[2])
+                cg = _prim_circle_geom(r1[2])
+                if pt is not None and lg is not None:
+                    d = _point_to_inf_line_dist(pt, lg)
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"point_on line distance={d:.2e} m > 1e-5 m."
+                elif pt is not None and cg is not None:
+                    d = abs(math.hypot(pt[0] - cg[0], pt[1] - cg[1]) - cg[2])
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"point_on circle/arc distance={d:.2e} m > 1e-5 m."
+            elif ctype == "midpoint" and has_explicit_refs:
+                pt = _prim_point_2d(resolved[0][2], resolved[0][3], is_origin=resolved[0][0])
+                lg = _prim_line_geom(resolved[1][2])
+                if pt is None or lg is None:
+                    pt = _prim_point_2d(resolved[1][2], resolved[1][3], is_origin=resolved[1][0])
+                    lg = _prim_line_geom(resolved[0][2])
+                if pt is not None and lg is not None:
+                    mid = (0.5 * (lg[0] + lg[2]), 0.5 * (lg[1] + lg[3]))
+                    d = math.hypot(pt[0] - mid[0], pt[1] - mid[1])
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"midpoint distance={d:.2e} m > 1e-5 m."
+            elif ctype == "concentric":
+                c1 = _prim_circle_geom(resolved[0][2])
+                c2 = _prim_circle_geom(resolved[1][2])
+                if c1 is not None and c2 is not None:
+                    d = math.hypot(c1[0] - c2[0], c1[1] - c2[1])
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"concentric center distance={d:.2e} m > 1e-5 m."
+            elif ctype == "equal_length":
+                l1 = _prim_line_geom(resolved[0][2])
+                l2 = _prim_line_geom(resolved[1][2])
+                if l1 is not None and l2 is not None and abs(l1[6] - l2[6]) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"equal_length diff={abs(l1[6] - l2[6]):.2e} m > 1e-5 m."
+            elif ctype == "equal_radius":
+                c1 = _prim_circle_geom(resolved[0][2])
+                c2 = _prim_circle_geom(resolved[1][2])
+                if c1 is not None and c2 is not None and abs(c1[2] - c2[2]) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"equal_radius diff={abs(c1[2] - c2[2]):.2e} m > 1e-5 m."
+            elif ctype == "equal":
+                l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                c1, c2 = _prim_circle_geom(resolved[0][2]), _prim_circle_geom(resolved[1][2])
+                if l1 is not None and l2 is not None and abs(l1[6] - l2[6]) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"equal line length diff={abs(l1[6] - l2[6]):.2e} m > 1e-5 m."
+                elif c1 is not None and c2 is not None and abs(c1[2] - c2[2]) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"equal radius diff={abs(c1[2] - c2[2]):.2e} m > 1e-5 m."
+            elif ctype == "parallel":
+                l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                if l1 is not None and l2 is not None:
+                    cross = abs(l1[4] * l2[5] - l1[5] * l2[4])
+                    if cross > _INTENT_ANGLE_TOL_RAD:
+                        drift_msg = f"parallel lines |sin(theta)|={cross:.2e} > 1e-4."
+            elif ctype == "perpendicular":
+                l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                if l1 is not None and l2 is not None:
+                    dot = abs(l1[4] * l2[4] + l1[5] * l2[5])
+                    if dot > _INTENT_ANGLE_TOL_RAD:
+                        drift_msg = f"perpendicular lines |cos(theta)|={dot:.2e} > 1e-4."
+            elif ctype == "collinear":
+                l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                if l1 is not None and l2 is not None:
+                    cross = abs(l1[4] * l2[5] - l1[5] * l2[4])
+                    off = _point_to_inf_line_dist((l2[0], l2[1]), l1)
+                    if cross > _INTENT_ANGLE_TOL_RAD or off > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"collinear lines |sin(theta)|={cross:.2e}, offset={off:.2e} m."
+            elif ctype == "tangent":
+                l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                c1, c2 = _prim_circle_geom(resolved[0][2]), _prim_circle_geom(resolved[1][2])
+                if l1 is not None and c2 is not None:
+                    d = abs(_point_to_inf_line_dist((c2[0], c2[1]), l1) - c2[2])
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"tangent line-circle residual={d:.2e} m > 1e-5 m."
+                elif c1 is not None and l2 is not None:
+                    d = abs(_point_to_inf_line_dist((c1[0], c1[1]), l2) - c1[2])
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"tangent circle-line residual={d:.2e} m > 1e-5 m."
+                elif c1 is not None and c2 is not None:
+                    cd = math.hypot(c1[0] - c2[0], c1[1] - c2[1])
+                    d = min(abs(cd - (c1[2] + c2[2])), abs(cd - abs(c1[2] - c2[2])))
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"tangent circle-circle residual={d:.2e} m > 1e-5 m."
+            elif ctype == "symmetric":
+                ax = _prim_line_geom(resolved[2][2])
+                p1 = _prim_point_2d(resolved[0][2], resolved[0][3], is_origin=resolved[0][0])
+                p2 = _prim_point_2d(resolved[1][2], resolved[1][3], is_origin=resolved[1][0])
+                if ax is not None and p1 is not None and p2 is not None:
+                    vx, vy = p1[0] - ax[0], p1[1] - ax[1]
+                    proj = vx * ax[4] + vy * ax[5]
+                    fx, fy = ax[0] + proj * ax[4], ax[1] + proj * ax[5]
+                    reflected = (2.0 * fx - p1[0], 2.0 * fy - p1[1])
+                    d = math.hypot(reflected[0] - p2[0], reflected[1] - p2[1])
+                    if d > _INTENT_LINEAR_TOL_M:
+                        drift_msg = f"symmetric reflection residual={d:.2e} m > 1e-5 m."
+
+            if drift_msg is not None:
+                _add(errors, code="SKETCH_INTENT_DRIFT", path=cpath, node_id=nid_ok, message=drift_msg)
+
+    # 4. Validate dimensions[]
+    dims = node.get("dimensions")
+    if has_dims:
+        if not isinstance(dims, list):
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.dimensions", node_id=nid_ok,
+                 message="sketch.dimensions must be an array.")
+            dims = []
+        for k, dim in enumerate(dims):
+            dpath = f"{npath}.dimensions[{k}]"
+            if not isinstance(dim, dict):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=dpath, node_id=nid_ok,
+                     message="Each dimension must be an object.")
+                continue
+            val = dim.get("value")
+            if not is_finite_number(val) or float(val) <= 0.0:
+                _add(errors, code="INVALID_NUMBER", path=f"{dpath}.value", node_id=nid_ok,
+                     message=f"sketch dimension value must be a finite positive number (got {val!r}).")
+                continue
+            fval = float(val)
+            dtype = dim.get("type")
+            if dtype is not None and dtype not in _SKETCH_DIM_TYPES:
+                _add(errors, code="INVALID_ENUM", path=f"{dpath}.type", node_id=nid_ok,
+                     message=f"Unsupported sketch dimension type {dtype!r}; allowed: {sorted(_SKETCH_DIM_TYPES)}.")
+                continue
+            unit = dim.get("unit")
+            if unit is not None:
+                if unit not in ("m", "rad"):
+                    _add(errors, code="INVALID_ENUM", path=f"{dpath}.unit", node_id=nid_ok,
+                         message=f"sketch dimension unit must be 'm' or 'rad' (got {unit!r}).")
+                    continue
+                if dtype == "angle" and unit != "rad":
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{dpath}.unit", node_id=nid_ok,
+                         message="Angular sketch dimension requires unit='rad'.")
+                    continue
+                if dtype is not None and dtype != "angle" and unit != "m":
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{dpath}.unit", node_id=nid_ok,
+                         message=f"Linear sketch dimension '{dtype}' requires unit='m'.")
+                    continue
+            resolved = _resolve_intent_refs(dim, dpath, is_constraint=False)
+            if resolved is None or dtype is None:
+                continue
+
+            drift_msg = None
+            if dtype == "length" and len(resolved) == 1:
+                lg = _prim_line_geom(resolved[0][2])
+                if lg is not None and abs(lg[6] - fval) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"length dimension {fval} m disagrees with line length {lg[6]:.6f} m."
+            elif dtype == "radius" and len(resolved) == 1:
+                cg = _prim_circle_geom(resolved[0][2])
+                if cg is not None and abs(cg[2] - fval) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"radius dimension {fval} m disagrees with radius {cg[2]:.6f} m."
+            elif dtype == "diameter" and len(resolved) == 1:
+                cg = _prim_circle_geom(resolved[0][2])
+                if cg is not None and abs(2.0 * cg[2] - fval) > _INTENT_LINEAR_TOL_M:
+                    drift_msg = f"diameter dimension {fval} m disagrees with diameter {2.0 * cg[2]:.6f} m."
+            elif dtype in ("distance", "horizontal_distance", "vertical_distance") and len(resolved) == 2:
+                r0_whole_line = (not resolved[0][0]) and isinstance(resolved[0][2], dict) and resolved[0][2].get("kind") == "line" and resolved[0][3] == "whole"
+                r1_whole_line = (not resolved[1][0]) and isinstance(resolved[1][2], dict) and resolved[1][2].get("kind") == "line" and resolved[1][3] == "whole"
+                if not (r0_whole_line or r1_whole_line):
+                    p1 = _prim_point_2d(resolved[0][2], resolved[0][3], is_origin=resolved[0][0])
+                    p2 = _prim_point_2d(resolved[1][2], resolved[1][3], is_origin=resolved[1][0])
+                    if p1 is not None and p2 is not None:
+                        if dtype == "distance":
+                            measured = math.hypot(p1[0] - p2[0], p1[1] - p2[1])
+                        elif dtype == "horizontal_distance":
+                            measured = abs(p1[0] - p2[0])
+                        else:
+                            measured = abs(p1[1] - p2[1])
+                        if abs(measured - fval) > _INTENT_LINEAR_TOL_M:
+                            drift_msg = f"{dtype} dimension {fval} m disagrees with measured {measured:.6f} m."
+            elif dtype == "line_distance" and len(resolved) == 2:
+                l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                if l1 is not None and l2 is not None:
+                    if abs(l1[4] * l2[5] - l1[5] * l2[4]) <= _INTENT_ANGLE_TOL_RAD:
+                        measured = _point_to_inf_line_dist((l2[0], l2[1]), l1)
+                        if abs(measured - fval) > _INTENT_LINEAR_TOL_M:
+                            drift_msg = f"line_distance dimension {fval} m disagrees with measured {measured:.6f} m."
+                else:
+                    lg = l1 if l1 is not None else l2
+                    pt_r = resolved[1] if l1 is not None else resolved[0]
+                    pt = _prim_point_2d(pt_r[2], pt_r[3], is_origin=pt_r[0])
+                    if lg is not None and pt is not None:
+                        measured = _point_to_inf_line_dist(pt, lg)
+                        if abs(measured - fval) > _INTENT_LINEAR_TOL_M:
+                            drift_msg = f"line_distance dimension {fval} m disagrees with measured {measured:.6f} m."
+            elif dtype == "angle":
+                if len(resolved) == 2:
+                    l1, l2 = _prim_line_geom(resolved[0][2]), _prim_line_geom(resolved[1][2])
+                    if l1 is not None and l2 is not None:
+                        dot = max(-1.0, min(1.0, l1[4] * l2[4] + l1[5] * l2[5]))
+                        ang = math.acos(dot)
+                        if min(abs(ang - fval), abs((math.pi - ang) - fval)) > _INTENT_ANGLE_TOL_RAD:
+                            drift_msg = f"angle dimension {fval:.6f} rad disagrees with lines angle {ang:.6f} rad."
+                elif len(resolved) == 1:
+                    cg = _prim_circle_geom(resolved[0][2])
+                    if cg is not None and cg[3] is not None and abs(cg[3] - fval) > _INTENT_ANGLE_TOL_RAD:
+                        drift_msg = f"arc angle dimension {fval:.6f} rad disagrees with sweep {cg[3]:.6f} rad."
+
+            if drift_msg is not None:
+                _add(errors, code="SKETCH_INTENT_DRIFT", path=dpath, node_id=nid_ok, message=drift_msg)
+
+    # 5. Validate intent_summary consistency & anti-silent-drop warning
+    if has_summary:
+        summary = node.get("intent_summary")
+        if not isinstance(summary, dict):
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.intent_summary", node_id=nid_ok,
+                 message="sketch.intent_summary must be an object.")
+            return
+        n_c = len(constrs) if isinstance(constrs, list) else 0
+        n_d = len(dims) if isinstance(dims, list) else 0
+        if "exported_constraint_count" in summary and summary["exported_constraint_count"] != n_c:
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.intent_summary.exported_constraint_count",
+                 node_id=nid_ok,
+                 message=f"exported_constraint_count ({summary['exported_constraint_count']}) != len(constraints) ({n_c}).")
+        if "exported_dimension_count" in summary and summary["exported_dimension_count"] != n_d:
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.intent_summary.exported_dimension_count",
+                 node_id=nid_ok,
+                 message=f"exported_dimension_count ({summary['exported_dimension_count']}) != len(dimensions) ({n_d}).")
+        src_c = int(summary.get("source_constraint_count") or 0)
+        src_d = int(summary.get("source_dimension_count") or 0)
+        drop_ext = int(summary.get("dropped_external_relations") or 0)
+        drop_dc = int(summary.get("dropped_drift_constraints") or 0)
+        drop_dd = int(summary.get("dropped_drift_dimensions") or 0)
+        if src_d > n_d + drop_dd + drop_ext or (src_c > 0 and n_c == 0 and drop_dc + drop_ext == 0):
+            _add(
+                warnings,
+                code="SKETCH_INTENT_UNEXPORTED",
+                path=f"{npath}.intent_summary",
+                node_id=nid_ok,
+                message=(
+                    f"Source sketch intent appears partially unexported without accounting: "
+                    f"constraints {n_c}/{src_c}, dimensions {n_d}/{src_d}, "
+                    f"dropped_external={drop_ext}, dropped_drift=({drop_dc},{drop_dd})."
+                ),
+            )
+
+
 def _collect_extension_namespaces(graph: dict[str, Any]) -> list[tuple[str, str, str | None]]:
     found: list[tuple[str, str, str | None]] = []
     if isinstance(graph.get("extensions"), dict):
@@ -691,6 +1282,8 @@ def validate(
                                     if dist > 1e-5:
                                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.frame.origin", node_id=nid_ok,
                                              message=f"point_on_curve frame.origin mismatch with P(at)+normal_offset*normal (dist={dist:.2e} m > 1e-5 m).")
+
+            _check_sketch_design_intent(node, npath, nid_ok, errors, warnings)
 
         # Adjacent sketch consumption
         if ntype in ADJACENT_SKETCH_CONSUMERS and node.get("sketch") is not None:
