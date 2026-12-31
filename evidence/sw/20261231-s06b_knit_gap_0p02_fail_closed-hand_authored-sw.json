@@ -1,0 +1,40 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+  "fixture_sha256": "ae51796ccbdb74711b82e602c06a8ff7b934253cd20d67a2fc989f3c294732cb",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "17f0ba3312032634fea200519c84ac76c80313631a333b5335688a8261b04bd8",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Phase 6.5 (#114) open-sheet fail-closed counterexample s06b_knit_gap_0p02_fail_closed: sf_knit rejected with KNIT_TOLERANCE_EXCEEDED (pre-check gap 2e-5 m > explicit knit_tolerance 1e-5 m; did NOT widen SW InsertSewRefSurface tolerance). Reloaded state preserved 2 unmerged sheet bodies, boundary_loops=2, free_edge_count=8.",
+  "run_at": "2026-12-31T07:47:22.026619+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "output_kind": "open_sheet",
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 2,
+    "connected_components": 2,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  }
+}

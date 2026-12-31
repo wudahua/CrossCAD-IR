@@ -1,0 +1,40 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+  "fixture_sha256": "8aeda8657a515a7fba7ecfa79079e7e050f15feafb6776ee5734a7b6b0f5f6f3",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.2351741985060514e-10,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "ac155fac779ff74d4bf66dd2d85151ed2ea5f981f479ab52038ec43919f31cee",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Phase 6.5 (#114) open-sheet pilot s03_open_extrude_sheet final_reload verified on SolidWorks 32.4.0 (MCP 0.35.4, crosscad-ir 1.4.2); solid_bodies=0, area_centroid=[0.0, 0.0, 0.00999999977648258], free_edge_count=4.",
+  "run_at": "2026-12-31T07:46:40.298720+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "output_kind": "open_sheet",
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  }
+}

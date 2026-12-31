@@ -1,0 +1,123 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-s02a-offset-pos5-source-width",
+  "case_id": "surface_open_sheet_pilot:s02a_offset_pos5",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+    "fixture_sha256": "bef2aeab08b5a99e9838de32e5a0323a6f23a04bbdfbe8a4309aad51c2f20c1c",
+    "initial_target_file_sha256": "0ad761f6887597740bc5b832b3074ea424ff95c0cdf2d9deb8f19e51883d216d",
+    "l3_evidence_ref": "evidence/sw/20261231-s02a_offset_pos5-hand_authored-sw.json"
+  },
+  "step_index": 2,
+  "previous_trial_id": "sw-s02a-offset-pos5-distance",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_rect",
+    "parameter": "profile[0].width",
+    "expected_before": 0.04,
+    "requested_value": 0.06,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk_rect.profile[0].width"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk_rect",
+      "parameter:profile[0].width",
+      "sw_dim:D1@草图1@l4_s02a_offset_pos5_step1.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "3e66124f2a4c28d0dbb49a0a9666a1012d2efac86ec5dc513ba85de1cc422682",
+    "previous_file_preserved": true,
+    "readback_after": 0.06
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      },
+      {
+        "name": "signed_shift_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "issue_class": null,
+    "writable_next": [
+      "sk_rect.profile[0].height"
+    ]
+  },
+  "metrics": {
+    "surface_area_m2": 0.0012,
+    "signed_shift_m": 0.012,
+    "area_centroid_m": [
+      0.01,
+      0.0,
+      0.012
+    ]
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T07:53:45.845451+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "Phase 6.5 (#114) s02a_offset_pos5 step 2 (chained stateless): source width 40->60 mm propagated cleanly to offset sheet (area=0.0012, z=0.012000 m)."
+}

@@ -1,0 +1,41 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+  "fixture_sha256": "cc71704139cdc5ca55e14e223eef8b98a25789a17a07ea0bd31709609bb11c56",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.35.4",
+    "crosscad_ir_package": "1.4.2"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "1f8c6a9b69945c3bd99848454f6eb6fc8861fed7d9d5fe91af1e0f703b842633",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Phase 6.5 (#114) open-sheet pilot s02b_offset_neg5 final_reload verified on SolidWorks 32.4.0: offset body '曲面-等距1' area_centroid=[0.0, 0.0, -0.005], signed_shift_m=-0.005000 (source sf_base remains intact at z=0).",
+  "run_at": "2026-12-31T07:47:11.258871+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "output_kind": "open_sheet",
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false,
+    "signed_shift_abs_m": 0.0
+  }
+}
