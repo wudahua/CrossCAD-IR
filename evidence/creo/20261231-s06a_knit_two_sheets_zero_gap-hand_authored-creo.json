@@ -1,0 +1,93 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+  "fixture_sha256": "5d86b12551fc0f03d31ec353247042fd7822443f8918ba1a9298c78492dffaac",
+  "baseline_sha256": "94ef93b659fc662f75444e6dfd49484213c9dd5e5bbc5d7f6fa6277042f58c12",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.143.0",
+    "crosscad_ir_package": "1.4.2",
+    "commit": "ce6fbf3c609485b631580ebbb4184e8eae4ca515"
+  },
+  "level": "L3",
+  "output_kind": "open_sheet",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 5.684341886080802e-19,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "measurements": {
+    "solid_count": 0,
+    "surface_area_m2": 0.0008,
+    "area_centroid_m": [
+      5.684341886080802e-19,
+      0.0,
+      0.0
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.02,
+        -0.01,
+        0.0
+      ],
+      "max": [
+        0.02,
+        0.01,
+        0.0
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "job_id": "98f7ae20ff5944d6a24619b672324231",
+  "target_file_sha256": "4a7eca5dc2c1e9e04fd5e55ce4c8411cfb31288aa304c91bf9b2304615134cf8",
+  "run_at": "2026-12-31T07:56:54.581417+00:00",
+  "operator": "MCP_CREO_MechDog:Codex@creo10",
+  "gaps": [],
+  "warnings": [],
+  "notes": "Creo job 98f7ae20ff5944d6a24619b672324231. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. JOIN checked the measured edge separation against 0.01 mm before merging, without changing kernel accuracy. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete. Measured result quilt 82 only. Consumed tool 127 has no measurable region after JOIN.",
+  "measurement_provenance": {
+    "quilts_visit": {
+      "visit_code": -4,
+      "visit_failed": true
+    },
+    "area_centroid": "ProSurfaceTessellationGet, area-weighted triangle centroids",
+    "solid_count": "body_counts.with_material",
+    "normal": "Creo oriented edge surface frames, independent of triangle winding"
+  },
+  "join": {
+    "result_quilt_id": 82,
+    "result_quilt_source": "retrimmed_target_quilt",
+    "knit_tolerance_mm": 0.01,
+    "measured_separation_mm": 0.0,
+    "open_boundary_edges": 6,
+    "inputs": {
+      "target_quilt_id": 82,
+      "tool_quilt_id": 127
+    }
+  }
+}

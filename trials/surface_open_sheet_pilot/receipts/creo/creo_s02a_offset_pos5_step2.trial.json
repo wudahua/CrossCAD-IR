@@ -1,0 +1,174 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-s02a-sheet-step2",
+  "case_id": "surface_open_sheet_pilot:s02a_offset_pos5",
+  "trial_kind": "main_edit",
+  "edit_track": "ai_stateless_second_edit",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.143.0",
+    "crosscad_ir_package": "1.4.2",
+    "cad_adapter_version": "0.143.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+    "fixture_sha256": "bef2aeab08b5a99e9838de32e5a0323a6f23a04bbdfbe8a4309aad51c2f20c1c",
+    "initial_target_file_sha256": "df98c584a1310dc6601be41d4bcd3ae61a56e917040da75881bdab9b7fe5c819",
+    "l3_evidence_ref": "evidence/creo/20261231-s02a_offset_pos5-hand_authored-creo.json"
+  },
+  "step_index": 2,
+  "previous_trial_id": "creo-s02a-sheet-step1",
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk_rect",
+    "parameter": "profile[0].width",
+    "expected_before": 0.04,
+    "requested_value": 0.06,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "sk_rect.profile[0].width"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "owner:SK_RECT",
+      "dimensions:[4, 6, 8]",
+      "absolute scale:2"
+    ],
+    "resolved_native_target": "SK_RECT.profile[0].width",
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "41e46fe46dfcb33e0021cecac8c2f7cc0d747d4251d2def7f6af39e99cf6c91b",
+    "readback_after": 0.06
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "sk_rect.profile[0].width",
+        "expected": 0.06,
+        "actual": 0.06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "connected_components",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      },
+      {
+        "name": "signed_shift_m",
+        "expected": 0.012,
+        "actual": 0.012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      },
+      {
+        "name": "source_area_m2",
+        "expected": 0.0012,
+        "actual": 0.0012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [
+      {
+        "source_node_id": "sf_off",
+        "source_type": "surface_offset",
+        "target_op": "sketch+surface_fill(RELATION_LINKED_PLANAR_OFFSET)",
+        "valid_edit_domain": "Linked planar rectangle on a translated datum.",
+        "breaks_on": "Nonplanar inputs or changes to boundary topology."
+      }
+    ],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T07:58:13+00:00",
+  "operator": "MCP_CREO_MechDog:Codex@creo10",
+  "metrics": {
+    "solid_count": 0,
+    "signed_shift_m": 0.012,
+    "source_area_m2": 0.0012,
+    "surface_area_m2": 0.0012,
+    "area_centroid_m": [
+      0.0,
+      0.0,
+      0.012
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.03,
+        -0.01,
+        0.012
+      ],
+      "max": [
+        0.03,
+        0.01,
+        0.012
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "notes": "Creo job 51b71bee5bba459ba7ecf7872a04d2f7. Same model bc7a5ce26a5a42e79aa66e91ea7bdafd r2 to r3. Output quilt after final reload."
+}

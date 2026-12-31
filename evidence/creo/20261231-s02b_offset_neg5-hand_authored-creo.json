@@ -1,0 +1,87 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+  "fixture_sha256": "cc71704139cdc5ca55e14e223eef8b98a25789a17a07ea0bd31709609bb11c56",
+  "baseline_sha256": "1f8c6a9b69945c3bd99848454f6eb6fc8861fed7d9d5fe91af1e0f703b842633",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.143.0",
+    "crosscad_ir_package": "1.4.2",
+    "commit": "ce6fbf3c609485b631580ebbb4184e8eae4ca515"
+  },
+  "level": "L3",
+  "output_kind": "open_sheet",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false,
+    "signed_shift_abs_m": 0.0
+  },
+  "measurements": {
+    "solid_count": 0,
+    "signed_shift_m": -0.005,
+    "source_area_m2": 0.0008,
+    "surface_area_m2": 0.0008,
+    "area_centroid_m": [
+      0.0,
+      0.0,
+      -0.005
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.02,
+        -0.01,
+        -0.005
+      ],
+      "max": [
+        0.02,
+        0.01,
+        -0.005
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "job_id": "56b3e4d4d0bd4492af5292075c8a4bae",
+  "target_file_sha256": "9bbe73e5af8700e698b6dfa96e929b77d9479965a172d89b34bbb7cdffd6a020",
+  "run_at": "2026-12-31T07:56:45.523521+00:00",
+  "operator": "MCP_CREO_MechDog:Codex@creo10",
+  "gaps": [],
+  "warnings": [
+    "RELATION_LINKED_PLANAR_OFFSET"
+  ],
+  "notes": "Creo job 56b3e4d4d0bd4492af5292075c8a4bae. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. SF_OFF only. Measured shift relative to retained SF_BASE. Relation-linked translated fill, no native offset feature. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete.",
+  "measurement_provenance": {
+    "quilts_visit": {
+      "visit_code": -4,
+      "visit_failed": true
+    },
+    "area_centroid": "ProSurfaceTessellationGet, area-weighted triangle centroids",
+    "solid_count": "body_counts.with_material",
+    "normal": "Creo oriented edge surface frames, independent of triangle winding"
+  }
+}

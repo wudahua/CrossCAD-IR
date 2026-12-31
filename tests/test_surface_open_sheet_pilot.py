@@ -94,7 +94,7 @@ class TestSurfaceOpenSheetPilot(unittest.TestCase):
 
     def test_trials_summary_unchanged(self) -> None:
         cnt, errs = cx.edit_trial.verify_dir(REPO_ROOT / "trials", repo_root=REPO_ROOT)
-        self.assertEqual((cnt, errs), (217, []))
+        self.assertEqual((cnt, errs), (223, []))
 
     def test_phase65_sw_open_sheet_evidence_strict_completeness(self) -> None:
         sw_dir = REPO_ROOT / "evidence" / "sw"
@@ -144,6 +144,40 @@ class TestSurfaceOpenSheetPilot(unittest.TestCase):
             self.assertEqual(obj["output_kind"], "open_sheet", nm)
             self.assertEqual(obj["result"], "PASS_CORE_STRICT", nm)
             self.assertIsInstance(obj.get("open_sheet_metrics"), dict, nm)
+
+    def test_phase65_creo_open_sheet_evidence_and_l4_strict_completeness(self) -> None:
+        creo_dir = REPO_ROOT / "evidence" / "creo"
+        names = [
+            "20261231-s01_planar_sheet-hand_authored-creo.json",
+            "20261231-s02a_offset_pos5-hand_authored-creo.json",
+            "20261231-s02b_offset_neg5-hand_authored-creo.json",
+            "20261231-s03_open_extrude_sheet-hand_authored-creo.json",
+            "20261231-s06a_knit_two_sheets_zero_gap-hand_authored-creo.json",
+            "20261231-s06b_knit_gap_0p02_fail_closed-hand_authored-creo.json",
+        ]
+        for nm in names:
+            p = creo_dir / nm
+            self.assertTrue(p.is_file(), f"Missing {p}")
+            _assert_utf8_lf(self, p)
+            self.assertEqual(
+                cx.evidence.verify_file(p, repo_root=REPO_ROOT, strict_completeness=True),
+                [],
+                nm,
+            )
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(obj["output_kind"], "open_sheet", nm)
+            self.assertEqual(obj["result"], "PASS_CORE_STRICT", nm)
+            self.assertIsInstance(obj.get("open_sheet_metrics"), dict, nm)
+            self.assertEqual(obj["open_sheet_metrics"].get("solid_count"), 0, nm)
+
+        l4_dir = REPO_ROOT / "trials" / "surface_open_sheet_pilot" / "receipts" / "creo"
+        l4_files = sorted(l4_dir.glob("*.trial.json"))
+        self.assertEqual(len(l4_files), 6)
+        for p in l4_files:
+            _assert_utf8_lf(self, p)
+            tr = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(cx.edit_trial.verify_dict(tr, repo_root=REPO_ROOT), [], p.name)
+            self.assertEqual(tr["verdict"], "task_satisfied", p.name)
 
 
 if __name__ == "__main__":
