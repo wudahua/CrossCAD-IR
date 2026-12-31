@@ -1,0 +1,34 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/freecad/freecad_threaded_flange_block_v14/model.ir.json",
+  "fixture_sha256": "6218a7966254934816e5f880c8150bd01652b55dee34a017decfc961d9c0c4df",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.141.0",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.0722287620991304e-08,
+    "surface_area_rel": 1.2111454659820279e-15,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.380467268274918e-11,
+    "principal_inertia_rel": 9.862815167929092e-08,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": "b903fbeaf80b75324daea82e3633d92d6025b1e9cdc82825460afe6e3af22cb8",
+  "warnings": [],
+  "run_at": "2026-12-31T04:53:20.668487+00:00",
+  "operator": "agent:antigravity@creo10",
+  "job_id": "91e6f6b9c4544a3a9b040a5288ea7cc8",
+  "saved_file_reloaded_and_verified": true,
+  "notes": "Phase 6 Issue #107 FreeCAD Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job 91e6f6b9c4544a3a9b040a5288ea7cc8, mass_props job 4971f7c6a3994462bdcf28a6ae7dd914, saved_file_reloaded_and_verified=true). External SI baseline from handoff/freecad/freecad_threaded_flange_block_v14/baseline.json."
+}

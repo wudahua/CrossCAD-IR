@@ -2,9 +2,9 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`207`（合法 `207` / 校验错误 `0`）
+- **总回执数**：`208`（合法 `208` / 校验错误 `0`）
 - **静默丢失拦截数**：`8`
-- **去重特征替代声明**：`51`
+- **去重特征替代声明**：`52`
 - **三分类待证条目**：`17`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `13` / `verification_gap`: `3`）
 
 ## 1. 试点回执总览（Pilot × 目标 CAD）
@@ -28,7 +28,7 @@
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_03_adjustable_asm` | `freecad` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_FreeCAD_MechDog 0.2.0` |
 | `route2_complex_cases` | `catia` | 14 | 12/14 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
-| `route2_complex_cases` | `creo` | 15 | 14/15 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1` |
+| `route2_complex_cases` | `creo` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1`、`MCP_CREO_MechDog 0.141.1` |
 | `route2_complex_cases` | `solidworks` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1`、`MCP_Solidworks_Mechdog 0.35.2` |
 | `route2_complex_cases` | `freecad` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_FreeCAD_MechDog 0.1.35` |
 
@@ -42,6 +42,7 @@
 | `creo -> catia` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `creo -> freecad` | 5 | 5 | 5 | 0 | 0 | 0 |
 | `creo -> solidworks` | 5 | 5 | 5 | 0 | 0 | 0 |
+| `freecad -> creo` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `freecad -> solidworks` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 47 | 41 | 40 | 6 | 6 | 2 |
@@ -97,6 +98,7 @@
 | `route2_complex_cases` | `creo` | `mir_cbore_y` (`mirror`) | Merged into 2D linear_pattern PAT_CBORE_X (3x2, dir2=100mm along -Y) | Editing dir1 spacing (d101) updates all 6 counterbores symmetrically across Y=0 | Changing seed Y offset without updating dir2 spacing (d102) or mirroring across a non-orthogonal/offset plane |
 | `route2_complex_cases` | `creo` | `mir_web_holes_y` (`mirror`) | Merged into 2D linear_pattern PAT_WEB_HOLES_X (2x2, dir2=32mm along -Y) | Editing sheet thickness, flange lengths, or dir1 spacing preserves all 4 symmetric web holes | Changing seed hole Y offset without updating dir2 spacing or mirroring across a non-orthogonal plane |
 | `route2_complex_cases` | `creo` | `solid_full_frame` (`mirror_body`) | Lowered to whole-part mirror (PRO_FEAT_GEN_MERGE) with keep_original=true across TOP (Y=0) plane (FEAT-261) | Single active solid body before mirror with merge_solids=true | Multi-body selective mirror or merge_solids=false |
+| `route2_complex_cases` | `creo` | `surf_bracket` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory start (FEAT-260); trajectory remains associatively linked to SK_ARC_PATH | Editing SK_ARC_PATH driving arc radius (65->75 mm) propagates to swept surface, bidirectional 6 mm thicken, and point_on_curve(at=0.5, normal_offset=12 mm) Ø12 cut_mount_hole | Editing standalone sk_sec_arc independently without updating sweep section |
 | `route2_complex_cases` | `creo` | `surf_bracket` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory start (FEAT-260); trajectory remains associatively linked to SK_ARC_PATH | Editing SK_ARC_PATH driving arc radius (70->80 mm) propagates to swept surface, thicken, and point_on_curve(at=0.5) Ø12 cut_win hole | Editing standalone sk_sec_arc independently without updating sweep section |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260) | Editing downstream thicken/cuts preserves the swept visor surface | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |
 | `route2_complex_cases` | `creo` | `surf_visor` (`surface_sweep`) | Embedded inline open arc section via profile_frame at trajectory chain start (FEAT-260); trajectory remains associatively linked to SK_SWEEP_PATH | Editing SK_SWEEP_PATH driving arc radius (80->90 mm) and downstream thicken/cuts preserves the swept visor surface and Pappus area | Editing standalone sk_sweep_prof sketch independently (inline sweep section does not re-read standalone sketch) |

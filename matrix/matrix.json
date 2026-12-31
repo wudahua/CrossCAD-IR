@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 146,
+  "evidence_records": 148,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -463,6 +463,36 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T12:46:16.486945+00:00",
           "notes": "Creo 10.0.0.0 native Profile 1.4 handoff (PR #93: hole.points[] + blind ISO M8x1.25 hole.thread + external blind M20x2.5 cosmetic_thread with start_face) replayed with final_reload on SolidWorks 32.4.0 vs creo baseline.json; both native CosmeticThread features verified after reload; density-matched principal inertia (1000 kg/m3) rel err < 2e-7."
+        }
+      ]
+    },
+    "freecad -> creo": {
+      "source_cad": "freecad",
+      "target_cad": "creo",
+      "total": 2,
+      "counts": {
+        "PASS_CORE_STRICT": 2,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CREO_MechDog 0.141.0",
+        "MCP_CREO_MechDog 0.141.1"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/freecad/freecad_assoc_curved_bracket_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T04:53:55.364235+00:00",
+          "notes": "Phase 6 Issue #107 FreeCAD Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job 612e923e295c459485150f2ccf027cde, mass_props job b18b22c2a42c4dc08823462120b5f1b0, saved_file_reloaded_and_verified=true). External SI baseline from handoff/freecad/freecad_assoc_curved_bracket_v14/baseline.json."
+        },
+        {
+          "fixture": "handoff/freecad/freecad_threaded_flange_block_v14/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T04:53:20.668487+00:00",
+          "notes": "Phase 6 Issue #107 FreeCAD Profile 1.4.0 native handoff replay on Creo Parametric 10.0.0.0 (Creo job 91e6f6b9c4544a3a9b040a5288ea7cc8, mass_props job 4971f7c6a3994462bdcf28a6ae7dd914, saved_file_reloaded_and_verified=true). External SI baseline from handoff/freecad/freecad_threaded_flange_block_v14/baseline.json."
         }
       ]
     },
