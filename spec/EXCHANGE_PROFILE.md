@@ -419,11 +419,17 @@
 
 ---
 
-## 8. 扩展字段与设计意图层（预留）
+## 8. 扩展字段与设计意图层（Phase 8 非破坏性转正）
 
-- 厂商特定扩展统一放入 `node["extensions"]["solidworks"]` 或 `node["extensions"]["creo"]`。
-- **剥离铁律**：移除全部 `extensions` 后，目标端仍必须能够重建出几何正确的模型。
-- **设计意图层（FEAT-235，0.109.0 已落地试点）**：图元 `eid`、`sketch.constraints[]`、`sketch.dimensions[]`（米/弧度，带 `refs` 与 `position`）及可选 `sketch.sketch_mode`（`geometry_first` / `design_intent` / `hybrid` / `profile_only`）。几何始终以 `profile` 显式坐标为准；导出侧实施 `1e-5 m` / `1e-4 rad` 几何一致性采样护栏，漂移项自动剔除并记录 `SKETCH_CONSTRAINT_DRIFT_DROPPED` / `SKETCH_DIMENSION_DRIFT_DROPPED` 警告；接收侧若施加约束导致几何位移超过 `1e-6 m` 必须撤销该约束并记录。
+- 厂商特定扩展统一放入 `node["extensions"]["solidworks"]`、`node["extensions"]["creo"]`、`node["extensions"]["catia"]` 或 `node["extensions"]["freecad"]`。
+- **剥离铁律**：移除全部 `extensions` 以及可选的 `eid`、`constraints`、`dimensions`、`intent_summary` 后，单靠 `profile` 显式坐标仍必须能够重建出几何正确的模型。
+- **Phase 8 二维草图设计意图层（可选、向后兼容 `1.0–1.4`，对齐 Creo `FEAT-235` 与 `8Bar_Elevator` 实证需求）**：
+  - **稳定图元标识 `profile[i].eid`**：匹配 `^[a-z][a-z0-9_]{0,27}$` 且在单张草图内唯一（如 `"e1"`）；引用锚点使用 `refs: [{"eid": "e1", "point": "whole"|"start"|"end"|"center"|"mid"|"left_tangent"|"right_tangent"|"top_tangent"|"bottom_tangent"} | {"eid": "@origin", "point": "center"}]`。允许附带兼容整数 `entity_index`/`entity_index1`/`entity_index2`，但与 `refs` 同在时必须指向同一图元索引。
+  - **标准约束枚举 `sketch.constraints[]`**（15 种）：`coincident`、`tangent`、`horizontal`、`vertical`、`parallel`、`perpendicular`、`equal_length`、`equal_radius`、`equal`、`concentric`、`collinear`、`midpoint`、`point_on`、`symmetric`、`fix`。
+  - **标准驱动尺寸枚举 `sketch.dimensions[]`**（8 种，严格 SI 米/弧度）：`length`、`radius`、`diameter`、`distance`、`horizontal_distance`、`vertical_distance`、`line_distance`、`angle`（必填正有限 `value`，`angle` 配 `unit: "rad"`，线性尺寸配 `unit: "m"`，可选 `name`、`id`、`driving`、`position`）。
+  - **导出侧护栏与反静默丢意图**：L0 校验器对已声明约束/尺寸执行 `1e-5 m` / `1e-4 rad` 几何一致性核验（失配报 `SKETCH_INTENT_DRIFT`）；可选 `sketch.intent_summary` 记录 `source_is_fully_defined`、`source_constraint_count`、`source_dimension_count`、`exported_constraint_count`、`exported_dimension_count`、`dropped_external_relations`、`dropped_drift_constraints`、`dropped_drift_dimensions`，若存在未登记的静默缺额则告警 `SKETCH_INTENT_UNEXPORTED`。
+  - **接收侧两阶段安全落图与单条防爆回滚沙箱**：① 先按 `profile` 精确坐标落点（建议源端导出采用 **`R9`** 精度消除微米级量化缝）；② 再按优先级逐条施加 `重合 → 水平/竖直 → 相切/平行/垂直 → 同心/共线/对称/相等 → 驱动尺寸`；③ 任一单条触发 `OVER_DEFINED_SKETCH` 或造成顶点位移超过 **`1e-6 m`**，必须仅撤销该单条并记入回执告警，严禁默认启用 `auto_dimension` 伪造源设计意图。
+  - **出厂门禁与双轨指标**：各端导出器返回 `ok=True` 前应调用 `crosscad_ir.verify_export()` / `crosscad-ir export-verify`；`crosscad-evidence/1` 与 `crosscad-edit-trial/1` 新增可选 `design_intent_metrics` 用于上报约束/尺寸保留率与 `fully_defined_sketches`。
 
 ---
 

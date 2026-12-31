@@ -1,12 +1,12 @@
 # CrossCAD-IR 1.4 校验码与 GAP 离线自愈修复手册
 
-本手册完整覆盖 [`crosscad_ir/validate.py`](../../../crosscad_ir/validate.py) 可能发出的全部 **20 个校验码**、高频 `CROSSCAD_PROFILE_INVALID` 子模式，以及 [`codes/codes.json`](../../../codes/codes.json) 中常见的编译/运行期 GAP 码。
+本手册完整覆盖 [`crosscad_ir/validate.py`](../../../crosscad_ir/validate.py) 可能发出的全部 **23 个校验码**、高频 `CROSSCAD_PROFILE_INVALID` 子模式，以及 [`codes/codes.json`](../../../codes/codes.json) 中常见的编译/运行期 GAP 码。
 
 > **修复原则**：一次性读取 `errors[]` / `gaps[]` 全量列表，按表逐条修正后再重跑 `self_heal_check.py` 或 `crosscad-ir validate --profile 1.4`。仅在迁移旧版 IR 时显式执行 `normalize`。
 
 ---
 
-## 1. 全部 20 个校验器发出码（零遗漏）
+## 1. 全部 23 个校验器发出码（零遗漏）
 
 | 错误/GAP 码 | 级别 | 触发条件 | 确定性修复动作 | 可 `normalize` |
 | --- | --- | --- | --- | --- |
@@ -26,6 +26,8 @@
 | `MISSING_SKETCH_FRAME` | Error | `sketch` 节点缺失 `frame` 对象 | 补全显式右手系 `frame: {"origin": [...], "xdir": [...], "ydir": [...]}` | 否 |
 | `MIXED_VOCABULARY` | Error | 同一张图混用零件节点与装配节点（`component`/`mate`） | 拆分为独立零件 `.ir.json` 与装配 `.ir.json`（用 `crosscad-package/1` 目录组织） | 否 |
 | `SKETCH_NOT_PRECEDING` | Error | 8 类紧邻草图消费节点（`extrude`/`revolve`/`rib`/`helix`/`sheet_metal`/`sketched_bend`/`surface_extrude`/`surface_revolve`）未紧跟所引用 `sketch` | 调整节点顺序，使 `sketch` 紧邻位于消费节点前一位（`idx - 1`） | 否 |
+| `SKETCH_INTENT_DRIFT` | Error | 草图 `constraints[]` / `dimensions[]` 与求解后的 `profile[]` 几何坐标偏差超 `1e-5 m` 或 `1e-4 rad` | 修正 `profile` 坐标（推荐源端 `R9` 精度）或在导出前剔除失配约束/尺寸并记入 `intent_summary` | 否 |
+| `SKETCH_INTENT_UNEXPORTED` | Warning | `sketch.intent_summary` 报告源草图有约束/尺寸，但导出为空/缺额且未记录漂移或外部引用丢弃 | 补导 `constraints[]` / `dimensions[]`，或如实登记 `dropped_external_relations` / `dropped_drift_*` | 否 |
 | `TOPOLOGY_INDEX_IN_EXCHANGE` | Error | Layer 1 节点或锚点包含禁用拓扑选择器（`face_index`/`edge_index`/`edge_indices`/`edge_conditions`/`select_all_edges`） | 删除全部拓扑索引，改用 `{kind, near, dir?, length?, radius?}` 几何锚点 | 否 |
 | `THICKEN_SIDE_OMITTED` | Warning | `thicken` 省略显式 `side`（Creo 默取 `both=2T`，SW/CATIA/FreeCAD 默取 `side1=T`） | 显式声明 `"side": "side1" \| "side2" \| "both"`；`normalize` 不会代猜 | 否 |
 | `TRANSFORM_NOT_ORTHONORMAL` | Error | `component.transform` 不是 13 元组、旋转阵非正交（`>1e-5`）、`det(R) != +1` 或 `scale != 1.0` | 修复行优先 3×3 正交旋转阵并确保 `transform[12] == 1.0` | 否 |

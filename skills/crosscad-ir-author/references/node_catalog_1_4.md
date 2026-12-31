@@ -10,7 +10,7 @@
 
 | 节点 | 等级 | 引入 | 必填字段 | 关键约束与注意事项 |
 | --- | --- | --- | --- | --- |
-| `sketch` | Core / Ext | 1.0 | `id`, `type`, `frame`, `profile` | 右手系正交单位 `frame`（tol `1e-6`）；`1.4` 支持 `arc`/`arc_3point` 的 `driving_radius`、`ref.attach`（与 `datum`/`face`/`plane` 互斥）；`spline(closed: true)` 为已标定 Ext |
+| `sketch` | Core / Ext | 1.0 | `id`, `type`, `frame`, `profile` | 右手系正交单位 `frame`（tol `1e-6`）；`1.4` 支持 `arc`/`arc_3point` 的 `driving_radius`、`ref.attach`（与 `datum`/`face`/`plane` 互斥）；`spline(closed: true)` 为已标定 Ext；Phase 8 起可选非破坏性设计意图层 `profile[].eid`、`sketch_mode`、`constraints[]`、`dimensions[]`、`intent_summary`（`1e-5 m / 1e-4 rad` 几何一致性核验） |
 | `sketch_3d` | Ext | 1.0 | `id`, `type`, `profile` | 3D 线/样条/三点弧/点（米制），无单一平面 `frame` |
 | `helix` | Ext | 1.0 | `id`, `type`, `sketch` | **紧邻**消费前序 `sketch`；`pitch`/`revolutions`/`height` 正值自洽；`start_angle`/`taper_angle` 弧度 |
 | `box` | Expanded | 1.0 | `id`, `type`, `width`, `depth`, `height` | 三边均 `> 0`；省 `ref` 默认 `front`（`+Z`），**建议显式写** `ref: {"datum": "front", "offset": 0.0}` |

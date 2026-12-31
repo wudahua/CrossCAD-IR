@@ -289,6 +289,99 @@
         "normal_offset": { "type": "number" }
       }
     },
+    "sketchEntityRef": {
+      "type": "object",
+      "required": ["eid"],
+      "properties": {
+        "eid": {
+          "type": "string",
+          "pattern": "^(@origin|[a-z][a-z0-9_]{0,27})$"
+        },
+        "point": {
+          "type": "string",
+          "enum": [
+            "whole", "start", "end", "center", "mid",
+            "left_tangent", "right_tangent", "top_tangent", "bottom_tangent"
+          ]
+        }
+      }
+    },
+    "sketchConstraint": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "coincident", "tangent", "horizontal", "vertical", "parallel", "perpendicular",
+            "equal_length", "equal_radius", "equal", "concentric", "collinear",
+            "midpoint", "point_on", "symmetric", "fix"
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/sketchEntityRef" }
+        },
+        "entity_index": { "type": "integer", "minimum": 0 },
+        "entity_index1": { "type": "integer", "minimum": 0 },
+        "entity_index2": { "type": "integer", "minimum": 0 },
+        "px1": { "type": "number" },
+        "py1": { "type": "number" },
+        "px2": { "type": "number" },
+        "py2": { "type": "number" }
+      }
+    },
+    "sketchDimension": {
+      "type": "object",
+      "required": ["value"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "length", "radius", "diameter", "distance",
+            "horizontal_distance", "vertical_distance", "line_distance", "angle"
+          ]
+        },
+        "value": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "enum": ["m", "rad"] },
+        "driving": { "type": "boolean" },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/sketchEntityRef" }
+        },
+        "position": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "entity_index": { "type": "integer", "minimum": 0 },
+        "entity_index2": { "type": "integer", "minimum": 0 },
+        "px": { "type": "number" },
+        "py": { "type": "number" },
+        "label_offset_x": { "type": "number" },
+        "label_offset_y": { "type": "number" }
+      }
+    },
+    "sketchIntentSummary": {
+      "type": "object",
+      "properties": {
+        "source_is_fully_defined": { "type": "boolean" },
+        "source_constraint_count": { "type": "integer", "minimum": 0 },
+        "source_dimension_count": { "type": "integer", "minimum": 0 },
+        "exported_constraint_count": { "type": "integer", "minimum": 0 },
+        "exported_dimension_count": { "type": "integer", "minimum": 0 },
+        "dropped_external_relations": { "type": "integer", "minimum": 0 },
+        "dropped_drift_constraints": { "type": "integer", "minimum": 0 },
+        "dropped_drift_dimensions": { "type": "integer", "minimum": 0 }
+      }
+    },
     "nodeBase": {
       "type": "object",
       "required": ["id", "type"],
@@ -332,6 +425,19 @@
             "properties": {
               "frame": { "$ref": "#/$defs/frame" },
               "profile": { "type": "array", "minItems": 1 },
+              "sketch_mode": {
+                "type": "string",
+                "enum": ["geometry_first", "design_intent", "hybrid", "profile_only"]
+              },
+              "constraints": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/sketchConstraint" }
+              },
+              "dimensions": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/sketchDimension" }
+              },
+              "intent_summary": { "$ref": "#/$defs/sketchIntentSummary" },
               "ref": {
                 "type": "object",
                 "properties": {

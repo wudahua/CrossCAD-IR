@@ -26,6 +26,7 @@
 - **量化几何基线防「静默出错」**：内置 `baseline.compare`（`core_strict` / `approximated` 两档容差），除体积与表面积外强制比对包围盒、质心与主惯量/主轴，精准拦截「体积相同但拉伸方向拉反」的静默错误（已在 SW-08 F1/F2 实测坐实）。
 - **实机证据驱动与 Clean-Room 隔离**：能力矩阵由 `evidence/` 下带 LF 归一化 `fixture_sha256` 的 JSON 证据自动重建；仓库采用 MIT 许可，与 AGPL-3.0 上游实现严格隔离。
 - **`L0–L4` 原位编辑与 AI 无状态二改认证**：不仅验证静态几何重建（`L3` `final_reload`），更以局部特征不变量量化核验跨内核特征树原位改参与清会话续改（`L4`），严防静默丢失特征。
+- **2.0 设计意图双轨保真与出厂门禁（Phase 8）**：在精确 `profile` 坐标保底之上正式转正可选的 `sketch.constraints[]` / `dimensions[]`（`eid`/`point` 锚点、`1e-5 m / 1e-4 rad` 几何自洽核验、`intent_summary` 反静默丢意图披露）与 `crosscad-ir export-verify` 导出器出厂门禁，兼顾几何稳定性与可编辑设计意图。
 
 ---
 
@@ -36,7 +37,7 @@
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
 | [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`） |
 | [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001）、`profile-1.4.0.json`（40 节点，**frozen**，RFC-003） |
-| [`codes/codes.json`](codes/codes.json) | 34 项统一错误码、GAP 码与告警码注册表 |
+| [`codes/codes.json`](codes/codes.json) | 36 项统一错误码、GAP 码与告警码注册表 |
 | [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个冻结样件：38 件 `1.0–1.2` + 10 件 `1.3` + 10 件 `1.4`，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 28 套，含 6 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 8 件（6 零件 + 2 装配）、`handoff/creo/` 5 件（4 零件 + 1 装配）、`handoff/freecad/` 2 件（2 零件，Profile 1.4.0）；不计入已冻结 L0 标准测试样件集） |
@@ -44,9 +45,9 @@
 | [`matrix/`](matrix/) | 由 `evidence/` 自动生成的 `matrix.json` 与 `matrix.md` |
 | [`trials/`](trials/) | 正式 L4 原位编辑试验基准（**`227/227`** 份已验真回执，**四端 `L4 ✅ CERTIFIED` 全满贯**：商用三端 Pilot #0–#3 `69/69` + MVP-10 `49/49` [非 GAP `24/24` 零降级] + Route 2 `47/47` + Phase 6.5 开放片体试点 SW `6/6` + Creo `6/6`；FreeCAD Pilot #0–#3 `23/23` + MVP-10 **`19/19`** [`9/10` 通过 + `1` 显式 GAP] + Route 2 跨端 `1.4` `2/2` + 开放片体试点 `6/6`；零漂移看板 [`trials/SUMMARY.md`](trials/SUMMARY.md)） |
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
-| [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、21 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
+| [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、23 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
-| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03、[Phase 6.5 四端曲面 P0 与开放片体试点](docs/tasks/任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md)） |
+| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03、[Phase 6.5 曲面试点](docs/tasks/任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md)、[Phase 8 草图约束与驱动尺寸互通](docs/tasks/任务卡_Phase8_草图几何约束与驱动尺寸无损互通及导出自检门禁.md)） |
 
 ### 命名约定（ADR-001）
 
@@ -79,6 +80,9 @@ pip install -e ".[dev]"
 ```bash
 # 校验单份 IR 或 crosscad-package/1 目录（零隐式归一化）
 crosscad-ir validate conformance/valid/core/dual_verified_plate.json
+
+# 导出器出厂自检（L0 + 草图设计意图审计 + 可选根覆盖率/基线对拍）
+crosscad-ir export-verify input.ir.json --profile 1.4 --strict-intent
 
 # 透明归一化旧方言并输出变更清单（再单独 validate）
 crosscad-ir normalize input.ir.json --out normalized.ir.json --target 1.4
