@@ -1,0 +1,127 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot00-plate-b-step1",
+  "case_id": "pilot_00_ab_hole_plate:plate_b_blind_10mm",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_b_blind_10mm.ir.json",
+    "fixture_sha256": "277168e301239d847372ac5dc7bb3aabc12f58dd1cc2c1e3c2dd70bd79cc8e98",
+    "initial_target_file_sha256": "620b42edbe25052c76e53400719b8f429ca0810fa133a38acbb8a73287b57b4c",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.01,
+    "requested_value": 0.02,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "freecad_prop:pad_base.Length"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.01
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "post_edit_target_file_sha256": "155e4369504a47fcc3c2b0db77a611f61e3b914f394244c4a1396be5c8b3b169",
+    "previous_file_preserved": true,
+    "readback_after": 0.02
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "plate_thickness_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "meters",
+        "tol": 1e-05,
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 9.521460183660254e-05,
+        "actual": 9.521460183660255e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "through_hole",
+        "expected": false,
+        "actual": false,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "hole_depth_m",
+        "expected": 0.01,
+        "actual": 0.01,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "body_count",
+        "expected": 1,
+        "actual": 1,
+        "unit": "count",
+        "tol": 0,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth"
+    ],
+    "issue_class": null
+  },
+  "metrics": {
+    "plate_thickness_m": 0.02,
+    "volume_before_m3": 4.7214601836602546e-05,
+    "volume_after_m3": 9.521460183660255e-05,
+    "hole_depth_m": 0.01,
+    "through_hole": false,
+    "top_wall_m": 0.01,
+    "body_count": 1
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-30T23:58:57.244815+00:00",
+  "operator": "agent:antigravity@freecad26.3"
+}

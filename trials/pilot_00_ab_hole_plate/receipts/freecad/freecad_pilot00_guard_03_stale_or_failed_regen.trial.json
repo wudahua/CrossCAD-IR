@@ -1,0 +1,94 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-pilot00-guard-03-stale-or-failed-regen",
+  "case_id": "pilot_00_ab_hole_plate:guard_03_stale_or_failed_regen",
+  "trial_kind": "guard_negative",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.1.35",
+    "crosscad_ir_package": "1.4.1"
+  },
+  "source_baseline": {
+    "fixture": "trials/pilot_00_ab_hole_plate/plate_a_through.ir.json",
+    "fixture_sha256": "48612a4ea8c9baba65794ab92ddc41656ae0ba2b0be5e1a2fa994988be971e50",
+    "initial_target_file_sha256": "e2ed1ec15ee5b7ee12d939f5ad0c971d6f5b5553f90699ef8bc4dcf3702350c0",
+    "l3_evidence_ref": null
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "pad_base",
+    "parameter": "depth",
+    "expected_before": 0.02,
+    "requested_value": 0.0,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "pad_base.depth"
+    ],
+    "instance_path": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:pad_base",
+      "parameter:depth",
+      "freecad_prop:pad_base.Length"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.02
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "failed",
+    "saved_reloaded": false,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 9.442920367320509e-05,
+        "actual": null,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": false
+      }
+    ],
+    "invariants": [
+      {
+        "name": "hole_depth_m",
+        "expected": 0.02,
+        "actual": null,
+        "unit": "meters",
+        "tol": 1e-05,
+        "measured_on_state": "unmeasured",
+        "passed": false,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "pad_base.depth"
+    ],
+    "issue_class": "verification_gap"
+  },
+  "verdict": "guard_refused_as_expected",
+  "silent_loss_detected": false,
+  "diagnostics": [
+    "REGEN_FAILED: unverified artifact quarantined; previous_file_preserved=True; error=Invalid non-positive requested value: 0.0"
+  ],
+  "run_at": "2026-12-30T23:58:57.244815+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "Guard 03: non-positive pad_base.depth (0.0 m) rejected fail-closed; previous on-disk .FCStd SHA-256 preserved."
+}
