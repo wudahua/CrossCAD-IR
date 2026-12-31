@@ -1,0 +1,48 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_line",
+      "type": "sketch",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "line",
+          "x1": -0.02,
+          "y1": 0.0,
+          "x2": 0.02,
+          "y2": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sf_ext",
+      "type": "surface_extrude",
+      "sketch": "sk_line",
+      "depth": 0.02
+    }
+  ]
+}

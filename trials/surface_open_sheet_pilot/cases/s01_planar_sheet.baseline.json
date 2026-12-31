@@ -1,0 +1,29 @@
+{
+  "output_kind": "open_sheet",
+  "surface_area_m2": 0.0008,
+  "tight_bbox_m": {
+    "min": [
+      -0.02,
+      -0.01,
+      0.0
+    ],
+    "max": [
+      0.02,
+      0.01,
+      0.0
+    ]
+  },
+  "area_centroid_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "solid_count": 0,
+  "boundary_loops": 1,
+  "connected_components": 1,
+  "normal_dir": [
+    0.0,
+    0.0,
+    1.0
+  ]
+}

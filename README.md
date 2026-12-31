@@ -46,7 +46,7 @@
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、21 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
-| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03） |
+| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03、[Phase 6.5 四端曲面 P0 与开放片体试点](docs/tasks/任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md)） |
 
 ### 命名约定（ADR-001）
 
@@ -207,7 +207,7 @@ print(res["verdict"], res["metrics"])
 | 查看变更分级（A/B/C）、发版与分支治理规则 | [spec/GOVERNANCE.md](spec/GOVERNANCE.md) |
 | 查阅 9 条关键架构决策记录 | [spec/adr/](spec/adr/) |
 | 运行 CATIA 装配约束探针 / 复跑 SW-08 翻转帧验证 | [tools/probes/catia_asm/README.md](tools/probes/catia_asm/README.md)、[tools/probes/sw08_flipped_frame/README.md](tools/probes/sw08_flipped_frame/README.md) |
-| 查看待分发的跨仓任务卡（SW-03） | [docs/tasks/任务卡_SW-03_拉伸方向基准与回执告警.md](docs/tasks/任务卡_SW-03_拉伸方向基准与回执告警.md) |
+| 查看待分发的跨仓任务卡（SW-03 / Phase 6.5 曲面试点） | [任务卡_SW-03_拉伸方向基准与回执告警.md](docs/tasks/任务卡_SW-03_拉伸方向基准与回执告警.md)、[任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md](docs/tasks/任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md)、[`trials/surface_open_sheet_pilot/`](trials/surface_open_sheet_pilot/README.md) |
 | 查看版本更新记录 / 安全策略 / 文件来源声明 | [CHANGELOG.md](CHANGELOG.md)、[SECURITY.md](SECURITY.md)、[NOTICE.md](NOTICE.md) |
 
 ---
