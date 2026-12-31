@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 168,
+  "evidence_records": 174,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -900,6 +900,59 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-31T07:56:59.438267+00:00",
           "notes": "Creo job e8534e85e5f744109967d74466f57995. Post-reload bounded output. Area centroid from area-weighted Creo tessellation triangles. Loops from closed boundary-edge cycles, components from connected output quilts. Normals from surface frames at boundary edges. L2 refused the over-limit JOIN. Saved and reloaded both unjoined inputs. Separate native JOIN guard job f9bb6c4fca4f4c969dbc59219e112140 refused the 0.02 mm separation at the requested 0.01 mm limit. Verdict compares the retained two sheets against the negative fixture. Feature enumeration returned PRO_TK_E_NOT_FOUND (-4) for non-quilt items. Output face visits, tessellations and boundary records are complete. The refused job has no final_reload. The reported reload and hash belong to the preserved two-sheet part."
+        }
+      ]
+    },
+    "hand_authored -> freecad": {
+      "source_cad": "hand_authored",
+      "target_cad": "freecad",
+      "total": 6,
+      "counts": {
+        "PASS_CORE_STRICT": 6,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_FreeCAD_MechDog 0.4.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T08:55:36.152136+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s01_planar_sheet (parametric_mode=open_surface, transfer_tier=feature). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02a_offset_pos5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T08:55:37.833556+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s02a_offset_pos5 (parametric_mode=open_surface, transfer_tier=feature). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T08:55:39.536002+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s02b_offset_neg5 (parametric_mode=open_surface, transfer_tier=feature). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T08:55:41.220005+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s03_open_extrude_sheet (parametric_mode=open_surface, transfer_tier=feature). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06a_knit_two_sheets_zero_gap.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T08:55:42.884517+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s06a_knit_two_sheets_zero_gap (parametric_mode=brep, transfer_tier=brep). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering. Sewn via OCCT sewShape(0.01 mm) yielding 1 connected shell and 1 boundary loop."
+        },
+        {
+          "fixture": "trials/surface_open_sheet_pilot/cases/s06b_knit_gap_0p02_fail_closed.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2026-12-31T08:55:44.555251+00:00",
+          "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s06b_knit_gap_0p02_fail_closed (parametric_mode=brep, transfer_tier=brep). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering. Fail-closed: GAP_EXT_PRECONDITION_FAILED: measured separation 0.020000 mm exceeds 0.010000 mm. Preserved 2 boundary loops / 2 connected components."
         }
       ]
     },

@@ -1,0 +1,164 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-s02b-sheet-step1",
+  "case_id": "surface_open_sheet_pilot:s02b_offset_neg5",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.4.0",
+    "crosscad_ir_package": "1.4.2",
+    "cad_adapter_version": "0.4.0"
+  },
+  "source_baseline": {
+    "fixture": "trials/surface_open_sheet_pilot/cases/s02b_offset_neg5.ir.json",
+    "fixture_sha256": "cc71704139cdc5ca55e14e223eef8b98a25789a17a07ea0bd31709609bb11c56",
+    "initial_target_file_sha256": "b07141b0d058f98e491bb0b95275ffc7ba66970b6646818f11344b53911ee96d",
+    "l3_evidence_ref": "evidence/freecad/20261231-s02b_offset_neg5-hand_authored-freecad.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sf_off",
+    "parameter": "distance",
+    "expected_before": 0.005,
+    "requested_value": 0.012,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "sf_off.distance"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "canonical:sf_off.distance"
+    ],
+    "resolved_native_target": "sf_off.distance",
+    "readback_before": 0.005
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "c31085ab88e054220062c610a6cfd5f8b347012434c6c426caa9e7226ced41a2",
+    "readback_after": 0.012
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "sf_off.distance",
+        "expected": 0.012,
+        "actual": 0.012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_count",
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "boundary_loops",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "connected_components",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "topology_count"
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0008,
+        "actual": 0.0007999999999999998,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      },
+      {
+        "name": "signed_shift_m",
+        "expected": -0.012,
+        "actual": -0.012,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      },
+      {
+        "name": "source_area_m2",
+        "expected": 0.0008,
+        "actual": 0.0007999999999999998,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2026-12-31T08:55:52.706819+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "solid_count": 0,
+    "surface_area_m2": 0.0007999999999999998,
+    "area_centroid_m": [
+      -6.93889390390723e-20,
+      1.332267629550188e-19,
+      -0.012
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.02,
+        -0.01,
+        -0.012
+      ],
+      "max": [
+        0.02,
+        0.01,
+        -0.012
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false,
+    "signed_shift_m": -0.012,
+    "source_area_m2": 0.0007999999999999998
+  },
+  "notes": "Cold-start stateless FreeCADCmd L4 edit (step 1) on s02b_offset_neg5 via MCP_FreeCAD_MechDog 0.4.0 (sf_off.distance: 0.005 -> 0.012 m), verified post_reload."
+}

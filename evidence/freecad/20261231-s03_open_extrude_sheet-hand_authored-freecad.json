@@ -1,0 +1,72 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "trials/surface_open_sheet_pilot/cases/s03_open_extrude_sheet.ir.json",
+  "fixture_sha256": "8aeda8657a515a7fba7ecfa79079e7e050f15feafb6776ee5734a7b6b0f5f6f3",
+  "baseline_sha256": "ac155fac779ff74d4bf66dd2d85151ed2ea5f981f479ab52038ec43919f31cee",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.4.0",
+    "crosscad_ir_package": "1.4.2",
+    "commit": "e5fbf36d8976bd72d540525d50ba4bd488710c29"
+  },
+  "level": "L3",
+  "output_kind": "open_sheet",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": 2.710505431213761e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.775557561562892e-20,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "open_sheet_metrics": {
+    "solid_count": 0,
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "measurements": {
+    "solid_count": 0,
+    "surface_area_m2": 0.0007999999999999998,
+    "area_centroid_m": [
+      -2.775557561562892e-20,
+      0.0,
+      0.01
+    ],
+    "tight_bbox_m": {
+      "min": [
+        -0.02,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.02,
+        0.0,
+        0.02
+      ]
+    },
+    "boundary_loops": 1,
+    "connected_components": 1,
+    "normal_dir": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "max_normal_deg": 0.0,
+    "normal_reversed": false
+  },
+  "target_file_sha256": "c3cf688c1de5f5f32dc598416c0c1842fa9b5a949f1b0bee23cca0c5009e7f83",
+  "run_at": "2026-12-31T08:55:41.220005+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "gaps": [],
+  "warnings": [],
+  "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload compile of s03_open_extrude_sheet (parametric_mode=open_surface, transfer_tier=feature). Area centroid computed from area-weighted face CenterOfMass; boundary loops from strict 1e-5 mm free-edge vertex clustering."
+}
