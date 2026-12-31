@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-1.4.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
 
-当前正式版 **`v1.4.1`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对商用三端 `@v1.4.0` 100% 向后兼容）：在 Schema、CLI、归一化、合规测试器与编辑回执汇总中新增第 4 端 **`"freecad"`** 枚举，支持开源第 4 星角 [`MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) 按 [Issue #96](https://github.com/wudahua/CrossCAD-IR/issues/96) 回交 `evidence/freecad/`、`handoff/freecad/` 与 `trials/` PR；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，商用三端与 FreeCAD 已完成 **`58/58`** L0–L2 标准测试样件、**`150` 份 L3 实机证据 / `144` 条去重矩阵**（**6 条商用有向链 `Profile 1.4` L3 `12/12` 大满贯 + FreeCAD `26/26` 全量商业交接包回放**）与 **`172/172`** 份已验真 L4 回执（商用三端 Pilot #0–#3 `69/69`、MVP-10 非 GAP `24/24` 零降级、Route 2 `44/44`；FreeCAD Pilot #0 `8/8` + Route 2 跨端 `1.4` `2/2`：`sw -> freecad`、`creo -> freecad`）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.1) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.4.1`**（2026-12-31，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对商用三端 `@v1.4.0` 100% 向后兼容）：在 Schema、CLI、归一化、合规测试器与编辑回执汇总中新增第 4 端 **`"freecad"`** 枚举，开源第 4 星角 [`MCP_FreeCAD_MechDog`](https://github.com/wudahua/MCP_FreeCAD_MechDog) 已完成 **`L0–L4 ✅` 认证**（**四核全列 `L0–L4 ✅` 大满贯**）；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`150` 份 L3 实机证据 / `144` 条去重矩阵**（`12` 条有向链：**6 条商用链 `Profile 1.4` L3 `12/12` + FreeCAD `26/26` 全量商业交接包回放**）与 **`206/206`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`46/46`**，含 `r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6` 及跨端 `1.4` L4 实证 `6/6`，FreeCAD 共 `44` 份回执）。[更新日志](CHANGELOG.md) · [GitHub Release v1.4.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.1) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA、FreeCAD 四个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -149,7 +149,7 @@ print(res["verdict"], res["metrics"])
 | `solidworks -> freecad` | 8 | 8 | 0 | 0 | 0 | 0 | MCP_FreeCAD_MechDog 0.1.35 |
 <!-- MATRIX:END -->
 
-> L0 – L4 完整合规认证状态以 [`spec/CONFORMANCE.md`](spec/CONFORMANCE.md) 与 [`trials/SUMMARY.md`](trials/SUMMARY.md) 为准（SolidWorks / Creo / CATIA 三端已全列点亮 `L0–L4 ✅`；FreeCAD 已完成 `L0–L3 ✅` 与 `L4 ◐`）。
+> L0 – L4 完整合规认证状态以 [`spec/CONFORMANCE.md`](spec/CONFORMANCE.md) 与 [`trials/SUMMARY.md`](trials/SUMMARY.md) 为准（**SolidWorks / Creo / CATIA / FreeCAD 四端均已完成官方合规认证并全列点亮 `L0–L4 ✅`**）。
 
 ---
 
