@@ -266,14 +266,14 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 183)
+        self.assertEqual(count, 184)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
             self.assertEqual(m["evidence_records"], 176)
-            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 10)
-            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["GAP"], 1)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["GAP"], 0)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["freecad -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
@@ -523,7 +523,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertIn("CROSSCAD_FLIPPED_FRAME_REVERSED_ALIGNED", n4_creo["warnings"])
             self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_CORE_STRICT"], 12)
             self.assertEqual(m["links"]["catia -> creo"]["counts"]["PASS_APPROXIMATED"], 1)
-            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 10)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             for fname, pkg_name, want_server, want_ir_pkg in (
                 ("20261227-catia_plate_with_hole_fillet-catia-creo.json", "catia_plate_with_hole_fillet", "MCP_CREO_MechDog 0.127.0", "1.2.0"),
                 ("20261227-catia_stepped_flange_block-catia-creo.json", "catia_stepped_flange_block", "MCP_CREO_MechDog 0.127.0", "1.2.0"),
@@ -800,7 +800,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
             self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 25)
-            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 10)
+            self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             for fname, pkg_name in (
                 (
                     "20261228-sw_flanged_bushing_assembly-solidworks-creo.json",

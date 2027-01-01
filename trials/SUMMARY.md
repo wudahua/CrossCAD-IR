@@ -28,7 +28,7 @@
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_03_adjustable_asm` | `freecad` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_FreeCAD_MechDog 0.2.0` |
 | `phase8_sketch_intent_8bar` | `catia` | 未测 | — | — | — | — | — |
-| `phase8_sketch_intent_8bar` | `creo` | 2 | 0/2 | 0/0 | 0 | 0 | `MCP_CREO_MechDog 0.148.0` |
+| `phase8_sketch_intent_8bar` | `creo` | 2 | 0/2 | 0/0 | 0 | 0 | `MCP_CREO_MechDog 0.149.0` |
 | `phase8_sketch_intent_8bar` | `solidworks` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_Solidworks_Mechdog 0.36.0` |
 | `phase8_sketch_intent_8bar` | `freecad` | 未测 | — | — | — | — | — |
 | `route2_complex_cases` | `catia` | 15 | 13/15 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |

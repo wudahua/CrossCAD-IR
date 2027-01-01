@@ -1214,9 +1214,9 @@
       "target_cad": "creo",
       "total": 11,
       "counts": {
-        "PASS_CORE_STRICT": 10,
+        "PASS_CORE_STRICT": 11,
         "PASS_APPROXIMATED": 0,
-        "GAP": 1,
+        "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
@@ -1226,7 +1226,7 @@
         "MCP_CREO_MechDog 0.128.2",
         "MCP_CREO_MechDog 0.128.4",
         "MCP_CREO_MechDog 0.135.1",
-        "MCP_CREO_MechDog 0.148.0"
+        "MCP_CREO_MechDog 0.149.0"
       ],
       "fixtures": [
         {
@@ -1243,9 +1243,9 @@
         },
         {
           "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
-          "result": "GAP",
-          "run_at": "2027-01-01T04:18:23.574438+00:00",
-          "notes": "Phase 8 Step 8.4 Wave 2. Original IR, apply_sketch_intent=true. core_strict: base=PASS_CORE_STRICT, joint_arm_actuator=FAIL, joint_arm_big=FAIL, joint_arm_big2=FAIL, joint_arm_small=FAIL, joint_arm_triple=FAIL, pivot_12=PASS_CORE_STRICT, pivot_18=PASS_CORE_STRICT, pivot_26=PASS_CORE_STRICT, pivot_34=PASS_CORE_STRICT, platform=GAP, vertical_arm=FAIL, washer=PASS_CORE_STRICT. 6/13 strict, 10/13 reloaded. R12 does not cure the four arm deviations: joint_arm_big, joint_arm_big2, joint_arm_small and vertical_arm have real 2 um e7/e9 connectors, removed by FEAT-197 (5 um auto threshold); solved n1 gaps zero but geometry differs. Actuator also loses both. Platform e17 removal opens a 2 um gap. No fabricated fix. Intent totals cover 19 input sketches; sandbox results from 16, including two actuator sketches before failed cut. Only 14 sketches belong to reloaded parts (see reloaded_design_intent_metrics). Assembly compiler returned MISSING_PART_REGISTRATION for five instances; no assembly result. Tight part boxes from reloaded line endpoints and analytic arc extrema, inertia at source density. No geometry-only control included. Separate coordinate-only control for triple reloaded (530f6e9d657d48a697529ba99cf10b85), without the requested intent. Native controls preserving short lines also failed on platform (e726e4d07e7149f0a517b81fbd91ef87) and actuator (2930979373a64d02b5dc368dca8cc7b9)."
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-01T04:52:36.338382+00:00",
+          "notes": "Phase 8 Step 8.4 Wave 2 full-green upgrade on MCP_CREO_MechDog v0.149.0 (BUG-420, tag 51700d33) against PR #129 calibrated world-space tight_bbox_m baseline (5b6af824). 13/13 parts PASS_CORE_STRICT (all 4 linkage arms + platform + actuator + triple recovered after tightening implicit degenerate-edge cleanup to 1 um, temporarily raising inferred sketch decimal digits during solve, fixing 2-point horizontal mapping and >1e-6 m drift rollback). 23-instance / 31-mate assembly saved, erased, reloaded and verified (job 41a3549df16547baa989c87ab4f80adb): volume_rel=1.396e-7, surface_area_rel=7.020e-8, bbox_abs_m=5.842e-10 m, cg_dist_m=3.108e-8 m, principal_inertia_rel=6.130e-7, principal_axis_deg=4.985e-5 deg, max_pose_trans=0.0 m, max_pose_rot=0.001785 deg. 19-sketch design_intent_metrics: constraints=169/205 (source=227, rb=36), dimensions=31/37 (source=44, rb=6), dropped_external=28, dropped_unsupported_anchors=22, auxiliary_added=8, fully_defined=0 (zero fabricated fix)."
         },
         {
           "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",

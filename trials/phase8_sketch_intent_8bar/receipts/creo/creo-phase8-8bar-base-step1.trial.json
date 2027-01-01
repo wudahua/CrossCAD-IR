@@ -1,7 +1,7 @@
 {
   "target": {
     "cad_version": "Creo Parametric 10.0.0.0",
-    "server": "MCP_CREO_MechDog 0.148.0",
+    "server": "MCP_CREO_MechDog 0.149.0",
     "crosscad_ir_package": "1.4.3"
   },
   "link": {
@@ -17,8 +17,8 @@
   "source_baseline": {
     "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_base.ir.json",
     "fixture_sha256": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
-    "initial_target_file_sha256": "3f3e175090664f5df6233d9767e07b395a5c0c73610a7e988a1fe13054fe42c7",
-    "l3_evidence_ref": "evidence/creo/20270101-sw_8bar_elevator_assembly_v14-solidworks-creo.json"
+    "initial_target_file_sha256": "e431bd43515fd7dec06882f02e76281505c4c74dbd67374edc2625c29986f38c",
+    "l3_evidence_ref": "evidence/creo/20270101-sw_8bar_elevator_assembly_v14-solidworks-creo-v01490.json"
   },
   "step_index": 1,
   "previous_trial_id": null,
@@ -55,7 +55,7 @@
     "regen_status": "current",
     "saved_reloaded": true,
     "readback_after": 0.015,
-    "post_edit_target_file_sha256": "a7ef8a089a3ad4842cfe621724e0c4413292225bdddf9ff63907821472a5828b",
+    "post_edit_target_file_sha256": "39e95e1f429ce0f2f14d2bc6e6b00e3274a26a1ea91449c37b8d583d1576dc94",
     "previous_file_preserved": true
   },
   "dependency_audit": {
@@ -64,7 +64,7 @@
       {
         "name": "volume_m3",
         "expected": 2.4760030657883066e-05,
-        "actual": 2.4760030625355266e-05,
+        "actual": 2.476003062535526e-05,
         "unit": "m3",
         "tol": 1e-08,
         "passed": true
@@ -72,7 +72,7 @@
       {
         "name": "surface_area_m2",
         "expected": 0.008527298530717957,
-        "actual": 0.00852729853083294,
+        "actual": 0.008527298530832937,
         "unit": "m2",
         "tol": 1e-06,
         "passed": true
@@ -80,7 +80,7 @@
       {
         "name": "outer_signed_area_m2",
         "expected": -0.0014006900000000002,
-        "actual": -0.0014006899999999996,
+        "actual": -0.00140069,
         "unit": "m2",
         "tol": 1e-07,
         "passed": true
@@ -186,11 +186,11 @@
   "silent_loss_detected": false,
   "metrics": {
     "volume_before_m3": 2.3068030632744103e-05,
-    "volume_after_m3": 2.4760030625355266e-05,
-    "surface_area_before_m2": 0.00833929853083294,
-    "surface_area_after_m2": 0.00852729853083294,
-    "outer_signed_area_before_m2": -0.0013066899999999995,
-    "outer_signed_area_after_m2": -0.0014006899999999996,
+    "volume_after_m3": 2.476003062535526e-05,
+    "surface_area_before_m2": 0.008339298530832939,
+    "surface_area_after_m2": 0.008527298530832937,
+    "outer_signed_area_before_m2": -0.0013066899999999997,
+    "outer_signed_area_after_m2": -0.00140069,
     "chirality_sign_before": -1,
     "chirality_sign_after": -1,
     "sketch_status_before": "active_regenerated",
@@ -225,11 +225,41 @@
   },
   "diagnostics": [
     "Topology differs from SW. Counts use Creo surface/edge records and unique edge endpoints (1e-6 mm).",
-    "Null definition-state comparison marks missing evidence, not proven regression. Post-reload N1 active, complete, section regeneration OK. Constraint identities/types/status/references unchanged. ProSectionSolve on detached copies returned PRO_TK_BAD_INPUTS (-2) both times; definition state and numeric DOF unavailable.",
-    "L3 assembly blocked. Intent metrics cover this independent build, including explicit rollbacks."
+    "Null definition-state comparison marks missing evidence, not proven regression. Post-reload N1 active, complete, section regeneration OK. Constraint identities/types/status/references unchanged. ProSectionSolve on detached copies returned PRO_TK_BAD_INPUTS (-2) both times; definition state and numeric DOF unavailable."
   ],
-  "run_at": "2027-01-01T04:11:54.578518+00:00",
-  "job_id": "b93777ea92344ceaa1add8327c172f24",
-  "initial_job_id": "f176005b074543479c3a288762c8285c",
-  "notes": "Independent new part, same model revision 1 to 2. Save, erase, reload and inspect both revisions; no process restart. Single named dimension write. Signed area uses exact line/arc integrals on reloaded N1 copies in source e1 traversal direction. Native relation totals include system constraints. Geometry within SW trial tolerances; no claim of matching topology or remaining DOF."
+  "run_at": "2027-01-01T04:48:55.749508+00:00",
+  "job_id": "9a51d59fa2bd430d93d08b9ac6464bff",
+  "initial_job_id": "bd0b89cc770043a493937a78d00b646a",
+  "notes": "Independent new part, same model revision 1 to 2. Save, erase, reload and inspect both revisions; no process restart. Single named dimension write. Signed area uses exact line/arc integrals on reloaded N1 copies in source e1 traversal direction. Native relation totals include system constraints. See per-indicator SW tolerances; no claim of matching topology or remaining DOF.",
+  "sketch_sandbox_receipts": [
+    {
+      "auxiliary_added": 0,
+      "auxiliary_spans": [],
+      "constraints_exported": 19,
+      "constraints_retained": 19,
+      "constraints_rolled_back": 0,
+      "dimensions_exported": 7,
+      "dimensions_retained": 5,
+      "dimensions_rolled_back": 2,
+      "fully_defined": false,
+      "rollback_events": [
+        {
+          "code": -2,
+          "kind": "dimension",
+          "name": "d7_sketch1_8bar_elevator",
+          "reason": "create_failed",
+          "type": "line_distance"
+        },
+        {
+          "code": -2,
+          "kind": "dimension",
+          "name": "d9_sketch1_8bar_elevator",
+          "reason": "create_failed",
+          "type": "line_distance"
+        }
+      ],
+      "rollback_tol_mm": 0.001,
+      "sandbox_enabled": true
+    }
+  ]
 }
