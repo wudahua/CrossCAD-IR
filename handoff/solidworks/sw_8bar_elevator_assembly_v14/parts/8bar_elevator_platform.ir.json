@@ -1,0 +1,722 @@
+{
+  "auto_generated": true,
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "arc",
+          "cx": -1e-06,
+          "cy": -0.051001,
+          "x1": -0.005,
+          "y1": -0.051001,
+          "x2": -1e-06,
+          "y2": -0.056,
+          "dir": 1,
+          "eid": "e1"
+        },
+        {
+          "kind": "arc",
+          "cx": 1e-06,
+          "cy": -0.051001,
+          "x1": 1e-06,
+          "y1": -0.056,
+          "x2": 0.005,
+          "y2": -0.051001,
+          "dir": 1,
+          "eid": "e2"
+        },
+        {
+          "kind": "arc",
+          "cx": -0.04065,
+          "cy": -0.002,
+          "x1": -0.04065,
+          "y1": -0.004,
+          "x2": -0.04265,
+          "y2": -0.002,
+          "dir": -1,
+          "eid": "e3"
+        },
+        {
+          "kind": "arc",
+          "cx": 0.04065,
+          "cy": -0.002,
+          "x1": 0.04065,
+          "y1": -0.004,
+          "x2": 0.04265,
+          "y2": -0.002,
+          "dir": 1,
+          "eid": "e4"
+        },
+        {
+          "kind": "arc",
+          "cx": 0.007,
+          "cy": -0.006,
+          "x1": 0.007,
+          "y1": -0.004,
+          "x2": 0.005,
+          "y2": -0.006,
+          "dir": 1,
+          "eid": "e5"
+        },
+        {
+          "kind": "arc",
+          "cx": -0.007,
+          "cy": -0.006,
+          "x1": -0.007,
+          "y1": -0.004,
+          "x2": -0.005,
+          "y2": -0.006,
+          "dir": -1,
+          "eid": "e6"
+        },
+        {
+          "kind": "circle",
+          "cx": 1e-06,
+          "cy": -0.051001,
+          "diameter": 0.004,
+          "eid": "e7"
+        },
+        {
+          "kind": "circle",
+          "cx": -2.6081e-08,
+          "cy": -0.023501000019,
+          "diameter": 0.004,
+          "eid": "e8"
+        },
+        {
+          "kind": "line",
+          "x1": 0.007,
+          "y1": -0.004,
+          "x2": 0.04065,
+          "y2": -0.004,
+          "eid": "e9"
+        },
+        {
+          "kind": "line",
+          "x1": -0.04065,
+          "y1": -0.004,
+          "x2": -0.007,
+          "y2": -0.004,
+          "eid": "e10"
+        },
+        {
+          "kind": "line",
+          "x1": -0.04265,
+          "y1": -0.002,
+          "x2": -0.04265,
+          "y2": 0.004,
+          "eid": "e11"
+        },
+        {
+          "kind": "line",
+          "x1": -0.04265,
+          "y1": 0.004,
+          "x2": 0.04265,
+          "y2": 0.004,
+          "eid": "e12"
+        },
+        {
+          "kind": "line",
+          "x1": 0.04265,
+          "y1": -0.002,
+          "x2": 0.04265,
+          "y2": 0.004,
+          "eid": "e13"
+        },
+        {
+          "kind": "line",
+          "x1": -0.04265,
+          "y1": -0.004,
+          "x2": 0.04265,
+          "y2": 0.004,
+          "construction": true,
+          "eid": "e14"
+        },
+        {
+          "kind": "line",
+          "x1": -0.04265,
+          "y1": 0.004,
+          "x2": 0.04265,
+          "y2": -0.004,
+          "construction": true,
+          "eid": "e15"
+        },
+        {
+          "kind": "line",
+          "x1": -0.005,
+          "y1": -0.006,
+          "x2": -0.005,
+          "y2": -0.051001,
+          "eid": "e16"
+        },
+        {
+          "kind": "line",
+          "x1": -1e-06,
+          "y1": -0.056,
+          "x2": 1e-06,
+          "y2": -0.056,
+          "eid": "e17"
+        },
+        {
+          "kind": "line",
+          "x1": 0.005,
+          "y1": -0.006,
+          "x2": 0.005,
+          "y2": -0.051001,
+          "eid": "e18"
+        }
+      ],
+      "sketch_mode": "hybrid",
+      "constraints": [
+        {
+          "type": "point_on",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "eid": "e14",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "point_on",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "eid": "e15",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "eid": "@origin",
+              "point": "center"
+            }
+          ]
+        },
+        {
+          "type": "collinear",
+          "refs": [
+            {
+              "eid": "e10",
+              "point": "whole"
+            },
+            {
+              "eid": "e9",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            },
+            {
+              "eid": "e16",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            },
+            {
+              "eid": "e17",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "whole"
+            },
+            {
+              "eid": "e17",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "whole"
+            },
+            {
+              "eid": "e18",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "equal_radius",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            },
+            {
+              "eid": "e2",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "whole"
+            },
+            {
+              "eid": "e10",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "whole"
+            },
+            {
+              "eid": "e11",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e4",
+              "point": "whole"
+            },
+            {
+              "eid": "e9",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e4",
+              "point": "whole"
+            },
+            {
+              "eid": "e13",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "equal_radius",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "whole"
+            },
+            {
+              "eid": "e4",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e5",
+              "point": "whole"
+            },
+            {
+              "eid": "e9",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e5",
+              "point": "whole"
+            },
+            {
+              "eid": "e18",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "equal_radius",
+          "refs": [
+            {
+              "eid": "e4",
+              "point": "whole"
+            },
+            {
+              "eid": "e5",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e6",
+              "point": "whole"
+            },
+            {
+              "eid": "e10",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "tangent",
+          "refs": [
+            {
+              "eid": "e6",
+              "point": "whole"
+            },
+            {
+              "eid": "e16",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "equal_radius",
+          "refs": [
+            {
+              "eid": "e5",
+              "point": "whole"
+            },
+            {
+              "eid": "e6",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e11",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e10",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e13",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e12",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e16",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "vertical",
+          "refs": [
+            {
+              "eid": "e18",
+              "point": "whole"
+            }
+          ]
+        },
+        {
+          "type": "horizontal",
+          "refs": [
+            {
+              "eid": "e17",
+              "point": "whole"
+            }
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "distance",
+          "value": 0.0853,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e11",
+              "point": "end"
+            },
+            {
+              "eid": "e12",
+              "point": "end"
+            }
+          ],
+          "driving": true,
+          "name": "D1@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            -0.015439605735,
+            0.017642187036
+          ]
+        },
+        {
+          "type": "distance",
+          "value": 0.008,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e15",
+              "point": "end"
+            },
+            {
+              "eid": "e12",
+              "point": "end"
+            }
+          ],
+          "driving": true,
+          "name": "D2@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            0.062779323674,
+            0.001803921569
+          ]
+        },
+        {
+          "type": "line_distance",
+          "value": 0.06,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e12",
+              "point": "whole"
+            },
+            {
+              "eid": "e17",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D4@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            0.098068985107,
+            -0.02432888548
+          ]
+        },
+        {
+          "type": "line_distance",
+          "value": 0.005,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "eid": "e18",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D5@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            0.020572739877,
+            -0.063490711965
+          ]
+        },
+        {
+          "type": "radius",
+          "value": 0.004999,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D6@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            -0.007070653598,
+            -0.058070653598
+          ]
+        },
+        {
+          "type": "radius",
+          "value": 0.002,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e3",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D7@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            -0.043478427125,
+            -0.004828427125
+          ]
+        },
+        {
+          "type": "diameter",
+          "value": 0.004,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e7",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D8@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            0.00973519916,
+            -0.045555939321
+          ]
+        },
+        {
+          "type": "diameter",
+          "value": 0.004,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e8",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D9@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            0.012886444405,
+            -0.016376185397
+          ]
+        },
+        {
+          "type": "distance",
+          "value": 0.0275,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e7",
+              "point": "center"
+            },
+            {
+              "eid": "e8",
+              "point": "center"
+            }
+          ],
+          "driving": true,
+          "name": "D10@Sketch1@8Bar_Elevator_platform.Part",
+          "position": [
+            -0.014222161234,
+            -0.034454306655
+          ]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": false,
+        "source_constraint_count": 31,
+        "source_dimension_count": 10,
+        "exported_constraint_count": 27,
+        "exported_dimension_count": 9,
+        "dropped_external_relations": 5,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0,
+        "dropped_unsupported_anchors": 4
+      }
+    },
+    {
+      "type": "extrude",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.01,
+      "reversed": false,
+      "id": "n2",
+      "sketch": "n1"
+    }
+  ],
+  "extensions_used": [],
+  "extensions_required": []
+}

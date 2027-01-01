@@ -1,0 +1,39 @@
+{
+  "source_cad": "solidworks",
+  "units": "meters",
+  "volume_m3": 2.306803065788307e-05,
+  "surface_area_m2": 0.008339298530717958,
+  "center_of_mass_m": [
+    -0.021369248722951255,
+    -0.002562629242715536,
+    0.009000000000000001
+  ],
+  "tight_bbox_m": {
+    "min": [
+      -0.052674,
+      -0.018542,
+      0.0
+    ],
+    "max": [
+      0.042626,
+      0.035758,
+      0.018
+    ]
+  },
+  "inertia_com_kg_m2": {
+    "Ixx": 6.771302481022719e-06,
+    "Iyy": 1.746629585590866e-05,
+    "Izz": 2.2991924681405695e-05,
+    "Ixy": -5.494153212732557e-06,
+    "Ixz": 2.3864751397130094e-22,
+    "Iyz": 3.0206984526100324e-22,
+    "inertia_product_sign": "solidworks_engineering"
+  },
+  "material_density_kg_m3": 999.9999999999999,
+  "topology": {
+    "bodies": 1,
+    "faces": 16,
+    "edges": 40,
+    "vertices": 24
+  }
+}

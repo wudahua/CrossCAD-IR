@@ -1,0 +1,99 @@
+{
+  "auto_generated": true,
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.004,
+          "eid": "e1"
+        }
+      ],
+      "sketch_mode": "hybrid",
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "eid": "e1",
+              "point": "center"
+            }
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "diameter",
+          "value": 0.004,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D1@Sketch1@8Bar_Elevator_pivot_18.Part",
+          "position": [
+            0.018143427061,
+            0.01777873506
+          ]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": true,
+        "source_constraint_count": 1,
+        "source_dimension_count": 1,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 1,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
+    },
+    {
+      "type": "extrude",
+      "operation": "boss",
+      "end": "mid_plane",
+      "depth": 0.018,
+      "id": "n2",
+      "sketch": "n1"
+    }
+  ],
+  "extensions_used": [],
+  "extensions_required": []
+}

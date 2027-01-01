@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 174,
+  "evidence_records": 175,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -1352,6 +1352,29 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T23:44:16.323479+00:00",
           "notes": "FreeCAD 26.3.0 (OCCT 8.0.2) final_reload replay of solidworks/sw_threaded_manifold_plate_v14 (mode=brep) vs solidworks baseline.json."
+        }
+      ]
+    },
+    "solidworks -> solidworks": {
+      "source_cad": "solidworks",
+      "target_cad": "solidworks",
+      "total": 1,
+      "counts": {
+        "PASS_CORE_STRICT": 1,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.36.0"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-01T01:56:15+00:00",
+          "notes": "Phase 8 Step 8.4 Wave 1 live SolidWorks 32.4.0 (SW2024 SP4) final_reload assembly rebuild from pure Layer 1 handoff/solidworks/sw_8bar_elevator_assembly_v14 (13 parts / 19 sketches / 23 instances / 31 mates: 29 coincident circle-circle, 1 concentric, 1 angle 25 deg). 54/54 nodes COMPLETED in 273.45s; max_pose_trans=1.0e-9 m, max_pose_rot=0.00252 deg; 19-sketch design_intent_metrics aggregated from MCP_Solidworks_Mechdog v0.36.0."
         }
       ]
     }

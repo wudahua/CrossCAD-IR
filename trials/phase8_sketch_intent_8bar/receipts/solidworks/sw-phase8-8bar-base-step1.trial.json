@@ -1,0 +1,175 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-phase8-8bar-base-step1",
+  "case_id": "phase8_8bar_base:width_d1",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0",
+    "server": "MCP_Solidworks_Mechdog 0.36.0",
+    "crosscad_ir_package": "1.4.3"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_base.ir.json",
+    "fixture_sha256": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+    "initial_target_file_sha256": "4de753c84bc3c4670e6f792387d2f981d6575c2349ee3b7fb9047d5cc8fb53fb",
+    "l3_evidence_ref": "evidence/sw/20270101-sw_8bar_elevator_assembly_v14-solidworks-sw.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n1",
+    "parameter": "dimensions[0].value",
+    "expected_before": 0.013,
+    "requested_value": 0.015,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n1.dimensions[0].value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n1",
+      "parameter:dimensions[0].value",
+      "sw_dim:D1@草图1@8Bar_Elevator_base_rebuilt.Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.013
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.015,
+    "post_edit_target_file_sha256": "fced2db7dbd9855a090b4bfce628dfe71a1b76b037417ec4a9d4f142ba6a9742",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.4760030657883066e-05,
+        "actual": 2.4760030657883066e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.008527298530717957,
+        "actual": 0.008527298530717957,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "outer_signed_area_m2",
+        "expected": -0.0014006900000000002,
+        "actual": -0.0014006900000000002,
+        "unit": "m2",
+        "tol": 1e-07,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "contour_chirality_sign",
+        "expected": -1,
+        "actual": -1,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_status_preserved",
+        "expected": "under_defined",
+        "actual": "under_defined",
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_relations_retained",
+        "expected": 19,
+        "actual": 19,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_driving_dims_retained",
+        "expected": 7,
+        "actual": 7,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count",
+        "passed": true
+      },
+      {
+        "name": "face_count",
+        "expected": 16,
+        "actual": 16,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n1.dimensions[0].value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 2.3068030657883062e-05,
+    "volume_after_m3": 2.4760030657883066e-05,
+    "surface_area_before_m2": 0.008339298530717954,
+    "surface_area_after_m2": 0.008527298530717957,
+    "outer_signed_area_before_m2": -0.0013066899999999997,
+    "outer_signed_area_after_m2": -0.0014006900000000002,
+    "chirality_sign_before": -1,
+    "chirality_sign_after": -1,
+    "sketch_status_before": "under_defined",
+    "sketch_status_after": "under_defined",
+    "sketch_relations_before": 19,
+    "sketch_relations_after": 19
+  },
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 22,
+    "constraints_exported": 19,
+    "constraints_retained": 19,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 10,
+    "dimensions_exported": 7,
+    "dimensions_retained": 7,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 6
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-01T01:56:15+00:00",
+  "operator": "MCP_Solidworks_Mechdog:sw-32.4.0-live",
+  "notes": "Phase 8 Step 8.4 Wave 1 live SW2024 SP4 L4 sketch edit trial on 8Bar_Elevator_base_rebuilt.SLDPRT with post_reload outer-contour signed-area chirality and sketch status/relation audit."
+}

@@ -1,0 +1,1903 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "document_type": "assembly",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "base_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_base.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.088558286,
+        0.008786805,
+        0.03256444,
+        1.0
+      ],
+      "rotation_order": "row_major",
+      "fixed": true
+    },
+    {
+      "id": "joint_arm_small_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_small.ir.json"
+      },
+      "transform": [
+        0.649136731,
+        -0.760671746,
+        0.0,
+        0.760671746,
+        0.649136731,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.065662679,
+        0.056730986,
+        0.04856444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "platform_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_platform.ir.json"
+      },
+      "transform": [
+        0.99999999,
+        -0.000138904,
+        0.0,
+        0.000138904,
+        0.99999999,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.085776881,
+        0.104394175,
+        0.03656444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "vertical_arm_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_vertical_arm.ir.json"
+      },
+      "transform": [
+        0.999999993,
+        -0.000114145,
+        0.0,
+        0.000114145,
+        0.999999993,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.053823191,
+        0.047811757,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_big_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_big.ir.json"
+      },
+      "transform": [
+        0.422575156,
+        0.906327886,
+        0.0,
+        -0.906327886,
+        0.422575156,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.115054008,
+        0.000953312,
+        0.05256444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_actuator_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_actuator.ir.json"
+      },
+      "transform": [
+        -0.422618262,
+        -0.906307787,
+        0.0,
+        0.906307787,
+        -0.422618262,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.083594753,
+        0.077528084,
+        0.05256444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_big2_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_big2.ir.json"
+      },
+      "transform": [
+        0.616709658,
+        0.7871907,
+        0.0,
+        -0.7871907,
+        0.616709658,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.113025054,
+        0.004436519,
+        0.05656444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_triple_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_triple.ir.json"
+      },
+      "transform": [
+        0.649043704,
+        -0.760751122,
+        0.0,
+        0.760751122,
+        0.649043704,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.065667933,
+        0.084233444,
+        0.03456444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_actuator_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_actuator.ir.json"
+      },
+      "transform": [
+        -0.422618262,
+        -0.906307787,
+        0.0,
+        0.906307787,
+        -0.422618262,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.083594753,
+        0.077528084,
+        0.03056444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "washer_5",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_washer.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.06924678,
+        0.058539142,
+        0.02856444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_small_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_small.ir.json"
+      },
+      "transform": [
+        0.649136731,
+        -0.760671746,
+        0.0,
+        0.760671746,
+        0.649136731,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.065662679,
+        0.056730986,
+        0.03456444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "washer_24",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_washer.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.06924678,
+        0.058539142,
+        0.05056444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_big_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_big.ir.json"
+      },
+      "transform": [
+        0.422575156,
+        0.906327886,
+        0.0,
+        -0.906327886,
+        0.422575156,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.115054008,
+        0.000953312,
+        0.03056444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_triple_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_triple.ir.json"
+      },
+      "transform": [
+        0.649043704,
+        -0.760751122,
+        0.0,
+        0.760751122,
+        0.649043704,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.065667933,
+        0.084233444,
+        0.04856444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "joint_arm_big2_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_joint_arm_big2.ir.json"
+      },
+      "transform": [
+        0.616709658,
+        0.7871907,
+        0.0,
+        -0.7871907,
+        0.616709658,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.113025054,
+        0.004436519,
+        0.02656444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_18_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_18.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.085768796,
+        0.053393176,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_26_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_26.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.069415972,
+        0.066937438,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_34_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_34.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.129232286,
+        0.011544632,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_18_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_18.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.085773642,
+        0.080893175,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_26_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_26.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.129232286,
+        0.039044632,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_26_3",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_26.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.069412833,
+        0.039435438,
+        0.04156444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_12_1",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_12.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.06924678,
+        0.058539142,
+        0.05256444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "pivot_12_2",
+      "type": "component",
+      "source": {
+        "path": "parts/8bar_elevator_pivot_12.ir.json"
+      },
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.06924678,
+        0.058539142,
+        0.03056444,
+        1.0
+      ],
+      "rotation_order": "row_major"
+    },
+    {
+      "id": "mate_coincident23",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.040674,
+              0.002757827,
+              0.018
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_big_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident24",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.040674,
+              0.002757827,
+              0.0
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_big_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident25",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_small_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.01312746,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "platform_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              1.001e-06,
+              -0.051001,
+              0.01
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident26",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "platform_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              1.001e-06,
+              -0.051001,
+              0.0
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_small_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.01312746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident27",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_small_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "vertical_arm_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590598,
+              -0.008374539,
+              0.005
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident28",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_small_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_big_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.05762746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident29",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_small_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_big_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.05762746,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident30",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "platform_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -2.5e-08,
+              -0.023501,
+              0.01
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_triple_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.01312746,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident31",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "platform_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -2.5e-08,
+              -0.023501,
+              0.0
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_triple_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.01312746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident32",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "vertical_arm_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590598,
+              0.019127461,
+              0.005
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_triple_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident33",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "vertical_arm_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590598,
+              0.019127461,
+              -0.005
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_triple_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident34",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_actuator_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_triple_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident35",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_triple_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_actuator_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident36",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.040674,
+              0.030257827,
+              0.0
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_actuator_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.057625461,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident37",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "base_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.040674,
+              0.030257827,
+              0.018
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_actuator_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.057625461,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident38",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "washer_24",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002,
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "joint_arm_triple_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.021869797,
+              -0.013954113,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident39",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_triple_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.021869797,
+              -0.013954113,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "washer_5",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.004
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident40",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_big2_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident41",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big2_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.06782746,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "washer_24",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.004
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident42",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "washer_5",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002,
+            "origin_anchor_verified": true
+          }
+        },
+        {
+          "component": "joint_arm_big2_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.06782746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident43",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "joint_arm_big2_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident47",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_triple_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.01312746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_18_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.009
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident48",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_small_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.01312746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_18_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.009
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident49",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_actuator_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.008374539,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_26_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.013
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident51",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.05762746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_26_3",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.013
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident52",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big2_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.06782746,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_12_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.006
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident53",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big2_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.06782746,
+              -0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_12_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              -0.006
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident54",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_big2_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              -0.00837454,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_34_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.017
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_coincident55",
+      "type": "mate",
+      "mate_type": "coincident",
+      "sides": [
+        {
+          "component": "joint_arm_actuator_1",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.057625461,
+              0.002
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_26_2",
+          "kind": "edge",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.013
+            ],
+            "kind": "circle",
+            "dir": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ],
+      "alignment": "aligned"
+    },
+    {
+      "id": "mate_concentric1",
+      "type": "mate",
+      "mate_type": "concentric",
+      "sides": [
+        {
+          "component": "joint_arm_big_2",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              -0.015590597,
+              0.05762746,
+              0.002
+            ],
+            "kind": "cylinder",
+            "dir": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        },
+        {
+          "component": "pivot_26_3",
+          "kind": "axis",
+          "anchor": {
+            "near": [
+              0.0,
+              0.0,
+              0.013
+            ],
+            "kind": "cylinder",
+            "dir": [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "radius": 0.002
+          }
+        }
+      ]
+    },
+    {
+      "id": "mate_angle3",
+      "type": "mate",
+      "mate_type": "angle",
+      "sides": [
+        {
+          "component": "base_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              -0.047174,
+              0.035757827,
+              0.018
+            ],
+            "kind": "plane",
+            "dir": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "component": "joint_arm_actuator_1",
+          "kind": "face",
+          "anchor": {
+            "near": [
+              -0.011588597,
+              0.127625461,
+              0.002
+            ],
+            "kind": "plane",
+            "dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "alignment": "aligned",
+      "value": 0.436332313
+    }
+  ]
+}

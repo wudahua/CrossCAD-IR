@@ -1,0 +1,124 @@
+{
+  "auto_generated": true,
+  "schema_version": "crosscad-ir/1.4",
+  "profile_version": "1.4.0",
+  "units": "meters",
+  "source_cad": "solidworks",
+  "extrude_direction_basis": "sketch_frame",
+  "document_type": "part",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.004,
+          "eid": "e1"
+        },
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.008,
+          "eid": "e2"
+        }
+      ],
+      "sketch_mode": "hybrid",
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "eid": "e1",
+              "point": "center"
+            }
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "diameter",
+          "value": 0.004,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e1",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D1@Sketch1@8Bar_Elevator_washer.Part",
+          "position": [
+            0.043997718526,
+            0.03769999445
+          ]
+        },
+        {
+          "type": "diameter",
+          "value": 0.008,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "e2",
+              "point": "whole"
+            }
+          ],
+          "driving": true,
+          "name": "D2@Sketch1@8Bar_Elevator_washer.Part",
+          "position": [
+            0.038896270952,
+            0.031891927319
+          ]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": true,
+        "source_constraint_count": 1,
+        "source_dimension_count": 2,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 2,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
+    },
+    {
+      "type": "extrude",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.004,
+      "reversed": false,
+      "id": "n2",
+      "sketch": "n1"
+    }
+  ],
+  "extensions_used": [],
+  "extensions_required": []
+}

@@ -2,7 +2,7 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`227`（合法 `227` / 校验错误 `0`）
+- **总回执数**：`229`（合法 `229` / 校验错误 `0`）
 - **静默丢失拦截数**：`8`
 - **去重特征替代声明**：`53`
 - **三分类待证条目**：`17`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `13` / `verification_gap`: `3`）
@@ -27,6 +27,10 @@
 | `pilot_03_adjustable_asm` | `creo` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_CREO_MechDog 0.130.1` |
 | `pilot_03_adjustable_asm` | `solidworks` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_Solidworks_Mechdog 0.34.0` |
 | `pilot_03_adjustable_asm` | `freecad` | 3 | 3/3 | 0/0 | 1 | 0 | `MCP_FreeCAD_MechDog 0.2.0` |
+| `phase8_sketch_intent_8bar` | `catia` | 未测 | — | — | — | — | — |
+| `phase8_sketch_intent_8bar` | `creo` | 未测 | — | — | — | — | — |
+| `phase8_sketch_intent_8bar` | `solidworks` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_Solidworks_Mechdog 0.36.0` |
+| `phase8_sketch_intent_8bar` | `freecad` | 未测 | — | — | — | — | — |
 | `route2_complex_cases` | `catia` | 15 | 13/15 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
 | `route2_complex_cases` | `creo` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1`、`MCP_CREO_MechDog 0.141.1` |
 | `route2_complex_cases` | `solidworks` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1`、`MCP_Solidworks_Mechdog 0.35.2` |
@@ -56,6 +60,7 @@
 | `solidworks -> catia` | 3 | 3 | 3 | 0 | 0 | 0 |
 | `solidworks -> creo` | 3 | 3 | 3 | 0 | 0 | 0 |
 | `solidworks -> freecad` | 3 | 3 | 3 | 0 | 0 | 0 |
+| `solidworks -> solidworks` | 2 | 2 | 2 | 0 | 0 | 0 |
 
 ## 3. 特征替代等价边界台账（Feature Substitutions）
 
