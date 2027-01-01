@@ -1,7 +1,7 @@
 {
   "target": {
     "cad_version": "Creo Parametric 10.0.0.0",
-    "server": "MCP_CREO_MechDog 0.148.0",
+    "server": "MCP_CREO_MechDog 0.149.0",
     "crosscad_ir_package": "1.4.3"
   },
   "link": {
@@ -17,8 +17,8 @@
   "source_baseline": {
     "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_joint_arm_big.ir.json",
     "fixture_sha256": "d8509e16f5778952af1f46afda5bd172d9f6b789f123bc8efd956b5fcfabd3b3",
-    "initial_target_file_sha256": "68695a89ae4b7e406535788901e151e822d220e6f27589db9cef1a6b86b521a1",
-    "l3_evidence_ref": "evidence/creo/20270101-sw_8bar_elevator_assembly_v14-solidworks-creo.json"
+    "initial_target_file_sha256": "6c58f49d8b1f2abdf71a4e41bdfa6fb37ff17a2c6cacbd955ceccf2b59e7bf19",
+    "l3_evidence_ref": "evidence/creo/20270101-sw_8bar_elevator_assembly_v14-solidworks-creo-v01490.json"
   },
   "step_index": 1,
   "previous_trial_id": null,
@@ -44,7 +44,7 @@
       "parameter:dimensions[0].value",
       "D3@Sketch1",
       "Creo:N1.d3_sketch1_8bar_elevator",
-      "section_dimension_id:9"
+      "section_dimension_id:10"
     ],
     "unresolved_reason": null,
     "readback_before": 0.004
@@ -55,7 +55,7 @@
     "regen_status": "current",
     "saved_reloaded": true,
     "readback_after": 0.0045,
-    "post_edit_target_file_sha256": "ce28833673f7361f041d3c2bf93b86c8d6fa9da19cd31619c1ccce94ce723da4",
+    "post_edit_target_file_sha256": "fda9933b4fa43fd39f37753b7af9fcbe8d08c51ff14e0d81b20f6fc3b2241386",
     "previous_file_preserved": true
   },
   "dependency_audit": {
@@ -64,7 +64,7 @@
       {
         "name": "volume_m3",
         "expected": 1.9867255344833365e-06,
-        "actual": 1.9861792260477116e-06,
+        "actual": 1.9867318641548808e-06,
         "unit": "m3",
         "tol": 1e-08,
         "passed": true
@@ -72,7 +72,7 @@
       {
         "name": "surface_area_m2",
         "expected": 0.0019020980696857737,
-        "actual": 0.0019016864227984682,
+        "actual": 0.0019020668809813705,
         "unit": "m2",
         "tol": 1e-06,
         "passed": true
@@ -80,10 +80,10 @@
       {
         "name": "outer_signed_area_m2",
         "expected": 0.0006575908588793506,
-        "actual": 0.0006576172512351931,
+        "actual": 0.0006577852552351936,
         "unit": "m2",
         "tol": 1e-07,
-        "passed": true
+        "passed": false
       }
     ],
     "invariants": [
@@ -121,8 +121,8 @@
       },
       {
         "name": "sketch_relations_retained",
-        "expected": 23,
-        "actual": 23,
+        "expected": 28,
+        "actual": 28,
         "passed": true,
         "scope": "local_feature",
         "measured_on_state": "post_reload"
@@ -154,7 +154,7 @@
       {
         "name": "face_count",
         "expected": 28,
-        "actual": 20,
+        "actual": 26,
         "passed": false,
         "scope": "topology_count",
         "measured_on_state": "post_reload"
@@ -162,7 +162,7 @@
       {
         "name": "edge_count",
         "expected": 68,
-        "actual": 52,
+        "actual": 78,
         "passed": false,
         "scope": "topology_count",
         "measured_on_state": "post_reload"
@@ -170,7 +170,7 @@
       {
         "name": "vertex_count",
         "expected": 40,
-        "actual": 44,
+        "actual": 52,
         "passed": false,
         "scope": "topology_count",
         "measured_on_state": "post_reload"
@@ -185,20 +185,20 @@
   "verdict": "geometry_only",
   "silent_loss_detected": false,
   "metrics": {
-    "volume_before_m3": 1.7347819380229936e-06,
-    "volume_after_m3": 1.9861792260477116e-06,
-    "surface_area_before_m2": 0.0017284197124903462,
-    "surface_area_after_m2": 0.0019016864227984682,
-    "outer_signed_area_before_m2": 0.0005782654824574367,
-    "outer_signed_area_after_m2": 0.0006576172512351931,
+    "volume_before_m3": 1.7353044571761203e-06,
+    "volume_after_m3": 1.9867318641548808e-06,
+    "surface_area_before_m2": 0.0017288201615158834,
+    "surface_area_after_m2": 0.0019020668809813705,
+    "outer_signed_area_before_m2": 0.0005784294864574371,
+    "outer_signed_area_after_m2": 0.0006577852552351936,
     "chirality_sign_before": 1,
     "chirality_sign_after": 1,
     "sketch_status_before": "active_regenerated",
     "sketch_status_after": "active_regenerated",
     "remaining_dof_before": null,
     "remaining_dof_after": null,
-    "sketch_relations_before": 23,
-    "sketch_relations_after": 23,
+    "sketch_relations_before": 28,
+    "sketch_relations_after": 28,
     "section_solve_codes": [
       -2,
       -2
@@ -213,24 +213,98 @@
     "fully_defined_sketches": 0,
     "constraints_source": 29,
     "constraints_exported": 26,
-    "constraints_retained": 16,
-    "constraints_rolled_back": 10,
+    "constraints_retained": 22,
+    "constraints_rolled_back": 4,
     "dimensions_source": 3,
     "dimensions_exported": 3,
     "dimensions_retained": 3,
     "dimensions_rolled_back": 0,
     "dropped_external_relations": 3,
     "dropped_unsupported_anchors": 3,
-    "auxiliary_added": 0
+    "auxiliary_added": 2
   },
   "diagnostics": [
     "Topology differs from SW. Counts use Creo surface/edge records and unique edge endpoints (1e-6 mm).",
     "Null definition-state comparison marks missing evidence, not proven regression. Post-reload N1 active, complete, section regeneration OK. Constraint identities/types/status/references unchanged. ProSectionSolve on detached copies returned PRO_TK_BAD_INPUTS (-2) both times; definition state and numeric DOF unavailable.",
-    "L3 assembly blocked. Intent metrics cover this independent build, including explicit rollbacks.",
-    "FEAT-197 removed e7 and e9 on import; original n1 fix constraints rolled back, no fix substituted."
+    "Both 2 um edges retained. Two auxiliary span dimensions preserve the measured straight lengths while changing the radius. Native fix unsupported and rolled back."
   ],
-  "run_at": "2027-01-01T04:12:04.079072+00:00",
-  "job_id": "51be2531c060444fa3e000cceda40682",
-  "initial_job_id": "e0513a4c9dd04c3b983872acb4cd00e9",
-  "notes": "Independent new part, same model revision 1 to 2. Save, erase, reload and inspect both revisions; no process restart. Single named dimension write. Signed area uses exact line/arc integrals on reloaded N1 copies in source e1 traversal direction. Native relation totals include system constraints. Geometry within SW trial tolerances; no claim of matching topology or remaining DOF."
+  "run_at": "2027-01-01T04:49:07.826082+00:00",
+  "job_id": "b5eea16962e74055b2fe9aaa572aa4a8",
+  "initial_job_id": "f69438c678cc4bbcb39350ccd3832303",
+  "notes": "Independent new part, same model revision 1 to 2. Save, erase, reload and inspect both revisions; no process restart. Single named dimension write. Signed area uses exact line/arc integrals on reloaded N1 copies in source e1 traversal direction. Native relation totals include system constraints. See per-indicator SW tolerances; no claim of matching topology or remaining DOF.",
+  "sketch_sandbox_receipts": [
+    {
+      "auxiliary_added": 2,
+      "auxiliary_spans": [
+        {
+          "entity": "e7",
+          "length_mm": 0.0019999999999988916,
+          "position": [
+            -15.5905971,
+            61.627460406
+          ]
+        },
+        {
+          "entity": "e8",
+          "length_mm": 66.00200000000001,
+          "position": [
+            -19.5905971,
+            57.627460406000004
+          ]
+        }
+      ],
+      "constraints_exported": 17,
+      "constraints_retained": 15,
+      "constraints_rolled_back": 2,
+      "dimensions_exported": 1,
+      "dimensions_retained": 1,
+      "dimensions_rolled_back": 0,
+      "fully_defined": false,
+      "rollback_events": [
+        {
+          "index": 15,
+          "kind": "constraint",
+          "reason": "unsupported_native_constraint_type",
+          "type": "fix"
+        },
+        {
+          "index": 16,
+          "kind": "constraint",
+          "reason": "unsupported_native_constraint_type",
+          "type": "fix"
+        }
+      ],
+      "rollback_tol_mm": 0.001,
+      "sandbox_enabled": true
+    },
+    {
+      "auxiliary_added": 0,
+      "auxiliary_spans": [],
+      "constraints_exported": 9,
+      "constraints_retained": 7,
+      "constraints_rolled_back": 2,
+      "dimensions_exported": 2,
+      "dimensions_retained": 2,
+      "dimensions_rolled_back": 0,
+      "fully_defined": false,
+      "rollback_events": [
+        {
+          "code": -18,
+          "index": 0,
+          "kind": "constraint",
+          "reason": "create_failed",
+          "type": "coincident"
+        },
+        {
+          "code": -18,
+          "index": 1,
+          "kind": "constraint",
+          "reason": "create_failed",
+          "type": "coincident"
+        }
+      ],
+      "rollback_tol_mm": 0.001,
+      "sandbox_enabled": true
+    }
+  ]
 }
