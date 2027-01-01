@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 181)
+        self.assertEqual(count, 182)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 174)
+            self.assertEqual(m["evidence_records"], 175)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["freecad -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
@@ -744,6 +744,31 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             ):
                 rep = cx.validate(json.loads((sw_mm_dir / rel).read_text(encoding="utf-8")))
                 self.assertTrue(rep.ok, msg=f"{rel}: {rep.errors}")
+            sw_8bar_dir = REPO_ROOT / "handoff/solidworks/sw_8bar_elevator_assembly_v14"
+            sw_8bar_manifest = json.loads((sw_8bar_dir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(sw_8bar_manifest["package_version"], "crosscad-package/1")
+            self.assertEqual(sw_8bar_manifest["package_schema"], "crosscad-package/1")
+            self.assertEqual(sw_8bar_manifest["kind"], "assembly")
+            self.assertEqual(sw_8bar_manifest["schema_version"], "crosscad-ir/1.4")
+            self.assertEqual(sw_8bar_manifest["source_cad"], "solidworks")
+            self.assertEqual(sw_8bar_manifest["component_count"], 23)
+            self.assertEqual(sw_8bar_manifest["mate_count"], 31)
+            self.assertEqual(len(sw_8bar_manifest["parts"]), 13)
+            self.assertEqual(sw_8bar_manifest["gaps"], [])
+            self.assertEqual(
+                sw_8bar_manifest["entry_sha256"],
+                cx.evidence.sha256_file(sw_8bar_dir / sw_8bar_manifest["entry"]),
+            )
+            self.assertEqual(
+                sw_8bar_manifest["baseline_sha256"],
+                cx.evidence.sha256_file(sw_8bar_dir / sw_8bar_manifest["baseline_file"]),
+            )
+            for prec in sw_8bar_manifest["parts"]:
+                self.assertEqual(prec["sha256"], cx.evidence.sha256_file(sw_8bar_dir / prec["path"]))
+                self.assertEqual(
+                    prec["baseline_sha256"],
+                    cx.evidence.sha256_file(sw_8bar_dir / prec["baseline_path"]),
+                )
             for fname, pkg_name in (
                 ("20261228-catia_block_with_var_fillet-catia_to_sw.json", "catia_block_with_var_fillet"),
                 ("20261228-catia_bolt_circle_flange-catia_to_sw.json", "catia_bolt_circle_flange"),

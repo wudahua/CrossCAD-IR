@@ -1,0 +1,103 @@
+{
+  "package_version": "crosscad-package/1",
+  "package_schema": "crosscad-package/1",
+  "kind": "assembly",
+  "schema_version": "crosscad-ir/1.4",
+  "source_cad": "solidworks",
+  "entry": "assemblies/8bar_elevator_assembly.ir.json",
+  "entry_sha256": "ff828fa76f401f609bef4cebe5b6148fc2016f5970bb23bab4cd96124e5bf054",
+  "assemblies": [
+    {
+      "path": "assemblies/8bar_elevator_assembly.ir.json",
+      "sha256": "ff828fa76f401f609bef4cebe5b6148fc2016f5970bb23bab4cd96124e5bf054"
+    }
+  ],
+  "parts": [
+    {
+      "path": "parts/8bar_elevator_base.ir.json",
+      "sha256": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+      "baseline_path": "parts/8bar_elevator_base.baseline.json",
+      "baseline_sha256": "5149c0c32a43f4639979baba8233f3cbd1bf643d66e69e95cbad3d07a54d279b"
+    },
+    {
+      "path": "parts/8bar_elevator_joint_arm_actuator.ir.json",
+      "sha256": "35c5c779252890ded2b650d372229cb4f3fc0ba448a3de433428b27d9b76abb0",
+      "baseline_path": "parts/8bar_elevator_joint_arm_actuator.baseline.json",
+      "baseline_sha256": "69b31e793885eb1d1961c2e0bb3a0726fdaf505a492a502b474c01f746daae1a"
+    },
+    {
+      "path": "parts/8bar_elevator_joint_arm_big.ir.json",
+      "sha256": "d8509e16f5778952af1f46afda5bd172d9f6b789f123bc8efd956b5fcfabd3b3",
+      "baseline_path": "parts/8bar_elevator_joint_arm_big.baseline.json",
+      "baseline_sha256": "054c55a6d92097c146e0a7f33677e4178625efd36beeec160b42ec621a419fc7"
+    },
+    {
+      "path": "parts/8bar_elevator_joint_arm_big2.ir.json",
+      "sha256": "53bc48932f6898ada4c93e3b0b3c9d22b263a21858ddb46549d5b58495f158bd",
+      "baseline_path": "parts/8bar_elevator_joint_arm_big2.baseline.json",
+      "baseline_sha256": "b312ceeb2385d7f25378d4b737010076ee786cdd80d4a52d1ceba4a0f8a43953"
+    },
+    {
+      "path": "parts/8bar_elevator_joint_arm_small.ir.json",
+      "sha256": "fcd35277b3aa7b2dc9b809a06808ac76979edf3604bf2b39c0ff046eaebfe201",
+      "baseline_path": "parts/8bar_elevator_joint_arm_small.baseline.json",
+      "baseline_sha256": "380c734c838218160ce0b07f644b7650c07a2f3b36032ed457a3b0eaa5f14e8d"
+    },
+    {
+      "path": "parts/8bar_elevator_joint_arm_triple.ir.json",
+      "sha256": "2c8471595d8ce05a0d432fc89e72119114fe3c9fa274f48a25c0638be65dcf36",
+      "baseline_path": "parts/8bar_elevator_joint_arm_triple.baseline.json",
+      "baseline_sha256": "9d5713028e6f3c07966bfdeb2242219a5d3829fa76e48e0252a740a4ff62dc8c"
+    },
+    {
+      "path": "parts/8bar_elevator_pivot_12.ir.json",
+      "sha256": "9c93f3ddfc1c7e89eeadba012711f2e6ffb3d8aa627e06a14c31afc95b4368d2",
+      "baseline_path": "parts/8bar_elevator_pivot_12.baseline.json",
+      "baseline_sha256": "32d9f1bbade0358e3656e413949a2b9f672d2014eb09a4c2ac30575063f96e61"
+    },
+    {
+      "path": "parts/8bar_elevator_pivot_18.ir.json",
+      "sha256": "48ee9a0fdefcebc91d29d4ff6acea39d3abd0a74f259e134eee978fb3c12a62b",
+      "baseline_path": "parts/8bar_elevator_pivot_18.baseline.json",
+      "baseline_sha256": "333b8f3e4ed26d91dda35a016681c2af269b0510d4b696c324e365e3f9cde9d9"
+    },
+    {
+      "path": "parts/8bar_elevator_pivot_26.ir.json",
+      "sha256": "61e97c1c028759c5e92c863193aefb943daeed2fcca792f3a5395fa96acdc6d6",
+      "baseline_path": "parts/8bar_elevator_pivot_26.baseline.json",
+      "baseline_sha256": "d68e9ef5f5d4ab45ca449f59a0caf405b4513f46c1bac4101b58ccbedf9c4aef"
+    },
+    {
+      "path": "parts/8bar_elevator_pivot_34.ir.json",
+      "sha256": "29f6efe747b86d1fe8f9e4ff65b933582685c8f64c8bdfcd54ae34f54b926a49",
+      "baseline_path": "parts/8bar_elevator_pivot_34.baseline.json",
+      "baseline_sha256": "3e0648397e6f6f44550e1578e337ea5547e3a2610acfe928bf3ae4d9af5f94f4"
+    },
+    {
+      "path": "parts/8bar_elevator_platform.ir.json",
+      "sha256": "6f22c808820d0b8d0cb5b0eea0a838b56e8cd40e8e96a6b4f3d5a8fde332839a",
+      "baseline_path": "parts/8bar_elevator_platform.baseline.json",
+      "baseline_sha256": "83b41754092fb6551fcac94fdbab155c7800b8c531236058b13e098d76350119"
+    },
+    {
+      "path": "parts/8bar_elevator_vertical_arm.ir.json",
+      "sha256": "440271a7f8ccc3261949f3bc7eec6e87a94cf04f6b0163c2e0e57f1a4c0a0a31",
+      "baseline_path": "parts/8bar_elevator_vertical_arm.baseline.json",
+      "baseline_sha256": "246701aec413d21d2d2f43911aed53851be2ce3cfd8aab5a4f84e362d95f7f37"
+    },
+    {
+      "path": "parts/8bar_elevator_washer.ir.json",
+      "sha256": "f201e76103945ed1470f85d1f323267df8466c418b5c5a223831dd15972a1b93",
+      "baseline_path": "parts/8bar_elevator_washer.baseline.json",
+      "baseline_sha256": "3f206d40ee38a7c8416a9fb3e92b1f4a2d4bff4976ae53e8b2152d7ae3f107b2"
+    }
+  ],
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "760f8c6efa542213abb10497f6a00b213e281861f51a74dee99bbddb0f0da709",
+  "subassembly_count": 0,
+  "component_count": 23,
+  "mate_count": 31,
+  "gaps": [],
+  "license": "MIT",
+  "source_notes": "Community CAD benchmark 8Bar_Elevator (13 parts / 23 instances / 31 mates) exported as pure Layer 1 crosscad-ir/1.4 JSON with Phase 8 sketch design intent for CrossCAD-IR MIT archiving (zero AGPL source, zero binary CAD)."
+}

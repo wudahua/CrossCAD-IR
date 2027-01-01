@@ -1,0 +1,65 @@
+{
+  "pilot_id": "phase8_sketch_intent_8bar",
+  "title": "Phase 8 Sketch Design-Intent L4 Edit Trials (8Bar_Elevator base & joint_arm_big)",
+  "status": "ready_for_quad_cad_trial",
+  "units": "SI (meters, m2, m3)",
+  "package_dir": "handoff/solidworks/sw_8bar_elevator_assembly_v14",
+  "required_receipt_schema": "crosscad-edit-trial/1",
+  "required_checks": [
+    "outer_contour_signed_area_chirality_sign_preserved",
+    "post_reload_sketch_status_or_dof_verified",
+    "design_intent_metrics_attached"
+  ],
+  "cases": [
+    {
+      "case_id": "phase8_8bar_base:width_d1",
+      "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_base.ir.json",
+      "fixture_sha256_lf": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+      "target_sketch": "n1",
+      "parameter": "driving_dimension(0.013m)",
+      "expected_before_m": 0.013,
+      "requested_value_m": 0.015,
+      "reference_solidworks": {
+        "volume_before_m3": 2.3068030657883062e-05,
+        "volume_after_m3": 2.4760030657883066e-05,
+        "surface_area_before_m2": 0.008339298530717954,
+        "surface_area_after_m2": 0.008527298530717957,
+        "outer_signed_area_before_m2": -0.0013066899999999997,
+        "outer_signed_area_after_m2": -0.0014006900000000002,
+        "chirality_sign": -1,
+        "sketch_status": "under_defined",
+        "topology_after": {
+          "bodies": 1,
+          "faces": 16,
+          "edges": 40,
+          "vertices": 24
+        }
+      }
+    },
+    {
+      "case_id": "phase8_8bar_joint_arm_big:radius_r1",
+      "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_joint_arm_big.ir.json",
+      "fixture_sha256_lf": "d8509e16f5778952af1f46afda5bd172d9f6b789f123bc8efd956b5fcfabd3b3",
+      "target_sketch": "n1",
+      "parameter": "driving_dimension(radius=0.004m)",
+      "expected_before_m": 0.004,
+      "requested_value_m": 0.0045,
+      "reference_solidworks": {
+        "volume_before_m3": 1.73530445937231e-06,
+        "volume_after_m3": 1.9867255344833365e-06,
+        "surface_area_before_m2": 0.0017288201615159016,
+        "surface_area_after_m2": 0.0019020980696857737,
+        "outer_signed_area_before_m2": 0.0005782736872729053,
+        "outer_signed_area_after_m2": 0.0006575908588793506,
+        "chirality_sign": 1,
+        "sketch_status": "under_defined",
+        "topology_after": {
+          "bodies": 1,
+          "faces": 28,
+          "edges": 68,
+          "vertices": 40
+        }
+      }
+    }
+  ]
+}
