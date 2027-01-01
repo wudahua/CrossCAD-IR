@@ -3,6 +3,29 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.5] - 2027-01-01
+
+> Non-breaking `A-patch` hardening release prompted by the 34-part + 89-component `dtv_complete` (All-Terrain Tracked Scooter) Layer 1 export & rebuild audit. **100% backward compatible with `@v1.4.0`–`@v1.4.4`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**
+
+### Added
+- **Non-Twisted Sweep & Curve-Pattern / Revolve Fail-Closed Guards (`C1` / `C2` / `C8`, `crosscad_ir/validate.py`, `crosscad_ir/normalize.py`)**:
+  - `sweep` / `surface_sweep`: recognized `twist_ctrl` / `twist_control_type`, validated `twist_angle`, and enforced **`GAP_UNSUPPORTED_SUBMODE`** when `|twist_angle| > 1e-12` or non-constant twist controls are requested (aligning validator with `profile-1.4.0.json`).
+  - `extrude`: added `thin_thickness2` to `KNOWN_NODE_KEYS["extrude"]`, validated positive `thin_thickness` / `thin_thickness2` (required for `two_direction`), and emitted `UNCALIBRATED_EXTRUDE_SUBMODE` warning when `thin=true`.
+  - `curve_pattern` / `revolve` / `linear_pattern`: flagged `curve_pattern.{tangent_to_curve,align_to_curve,offset_curve,flip}=true` and non-default `revolve.revolve_type` with `GAP_UNSUPPORTED_SUBMODE`; rejected `linear_pattern.flip=true` with `CROSSCAD_PROFILE_INVALID`; kept `geometry_pattern` undeclared so strict `verify_export` blocks silent omission.
+  - Added explicit transparent `normalize()` cleanup rules for harmless defaults only: `revolve.strip_default_revolve_type`, `linear_pattern.strip_noop_flip_false`, and `curve_pattern.strip_noop_false_flags`.
+- **Tightened Zero-Origin Anchor Verification (`C7`, `crosscad_ir/validate.py`, `codes/codes.json` `38 → 39`)**:
+  - Required non-empty `kind` for `origin_anchor_verified=true` at `[0,0,0]`, unit `dir` for `datum_plane`, unit `dir` + positive `radius` for `cylinder`/`circle`/`cone`, and positive `radius` for `sphere` (validating `dir` norm whenever provided).
+  - Added warning code **`ORIGIN_ANCHOR_AMBIGUOUS`** on assembly `mate` non-datum `kind="plane"` anchors at local `[0,0,0]`.
+- **Spec, Governance & Task Card Hardening (`C5` / `C6`)**:
+  - `spec/UNITS_AND_FRAMES.md` §3.1: added explicit `canonical_datum → sketch_frame` reversal truth table covering zero-offset datums, non-zero offset reference planes (`ref.datum + offset`), and planar B-Rep faces (`ref.face`).
+  - `spec/GOVERNANCE.md` §5.5: codified anti-silent-stripping rule for non-default geometric fields (`semantic_vs_metadata`).
+  - Updated `docs/tasks/任务卡_Phase8.5_野生装配体跨核防漏门禁与四端编译器缺陷清零.md` with Section 六 (`v1.4.5` guards & `[TO:SW] v0.36.4` `P1~P7` checklist) and `skills/crosscad-ir-author/` (`26 → 27` validator codes).
+- **Regression tests**: added `tests/test_v145_scooter_audit_guards.py`.
+
+### Changed
+- `crosscad_ir/__init__.py`, `schema/crosscad-ir.schema.json`, `schema/crosscad-evidence.schema.json`: bumped version / `$id` to `1.4.5`.
+- `README.md`, `tests/test_freecad_enum_v141.py`, `tests/test_v144_wild_leak_guards.py`, `tests/test_crosscad_ir.py`: bumped version badge, `@v1.4.5` install/release links, `codes/codes.json` count (`39`), and accepted version assertions.
+
 ## [1.4.4] - 2027-01-01
 
 > Non-breaking `A-patch` wild-model leak-guard & baseline-compatibility hardening release prompted by the 6-part + 1-assembly `gripper_assembly` cross-CAD feedback audit. **100% backward compatible with `@v1.4.0`–`@v1.4.3`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**

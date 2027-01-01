@@ -3,7 +3,7 @@
 | 项 | 内容 |
 | --- | --- |
 | **适用阶段** | Phase 8.5（在 Phase 8 `8Bar_Elevator` Wave 2 并行/收尾后立即执行） |
-| **治理基线** | `wudahua/CrossCAD-IR` **`@v1.4.4`**（非破坏性 `A-patch` 防漏补丁；零触碰冻结 `profiles/profile-1.{0..4}.0.json` 与 `conformance/` 58 件标准测试样件） |
+| **治理基线** | `wudahua/CrossCAD-IR` **`@v1.4.5`**（基于 `@v1.4.4` 防漏补丁追加全地形履带滑板车实测护栏；零触碰冻结 `profiles/profile-1.{0..4}.0.json` 与 `conformance/` 58 件标准测试样件） |
 | **实证靶标** | 外部反馈野生机械总成 `gripper_assembly`（6 个零件：`base`、`link`、`claw_finger`、`spider`、`bolt`、`nut` + 1 个装配 `gripper_assembly`） |
 | **协同总线** | 待 Wave 2（Issue #124）收官后在最新活跃 `collab-board` 派发；端侧汇报继续遵守 `[FROM:<本端>]` 短卡与 `final_reload` 证据底线 |
 
@@ -107,3 +107,21 @@
 - 锁定 `CrossCAD-IR @v1.4.4` 与端侧 40 位 Commit SHA；
 - `bolt`/`nut`/`spider` 拦截验证回执（确认未标定子字段零静默吞掉、错误体积绝不返回 `ok=true`）；
 - `base` / `link` / `claw_finger` / `gripper_assembly` 四核实机对比表（`final_reload` 体积、表面积、质心、包围盒误差及是否发生 `degraded`）。
+
+---
+
+## 六、`v1.4.5` 增补：全地形履带滑板车（34 零件 + 89 组件总成）实测护栏与 `[TO:SW] v0.36.4` 专项修复清单
+
+基于 34 零件 + 89 组件 / 179 配合野生重型总成（`dtv_complete`：`28/34 PASS_STRICT_EXTENDED`）的反馈审计，`CrossCAD-IR v1.4.5` 已补齐以下护栏：
+- **`C1` 扭转扫掠阻断**：`sweep` / `surface_sweep` 出现 `|twist_angle| > 1e-12` 或非恒定 `twist_ctrl` / `twist_control_type` / `orientation` 一律报 **`GAP_UNSUPPORTED_SUBMODE`**（与 `profile-1.4.0.json` 一致，封堵“无扭转直扫冒充 10 匝弹簧”）；
+- **`C2 / C8` 双向薄壁与阵列字段治理**：`extrude` 增补 `thin_thickness2`（`two_direction` 必填正数）并对 `thin=true` 发 `UNCALIBRATED_EXTRUDE_SUBMODE` 告警；`curve_pattern` 的 `tangent_to_curve`/`align_to_curve`/`offset_curve`/`flip=true` 及非默认 `revolve.revolve_type` 一律报 `GAP_UNSUPPORTED_SUBMODE`；`linear_pattern.flip=true` 报错；无害默认值（`revolve_type="one_direction"`、`flip=false`）由 `normalize()` 显式透明清理；
+- **`C7` 原点锚点核验收紧**：`origin_anchor_verified=true` 强制核验 `kind`（`datum_plane` 必填单位 `dir`；`cylinder`/`circle`/`cone` 必填单位 `dir` + 正 `radius`；`sphere` 必填正 `radius`）；装配 `mate` 非基准面局部原点平面锚点（`kind="plane"`）额外发 **`ORIGIN_ANCHOR_AMBIGUOUS`** 告警；
+- **`C5 / C6` 规范补强**：`spec/UNITS_AND_FRAMES.md §3.1` 增补非零偏移基准面换算真值表；`spec/GOVERNANCE.md §5.5` 写死“严禁导出收紧器静默剥离非默认几何语义字段”。
+
+### `[TO:SW]` `v0.36.4` 专项修复清单（`P1 ~ P7`）
+
+1. **`P1`（P0 回归 Bug · `Belt1-23 / Belt3-27 / Belt4-28`）**：恢复 `extrude(boss, end="mid_plane", thin=true)` 薄壁中面拉伸在 `v0.12.x` 的正常建模能力（当前 `v0.36.3` 原始 Layer-0 图直跑同样 `EXTRUSION_FAILED` 或偏侧）。
+2. **`P2`（P0 导出方向换算 · `blocchetto_anteriore / cylinder / piston`）**：`tighten_ir_to_profile` 对 `auto_generated=true` + `ref.datum`（无 `ref.face`）+ `dot(n_f, n_d) < -0.9` 的草图翻转 `extrude.reversed` 时，去掉 `|offset| <= 1e-9` 限制（严格对齐 `UNITS_AND_FRAMES.md §3.1`）。
+3. **`P3 / P4`（P0 反静默丢语义 · `spring × 3`）**：`tighten_ir_to_profile("1.4")` 遇 `|twist_angle| > 1e-12`、`twist_ctrl`、`tangent_to_curve=true`、`offset_curve=true`、`flip=true` 等非默认几何字段时**必须保留并 Fail-Closed 报 `GAP_UNSUPPORTED_SUBMODE`**，严禁静默删字段伪造 `gaps=[]`（无害 `revolve_type="one_direction"` 与 `flip=false` 可显式归一，`geometry_pattern` 放入 `extensions.solidworks`）。
+4. **`P6.2 / P6.3`（P0 装配分析回归）**：恢复 `save_analysis(assembly)` 输出装配 `ir.graph`；修复 `recipe.mates[].entities[].params[0:3]` 退化为组件原点 `[0,0,0]` 的回归（恢复真实配合面采样点，消除 40 个 `FAKE_ZERO_ANCHOR` / `ORIGIN_ANCHOR_AMBIGUOUS`）；`belt_chain` 与 `derived_from="belt"` 显式记入 `compatibility.json` `gaps[]`。
+5. **`P7`（P1 自动图可移植性）**：`puleggia` / `puleggia_drive` 自动图将中文命名引用 `revolve.axis_ref="基准轴1"` 解析为标准基准面交线 `axis: {"datums": ["top", "right"]}`（或草图 2D `axis`）。

@@ -259,8 +259,9 @@ class TestV144WildLeakGuards(unittest.TestCase):
                 undeclared = [w for w in rep.warnings if w["code"] == "UNDECLARED_VENDOR_FIELD"]
                 self.assertEqual(undeclared, [], msg=f"{path}: {undeclared}")
 
-    def test_version_is_144(self) -> None:
-        self.assertEqual(cx.__version__, "1.4.4")
+    def test_version_is_144_or_newer_patch(self) -> None:
+        self.assertTrue(cx.__version__.startswith("1.4."))
+        self.assertGreaterEqual(int(cx.__version__.split(".")[2]), 4)
 
 
 if __name__ == "__main__":
