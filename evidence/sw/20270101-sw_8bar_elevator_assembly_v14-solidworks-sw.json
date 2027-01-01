@@ -19,7 +19,7 @@
   "metrics": {
     "volume_rel": 7.604060743708408e-13,
     "surface_area_rel": 1.1564048160679207e-12,
-    "bbox_abs_m": 0.0,
+    "bbox_abs_m": 9.999999994736442e-10,
     "cg_dist_m": 3.122301428909863e-10,
     "principal_inertia_rel": null,
     "principal_axis_deg": null
@@ -412,10 +412,10 @@
       "parts/8bar_elevator_washer.ir.json": "f201e76103945ed1470f85d1f323267df8466c418b5c5a223831dd15972a1b93"
     }
   },
-  "baseline_sha256": "760f8c6efa542213abb10497f6a00b213e281861f51a74dee99bbddb0f0da709",
+  "baseline_sha256": "5b6af824656bb11ac3e0f50a197dbf5dcf358fc2847be857b4e5e97dc53057be",
   "gaps": [],
   "warnings": [],
-  "notes": "Phase 8 Step 8.4 Wave 1 live SolidWorks 32.4.0 (SW2024 SP4) final_reload assembly rebuild from pure Layer 1 handoff/solidworks/sw_8bar_elevator_assembly_v14 (13 parts / 19 sketches / 23 instances / 31 mates: 29 coincident circle-circle, 1 concentric, 1 angle 25 deg). 54/54 nodes COMPLETED in 273.45s; max_pose_trans=1.0e-9 m, max_pose_rot=0.00252 deg; 19-sketch design_intent_metrics aggregated from MCP_Solidworks_Mechdog v0.36.0.",
+  "notes": "Phase 8 Step 8.4 Wave 1 live SolidWorks 32.4.0 (SW2024 SP4) final_reload assembly rebuild from pure Layer 1 handoff/solidworks/sw_8bar_elevator_assembly_v14 (13 parts / 19 sketches / 23 instances / 31 mates: 29 coincident circle-circle, 1 concentric, 1 angle 25 deg). 54/54 nodes COMPLETED in 273.45s; max_pose_trans=1.0e-9 m, max_pose_rot=0.00252 deg; 19-sketch design_intent_metrics aggregated from MCP_Solidworks_Mechdog v0.36.0. World-space tight bbox calibrated via live SW2024 IBody2.GetExtremePoint (component_extreme_point_world_tight, 23/23 leaves, fallback=0); rebuilt vs source bbox_abs_m=1.0e-9 m.",
   "run_at": "2027-01-01T01:56:15+00:00",
   "operator": "agent:antigravity@sw2024-sp4"
 }
