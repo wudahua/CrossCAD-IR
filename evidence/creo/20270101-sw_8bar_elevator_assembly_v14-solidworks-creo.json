@@ -1,0 +1,900 @@
+{
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.148.0",
+    "crosscad_ir_package": "1.4.3"
+  },
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "operator": "agent:codex@creo10",
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
+  "fixture_sha256": "ff828fa76f401f609bef4cebe5b6148fc2016f5970bb23bab4cd96124e5bf054",
+  "baseline_sha256": "760f8c6efa542213abb10497f6a00b213e281861f51a74dee99bbddb0f0da709",
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "assembly",
+  "result": "GAP",
+  "saved_file_reloaded_and_verified": false,
+  "metrics": {
+    "volume_rel": null,
+    "surface_area_rel": null,
+    "bbox_abs_m": null,
+    "cg_dist_m": null,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "design_intent_metrics": {
+    "sketches_total": 19,
+    "fully_defined_sketches": 0,
+    "constraints_source": 227,
+    "constraints_exported": 205,
+    "constraints_retained": 103,
+    "constraints_rolled_back": 50,
+    "dimensions_source": 44,
+    "dimensions_exported": 37,
+    "dimensions_retained": 23,
+    "dimensions_rolled_back": 2,
+    "dropped_external_relations": 28,
+    "dropped_unsupported_anchors": 22,
+    "auxiliary_added": 0
+  },
+  "reloaded_design_intent_metrics": {
+    "sketches_total": 14,
+    "fully_defined_sketches": 0,
+    "constraints_source": 144,
+    "constraints_exported": 129,
+    "constraints_retained": 89,
+    "constraints_rolled_back": 40,
+    "dimensions_source": 26,
+    "dimensions_exported": 23,
+    "dimensions_retained": 21,
+    "dimensions_rolled_back": 2,
+    "dropped_external_relations": 18,
+    "dropped_unsupported_anchors": 15,
+    "auxiliary_added": 0
+  },
+  "part_results": {
+    "base": {
+      "job_id": "96b5def50e684054ad00c98e45c2b60a",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 22,
+        "constraints_exported": 19,
+        "constraints_retained": 19,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 10,
+        "dimensions_exported": 7,
+        "dimensions_retained": 5,
+        "dimensions_rolled_back": 2,
+        "dropped_external_relations": 6,
+        "dropped_unsupported_anchors": 3,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "5149c0c32a43f4639979baba8233f3cbd1bf643d66e69e95cbad3d07a54d279b",
+      "actual": {
+        "volume_m3": 2.3068030632744103e-05,
+        "surface_area_m2": 0.00833929853083294,
+        "center_of_mass_m": [
+          -0.021365248987045712,
+          -0.002560457751200289,
+          0.009
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.05267,
+            -0.018539999999999994,
+            0.0
+          ],
+          "max": [
+            0.04263000000000001,
+            0.03576,
+            0.018
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 6.771301963372097e-06,
+          "Ixy": 5.49415331406701e-06,
+          "Ixz": 0.0,
+          "Iyy": 1.746629548330693e-05,
+          "Iyz": 0.0,
+          "Izz": 2.2991923791945487e-05,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "PASS_CORE_STRICT",
+      "metrics": {
+        "volume_rel": 1.0897751027608164e-09,
+        "surface_area_rel": 1.3788051325255947e-11,
+        "bbox_abs_m": 4.000000000010939e-06,
+        "cg_dist_m": 4.551182562244093e-06,
+        "principal_inertia_rel": 3.868576554069376e-08,
+        "principal_axis_deg": 6.990012844256071e-08
+      }
+    },
+    "joint_arm_actuator": {
+      "job_id": "5be48ce0cc5a44f1a5777fd5a32919dc",
+      "saved_file_reloaded_and_verified": false,
+      "design_intent_metrics": {
+        "sketches_total": 2,
+        "fully_defined_sketches": 0,
+        "constraints_source": 27,
+        "constraints_exported": 24,
+        "constraints_retained": 14,
+        "constraints_rolled_back": 10,
+        "dimensions_source": 2,
+        "dimensions_exported": 2,
+        "dimensions_retained": 2,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 3,
+        "dropped_unsupported_anchors": 3,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "69b31e793885eb1d1961c2e0bb3a0726fdaf505a492a502b474c01f746daae1a",
+      "verdict": "FAIL",
+      "reason": "Extrude cut failed to regenerate and removed no material. Creo left the cut feature in non-active status (ProFeatStatus=6); this indicates a kernel boolean/regeneration failure (such as a tangent end cap, coplanar boundary, or complex fillet intersection) rather than necessarily missing material. Adjust the sketch offs",
+      "removed_segments": [
+        {
+          "name": "e7",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            131.625460406
+          ],
+          "bridged_endpoints": []
+        },
+        {
+          "name": "e9",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            -12.374539594
+          ],
+          "bridged_endpoints": []
+        }
+      ],
+      "solved_n1_max_endpoint_gap_mm": 0.0
+    },
+    "joint_arm_big": {
+      "job_id": "89cc9b9e148946108899b8d83f3ac65e",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 2,
+        "fully_defined_sketches": 0,
+        "constraints_source": 29,
+        "constraints_exported": 26,
+        "constraints_retained": 16,
+        "constraints_rolled_back": 10,
+        "dimensions_source": 3,
+        "dimensions_exported": 3,
+        "dimensions_retained": 3,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 3,
+        "dropped_unsupported_anchors": 3,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "054c55a6d92097c146e0a7f33677e4178625efd36beeec160b42ec621a419fc7",
+      "actual": {
+        "volume_m3": 1.7347819380229936e-06,
+        "surface_area_m2": 0.0017284197124903462,
+        "center_of_mass_m": [
+          -0.015589974571111026,
+          0.024630076050025894,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.019590000000000007,
+            -0.012369999999999994,
+            -0.002
+          ],
+          "max": [
+            -0.01159,
+            0.061630000000000004,
+            0.002
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 7.584863249544037e-07,
+          "Ixy": 3.4493301133625204e-13,
+          "Ixz": 0.0,
+          "Iyy": 1.0829624614182031e-08,
+          "Iyz": 1.8863834896559588e-13,
+          "Izz": 7.663619305276623e-07,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "FAIL",
+      "metrics": {
+        "volume_rel": 0.0003011122033913819,
+        "surface_area_rel": 0.00023163139490723505,
+        "bbox_abs_m": 5.000000000006735e-06,
+        "cg_dist_m": 3.6384162106827733e-06,
+        "principal_inertia_rel": 0.00038247157393819195,
+        "principal_axis_deg": 3.0056206883895325e-05
+      },
+      "removed_segments": [
+        {
+          "name": "e7",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            61.627460406
+          ],
+          "bridged_endpoints": []
+        },
+        {
+          "name": "e9",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            -12.374539594
+          ],
+          "bridged_endpoints": []
+        }
+      ],
+      "solved_n1_max_endpoint_gap_mm": 0.0
+    },
+    "joint_arm_big2": {
+      "job_id": "25a0fdc0e1af4740b8560f2b4d0b4630",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 2,
+        "fully_defined_sketches": 0,
+        "constraints_source": 29,
+        "constraints_exported": 26,
+        "constraints_retained": 16,
+        "constraints_rolled_back": 10,
+        "dimensions_source": 1,
+        "dimensions_exported": 1,
+        "dimensions_retained": 1,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 3,
+        "dropped_unsupported_anchors": 3,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "b312ceeb2385d7f25378d4b737010076ee786cdd80d4a52d1ceba4a0f8a43953",
+      "actual": {
+        "volume_m3": 1.9796132413323407e-06,
+        "surface_area_m2": 0.0019528643928639977,
+        "center_of_mass_m": [
+          -0.015590005030208553,
+          0.029730499163626443,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.019590000000000007,
+            -0.012369999999999994,
+            -0.002
+          ],
+          "max": [
+            -0.01159,
+            0.07183,
+            0.002
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 1.1258932094820767e-06,
+          "Ixy": -2.7339141024276615e-13,
+          "Ixz": 0.0,
+          "Iyy": 1.2319323151446693e-08,
+          "Iyz": 1.732405496078684e-12,
+          "Izz": 1.1348911760472874e-06,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "FAIL",
+      "metrics": {
+        "volume_rel": 0.00030418845304340725,
+        "surface_area_rel": 0.00020739220521135145,
+        "bbox_abs_m": 5.000000000006735e-06,
+        "cg_dist_m": 4.0620060101546655e-06,
+        "principal_inertia_rel": 0.0004016324758062662,
+        "principal_axis_deg": 8.95334350318526e-05
+      },
+      "removed_segments": [
+        {
+          "name": "e7",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            71.827460406
+          ],
+          "bridged_endpoints": []
+        },
+        {
+          "name": "e9",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            -12.374539594
+          ],
+          "bridged_endpoints": []
+        }
+      ],
+      "solved_n1_max_endpoint_gap_mm": 0.0
+    },
+    "joint_arm_small": {
+      "job_id": "ddd429ed76d645ebb1fccdfc493eb425",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 2,
+        "fully_defined_sketches": 0,
+        "constraints_source": 30,
+        "constraints_exported": 27,
+        "constraints_retained": 17,
+        "constraints_rolled_back": 10,
+        "dimensions_source": 3,
+        "dimensions_exported": 3,
+        "dimensions_retained": 3,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 3,
+        "dropped_unsupported_anchors": 3,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "380c734c838218160ce0b07f644b7650c07a2f3b36032ed457a3b0eaa5f14e8d",
+      "actual": {
+        "volume_m3": 6.667908135592358e-07,
+        "surface_area_m2": 0.0007494463053638575,
+        "center_of_mass_m": [
+          -0.015589974381202517,
+          0.00238006413626059,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.01959000000000001,
+            -0.012369999999999999,
+            -0.002
+          ],
+          "max": [
+            -0.01159,
+            0.017130000000000003,
+            0.002
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 4.438788303133715e-08,
+          "Ixy": 1.2693881929590135e-13,
+          "Ixz": 0.0,
+          "Iyy": 4.332735764787071e-09,
+          "Iyz": 0.0,
+          "Izz": 4.736858022679578e-08,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "FAIL",
+      "metrics": {
+        "volume_rel": 0.0003697630614417511,
+        "surface_area_rel": 0.0002612661908557773,
+        "bbox_abs_m": 5.000000000001531e-06,
+        "cg_dist_m": 3.6320451317576354e-06,
+        "principal_inertia_rel": 0.0005888293397374375,
+        "principal_axis_deg": 0.0001815761293681544
+      },
+      "removed_segments": [
+        {
+          "name": "e7",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            17.127460406
+          ],
+          "bridged_endpoints": []
+        },
+        {
+          "name": "e9",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            -12.374539594
+          ],
+          "bridged_endpoints": []
+        }
+      ],
+      "solved_n1_max_endpoint_gap_mm": 0.0
+    },
+    "joint_arm_triple": {
+      "job_id": "dd308b8d15c94413bbedad54cc9b0595",
+      "saved_file_reloaded_and_verified": false,
+      "design_intent_metrics": {
+        "sketches_total": 2,
+        "fully_defined_sketches": 0,
+        "constraints_source": 25,
+        "constraints_exported": 25,
+        "constraints_retained": 0,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 6,
+        "dimensions_exported": 3,
+        "dimensions_retained": 0,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 2,
+        "dropped_unsupported_anchors": 0,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "9d5713028e6f3c07966bfdeb2242219a5d3829fa76e48e0252a740a4ff62dc8c",
+      "verdict": "FAIL",
+      "reason": "Toolkit call RegenerateSolvedSketch failed with code -2 during execute_sketch"
+    },
+    "pivot_12": {
+      "job_id": "51f201d2dd9a4ccca4aa99fafd732d3c",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 1,
+        "constraints_exported": 1,
+        "constraints_retained": 1,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 1,
+        "dimensions_exported": 1,
+        "dimensions_retained": 1,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "32d9f1bbade0358e3656e413949a2b9f672d2014eb09a4c2ac30575063f96e61",
+      "actual": {
+        "volume_m3": 1.5079644737231008e-07,
+        "surface_area_m2": 0.00017592918860102842,
+        "center_of_mass_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.002,
+            -0.0019999999999999996,
+            -0.006
+          ],
+          "max": [
+            0.002,
+            0.002000000000000003,
+            0.006
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 1.9603536564668063e-09,
+          "Ixy": 0.0,
+          "Ixz": 0.0,
+          "Iyy": 1.9603539752132556e-09,
+          "Iyz": 0.0,
+          "Izz": 3.015928947446201e-10,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "PASS_CORE_STRICT",
+      "metrics": {
+        "volume_rel": 0.0,
+        "surface_area_rel": 0.0,
+        "bbox_abs_m": 3.0357660829594124e-18,
+        "cg_dist_m": 3.5514144520901424e-19,
+        "principal_inertia_rel": 8.12981942317429e-08,
+        "principal_axis_deg": 0.0
+      }
+    },
+    "pivot_18": {
+      "job_id": "41ce7f38a87140aca378d7e2094074b5",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 1,
+        "constraints_exported": 1,
+        "constraints_retained": 1,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 1,
+        "dimensions_exported": 1,
+        "dimensions_retained": 1,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "333b8f3e4ed26d91dda35a016681c2af269b0510d4b696c324e365e3f9cde9d9",
+      "actual": {
+        "volume_m3": 2.2619467105846512e-07,
+        "surface_area_m2": 0.0002513274122871834,
+        "center_of_mass_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.002,
+            -0.0019999999999999996,
+            -0.009
+          ],
+          "max": [
+            0.002,
+            0.002000000000000003,
+            0.009
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 6.333450550577187e-09,
+          "Ixy": 0.0,
+          "Ixz": 0.0,
+          "Iyy": 6.333451028696862e-09,
+          "Iyz": 0.0,
+          "Izz": 4.523893421169303e-10,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "PASS_CORE_STRICT",
+      "metrics": {
+        "volume_rel": 0.0,
+        "surface_area_rel": 0.0,
+        "bbox_abs_m": 3.0357660829594124e-18,
+        "cg_dist_m": 9.266816499240248e-20,
+        "principal_inertia_rel": 3.774559089735124e-08,
+        "principal_axis_deg": 0.0
+      }
+    },
+    "pivot_26": {
+      "job_id": "e677841676c54ab99547444276d999b5",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 1,
+        "constraints_exported": 1,
+        "constraints_retained": 1,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 1,
+        "dimensions_exported": 1,
+        "dimensions_retained": 1,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "d68e9ef5f5d4ab45ca449f59a0caf405b4513f46c1bac4101b58ccbedf9c4aef",
+      "actual": {
+        "volume_m3": 3.2672563597333854e-07,
+        "surface_area_m2": 0.0003518583772020569,
+        "center_of_mass_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.002,
+            -0.0019999999999999996,
+            -0.013
+          ],
+          "max": [
+            0.002,
+            0.002000000000000003,
+            0.013
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 1.873226945049609e-08,
+          "Ixy": 0.0,
+          "Ixz": 0.0,
+          "Iyy": 1.8732270141113398e-08,
+          "Iyz": 0.0,
+          "Izz": 6.534512719466771e-10,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "PASS_CORE_STRICT",
+      "metrics": {
+        "volume_rel": 3.240612512433139e-16,
+        "surface_area_rel": 3.081359554679282e-16,
+        "bbox_abs_m": 3.0357660829594124e-18,
+        "cg_dist_m": 2.5334239113924774e-18,
+        "principal_inertia_rel": 1.8433893739209846e-08,
+        "principal_axis_deg": 0.0
+      }
+    },
+    "pivot_34": {
+      "job_id": "357bbf8f1aa24a309a75da3c1d93fc80",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 1,
+        "constraints_exported": 1,
+        "constraints_retained": 1,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 1,
+        "dimensions_exported": 1,
+        "dimensions_retained": 1,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "3e0648397e6f6f44550e1578e337ea5547e3a2610acfe928bf3ae4d9af5f94f4",
+      "actual": {
+        "volume_m3": 4.272566008882119e-07,
+        "surface_area_m2": 0.00045238934211693014,
+        "center_of_mass_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.002,
+            -0.0019999999999999996,
+            -0.017
+          ],
+          "max": [
+            0.002,
+            0.002000000000000003,
+            0.017
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 4.158630348728365e-08,
+          "Ixy": 1.743764906913247e-14,
+          "Ixz": 0.0,
+          "Iyy": 4.158631481895493e-08,
+          "Iyz": 0.0,
+          "Izz": 8.545132017764239e-10,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "PASS_CORE_STRICT",
+      "metrics": {
+        "volume_rel": 0.0,
+        "surface_area_rel": 3.594919480459161e-16,
+        "bbox_abs_m": 3.0357660829594124e-18,
+        "cg_dist_m": 9.26681649924025e-20,
+        "principal_inertia_rel": 4.4089099650114433e-07,
+        "principal_axis_deg": 0.0
+      }
+    },
+    "platform": {
+      "job_id": null,
+      "saved_file_reloaded_and_verified": false,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 31,
+        "constraints_exported": 27,
+        "constraints_retained": 0,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 10,
+        "dimensions_exported": 9,
+        "dimensions_retained": 0,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 5,
+        "dropped_unsupported_anchors": 4,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "83b41754092fb6551fcac94fdbab155c7800b8c531236058b13e098d76350119",
+      "verdict": "GAP",
+      "reason": "Compiled Creo operation validation failed: operations[1]: Solid extrude profile rejected: detected 2 closed contour(s), 1 open contour(s) and 15 curve entities; [open] an open contour (endpoints are not closed within 0.0001 mm) (e1/e16/e6/e10/e3/e11/e12/e13/e4/e9/e5/e18/e2) near (-0.001, -56) mm. Open endpoints: e1.end built=[-0.001, -56] vs e2.start=[0.001, -56] (delta_mm=0.002); e2.start built=[0.001, -56] vs e1.end=[-0.001, -56] (delta_mm=0.00"
+    },
+    "vertical_arm": {
+      "job_id": "3b962f7557634783a8cca4fd6a977072",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 2,
+        "fully_defined_sketches": 0,
+        "constraints_source": 29,
+        "constraints_exported": 26,
+        "constraints_retained": 16,
+        "constraints_rolled_back": 10,
+        "dimensions_source": 3,
+        "dimensions_exported": 3,
+        "dimensions_retained": 3,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 3,
+        "dropped_unsupported_anchors": 3,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "246701aec413d21d2d2f43911aed53851be2ce3cfd8aab5a4f84e362d95f7f37",
+      "actual": {
+        "volume_m3": 2.2815592377325617e-06,
+        "surface_area_m2": 0.0015130273930223747,
+        "center_of_mass_m": [
+          -0.015589998823712354,
+          0.005380005295742782,
+          4.936772691641157e-08
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.01959000000000001,
+            -0.012369999999999994,
+            -0.005
+          ],
+          "max": [
+            -0.01159,
+            0.023129999999999998,
+            0.005
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 2.2147464588087337e-07,
+          "Ixy": 5.036160417948851e-13,
+          "Ixz": 0.0,
+          "Iyy": 2.9114161466933973e-08,
+          "Iyz": 0.0,
+          "Izz": 2.1740049652786492e-07,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "FAIL",
+      "metrics": {
+        "volume_rel": 0.00036483348930565514,
+        "surface_area_rel": 0.00018480270543209614,
+        "bbox_abs_m": 5.000000000006735e-06,
+        "cg_dist_m": 3.581990986621292e-06,
+        "principal_inertia_rel": 0.0005412378997021132,
+        "principal_axis_deg": 0.0003303742869882197
+      },
+      "removed_segments": [
+        {
+          "name": "e7",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            23.127460406
+          ],
+          "bridged_endpoints": []
+        },
+        {
+          "name": "e9",
+          "length_mm": 0.002,
+          "collapsed_to": [
+            -15.5895971,
+            -12.374539594
+          ],
+          "bridged_endpoints": []
+        }
+      ],
+      "solved_n1_max_endpoint_gap_mm": 0.0
+    },
+    "washer": {
+      "job_id": "38ad3b6ea78b419db5907a452e950b09",
+      "saved_file_reloaded_and_verified": true,
+      "design_intent_metrics": {
+        "sketches_total": 1,
+        "fully_defined_sketches": 0,
+        "constraints_source": 1,
+        "constraints_exported": 1,
+        "constraints_retained": 1,
+        "constraints_rolled_back": 0,
+        "dimensions_source": 2,
+        "dimensions_exported": 2,
+        "dimensions_retained": 2,
+        "dimensions_rolled_back": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "auxiliary_added": 0
+      },
+      "baseline_sha256": "3f206d40ee38a7c8416a9fb3e92b1f4a2d4bff4976ae53e8b2152d7ae3f107b2",
+      "actual": {
+        "volume_m3": 1.5079644737231008e-07,
+        "surface_area_m2": 0.0002261946710584651,
+        "center_of_mass_m": [
+          0.0,
+          0.0,
+          0.002
+        ],
+        "tight_bbox_m": {
+          "min": [
+            -0.004,
+            -0.003999999999999999,
+            0.0
+          ],
+          "max": [
+            0.004,
+            0.004000000000000003,
+            0.004
+          ]
+        },
+        "inertia_com_kg_m2": {
+          "Ixx": 9.55044245313559e-10,
+          "Ixy": 0.0,
+          "Ixz": 0.0,
+          "Iyy": 9.55044088069035e-10,
+          "Iyz": 0.0,
+          "Izz": 1.5079644737231005e-09,
+          "inertia_product_sign": "physics_tensor"
+        }
+      },
+      "verdict": "PASS_CORE_STRICT",
+      "metrics": {
+        "volume_rel": 0.0,
+        "surface_area_rel": 0.0,
+        "bbox_abs_m": 2.6020852139652106e-18,
+        "cg_dist_m": 2.1622571831560577e-19,
+        "principal_inertia_rel": 5.213800693146691e-08,
+        "principal_axis_deg": 0.0
+      }
+    }
+  },
+  "assembly_metrics": {
+    "component_pose_errors": [],
+    "component_count": 23,
+    "blocked_instances": [
+      "platform_1",
+      "joint_arm_actuator_1",
+      "joint_arm_triple_1",
+      "joint_arm_actuator_2",
+      "joint_arm_triple_2"
+    ],
+    "part_sha256_map": {
+      "parts/8bar_elevator_base.ir.json": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+      "parts/8bar_elevator_joint_arm_actuator.ir.json": "35c5c779252890ded2b650d372229cb4f3fc0ba448a3de433428b27d9b76abb0",
+      "parts/8bar_elevator_joint_arm_big.ir.json": "d8509e16f5778952af1f46afda5bd172d9f6b789f123bc8efd956b5fcfabd3b3",
+      "parts/8bar_elevator_joint_arm_big2.ir.json": "53bc48932f6898ada4c93e3b0b3c9d22b263a21858ddb46549d5b58495f158bd",
+      "parts/8bar_elevator_joint_arm_small.ir.json": "fcd35277b3aa7b2dc9b809a06808ac76979edf3604bf2b39c0ff046eaebfe201",
+      "parts/8bar_elevator_joint_arm_triple.ir.json": "2c8471595d8ce05a0d432fc89e72119114fe3c9fa274f48a25c0638be65dcf36",
+      "parts/8bar_elevator_pivot_12.ir.json": "9c93f3ddfc1c7e89eeadba012711f2e6ffb3d8aa627e06a14c31afc95b4368d2",
+      "parts/8bar_elevator_pivot_18.ir.json": "48ee9a0fdefcebc91d29d4ff6acea39d3abd0a74f259e134eee978fb3c12a62b",
+      "parts/8bar_elevator_pivot_26.ir.json": "61e97c1c028759c5e92c863193aefb943daeed2fcca792f3a5395fa96acdc6d6",
+      "parts/8bar_elevator_pivot_34.ir.json": "29f6efe747b86d1fe8f9e4ff65b933582685c8f64c8bdfcd54ae34f54b926a49",
+      "parts/8bar_elevator_platform.ir.json": "6f22c808820d0b8d0cb5b0eea0a838b56e8cd40e8e96a6b4f3d5a8fde332839a",
+      "parts/8bar_elevator_vertical_arm.ir.json": "440271a7f8ccc3261949f3bc7eec6e87a94cf04f6b0163c2e0e57f1a4c0a0a31",
+      "parts/8bar_elevator_washer.ir.json": "f201e76103945ed1470f85d1f323267df8466c418b5c5a223831dd15972a1b93"
+    },
+    "constraint_summary": {
+      "total": 31,
+      "solved": 0,
+      "failed": 0,
+      "gapped": 31,
+      "gap_ids": [
+        "mate_coincident23",
+        "mate_coincident24",
+        "mate_coincident25",
+        "mate_coincident26",
+        "mate_coincident27",
+        "mate_coincident28",
+        "mate_coincident29",
+        "mate_coincident30",
+        "mate_coincident31",
+        "mate_coincident32",
+        "mate_coincident33",
+        "mate_coincident34",
+        "mate_coincident35",
+        "mate_coincident36",
+        "mate_coincident37",
+        "mate_coincident38",
+        "mate_coincident39",
+        "mate_coincident40",
+        "mate_coincident41",
+        "mate_coincident42",
+        "mate_coincident43",
+        "mate_coincident47",
+        "mate_coincident48",
+        "mate_coincident49",
+        "mate_coincident51",
+        "mate_coincident52",
+        "mate_coincident53",
+        "mate_coincident54",
+        "mate_coincident55",
+        "mate_concentric1",
+        "mate_angle3"
+      ]
+    }
+  },
+  "gaps": [
+    "joint_arm_actuator n4 cut failed (ProFeatStatus=6)",
+    "joint_arm_triple n1 RegenerateSolvedSketch -2",
+    "platform n2 SKETCH_OPEN_CONTOUR 0.002 mm",
+    "Missing part models prevent assembly submission, reload, pose and mate verification."
+  ],
+  "warnings": [
+    "No native intent receipt for 3 sketches (52 constraints and 12 dimensions unassessed).",
+    "Top-level execute_ir retention projection returned zeros. Counts aggregated from original native design_intent_receipt records using v0.148.0 aggregate_design_intent_metrics."
+  ],
+  "notes": "Phase 8 Step 8.4 Wave 2. Original IR, apply_sketch_intent=true. core_strict: base=PASS_CORE_STRICT, joint_arm_actuator=FAIL, joint_arm_big=FAIL, joint_arm_big2=FAIL, joint_arm_small=FAIL, joint_arm_triple=FAIL, pivot_12=PASS_CORE_STRICT, pivot_18=PASS_CORE_STRICT, pivot_26=PASS_CORE_STRICT, pivot_34=PASS_CORE_STRICT, platform=GAP, vertical_arm=FAIL, washer=PASS_CORE_STRICT. 6/13 strict, 10/13 reloaded. R12 does not cure the four arm deviations: joint_arm_big, joint_arm_big2, joint_arm_small and vertical_arm have real 2 um e7/e9 connectors, removed by FEAT-197 (5 um auto threshold); solved n1 gaps zero but geometry differs. Actuator also loses both. Platform e17 removal opens a 2 um gap. No fabricated fix. Intent totals cover 19 input sketches; sandbox results from 16, including two actuator sketches before failed cut. Only 14 sketches belong to reloaded parts (see reloaded_design_intent_metrics). Assembly compiler returned MISSING_PART_REGISTRATION for five instances; no assembly result. Tight part boxes from reloaded line endpoints and analytic arc extrema, inertia at source density. No geometry-only control included. Separate coordinate-only control for triple reloaded (530f6e9d657d48a697529ba99cf10b85), without the requested intent. Native controls preserving short lines also failed on platform (e726e4d07e7149f0a517b81fbd91ef87) and actuator (2930979373a64d02b5dc368dca8cc7b9).",
+  "run_at": "2027-01-01T04:18:23.574438+00:00"
+}

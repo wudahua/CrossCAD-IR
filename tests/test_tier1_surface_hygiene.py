@@ -271,7 +271,7 @@ class TestTier1SurfaceHygiene(unittest.TestCase):
     def test_evidence_open_sheet_enforcement_and_legacy_audit(self) -> None:
         # 1. Default verify_dir stays 100% green on all historical evidence
         count, errs = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual((count, errs), (182, []))
+        self.assertEqual((count, errs), (183, []))
         self.assertEqual(cli_main(["evidence", "verify", str(REPO_ROOT / "evidence")]), 0)
 
         # 2. audit_evidence_completeness flags missing required metrics on historical open-sheet evidences

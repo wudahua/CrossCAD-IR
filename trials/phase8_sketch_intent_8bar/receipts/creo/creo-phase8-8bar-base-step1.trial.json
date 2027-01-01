@@ -1,0 +1,235 @@
+{
+  "target": {
+    "cad_version": "Creo Parametric 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.148.0",
+    "crosscad_ir_package": "1.4.3"
+  },
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "creo"
+  },
+  "operator": "agent:codex@creo10",
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-phase8-8bar-base-step1",
+  "case_id": "phase8_8bar_base:width_d1",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_base.ir.json",
+    "fixture_sha256": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+    "initial_target_file_sha256": "3f3e175090664f5df6233d9767e07b395a5c0c73610a7e988a1fe13054fe42c7",
+    "l3_evidence_ref": "evidence/creo/20270101-sw_8bar_elevator_assembly_v14-solidworks-creo.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n1",
+    "parameter": "dimensions[0].value",
+    "expected_before": 0.013,
+    "requested_value": 0.015,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n1.dimensions[0].value"
+    ],
+    "instance_path": null,
+    "configuration": null,
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n1",
+      "parameter:dimensions[0].value",
+      "D3@Sketch1",
+      "Creo:N1.d3_sketch1_8bar_elevator",
+      "section_dimension_id:19"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.013
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.015,
+    "post_edit_target_file_sha256": "a7ef8a089a3ad4842cfe621724e0c4413292225bdddf9ff63907821472a5828b",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.4760030657883066e-05,
+        "actual": 2.4760030625355266e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.008527298530717957,
+        "actual": 0.00852729853083294,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "outer_signed_area_m2",
+        "expected": -0.0014006900000000002,
+        "actual": -0.0014006899999999996,
+        "unit": "m2",
+        "tol": 1e-07,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "contour_chirality_sign",
+        "expected": -1,
+        "actual": -1,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "sketch_status_preserved",
+        "expected": "active_regenerated",
+        "actual": "active_regenerated",
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "sketch_definition_state_vs_sw",
+        "expected": "under_defined",
+        "actual": null,
+        "passed": false,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "sketch_constraint_ids_types_status_refs_preserved",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "sketch_relations_retained",
+        "expected": 37,
+        "actual": 37,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "sketch_driving_dims_retained",
+        "expected": 5,
+        "actual": 5,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "sketch_feature_id",
+        "expected": 40,
+        "actual": 40,
+        "passed": true,
+        "scope": "local_feature",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "scope": "topology_count",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "face_count",
+        "expected": 16,
+        "actual": 18,
+        "passed": false,
+        "scope": "topology_count",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "edge_count",
+        "expected": 40,
+        "actual": 48,
+        "passed": false,
+        "scope": "topology_count",
+        "measured_on_state": "post_reload"
+      },
+      {
+        "name": "vertex_count",
+        "expected": 24,
+        "actual": 32,
+        "passed": false,
+        "scope": "topology_count",
+        "measured_on_state": "post_reload"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n1.dimensions[0].value"
+    ],
+    "issue_class": "verification_gap"
+  },
+  "verdict": "geometry_only",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 2.3068030632744103e-05,
+    "volume_after_m3": 2.4760030625355266e-05,
+    "surface_area_before_m2": 0.00833929853083294,
+    "surface_area_after_m2": 0.00852729853083294,
+    "outer_signed_area_before_m2": -0.0013066899999999995,
+    "outer_signed_area_after_m2": -0.0014006899999999996,
+    "chirality_sign_before": -1,
+    "chirality_sign_after": -1,
+    "sketch_status_before": "active_regenerated",
+    "sketch_status_after": "active_regenerated",
+    "remaining_dof_before": null,
+    "remaining_dof_after": null,
+    "sketch_relations_before": 37,
+    "sketch_relations_after": 37,
+    "section_solve_codes": [
+      -2,
+      -2
+    ],
+    "section_regenerate_codes": [
+      0,
+      0
+    ]
+  },
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 22,
+    "constraints_exported": 19,
+    "constraints_retained": 19,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 10,
+    "dimensions_exported": 7,
+    "dimensions_retained": 5,
+    "dimensions_rolled_back": 2,
+    "dropped_external_relations": 6,
+    "dropped_unsupported_anchors": 3,
+    "auxiliary_added": 0
+  },
+  "diagnostics": [
+    "Topology differs from SW. Counts use Creo surface/edge records and unique edge endpoints (1e-6 mm).",
+    "Null definition-state comparison marks missing evidence, not proven regression. Post-reload N1 active, complete, section regeneration OK. Constraint identities/types/status/references unchanged. ProSectionSolve on detached copies returned PRO_TK_BAD_INPUTS (-2) both times; definition state and numeric DOF unavailable.",
+    "L3 assembly blocked. Intent metrics cover this independent build, including explicit rollbacks."
+  ],
+  "run_at": "2027-01-01T04:11:54.578518+00:00",
+  "job_id": "b93777ea92344ceaa1add8327c172f24",
+  "initial_job_id": "f176005b074543479c3a288762c8285c",
+  "notes": "Independent new part, same model revision 1 to 2. Save, erase, reload and inspect both revisions; no process restart. Single named dimension write. Signed area uses exact line/arc integrals on reloaded N1 copies in source e1 traversal direction. Native relation totals include system constraints. Geometry within SW trial tolerances; no claim of matching topology or remaining DOF."
+}
