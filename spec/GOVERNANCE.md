@@ -44,4 +44,4 @@
 3. **`fix` 真实来源与辅助项隔离**：
    - `fix` 约束**仅允许**在源 CAD 草图真实存在固定关系（如 SolidWorks `sgFIXED`）时导出，严禁注入 `fix` 刷高 `fully_defined_sketches`；
    - 禁用默认 `auto_dimension` 伪造源设计意图；任何为稳定重建而额外添加的辅助定位项须单独披露为 `auxiliary_added`，不得计入 `constraints_retained` / `dimensions_retained`。
-4. **生产导出器满配 `verify_export`**：各端导出器返回 `ok=True` 前**必须**调用 `crosscad_ir.verify_export(graph, profile="1.4", source_summary=..., strict_intent=True)`，必传 `source_summary`（触发根特征覆盖检查）与 `strict_intent=True`（阻断未记账的静默意图丢弃），严禁裸调 `verify_export(graph)`。
+4. **生产导出器满配 `verify_export`**：各端导出器返回 `ok=True` 前**必须**调用 `crosscad_ir.verify_export(graph, profile="1.4", source_summary=..., strict_intent=True, strict_fields=True)`（`@v1.4.4+` 默认开启 `strict_fields=True`），必传 `source_summary`（触发根特征覆盖检查）与 `strict_intent=True`（阻断未记账的静默意图丢弃），严禁裸调 `verify_export(graph)` 或擅自绕过 `UNDECLARED_VENDOR_FIELD`；基线对比统一调用 `crosscad_ir.baseline.compare()`（`@v1.4.4+` 自动经 `normalize_baseline_dict()` 兼容展平嵌套 `mass_properties.*` 基准，遇到 `FAIL` 或 `UNKNOWN` 严禁返 `ok=True`）。

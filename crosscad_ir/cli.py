@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 
 from crosscad_ir._paths import repo_root_or_cwd
 from crosscad_ir.baseline import compare as compare_baseline
+from crosscad_ir.baseline import infer_graph_output_kind, normalize_baseline_dict
 from crosscad_ir.conformance import run_conformance
 from crosscad_ir.edit_trial import render_summary_markdown, summarize_trials
 from crosscad_ir.edit_trial import verify_dir as verify_edit_trial_dir
@@ -180,11 +181,34 @@ def _cmd_edit_trial_summary(args: argparse.Namespace) -> int:
     return 0 if summary["invalid_receipts"] == 0 else 1
 
 
+def _check_sibling_baseline_completeness(ir_path: Path, graph: Any) -> list[str]:
+    """Warn when a package sibling baseline.json lacks solid volume or tight_bbox_m."""
+    stem = ir_path.name[:-8] if ir_path.name.endswith(".ir.json") else ir_path.stem
+    bl_path = ir_path.with_name(f"{stem}.baseline.json")
+    if not bl_path.is_file():
+        return []
+    try:
+        raw_bl = _load_json(bl_path)
+    except Exception:  # noqa: BLE001
+        return [f"BASELINE_READ_FAILED: could not parse {bl_path.name}"]
+    if not isinstance(raw_bl, dict):
+        return [f"BASELINE_READ_FAILED: {bl_path.name} is not a JSON object"]
+    norm = normalize_baseline_dict(raw_bl)
+    kind = infer_graph_output_kind(graph) if isinstance(graph, dict) else "solid"
+    warns: list[str] = []
+    if kind != "open_sheet" and norm.get("volume_m3") is None:
+        warns.append(f"BASELINE_MISSING_VOLUME: {bl_path.name} omits volume_m3 (flat or mass_properties.volume_m3)")
+    if not isinstance(norm.get("tight_bbox_m"), dict):
+        warns.append(f"BASELINE_MISSING_TIGHT_BBOX: {bl_path.name} omits tight_bbox_m")
+    return warns
+
+
 def _cmd_export_verify(args: argparse.Namespace) -> int:
     target = Path(args.path)
     src_sum = _load_json(Path(args.source_summary)) if args.source_summary else None
     exp_bl = _load_json(Path(args.expected_baseline)) if args.expected_baseline else None
     reb_bl = _load_json(Path(args.rebuilt_baseline)) if args.rebuilt_baseline else None
+    strict_fields = not bool(args.allow_vendor_warnings)
 
     if target.is_dir():
         files = sorted(target.glob("parts/*.ir.json")) + sorted(target.glob("assemblies/*.ir.json"))
@@ -194,14 +218,17 @@ def _cmd_export_verify(args: argparse.Namespace) -> int:
         overall_ok = True
         reports = {}
         for f in files:
+            g = _load_json(f)
             res = verify_export(
-                _load_json(f),
+                g,
                 profile=args.profile,
                 source_summary=src_sum,
                 expected_baseline=exp_bl,
                 rebuilt_baseline=reb_bl,
                 strict_intent=bool(args.strict_intent),
+                strict_fields=strict_fields,
             )
+            res["warnings"].extend(_check_sibling_baseline_completeness(f, g))
             reports[str(f.relative_to(target))] = res
             if not res["ok"]:
                 overall_ok = False
@@ -221,13 +248,15 @@ def _cmd_export_verify(args: argparse.Namespace) -> int:
                     print(f"  WARN  {w}")
         return 0 if overall_ok else 1
 
+    g = _load_json(target)
     res = verify_export(
-        _load_json(target),
+        g,
         profile=args.profile,
         source_summary=src_sum,
         expected_baseline=exp_bl,
         rebuilt_baseline=reb_bl,
         strict_intent=bool(args.strict_intent),
+        strict_fields=strict_fields,
     )
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
@@ -334,6 +363,7 @@ def main(argv: list[str] | None = None) -> int:
     p_exp.add_argument("--expected-baseline", default=None)
     p_exp.add_argument("--rebuilt-baseline", default=None)
     p_exp.add_argument("--strict-intent", action="store_true")
+    p_exp.add_argument("--allow-vendor-warnings", action="store_true")
     p_exp.add_argument("--json", action="store_true")
     p_exp.set_defaults(fn=_cmd_export_verify)
 

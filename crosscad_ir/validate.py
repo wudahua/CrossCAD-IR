@@ -42,7 +42,99 @@ ASSEMBLY_NODE_TYPES = frozenset({"component", "mate"})
 ADJACENT_SKETCH_CONSUMERS = frozenset(
     {"extrude", "revolve", "rib", "helix", "sheet_metal", "sketched_bend", "surface_extrude", "surface_revolve"}
 )
-FORBIDDEN_TOPOLOGY_KEYS = ("face_index", "edge_index", "edge_indices", "edge_conditions", "select_all_edges")
+FORBIDDEN_TOPOLOGY_KEYS = (
+    "face_index",
+    "edge_index",
+    "edge_indices",
+    "edge_conditions",
+    "select_all_edges",
+    "region_index",
+    "region_indices",
+    "loop_index",
+    "contour_index",
+    "segment_index",
+    "segment_id",
+    "edge_id",
+)
+_REGION_ANCHOR_LAYER0_KEYS = frozenset({"loops", "owner_feature", "curve_id"})
+ALLOWED_ROOT_KEYS = frozenset({
+    "schema_version",
+    "profile_version",
+    "units",
+    "document_type",
+    "source_cad",
+    "extrude_direction_basis",
+    "extensions_used",
+    "extensions_required",
+    "extensions",
+    "material",
+    "nodes",
+    "require_sketch_frame",
+    "auto_generated",
+    "status",
+    "prefer_plane",
+})
+_BASE_NODE_KEYS = frozenset({"id", "type", "extensions", "anchor_unresolved"})
+KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
+    "sketch": frozenset({"frame", "profile", "ref", "sketch_mode", "constraints", "dimensions", "intent_summary"}),
+    "sketch_3d": frozenset({"profile"}),
+    "box": frozenset({"width", "depth", "height", "ref"}),
+    "extrude": frozenset({
+        "sketch", "operation", "end", "end_condition", "depth", "depth2", "reversed", "both_sides",
+        "through", "merge_result", "new_body", "up_to", "up_to_surface", "offset",
+        "from_offset", "from_offset_reverse", "draft_angle", "draft_outward",
+        "flip_side_to_cut", "region_anchors", "thin", "thin_type", "thin_thickness",
+        "expanded_from_reference_pattern",
+    }),
+    "revolve": frozenset({"sketch", "operation", "axis", "axis_ref", "angle", "angle2", "reversed", "merge_result"}),
+    "fillet": frozenset({"radius", "edges", "face_sets", "propagate_tangent"}),
+    "chamfer": frozenset({"chamfer_type", "distance", "distance2", "angle", "edges", "propagate_tangent", "flip"}),
+    "hole": frozenset({
+        "diameter", "depth", "through", "point", "points", "center", "axis", "on", "ref",
+        "thread", "hole_type", "counterbore_diameter", "counterbore_depth",
+        "countersink_diameter", "countersink_angle", "tip_angle",
+    }),
+    "shell": frozenset({"thickness", "remove_faces", "outward"}),
+    "mirror": frozenset({"plane", "features", "bodies"}),
+    "linear_pattern": frozenset({"feature", "features", "bodies", "direction", "direction2", "spacing", "spacing2", "count", "count2"}),
+    "circular_pattern": frozenset({"feature", "features", "bodies", "axis", "count", "angle_deg", "equal_spacing", "reversed"}),
+    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed"}),
+    "loft": frozenset({
+        "profiles", "guide_curves", "operation", "closed", "merge_result",
+        "continuity", "start_continuity", "end_continuity", "boundary_continuity",
+        "tangency", "start_tangency", "end_tangency",
+    }),
+    "sweep": frozenset({"sketch", "circular_diameter", "path", "operation", "merge_result", "twist_angle", "orientation"}),
+    "rib": frozenset({"sketch", "thickness", "symmetric", "direction", "thickness_side", "material_direction", "thickness_direction", "mode", "flip_material"}),
+    "helix": frozenset({"sketch", "defined_by", "pitch", "height", "revolutions", "start_angle", "taper_angle", "taper_outward", "clockwise", "handedness", "reverse", "reverse_direction"}),
+    "sheet_metal": frozenset({"sketch", "thickness", "bend_radius", "k_factor", "relief_type", "relief_ratio", "reversed"}),
+    "sketched_bend": frozenset({"sketch", "fixed", "angle", "bend_radius", "radius", "bend_position"}),
+    "edge_flange": frozenset({"edge", "edges", "length", "angle", "bend_radius", "radius", "bend_position", "length_type", "frame", "profile"}),
+    "hem": frozenset({"edges", "hem_type", "length", "angle", "radius", "gap", "material_inside"}),
+    "surface_extrude": frozenset({"sketch", "depth", "depth2", "end", "reversed", "draft_angle", "draft_outward"}),
+    "surface_loft": frozenset({
+        "profiles", "guide_curves", "operation", "closed", "merge_result",
+        "continuity", "start_continuity", "end_continuity", "boundary_continuity",
+        "tangency", "start_tangency", "end_tangency",
+    }),
+    "surface_planar": frozenset({"sketch"}),
+    "knit_surface": frozenset({"surfaces", "knit_tolerance", "try_form_solid", "create_solid", "gap_tolerance"}),
+    "thicken": frozenset({"surface", "thickness", "side", "merge_result"}),
+    "trim_surface": frozenset({"trim_tool", "surface_bodies", "pick_points", "keep", "keep_or_remove", "mutual"}),
+    "mirror_body": frozenset({"plane", "bodies", "merge_solids"}),
+    "combine": frozenset({"combine_type", "main_body", "tool_bodies"}),
+    "move_copy_body": frozenset({"bodies", "translate", "rotate", "rot_origin", "copy", "num_copies"}),
+    "component": frozenset({"source", "subassembly_graph", "subassembly_artifact", "transform", "rotation_order", "fixed", "placement"}),
+    "mate": frozenset({"mate_type", "sides", "value", "alignment", "flip", "distance", "angle"}),
+    "surface_revolve": frozenset({"sketch", "axis", "angle", "angle2", "reversed"}),
+    "surface_sweep": frozenset({"sketch", "circular_diameter", "path", "operation", "merge_result", "twist_angle", "orientation"}),
+    "surface_offset": frozenset({"surface", "distance", "reversed", "reverse", "closed"}),
+    "surface_fill": frozenset({"boundaries", "patch_boundaries", "continuity", "boundary_continuity", "tangency"}),
+    "surface_cut": frozenset({"surface", "side", "flip_side", "flip"}),
+    "var_fillet": frozenset({"edges", "control_points", "start_radius", "end_radius", "radii", "propagate_tangent"}),
+    "draft": frozenset({"neutral_plane", "pull_direction", "angle", "faces"}),
+    "cosmetic_thread": frozenset({"placement", "face", "start_face", "standard", "designation", "major_diameter", "minor_diameter", "pitch", "depth", "through", "handedness"}),
+}
 EXTRUDE_DIRECTION_BASES = frozenset({"canonical_datum", "sketch_frame"})
 EXTRUDE_END_CONDITIONS = frozenset({
     "blind", "through_all", "mid_plane", "up_to_surface",
@@ -178,6 +270,52 @@ def _check_frame(frame: Any, path: str, node_id: str | None, tol: float, errors:
         )
         return None
     return vec_cross(xdir, ydir)
+
+
+def _is_vec2(val: Any) -> bool:
+    return isinstance(val, list) and len(val) == 2 and is_finite_number(val[0]) and is_finite_number(val[1])
+
+
+def _scan_region_anchor_leaks(
+    obj: Any,
+    path: str,
+    node_id: str | None,
+    errors: list[dict[str, Any]],
+    reported_kinds: set[str],
+) -> bool:
+    found = False
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            kpath = f"{path}.{k}"
+            if k in FORBIDDEN_TOPOLOGY_KEYS or k in _REGION_ANCHOR_LAYER0_KEYS:
+                found = True
+                if k not in reported_kinds:
+                    reported_kinds.add(k)
+                    _add(
+                        errors,
+                        code="TOPOLOGY_INDEX_IN_EXCHANGE",
+                        path=kpath,
+                        node_id=node_id,
+                        message=f"Layer 1 region_anchors forbids Layer-0/topology field '{k}'.",
+                    )
+            if _scan_region_anchor_leaks(v, kpath, node_id, errors, reported_kinds):
+                found = True
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            if _scan_region_anchor_leaks(item, f"{path}[{idx}]", node_id, errors, reported_kinds):
+                found = True
+    elif isinstance(obj, str) and obj.startswith("skseg:"):
+        found = True
+        if "skseg:*" not in reported_kinds:
+            reported_kinds.add("skseg:*")
+            _add(
+                errors,
+                code="TOPOLOGY_INDEX_IN_EXCHANGE",
+                path=path,
+                node_id=node_id,
+                message=f"Layer 1 region_anchors forbids Layer-0 native segment id {obj!r}.",
+            )
+    return found
 
 
 def _check_anchor(
@@ -1060,6 +1198,16 @@ def validate(
         _add(errors, code="CROSSCAD_PROFILE_INVALID", path="$.units",
              message=f"units must be 'meters' (got {graph.get('units')!r}).")
 
+    # Root-level undeclared vendor field guard (e.g. non-standard fillet_policy)
+    for rkey in sorted(set(graph.keys()) - ALLOWED_ROOT_KEYS):
+        _add(
+            errors,
+            code="UNDECLARED_VENDOR_FIELD",
+            path=f"$.{rkey}",
+            message=f"Undeclared root field '{rkey}' is outside the CrossCAD-IR Layer 1 contract.",
+            hint="Remove vendor-private root fields or place them under extensions.<cad> and declare the namespace in extensions_used[].",
+        )
+
     basis = graph.get("extrude_direction_basis")
     if basis is not None and basis not in EXTRUDE_DIRECTION_BASES:
         _add(errors, code="INVALID_ENUM", path="$.extrude_direction_basis",
@@ -1146,6 +1294,18 @@ def validate(
 
         domain = by_type[ntype]["domain"]
         domains.add(domain)
+
+        # Node-level undeclared vendor field guard (warning in validate; error in strict verify_export)
+        allowed_keys = KNOWN_NODE_KEYS.get(ntype, frozenset()) | _BASE_NODE_KEYS
+        for ukey in sorted(set(node.keys()) - allowed_keys - set(FORBIDDEN_TOPOLOGY_KEYS)):
+            _add(
+                warnings,
+                code="UNDECLARED_VENDOR_FIELD",
+                path=f"{npath}.{ukey}",
+                node_id=nid_ok,
+                message=f"Undeclared field '{ukey}' on '{ntype}' node is outside the Layer 1 contract.",
+                hint="Move vendor-private fields under extensions.<cad> and declare the namespace in extensions_used[].",
+            )
 
         # Assembly ordering: all components before mates
         if ntype == "mate":
@@ -1360,6 +1520,73 @@ def validate(
                         node_id=nid_ok,
                         message=f"Conflicting extrude termination keys: end={end_val!r} disagrees with legacy end_condition={end_cond_val!r}.",
                     )
+
+            if "flip_side_to_cut" in node and node.get("flip_side_to_cut") is not None:
+                fsc = node.get("flip_side_to_cut")
+                if not isinstance(fsc, bool):
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.flip_side_to_cut",
+                        node_id=nid_ok,
+                        message=f"extrude.flip_side_to_cut must be a boolean (got {fsc!r}).",
+                    )
+                elif fsc is True:
+                    _add(
+                        gaps,
+                        code="GAP_UNSUPPORTED_SUBMODE",
+                        path=f"{npath}.flip_side_to_cut",
+                        node_id=nid_ok,
+                        message="extrude.flip_side_to_cut=true (outer-side cut) is not yet a calibrated Layer 1 Core/Ext submode across CAD kernels.",
+                        hint="Target compilers must fail closed rather than silently cutting the inside of the profile.",
+                    )
+
+        if ntype in ("extrude", "surface_extrude"):
+            if ntype == "surface_extrude" and "flip_side_to_cut" in node:
+                _add(
+                    errors,
+                    code="CROSSCAD_PROFILE_INVALID",
+                    path=f"{npath}.flip_side_to_cut",
+                    node_id=nid_ok,
+                    message="surface_extrude does not support flip_side_to_cut.",
+                )
+            if "draft_outward" in node and node.get("draft_outward") is not None and not isinstance(node.get("draft_outward"), bool):
+                _add(
+                    errors,
+                    code="CROSSCAD_PROFILE_INVALID",
+                    path=f"{npath}.draft_outward",
+                    node_id=nid_ok,
+                    message=f"{ntype}.draft_outward must be a boolean (got {node.get('draft_outward')!r}).",
+                )
+            if "draft_angle" in node and node.get("draft_angle") is not None:
+                da = node.get("draft_angle")
+                if not is_finite_number(da) or not (0.0 <= float(da) < (math.pi / 2.0)):
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.draft_angle",
+                        node_id=nid_ok,
+                        message=f"{ntype}.draft_angle must be finite radians in [0, pi/2) (got {da!r}).",
+                    )
+                elif float(da) > 1e-12:
+                    if "draft_outward" not in node or node.get("draft_outward") is None:
+                        _add(
+                            gaps,
+                            code="GAP_EXT_PRECONDITION_FAILED",
+                            path=f"{npath}.draft_angle",
+                            node_id=nid_ok,
+                            message=f"{ntype}.draft_angle > 0 requires explicit boolean 'draft_outward' to disambiguate taper direction across kernels.",
+                            hint="Export explicit draft_outward=true|false, or rewrite using a standalone calibrated 'draft' node.",
+                        )
+                    else:
+                        _add(
+                            warnings,
+                            code="UNCALIBRATED_EXTRUDE_SUBMODE",
+                            path=f"{npath}.draft_angle",
+                            node_id=nid_ok,
+                            message=f"{ntype}.draft_angle with draft_outward is not yet universally calibrated across all 4 CAD kernels.",
+                            hint="Target compilers without inline extrude draft support must fail closed with GAP_UNSUPPORTED_SUBMODE.",
+                        )
 
         if ntype == "surface_cut":
             if isinstance(node.get("surface"), str):
@@ -1757,9 +1984,46 @@ def validate(
                     for k, anc in enumerate(fset):
                         _check_anchor(anc, f"{npath}.face_sets[{j}][{k}]", nid_ok, zero_tol, errors, gaps)
         if isinstance(node.get("region_anchors"), list):
+            region_leaked = False
+            region_unresolved = False
+            reported_leak_kinds: set[str] = set()
             for j, anc in enumerate(node["region_anchors"]):
                 rpath = f"{npath}.region_anchors[{j}]"
+                if isinstance(anc, dict):
+                    if _scan_region_anchor_leaks(anc, rpath, nid_ok, errors, reported_leak_kinds):
+                        region_leaked = True
+                    if anc.get("anchor_unresolved") is True:
+                        region_unresolved = True
                 _check_anchor(anc, rpath, nid_ok, zero_tol, errors, gaps)
+                if isinstance(anc, dict):
+                    for k2d in ("point_2d", "interior_point"):
+                        if k2d in anc and anc.get(k2d) is not None and not _is_vec2(anc.get(k2d)):
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=f"{rpath}.{k2d}",
+                                node_id=nid_ok,
+                                message=f"region_anchors.{k2d} must be a finite 2D point [u, v] in meters.",
+                            )
+                    for k3d in ("point_3d", "interior_point_3d"):
+                        if k3d in anc and anc.get(k3d) is not None and not is_vec3(anc.get(k3d)):
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=f"{rpath}.{k3d}",
+                                node_id=nid_ok,
+                                message=f"region_anchors.{k3d} must be a finite 3D point [x, y, z] in meters.",
+                            )
+                    has_2d_pt = _is_vec2(anc.get("point_2d")) or _is_vec2(anc.get("interior_point"))
+                    has_3d_pt = any(is_vec3(anc.get(k3d)) for k3d in ("point_3d", "interior_point_3d", "near", "center"))
+                    if anc.get("anchor_unresolved") is not True and not (has_2d_pt or has_3d_pt):
+                        _add(
+                            errors,
+                            code="CROSSCAD_PROFILE_INVALID",
+                            path=rpath,
+                            node_id=nid_ok,
+                            message="region_anchors entry requires a valid 2D interior point (point_2d/interior_point) or 3D point (point_3d/near/center).",
+                        )
                 if (
                     isinstance(anc, dict)
                     and anc.get("anchor_unresolved") is not True
@@ -1774,6 +2038,15 @@ def validate(
                             node_id=nid_ok,
                             message="Anchor center=[0,0,0] rejected without origin_anchor_verified=true.",
                         )
+            if len(node["region_anchors"]) > 0 and not region_leaked and not region_unresolved:
+                _add(
+                    warnings,
+                    code="UNCALIBRATED_EXTRUDE_SUBMODE",
+                    path=f"{npath}.region_anchors",
+                    node_id=nid_ok,
+                    message="extrude.region_anchors is not yet universally calibrated across all 4 CAD kernels.",
+                    hint="Target compilers without portable 2D region selection must fail closed with GAP_UNSUPPORTED_SUBMODE.",
+                )
         for single_anchor_key in ("face", "start_face", "edge", "fixed", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
                 _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)

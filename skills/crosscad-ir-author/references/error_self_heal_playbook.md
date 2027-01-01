@@ -1,12 +1,12 @@
 # CrossCAD-IR 1.4 校验码与 GAP 离线自愈修复手册
 
-本手册完整覆盖 [`crosscad_ir/validate.py`](../../../crosscad_ir/validate.py) 可能发出的全部 **23 个校验码**、高频 `CROSSCAD_PROFILE_INVALID` 子模式，以及 [`codes/codes.json`](../../../codes/codes.json) 中常见的编译/运行期 GAP 码。
+本手册完整覆盖 [`crosscad_ir/validate.py`](../../../crosscad_ir/validate.py) 可能发出的全部 **26 个校验码**（含 `v1.4.4` 防漏护栏新增的 `UNDECLARED_VENDOR_FIELD`、`UNCALIBRATED_EXTRUDE_SUBMODE` 与 `GAP_UNSUPPORTED_SUBMODE`）、高频 `CROSSCAD_PROFILE_INVALID` 子模式，以及 [`codes/codes.json`](../../../codes/codes.json) 中常见的编译/运行期 GAP 码。
 
 > **修复原则**：一次性读取 `errors[]` / `gaps[]` 全量列表，按表逐条修正后再重跑 `self_heal_check.py` 或 `crosscad-ir validate --profile 1.4`。仅在迁移旧版 IR 时显式执行 `normalize`。
 
 ---
 
-## 1. 全部 23 个校验器发出码（零遗漏）
+## 1. 全部 26 个校验器发出码（零遗漏）
 
 | 错误/GAP 码 | 级别 | 触发条件 | 确定性修复动作 | 可 `normalize` |
 | --- | --- | --- | --- | --- |
@@ -28,9 +28,12 @@
 | `SKETCH_NOT_PRECEDING` | Error | 8 类紧邻草图消费节点（`extrude`/`revolve`/`rib`/`helix`/`sheet_metal`/`sketched_bend`/`surface_extrude`/`surface_revolve`）未紧跟所引用 `sketch` | 调整节点顺序，使 `sketch` 紧邻位于消费节点前一位（`idx - 1`） | 否 |
 | `SKETCH_INTENT_DRIFT` | Error | 草图 `constraints[]` / `dimensions[]` 与求解后的 `profile[]` 几何坐标偏差超 `1e-5 m` 或 `1e-4 rad` | 修正 `profile` 坐标（推荐源端 `R9` 精度）或在导出前剔除失配约束/尺寸并记入 `intent_summary` | 否 |
 | `SKETCH_INTENT_UNEXPORTED` | Warning | `sketch.intent_summary` 报告源草图有约束/尺寸，但导出为空/缺额且未记录漂移或外部引用丢弃 | 补导 `constraints[]` / `dimensions[]`，或如实登记 `dropped_external_relations` / `dropped_drift_*` | 否 |
-| `TOPOLOGY_INDEX_IN_EXCHANGE` | Error | Layer 1 节点或锚点包含禁用拓扑选择器（`face_index`/`edge_index`/`edge_indices`/`edge_conditions`/`select_all_edges`） | 删除全部拓扑索引，改用 `{kind, near, dir?, length?, radius?}` 几何锚点 | 否 |
+| `TOPOLOGY_INDEX_IN_EXCHANGE` | Error | Layer 1 节点、`region_anchors` 或锚点包含禁用拓扑选择器（`face_index`/`edge_index`/`edge_indices`/`edge_conditions`/`select_all_edges`/`region_index`/`region_indices`/`loop_index`/`contour_index`/`segment_index`/`segment_id`/`edge_id`）或 Layer-0 私有键（`loops`/`owner_feature`/`curve_id`/`skseg:*`） | 删除全部拓扑索引与 Layer-0 字段，改用 `{kind, near, dir?, length?, radius?}` 几何锚点或纯净 2D `point_2d` | 否 |
 | `THICKEN_SIDE_OMITTED` | Warning | `thicken` 省略显式 `side`（Creo 默取 `both=2T`，SW/CATIA/FreeCAD 默取 `side1=T`） | 显式声明 `"side": "side1" \| "side2" \| "both"`；`normalize` 不会代猜 | 否 |
 | `TRANSFORM_NOT_ORTHONORMAL` | Error | `component.transform` 不是 13 元组、旋转阵非正交（`>1e-5`）、`det(R) != +1` 或 `scale != 1.0` | 修复行优先 3×3 正交旋转阵并确保 `transform[12] == 1.0` | 否 |
+| `GAP_UNSUPPORTED_SUBMODE` | GAP | 节点使用跨内核未标定子模式（如 `extrude.flip_side_to_cut=true`） | 拆解特征或保留显式 GAP，严禁静默反向切除 | 否 |
+| `UNCALIBRATED_EXTRUDE_SUBMODE` | Warning | `extrude` 携带未全核标定的 `region_anchors` 或 `draft_angle` + `draft_outward` | 不支持该子模式的目标编译器须 Fail-Closed 报 `GAP_UNSUPPORTED_SUBMODE` | 否 |
+| `UNDECLARED_VENDOR_FIELD` | Error/Warning | 根级（Error，直接拒收）或节点级（Warning；`export-verify` 默认 `strict_fields=True` 阻断）出现非标准字段 | 删除私货字段，或移入 `extensions.<cad>` 并在顶层 `extensions_used[]` 登记 | 否 |
 | `UNKNOWN_NODE_TYPE` | Error | 节点 `type` 不在目标 Profile 注册表内（或低版本用了高版本节点如 `1.3` 用 `cosmetic_thread`） | 删除非 Layer 1 节点，或升级至 `"crosscad-ir/1.4"` | 否 |
 | `UNSUPPORTED_SCHEMA_VERSION` | Error | 顶层 `schema_version` 不在允许白名单内 | 设为 `"crosscad-ir/1.4"`（`0.8.0-draft` 可先 normalize） | 仅别名 |
 

@@ -218,21 +218,113 @@ def _extract_tensor(d: dict[str, Any]) -> list[list[float]] | None:
     return [[ixx, s * ixy, s * ixz], [s * ixy, iyy, s * iyz], [s * ixz, s * iyz, izz]]
 
 
+def _as_vec3_any(val: Any) -> list[float] | None:
+    if is_vec3(val):
+        return [float(c) for c in val]
+    if isinstance(val, dict) and all(is_finite_number(val.get(k)) for k in ("x", "y", "z")):
+        return [float(val["x"]), float(val["y"]), float(val["z"])]
+    return None
+
+
+def _is_conservative_bbox_marker(raw: dict[str, Any], bb: Any) -> bool:
+    if raw.get("bbox_is_conservative") is True:
+        return True
+    if isinstance(bb, dict) and bb.get("bbox_is_conservative") is True:
+        return True
+    for src in (raw, bb if isinstance(bb, dict) else {}):
+        for key in ("basis", "bbox_basis", "bbox_method"):
+            val = src.get(key)
+            if isinstance(val, str):
+                low = val.lower()
+                if "body_box" in low or "getbodybox" in low:
+                    return True
+    return False
+
+
+def normalize_baseline_dict(raw: dict[str, Any]) -> dict[str, Any]:
+    """Flatten nested ``crosscad-package/1`` baseline dialects per EXCHANGE_PROFILE §7.2.
+
+    Supports nested ``mass_properties.{volume_m3,surface_area_m2,center_of_mass_m,inertia_com_kg_m2}``,
+    ``{x,y,z}`` point dicts, ``bbox_meters``/``bbox`` with ``min_x..max_z``, and conservative
+    bounding-box markers (``body_box`` / ``GetBodyBox``).
+    """
+    if not isinstance(raw, dict):
+        return raw
+    out = dict(raw)
+    mp = raw.get("mass_properties")
+    if isinstance(mp, dict):
+        if out.get("volume_m3") is None:
+            for vk in ("volume_m3", "volume"):
+                if mp.get(vk) is not None:
+                    out["volume_m3"] = mp[vk]
+                    break
+        if out.get("surface_area_m2") is None:
+            for ak in ("surface_area_m2", "surface_area"):
+                if mp.get(ak) is not None:
+                    out["surface_area_m2"] = mp[ak]
+                    break
+        if _extract_cg(out) is None:
+            for ck in ("center_of_mass_m", "cg", "cog_m"):
+                cg_vec = _as_vec3_any(mp.get(ck))
+                if cg_vec is not None:
+                    out["center_of_mass_m"] = cg_vec
+                    break
+        if out.get("inertia_com_kg_m2") is None and out.get("inertia") is None:
+            ic = mp.get("inertia_com_kg_m2")
+            if isinstance(ic, dict):
+                ic_copy = dict(ic)
+                if not ic_copy.get("inertia_product_sign"):
+                    sign_val = mp.get("inertia_product_sign") or raw.get("inertia_product_sign")
+                    if sign_val:
+                        ic_copy["inertia_product_sign"] = sign_val
+                out["inertia_com_kg_m2"] = ic_copy
+
+    for ck in ("center_of_mass_m", "area_centroid_m", "cog_m", "cg"):
+        if isinstance(out.get(ck), dict):
+            cg_vec = _as_vec3_any(out[ck])
+            if cg_vec is not None:
+                out[ck] = cg_vec
+
+    if out.get("tight_bbox_m") is None:
+        for bk in ("bbox_meters", "bbox", "bounding_box"):
+            cand = out.get(bk)
+            if isinstance(cand, dict):
+                if is_vec3(cand.get("min")) and is_vec3(cand.get("max")):
+                    out["tight_bbox_m"] = cand
+                    break
+                if all(is_finite_number(cand.get(k)) for k in ("min_x", "min_y", "min_z", "max_x", "max_y", "max_z")):
+                    norm_bb = dict(cand)
+                    norm_bb["min"] = [float(cand["min_x"]), float(cand["min_y"]), float(cand["min_z"])]
+                    norm_bb["max"] = [float(cand["max_x"]), float(cand["max_y"]), float(cand["max_z"])]
+                    out["tight_bbox_m"] = norm_bb
+                    break
+
+    bb_obj = out.get("tight_bbox_m") or out.get("bbox_meters") or out.get("bbox") or out.get("bounding_box")
+    if _is_conservative_bbox_marker(out, bb_obj):
+        out["bbox_is_conservative"] = True
+
+    return out
+
+
 def _extract_bbox(d: dict[str, Any]) -> tuple[list[float], list[float]] | None:
-    bb = d.get("tight_bbox_m") or d.get("bounding_box")
-    if isinstance(bb, dict) and is_vec3(bb.get("min")) and is_vec3(bb.get("max")):
-        return [float(c) for c in bb["min"]], [float(c) for c in bb["max"]]
+    for bk in ("tight_bbox_m", "bbox_meters", "bbox", "bounding_box"):
+        bb = d.get(bk)
+        if isinstance(bb, dict):
+            if is_vec3(bb.get("min")) and is_vec3(bb.get("max")):
+                return [float(c) for c in bb["min"]], [float(c) for c in bb["max"]]
+            if all(is_finite_number(bb.get(k)) for k in ("min_x", "min_y", "min_z", "max_x", "max_y", "max_z")):
+                return (
+                    [float(bb["min_x"]), float(bb["min_y"]), float(bb["min_z"])],
+                    [float(bb["max_x"]), float(bb["max_y"]), float(bb["max_z"])],
+                )
     return None
 
 
 def _extract_cg(d: dict[str, Any]) -> list[float] | None:
-    cg = d.get("center_of_mass_m")
-    if cg is None:
-        cg = d.get("area_centroid_m")
-    if cg is None:
-        cg = d.get("cog_m")
-    if is_vec3(cg):
-        return [float(c) for c in cg]
+    for ck in ("center_of_mass_m", "area_centroid_m", "cog_m", "cg"):
+        vec = _as_vec3_any(d.get(ck))
+        if vec is not None:
+            return vec
     return None
 
 
@@ -304,6 +396,8 @@ def compare(
     output_kind: str | None = None,
 ) -> dict[str, Any]:
     """Compare two SI geometric baselines and return structured verdict & metrics."""
+    expected = normalize_baseline_dict(expected)
+    actual = normalize_baseline_dict(actual)
     eff_kind = _validate_output_kind(
         output_kind or expected.get("output_kind") or actual.get("output_kind") or "solid"
     )

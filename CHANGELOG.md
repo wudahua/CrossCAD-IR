@@ -3,6 +3,26 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.4] - 2027-01-01
+
+> Non-breaking `A-patch` wild-model leak-guard & baseline-compatibility hardening release prompted by the 6-part + 1-assembly `gripper_assembly` cross-CAD feedback audit. **100% backward compatible with `@v1.4.0`–`@v1.4.3`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**
+
+### Added
+- **Layer-1 Unknown/Vendor-Field & Topology-Leak Guards (`crosscad_ir/validate.py`, `schema/crosscad-ir.schema.json`, `codes/codes.json` `36 → 38`)**:
+  - Root document schema now sets `"additionalProperties": false` (adding the 4 documented optional root fields `require_sketch_frame`, `auto_generated`, `status`, `prefer_plane`), and `validate()` emits error **`UNDECLARED_VENDOR_FIELD`** on undeclared root keys (blocking leaked fields such as `"fillet_policy": "legacy"`).
+  - Node-level undeclared keys emit warning **`UNDECLARED_VENDOR_FIELD`** in `validate()`, and `crosscad_ir.verify_export(..., strict_fields=True)` (default `True`; CLI `--allow-vendor-warnings` opt-out) promotes them to outbound export failure `EXPORT_UNDECLARED_VENDOR_FIELD`.
+  - Expanded `FORBIDDEN_TOPOLOGY_KEYS` and schema bans to reject `region_index`, `region_indices`, `loop_index`, `contour_index`, `segment_index`, `segment_id`, and `edge_id`; recursively scanned `region_anchors[]` to block Layer-0 keys (`loops`, `owner_feature`, `curve_id`) and native `skseg:*` identifiers with `TOPOLOGY_INDEX_IN_EXCHANGE`.
+  - Added fail-closed guards for uncalibrated `extrude` submodes: `flip_side_to_cut=true` emits `GAP_UNSUPPORTED_SUBMODE`; `draft_angle > 0` without explicit boolean `draft_outward` emits `GAP_EXT_PRECONDITION_FAILED`; clean 2D `region_anchors` and `draft_angle + draft_outward` emit warning **`UNCALIBRATED_EXTRUDE_SUBMODE`**.
+- **Nested `crosscad-package/1` Baseline Normalization (`crosscad_ir/baseline.py`, `crosscad_ir/cli.py`)**:
+  - Added `normalize_baseline_dict()` implementing `spec/EXCHANGE_PROFILE.md §7.2` lifting (`mass_properties.{volume_m3,surface_area_m2,center_of_mass_m,inertia_com_kg_m2}`, `{x,y,z}` vectors, `bbox_meters`/`bbox` `min_x..max_z`, and conservative `body_box`/`GetBodyBox` detection) so wrong nested baselines yield `FAIL` instead of `UNKNOWN`, while missing `tight_bbox_m` stays `UNKNOWN`.
+  - `crosscad-ir export-verify <package_dir>` now checks sibling `<stem>.baseline.json` completeness and warns on missing solid `volume_m3` or `tight_bbox_m`.
+- **4-CAD Joint Remediation Task Card**: added [`docs/tasks/任务卡_Phase8.5_野生装配体跨核防漏门禁与四端编译器缺陷清零.md`](docs/tasks/任务卡_Phase8.5_野生装配体跨核防漏门禁与四端编译器缺陷清零.md) covering `SW-1..5`, `CREO-1..8`, `CATIA-1..8`, `FC-1..9`, and `RFC-004 / Profile 1.5.0` wild-feature promotion candidates.
+- **Regression tests**: added `tests/test_v144_wild_leak_guards.py` and updated `skills/crosscad-ir-author/` self-heal playbook (`23 → 26` validator codes).
+
+### Changed
+- `crosscad_ir/__init__.py`, `schema/crosscad-ir.schema.json`, `schema/crosscad-evidence.schema.json`: bumped version / `$id` to `1.4.4`.
+- `README.md`, `spec/GOVERNANCE.md`, `tests/test_freecad_enum_v141.py`, `tests/test_crosscad_ir.py`: bumped version badge, `@v1.4.4` install/release links, `codes/codes.json` count (`38`), and accepted version assertions.
+
 ## [1.4.3] - 2027-01-01
 
 > Non-breaking **2.0 Design-Intent Fidelity** patch release introducing the optional **2D sketch geometric constraint & driving-dimension layer**, **`crosscad-ir export-verify` exporter pre-flight gate**, and **`design_intent_metrics`** audit blocks, alongside archiving **Phase 6.5 open-sheet surface pilot closure (`16` directed links / `181` L3 / `227` L4)** and **Phase 7 & 7.5 1,000-model headless benchmark results (`931/962 = 96.78%` clean S4, `FreeCAD-library 238/267 = 89.14%`)**. **100% backward compatible with `@v1.4.0`–`@v1.4.2`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**

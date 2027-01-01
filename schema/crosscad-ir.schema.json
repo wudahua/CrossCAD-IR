@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.3/schema/crosscad-ir.schema.json",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.4/schema/crosscad-ir.schema.json",
   "title": "CrossCAD-IR Exchange Feature Graph",
   "description": "Layer 1 cross-CAD feature-graph exchange schema (MIT, MechDog Project Contributors).",
   "type": "object",
@@ -55,12 +55,17 @@
         "library": { "type": "string" }
       }
     },
+    "require_sketch_frame": { "type": "boolean" },
+    "auto_generated": { "type": "boolean" },
+    "status": { "type": "string", "minLength": 1 },
+    "prefer_plane": { "type": "boolean" },
     "nodes": {
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/node" }
     }
   },
+  "additionalProperties": false,
   "allOf": [
     {
       "if": {
@@ -240,6 +245,15 @@
         "radius": { "type": "number", "exclusiveMinimum": 0 },
         "origin_anchor_verified": { "type": "boolean" },
         "anchor_unresolved": { "type": "boolean" }
+      },
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges",
+            "region_index", "region_indices", "loop_index", "contour_index",
+            "segment_index", "segment_id", "edge_id"
+          ]
+        }
       }
     },
     "edgeAnchor": {
@@ -253,6 +267,15 @@
         "radius": { "type": "number", "exclusiveMinimum": 0 },
         "origin_anchor_verified": { "type": "boolean" },
         "anchor_unresolved": { "type": "boolean" }
+      },
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges",
+            "region_index", "region_indices", "loop_index", "contour_index",
+            "segment_index", "segment_id", "edge_id"
+          ]
+        }
       }
     },
     "transform13": {
@@ -411,7 +434,14 @@
           { "required": ["edge_index"] },
           { "required": ["edge_indices"] },
           { "required": ["edge_conditions"] },
-          { "required": ["select_all_edges"] }
+          { "required": ["select_all_edges"] },
+          { "required": ["region_index"] },
+          { "required": ["region_indices"] },
+          { "required": ["loop_index"] },
+          { "required": ["contour_index"] },
+          { "required": ["segment_index"] },
+          { "required": ["segment_id"] },
+          { "required": ["edge_id"] }
         ]
       }
     },
@@ -591,7 +621,7 @@
                 "items": {
                   "$ref": "#/$defs/edgeAnchor",
                   "propertyNames": {
-                    "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges"] }
+                    "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges", "region_index", "region_indices", "loop_index", "contour_index", "segment_index", "segment_id", "edge_id"] }
                   }
                 }
               }
@@ -621,7 +651,7 @@
                       "kind": { "const": "plane" }
                     },
                     "propertyNames": {
-                      "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges"] }
+                      "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges", "region_index", "region_indices", "loop_index", "contour_index", "segment_index", "segment_id", "edge_id"] }
                     }
                   }
                 ]
@@ -638,7 +668,7 @@
                 "items": {
                   "$ref": "#/$defs/faceAnchor",
                   "propertyNames": {
-                    "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges"] }
+                    "not": { "enum": ["edge_index", "face_index", "edge_indices", "edge_conditions", "select_all_edges", "region_index", "region_indices", "loop_index", "contour_index", "segment_index", "segment_id", "edge_id"] }
                   }
                 }
               }
