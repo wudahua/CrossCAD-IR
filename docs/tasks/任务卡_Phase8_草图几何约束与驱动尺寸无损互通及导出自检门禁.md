@@ -7,10 +7,12 @@
 | **黄金验收靶标** | **`8Bar_Elevator` 八杆升降机构**（13 个零件 / 19 张草图 / 150 个实体［arc 44 / circle 26 / line 80］/ 至少 44 个源驱动尺寸） |
 | **通信总线** | 唯一活跃 `collab-board` Issue（仅通过主仓 Issue 回帖同步，禁止跳过 L0/L3/L4 核验） |
 
-> **核心原则（双红线 + 双轨制）**
+> **核心原则（双红线 + 双轨制 + 防假意图 / 防作弊三护栏）**
 > 1. **剥离铁律**：移除全部 `eid` / `constraints[]` / `dimensions[]` / `intent_summary` 后，仅靠 `profile` 精确坐标仍须 100% 重建出精确三维几何。
-> 2. **两阶段安全落图 + 单条防爆回滚**：先按 `R9` 精度精确坐标落点（消除 `1 µm` 舍入导致的 `2 µm` 端点微缝），再按优先级逐条加锁（`重合 → 水平/竖直 → 相切/平行/垂直 → 同心/共线/对称/相等 → 驱动尺寸`）；任意单条触发过定义或位移 **`> 1e-6 m`** 时，仅撤销该单条并记入回执告警，**严禁炸毁整张草图，也禁用默认 `auto_dimension` 伪造源设计意图**。
-> 3. **反静默丢意图披露**：导出端与接收端均须通过 `intent_summary` 与 `design_intent_metrics` 如实披露源计数、导出计数、保留计数、回滚计数与丢弃的外部引用。
+> 2. **两阶段安全落图 + 冻结单条回滚阈值**：先按 `R9` 精度精确坐标落点（消除 `1 µm` 舍入导致的 `2 µm` 端点微缝），再按优先级逐条加锁（`重合 → 水平/竖直 → 相切/平行/垂直 → 同心/共线/对称/相等 → 驱动尺寸`）；任意单条触发过定义或位移 **`> 1e-6 m`** 时，仅撤销该单条并记入回执告警，**严禁炸毁整张草图，也禁用默认 `auto_dimension` 伪造源设计意图**。**`1e-6 m` 与 `1e-5 m / 1e-4 rad` 属治理冻结安全参数，严禁冲刺 PR 擅自放宽。**
+> 3. **宁丢不假（反假意图红线）**：`{eid, point}`（含 4 类 `*_tangent` 共 9 种点角色）无法精确表达的锚点（如两线延长线 **Virtual Sharp 虚拟交点**），**严禁近似改挂到邻近图元端点/中点**。在 `@v1.4.3` 下须显式丢弃并计入 `intent_summary.dropped_external_relations`（使 `strict_intent=True` 账目闭合），同时在 `intent_summary.dropped_unsupported_anchors` 单列子计数供 `RFC-004` 评估。
+> 4. **`fix` 真实来源与辅助项隔离**：`fix` 约束**仅允许**源草图真实存在固定关系（如 SW `sgFIXED`）时导出，严禁注入 `fix` 刷高 `fully_defined_sketches`；任何额外辅助定位项须单列 `auxiliary_added` 且不计入 `constraints_retained` / `dimensions_retained`。
+> 5. **反静默丢意图与满配 `verify_export`**：导出端返回 `ok=True` 前**必须**调用 `crosscad_ir.verify_export(graph, profile="1.4", source_summary=..., strict_intent=True)`（必传 `source_summary` 与 `strict_intent=True`，禁止裸调）；两端均如实披露源计数、导出计数、保留计数、回滚计数与丢弃项。
 
 ---
 
@@ -72,7 +74,10 @@
 - **`refs[].point` 允许角色**：`whole`（默认）、`start`、`end`、`center`、`mid`、`left_tangent`、`right_tangent`、`top_tangent`、`bottom_tangent`。
 - **原点引用**：`{"eid": "@origin", "point": "center"}`。
 - **兼容规则**：允许同时保留 `entity_index` / `entity_index1` / `entity_index2`，但与 `refs[]` 并存时 `validate.py` 会强制核验两者指向一致。
-- **出厂门禁**：各端导出器返回 `ok=True` 前必须调用 `crosscad_ir.verify_export(graph, profile="1.4", source_summary=..., expected_baseline=..., rebuilt_baseline=...)`（或 CLI `crosscad-ir export-verify`）。
+- **出厂门禁（强制满配调用）**：各端导出器返回 `ok=True` 前**必须**调用 `crosscad_ir.verify_export(graph, profile="1.4", source_summary=..., strict_intent=True, expected_baseline=..., rebuilt_baseline=...)`（必传 `source_summary` 触发根特征覆盖核验与 `strict_intent=True` 阻断静默丢意图，禁止裸调）。
+- **分档 KPI 与 L4 手性/DOF 不变量**：
+  - **A 档（`8Bar_Elevator` 干净靶标）**：`13/13` 几何零退化（端点微缝 `< 1e-7 m`）、意图丢弃披露完整率 **`100%`**（`SKETCH_INTENT_UNEXPORTED = 0`）、可表达非外部引用源驱动尺寸保留率 **`≥ 90%`**、零伪造 `fix` / 零近似改挂；L4 连杆改参须核验**轮廓有向面积手性符号不变**、关键端点角色不错位及**剩余 DOF 一致**。
+  - **B 档（Phase 9 野生源件）**：几何零退化 `100%` + 披露完整率 `100%` 为硬门槛，意图保留率单列实测观察值。
 
 ---
 
