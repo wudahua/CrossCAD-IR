@@ -94,6 +94,10 @@ _EXACT_CODE_FIXES: dict[str, tuple[str, bool]] = {
         "Remove the uncalibrated submode (e.g. flip_side_to_cut=true) or let the target compiler fail closed with GAP_UNSUPPORTED_SUBMODE.",
         False,
     ),
+    "ORIGIN_ANCHOR_AMBIGUOUS": (
+        "Re-sample a non-origin interior point on the actual mating face, or use kind='datum_plane' with unit dir for canonical datum mates.",
+        False,
+    ),
     "UNCALIBRATED_EXTRUDE_SUBMODE": (
         "Verify whether the target CAD calibrates this extrude submode (region_anchors or draft_angle+draft_outward); otherwise fail closed with GAP_UNSUPPORTED_SUBMODE.",
         False,

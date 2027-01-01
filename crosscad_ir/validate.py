@@ -83,10 +83,10 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
         "sketch", "operation", "end", "end_condition", "depth", "depth2", "reversed", "both_sides",
         "through", "merge_result", "new_body", "up_to", "up_to_surface", "offset",
         "from_offset", "from_offset_reverse", "draft_angle", "draft_outward",
-        "flip_side_to_cut", "region_anchors", "thin", "thin_type", "thin_thickness",
+        "flip_side_to_cut", "region_anchors", "thin", "thin_type", "thin_thickness", "thin_thickness2",
         "expanded_from_reference_pattern",
     }),
-    "revolve": frozenset({"sketch", "operation", "axis", "axis_ref", "angle", "angle2", "reversed", "merge_result"}),
+    "revolve": frozenset({"sketch", "operation", "axis", "axis_ref", "angle", "angle2", "reversed", "merge_result", "revolve_type"}),
     "fillet": frozenset({"radius", "edges", "face_sets", "propagate_tangent"}),
     "chamfer": frozenset({"chamfer_type", "distance", "distance2", "angle", "edges", "propagate_tangent", "flip"}),
     "hole": frozenset({
@@ -96,15 +96,15 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
     }),
     "shell": frozenset({"thickness", "remove_faces", "outward"}),
     "mirror": frozenset({"plane", "features", "bodies"}),
-    "linear_pattern": frozenset({"feature", "features", "bodies", "direction", "direction2", "spacing", "spacing2", "count", "count2"}),
+    "linear_pattern": frozenset({"feature", "features", "bodies", "direction", "direction2", "spacing", "spacing2", "count", "count2", "flip"}),
     "circular_pattern": frozenset({"feature", "features", "bodies", "axis", "count", "angle_deg", "equal_spacing", "reversed"}),
-    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed"}),
+    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed", "tangent_to_curve", "align_to_curve", "offset_curve", "flip"}),
     "loft": frozenset({
         "profiles", "guide_curves", "operation", "closed", "merge_result",
         "continuity", "start_continuity", "end_continuity", "boundary_continuity",
         "tangency", "start_tangency", "end_tangency",
     }),
-    "sweep": frozenset({"sketch", "circular_diameter", "path", "operation", "merge_result", "twist_angle", "orientation"}),
+    "sweep": frozenset({"sketch", "circular_diameter", "path", "operation", "merge_result", "twist_angle", "orientation", "twist_ctrl", "twist_control_type"}),
     "rib": frozenset({"sketch", "thickness", "symmetric", "direction", "thickness_side", "material_direction", "thickness_direction", "mode", "flip_material"}),
     "helix": frozenset({"sketch", "defined_by", "pitch", "height", "revolutions", "start_angle", "taper_angle", "taper_outward", "clockwise", "handedness", "reverse", "reverse_direction"}),
     "sheet_metal": frozenset({"sketch", "thickness", "bend_radius", "k_factor", "relief_type", "relief_ratio", "reversed"}),
@@ -127,7 +127,7 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
     "component": frozenset({"source", "subassembly_graph", "subassembly_artifact", "transform", "rotation_order", "fixed", "placement"}),
     "mate": frozenset({"mate_type", "sides", "value", "alignment", "flip", "distance", "angle"}),
     "surface_revolve": frozenset({"sketch", "axis", "angle", "angle2", "reversed"}),
-    "surface_sweep": frozenset({"sketch", "circular_diameter", "path", "operation", "merge_result", "twist_angle", "orientation"}),
+    "surface_sweep": frozenset({"sketch", "circular_diameter", "path", "operation", "merge_result", "twist_angle", "orientation", "twist_ctrl", "twist_control_type"}),
     "surface_offset": frozenset({"surface", "distance", "reversed", "reverse", "closed"}),
     "surface_fill": frozenset({"boundaries", "patch_boundaries", "continuity", "boundary_continuity", "tangency"}),
     "surface_cut": frozenset({"surface", "side", "flip_side", "flip"}),
@@ -318,6 +318,11 @@ def _scan_region_anchor_leaks(
     return found
 
 
+_TRIVIAL_SWEEP_TWIST_MODES = frozenset({"follow_path", "constant_normal", "keep_normal_constant", "none", ""})
+_ORIGIN_RADIUS_KINDS = frozenset({"cylinder", "circle", "cone", "sphere"})
+_ORIGIN_AXIS_AND_RADIUS_KINDS = frozenset({"cylinder", "circle", "cone"})
+
+
 def _check_anchor(
     anchor: Any,
     path: str,
@@ -325,6 +330,8 @@ def _check_anchor(
     zero_tol: float,
     errors: list[dict[str, Any]],
     gaps: list[dict[str, Any]],
+    *,
+    frame_tol: float = 1e-6,
 ) -> None:
     if not isinstance(anchor, dict):
         return
@@ -346,15 +353,64 @@ def _check_anchor(
             message="Anchor marked anchor_unresolved=true.",
         )
         return
+    if "origin_anchor_verified" in anchor and anchor.get("origin_anchor_verified") is not None:
+        if not isinstance(anchor.get("origin_anchor_verified"), bool):
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.origin_anchor_verified",
+                node_id=node_id,
+                message="origin_anchor_verified must be a boolean.",
+            )
     near = anchor.get("near")
-    if is_vec3(near):
-        if vec_norm(near) <= zero_tol and anchor.get("origin_anchor_verified") is not True:
+    if is_vec3(near) and vec_norm(near) <= zero_tol:
+        if anchor.get("origin_anchor_verified") is not True:
             _add(
                 errors,
                 code="FAKE_ZERO_ANCHOR",
                 path=f"{path}.near",
                 node_id=node_id,
                 message="Anchor near=[0,0,0] rejected without origin_anchor_verified=true.",
+            )
+            return
+        akind = anchor.get("kind")
+        if not isinstance(akind, str) or not akind.strip():
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.kind",
+                node_id=node_id,
+                message="Zero-origin anchor with origin_anchor_verified=true requires explicit non-empty 'kind'.",
+            )
+            return
+        has_dir = "dir" in anchor and anchor.get("dir") is not None
+        if has_dir:
+            _check_unit_vec3(anchor.get("dir"), f"{path}.dir", node_id, frame_tol, errors, f"{akind} anchor dir")
+        if akind == "datum_plane" and not has_dir:
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.dir",
+                node_id=node_id,
+                message="Zero-origin datum_plane anchor requires explicit unit normal 'dir'.",
+            )
+        if akind in _ORIGIN_RADIUS_KINDS:
+            rad = anchor.get("radius")
+            if not is_finite_number(rad) or float(rad) <= 0.0:
+                _add(
+                    errors,
+                    code="CROSSCAD_PROFILE_INVALID",
+                    path=f"{path}.radius",
+                    node_id=node_id,
+                    message=f"Zero-origin '{akind}' anchor requires positive finite 'radius' (meters).",
+                )
+        if akind in _ORIGIN_AXIS_AND_RADIUS_KINDS and not has_dir:
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.dir",
+                node_id=node_id,
+                message=f"Zero-origin '{akind}' anchor requires explicit unit axis vector 'dir'.",
             )
 
 
@@ -1470,7 +1526,7 @@ def validate(
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.sketch", node_id=nid_ok,
                          message=f"Node '{nid_ok}' (surface_sweep) requires 'sketch' to reference a sketch or sketch_3d node (got '{sk_type}').")
 
-        # Sweep / surface_sweep path type and distinctness checks
+        # Sweep / surface_sweep path type, distinctness, and non-twisted MVP guards
         if ntype in ("sweep", "surface_sweep"):
             path_ref = node.get("path")
             if isinstance(path_ref, str) and path_ref in seen_ids:
@@ -1481,6 +1537,80 @@ def validate(
             if isinstance(node.get("sketch"), str) and isinstance(path_ref, str) and node["sketch"] == path_ref:
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.path", node_id=nid_ok,
                      message=f"Node '{nid_ok}' ({ntype}) requires 'sketch' and 'path' to reference distinct nodes (both '{path_ref}').")
+            if "twist_angle" in node and node.get("twist_angle") is not None:
+                ta = node.get("twist_angle")
+                if not is_finite_number(ta):
+                    _add(errors, code="INVALID_NUMBER", path=f"{npath}.twist_angle", node_id=nid_ok,
+                         message=f"{ntype}.twist_angle must be a finite number in radians (got {ta!r}).")
+                elif abs(float(ta)) > 1e-12:
+                    _add(
+                        gaps,
+                        code="GAP_UNSUPPORTED_SUBMODE",
+                        path=f"{npath}.twist_angle",
+                        node_id=nid_ok,
+                        message=f"{ntype}.twist_angle ({ta} rad) requests a twisted sweep, which falls back to GAP-v1 in Profile {prof_ver}.",
+                        hint="Do not silently strip twist_angle; fail closed or convert to an explicit helix path.",
+                    )
+            for tkey in ("twist_ctrl", "twist_control_type", "orientation"):
+                if tkey in node and node.get(tkey) is not None:
+                    tval = node.get(tkey)
+                    if not isinstance(tval, str):
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{tkey}", node_id=nid_ok,
+                             message=f"{ntype}.{tkey} must be a string (got {tval!r}).")
+                    elif tval.strip().lower() not in _TRIVIAL_SWEEP_TWIST_MODES:
+                        _add(
+                            gaps,
+                            code="GAP_UNSUPPORTED_SUBMODE",
+                            path=f"{npath}.{tkey}",
+                            node_id=nid_ok,
+                            message=f"{ntype}.{tkey}={tval!r} requests non-constant orientation/twist, which is not calibrated in Profile {prof_ver}.",
+                            hint="Target compilers and exporters must fail closed rather than silently stripping twist controls.",
+                        )
+
+        if ntype == "revolve" and "revolve_type" in node and node.get("revolve_type") is not None:
+            rt = node.get("revolve_type")
+            if not isinstance(rt, str):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.revolve_type", node_id=nid_ok,
+                     message=f"revolve.revolve_type must be a string (got {rt!r}).")
+            elif rt.strip().lower() not in ("one_direction", "blind"):
+                _add(
+                    gaps,
+                    code="GAP_UNSUPPORTED_SUBMODE",
+                    path=f"{npath}.revolve_type",
+                    node_id=nid_ok,
+                    message=f"revolve.revolve_type={rt!r} is not calibrated in Profile {prof_ver}; use explicit 'angle'/'angle2' or fail closed.",
+                )
+
+        if ntype == "linear_pattern" and "flip" in node and node.get("flip") is not None:
+            lp_flip = node.get("flip")
+            if not isinstance(lp_flip, bool):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.flip", node_id=nid_ok,
+                     message=f"linear_pattern.flip must be a boolean (got {lp_flip!r}).")
+            elif lp_flip is True:
+                _add(
+                    errors,
+                    code="CROSSCAD_PROFILE_INVALID",
+                    path=f"{npath}.flip",
+                    node_id=nid_ok,
+                    message="linear_pattern.flip=true is not supported in Layer 1; negate direction explicitly instead.",
+                )
+
+        if ntype == "curve_pattern":
+            for ckey in ("tangent_to_curve", "align_to_curve", "offset_curve", "flip"):
+                if ckey in node and node.get(ckey) is not None:
+                    cval = node.get(ckey)
+                    if not isinstance(cval, bool):
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{ckey}", node_id=nid_ok,
+                             message=f"curve_pattern.{ckey} must be a boolean (got {cval!r}).")
+                    elif cval is True:
+                        _add(
+                            gaps,
+                            code="GAP_UNSUPPORTED_SUBMODE",
+                            path=f"{npath}.{ckey}",
+                            node_id=nid_ok,
+                            message=f"curve_pattern.{ckey}=true is not yet calibrated across CAD kernels in Profile {prof_ver}.",
+                            hint="Do not silently strip geometry-altering curve_pattern flags; fail closed with GAP_UNSUPPORTED_SUBMODE.",
+                        )
 
         if ntype == "extrude":
             has_end = "end" in node and node.get("end") is not None
@@ -1540,6 +1670,45 @@ def validate(
                         message="extrude.flip_side_to_cut=true (outer-side cut) is not yet a calibrated Layer 1 Core/Ext submode across CAD kernels.",
                         hint="Target compilers must fail closed rather than silently cutting the inside of the profile.",
                     )
+
+            if "thin_thickness2" in node and node.get("thin_thickness2") is not None:
+                tt2 = node.get("thin_thickness2")
+                if not is_finite_number(tt2) or float(tt2) <= 0.0:
+                    _add(
+                        errors,
+                        code="INVALID_NUMBER",
+                        path=f"{npath}.thin_thickness2",
+                        node_id=nid_ok,
+                        message=f"extrude.thin_thickness2 must be a positive finite number in meters (got {tt2!r}).",
+                    )
+            if node.get("thin") is True:
+                tt1 = node.get("thin_thickness")
+                if not is_finite_number(tt1) or float(tt1) <= 0.0:
+                    _add(
+                        errors,
+                        code="INVALID_NUMBER",
+                        path=f"{npath}.thin_thickness",
+                        node_id=nid_ok,
+                        message=f"extrude.thin=true requires positive finite 'thin_thickness' in meters (got {tt1!r}).",
+                    )
+                if node.get("thin_type") == "two_direction":
+                    tt2 = node.get("thin_thickness2")
+                    if not is_finite_number(tt2) or float(tt2) <= 0.0:
+                        _add(
+                            errors,
+                            code="CROSSCAD_PROFILE_INVALID",
+                            path=f"{npath}.thin_thickness2",
+                            node_id=nid_ok,
+                            message="extrude thin_type='two_direction' requires positive finite 'thin_thickness2' in meters.",
+                        )
+                _add(
+                    warnings,
+                    code="UNCALIBRATED_EXTRUDE_SUBMODE",
+                    path=f"{npath}.thin",
+                    node_id=nid_ok,
+                    message="extrude.thin=true is not yet universally calibrated across all 4 CAD kernels.",
+                    hint="Target compilers without thin extrude support must fail closed with GAP_UNSUPPORTED_SUBMODE.",
+                )
 
         if ntype in ("extrude", "surface_extrude"):
             if ntype == "surface_extrude" and "flip_side_to_cut" in node:
@@ -1636,7 +1805,7 @@ def validate(
                     _add(errors, code="INVALID_NUMBER", path=f"{npath}.neutral_plane.offset", node_id=nid_ok,
                          message="draft.neutral_plane.offset must be a finite number (meters).")
             else:
-                _check_anchor(np_val, f"{npath}.neutral_plane", nid_ok, zero_tol, errors, gaps)
+                _check_anchor(np_val, f"{npath}.neutral_plane", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
                 if not is_vec3(np_val.get("near")):
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.neutral_plane.near", node_id=nid_ok,
                          message="draft.neutral_plane face anchor requires finite 3D 'near'.")
@@ -1977,12 +2146,12 @@ def validate(
             arr = node.get(edge_list_key)
             if isinstance(arr, list):
                 for j, anc in enumerate(arr):
-                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps)
+                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
         if isinstance(node.get("face_sets"), list):
             for j, fset in enumerate(node["face_sets"]):
                 if isinstance(fset, list):
                     for k, anc in enumerate(fset):
-                        _check_anchor(anc, f"{npath}.face_sets[{j}][{k}]", nid_ok, zero_tol, errors, gaps)
+                        _check_anchor(anc, f"{npath}.face_sets[{j}][{k}]", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
         if isinstance(node.get("region_anchors"), list):
             region_leaked = False
             region_unresolved = False
@@ -1994,7 +2163,7 @@ def validate(
                         region_leaked = True
                     if anc.get("anchor_unresolved") is True:
                         region_unresolved = True
-                _check_anchor(anc, rpath, nid_ok, zero_tol, errors, gaps)
+                _check_anchor(anc, rpath, nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
                 if isinstance(anc, dict):
                     for k2d in ("point_2d", "interior_point"):
                         if k2d in anc and anc.get(k2d) is not None and not _is_vec2(anc.get(k2d)):
@@ -2049,7 +2218,7 @@ def validate(
                 )
         for single_anchor_key in ("face", "start_face", "edge", "fixed", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
-                _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps)
+                _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
         for nested_parent_key in ("on", "up_to", "ref", "plane"):
             if isinstance(node.get(nested_parent_key), dict) and isinstance(node[nested_parent_key].get("face"), dict):
                 _check_anchor(
@@ -2059,11 +2228,30 @@ def validate(
                     zero_tol,
                     errors,
                     gaps,
+                    frame_tol=frame_tol,
                 )
         if isinstance(node.get("sides"), list):
             for j, side_obj in enumerate(node["sides"]):
                 if isinstance(side_obj, dict) and isinstance(side_obj.get("anchor"), dict):
-                    _check_anchor(side_obj["anchor"], f"{npath}.sides[{j}].anchor", nid_ok, zero_tol, errors, gaps)
+                    anc = side_obj["anchor"]
+                    spath = f"{npath}.sides[{j}].anchor"
+                    _check_anchor(anc, spath, nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
+                    if (
+                        ntype == "mate"
+                        and anc.get("anchor_unresolved") is not True
+                        and anc.get("origin_anchor_verified") is True
+                        and anc.get("kind") == "plane"
+                        and is_vec3(anc.get("near"))
+                        and vec_norm(anc["near"]) <= zero_tol
+                    ):
+                        _add(
+                            warnings,
+                            code="ORIGIN_ANCHOR_AMBIGUOUS",
+                            path=f"{spath}.near",
+                            node_id=nid_ok,
+                            message="Assembly mate uses a non-datum planar anchor at local origin [0,0,0]; multiple coplanar faces may cause ambiguity.",
+                            hint="Re-sample a non-origin point on the mating face, or use kind='datum_plane' with unit dir when mating to a canonical datum plane.",
+                        )
 
         # Component transform
         if ntype == "component":

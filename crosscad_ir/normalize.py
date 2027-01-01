@@ -381,4 +381,44 @@ def normalize(
                         }
                     )
 
+            # Strip harmless default Layer-0 flags (never strip non-default geometric semantics!)
+            if ntype == "revolve" and isinstance(node.get("revolve_type"), str):
+                rt = node["revolve_type"].strip().lower()
+                if rt in ("one_direction", "blind"):
+                    old_rt = node.pop("revolve_type")
+                    applied.append(
+                        {
+                            "rule": "revolve.strip_default_revolve_type",
+                            "path": f"$.nodes[{idx}].revolve_type",
+                            "from": {"revolve_type": old_rt},
+                            "to": None,
+                        }
+                    )
+
+            if ntype == "linear_pattern" and node.get("flip") is False:
+                node.pop("flip")
+                applied.append(
+                    {
+                        "rule": "linear_pattern.strip_noop_flip_false",
+                        "path": f"$.nodes[{idx}].flip",
+                        "from": {"flip": False},
+                        "to": None,
+                    }
+                )
+
+            if ntype == "curve_pattern":
+                removed_cp: dict[str, Any] = {}
+                for ckey in ("tangent_to_curve", "align_to_curve", "offset_curve", "flip"):
+                    if node.get(ckey) is False:
+                        removed_cp[ckey] = node.pop(ckey)
+                if removed_cp:
+                    applied.append(
+                        {
+                            "rule": "curve_pattern.strip_noop_false_flags",
+                            "path": f"$.nodes[{idx}]",
+                            "from": removed_cp,
+                            "to": None,
+                        }
+                    )
+
     return out, applied

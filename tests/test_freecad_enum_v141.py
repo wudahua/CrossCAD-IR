@@ -75,17 +75,17 @@ def _load_schema(name: str) -> dict:
 
 class TestFreeCADEnumV141(unittest.TestCase):
     def test_version_and_schema_id(self) -> None:
-        self.assertEqual(cx.__version__, "1.4.4")
+        self.assertEqual(cx.__version__, "1.4.5")
         ir_schema = _load_schema("crosscad-ir.schema.json")
         self.assertEqual(
             ir_schema["$id"],
-            "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.4/schema/crosscad-ir.schema.json",
+            "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.5/schema/crosscad-ir.schema.json",
         )
         self.assertIn("freecad", ir_schema["properties"]["source_cad"]["enum"])
         ev_schema = _load_schema("crosscad-evidence.schema.json")
         self.assertEqual(
             ev_schema["$id"],
-            "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.4/schema/crosscad-evidence.schema.json",
+            "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.5/schema/crosscad-evidence.schema.json",
         )
         self.assertIn("freecad", ev_schema["properties"]["link"]["properties"]["source_cad"]["enum"])
         self.assertIn("freecad", ev_schema["properties"]["link"]["properties"]["target_cad"]["enum"])

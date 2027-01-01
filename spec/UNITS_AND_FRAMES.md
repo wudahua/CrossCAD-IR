@@ -47,6 +47,16 @@
 2. 获取本家内核实际建立的草图法向 `n_native`（SW 为 `create_sketch` 回读的 `measured_frame` 法向；CATIA 为 `GetAbsoluteAxisData` 读回的 `H × V`；Creo 为解析平面法向）；
 3. 计算点积 `dot(d, n_native)`：**若 `< 0`，向底层传 `reverse = True`，否则传 `reverse = False`**。
 
+### 3.1 `canonical_datum → sketch_frame` 导出方向换算真值表（防偏移基准面漏翻）
+
+导出端将源端 `canonical_datum` 语义图转换为推荐的 `extrude_direction_basis = "sketch_frame"` 时，必须按以下三类草图支撑面分别处理（严禁仅对 `|offset| <= 1e-9` 翻转 `reversed`）：
+
+| 草图支撑面类别 | 判定条件 | 源端 `reversed=false` 真实方向 | 转为 `sketch_frame` 时的 `reversed` 换算 |
+| --- | --- | --- | --- |
+| **零偏移标准基准面** | `ref.datum ∈ {front,top,right}` 且无 `ref.face` 且 `offset == 0` | 沿规范正法向 `n_d` | 若 `dot(n_f, n_d) < -0.9` 则翻转 `reversed = not reversed` |
+| **非零偏移基准面（`RefPlane`）** | `ref.datum ∈ {front,top,right}` 且无 `ref.face` 且 `offset != 0` | 仍沿父基准面规范正法向 `n_d`（**注意**：SW 等内核对 `offset < 0` 偏移基准面常写出反向 `n_f`） | 若 `dot(n_f, n_d) < -0.9` 同样**必须**翻转 `reversed = not reversed`（修复 `blocchetto_anteriore`/`cylinder`/`piston` 案例） |
+| **实体平面（`IFace2`）** | 存在 `ref.face`（外偏移或模型表面） | 沿实体表面法向 `n_f` | 保持 `reversed` 不变（若发现源 `n_f` 与实面法向反向，先矫正 `frame` 再核验 `baseline`） |
+
 ### SW-08 双端实测证据摘要（2026-12-26）
 
 - **F1 / F2**（零偏移翻转帧 `n_f = -Z`，`sketch_frame`）：Creo 10（`v0.120.0`）严格按 `n_f` 走 `−Z / +Z`，而未升级的 SW `v0.26.13` 按 `measured_frame (+Z)` 走 `+Z / −Z`——体积同为 `4.80e-5 m³` 但 `COG_z` 反号（静默拉反）。
