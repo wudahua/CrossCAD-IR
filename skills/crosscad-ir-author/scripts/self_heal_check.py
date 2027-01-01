@@ -90,6 +90,18 @@ _EXACT_CODE_FIXES: dict[str, tuple[str, bool]] = {
         "Fix component.transform to 13 finite numbers with proper orthogonal 3x3 R (tol 1e-5), det(R)=+1, and scale=1.0.",
         False,
     ),
+    "GAP_UNSUPPORTED_SUBMODE": (
+        "Remove the uncalibrated submode (e.g. flip_side_to_cut=true) or let the target compiler fail closed with GAP_UNSUPPORTED_SUBMODE.",
+        False,
+    ),
+    "UNCALIBRATED_EXTRUDE_SUBMODE": (
+        "Verify whether the target CAD calibrates this extrude submode (region_anchors or draft_angle+draft_outward); otherwise fail closed with GAP_UNSUPPORTED_SUBMODE.",
+        False,
+    ),
+    "UNDECLARED_VENDOR_FIELD": (
+        "Remove non-standard root/node fields or move them under extensions.<cad> and declare the namespace in extensions_used[].",
+        False,
+    ),
     "UNKNOWN_NODE_TYPE": (
         "Use a registered Profile 1.4.0 node type or set schema_version='crosscad-ir/1.4' when using 1.4 nodes.",
         False,

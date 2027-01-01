@@ -81,6 +81,7 @@ def verify_export(
     tier: str = "core_strict",
     output_kind: str | None = None,
     strict_intent: bool = False,
+    strict_fields: bool = True,
 ) -> dict[str, Any]:
     """Run standardized outbound exporter self-check against a Layer 1 IR graph."""
     rep = validate(graph, profile=profile)
@@ -99,6 +100,14 @@ def verify_export(
             errors.append(f"[{gap['code']}] {gap['path']}: {gap['message']}")
 
     intent_audit = _audit_sketch_intent(graph if isinstance(graph, dict) else {}, rep.warnings)
+    if strict_fields:
+        vendor_field_warnings = [w for w in rep.warnings if w.get("code") == "UNDECLARED_VENDOR_FIELD"]
+        if vendor_field_warnings:
+            if code == "OK":
+                code = "EXPORT_UNDECLARED_VENDOR_FIELD"
+            for vw in vendor_field_warnings:
+                errors.append(f"[{vw['code']}] {vw['path']}: {vw['message']}")
+
     if strict_intent and intent_audit["silent_drop_sketch_ids"]:
         if code == "OK":
             code = "EXPORT_SILENT_INTENT_LOSS"
