@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 175,
+  "evidence_records": 176,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -1212,11 +1212,11 @@
     "solidworks -> creo": {
       "source_cad": "solidworks",
       "target_cad": "creo",
-      "total": 10,
+      "total": 11,
       "counts": {
         "PASS_CORE_STRICT": 10,
         "PASS_APPROXIMATED": 0,
-        "GAP": 0,
+        "GAP": 1,
         "FAIL": 0,
         "UNKNOWN": 0
       },
@@ -1225,7 +1225,8 @@
         "MCP_CREO_MechDog 0.128.1",
         "MCP_CREO_MechDog 0.128.2",
         "MCP_CREO_MechDog 0.128.4",
-        "MCP_CREO_MechDog 0.135.1"
+        "MCP_CREO_MechDog 0.135.1",
+        "MCP_CREO_MechDog 0.148.0"
       ],
       "fixtures": [
         {
@@ -1239,6 +1240,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T03:25:37.607396+00:00",
           "notes": "Creo job 6a7fb350976f4a33966616b96ebac0ec. Analytic reference, uniform density 1000 kg/m³."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
+          "result": "GAP",
+          "run_at": "2027-01-01T04:18:23.574438+00:00",
+          "notes": "Phase 8 Step 8.4 Wave 2. Original IR, apply_sketch_intent=true. core_strict: base=PASS_CORE_STRICT, joint_arm_actuator=FAIL, joint_arm_big=FAIL, joint_arm_big2=FAIL, joint_arm_small=FAIL, joint_arm_triple=FAIL, pivot_12=PASS_CORE_STRICT, pivot_18=PASS_CORE_STRICT, pivot_26=PASS_CORE_STRICT, pivot_34=PASS_CORE_STRICT, platform=GAP, vertical_arm=FAIL, washer=PASS_CORE_STRICT. 6/13 strict, 10/13 reloaded. R12 does not cure the four arm deviations: joint_arm_big, joint_arm_big2, joint_arm_small and vertical_arm have real 2 um e7/e9 connectors, removed by FEAT-197 (5 um auto threshold); solved n1 gaps zero but geometry differs. Actuator also loses both. Platform e17 removal opens a 2 um gap. No fabricated fix. Intent totals cover 19 input sketches; sandbox results from 16, including two actuator sketches before failed cut. Only 14 sketches belong to reloaded parts (see reloaded_design_intent_metrics). Assembly compiler returned MISSING_PART_REGISTRATION for five instances; no assembly result. Tight part boxes from reloaded line endpoints and analytic arc extrema, inertia at source density. No geometry-only control included. Separate coordinate-only control for triple reloaded (530f6e9d657d48a697529ba99cf10b85), without the requested intent. Native controls preserving short lines also failed on platform (e726e4d07e7149f0a517b81fbd91ef87) and actuator (2930979373a64d02b5dc368dca8cc7b9)."
         },
         {
           "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
