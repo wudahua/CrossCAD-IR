@@ -266,23 +266,23 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 184)
+        self.assertEqual(count, 185)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 176)
+            self.assertEqual(m["evidence_records"], 177)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["GAP"], 0)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["freecad -> catia"]["counts"]["PASS_CORE_STRICT"], 2)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_CORE_STRICT"], 12)
             self.assertEqual(m["links"]["catia -> freecad"]["counts"]["PASS_APPROXIMATED"], 1)
-            self.assertEqual(m["links"]["solidworks -> freecad"]["counts"]["PASS_CORE_STRICT"], 8)
+            self.assertEqual(m["links"]["solidworks -> freecad"]["counts"]["PASS_CORE_STRICT"], 9)
             self.assertEqual(m["links"]["creo -> freecad"]["counts"]["PASS_CORE_STRICT"], 5)
             self.assertEqual(m["links"]["hand_authored -> freecad"]["counts"]["PASS_CORE_STRICT"], 6)
             freecad_files = sorted((REPO_ROOT / "evidence/freecad").glob("*.json"))
-            self.assertEqual(len(freecad_files), 32)
+            self.assertEqual(len(freecad_files), 33)
             for ff in freecad_files:
                 frec = json.loads(ff.read_text(encoding="utf-8"))
                 self.assertIn(frec["target"]["crosscad_ir_package"], {"1.4.1", "1.4.2", "1.4.3", "1.4.4", "1.4.5"})

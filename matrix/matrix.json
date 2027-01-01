@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 176,
+  "evidence_records": 177,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -1300,18 +1300,25 @@
     "solidworks -> freecad": {
       "source_cad": "solidworks",
       "target_cad": "freecad",
-      "total": 8,
+      "total": 9,
       "counts": {
-        "PASS_CORE_STRICT": 8,
+        "PASS_CORE_STRICT": 9,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_FreeCAD_MechDog 0.1.35"
+        "MCP_FreeCAD_MechDog 0.1.35",
+        "MCP_FreeCAD_MechDog 0.6.2"
       ],
       "fixtures": [
+        {
+          "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-01T23:18:58.700657+00:00",
+          "notes": "Phase 8 Step 8.4 Wave 2 live FreeCAD 26.3.0 (OCCT 8.0.2) (MCP_FreeCAD_MechDog 0.6.2 @ 8713dd27) final_reload replay of handoff/solidworks/sw_8bar_elevator_assembly_v14 against calibrated tight bbox baseline (baseline_sha256=5b6af824656b). 13/13 unique parts achieved PASS_CORE_STRICT (12/13 native sketch_intent_partdesign; joint_arm_actuator used disclosed 1e-4 fillet micro-backoff with v_rel=2.64e-6). All 23 instances placed from Layer 1 IR transforms (max_pose_trans=9.81e-18 m, max_pose_rot=1.79e-03 deg); 31 mates stored as metadata (FreeCAD assembly solver not invoked, hence transfer_tier='hybrid' and no constraint_summary claimed). 19 unique sketches aggregated: c=194/205 (rb=11), d=37/37 (rb=0), fd=4/19, aux=46 (topological vertex-weld Coincident, zero synthetic fix)."
+        },
         {
           "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
           "result": "PASS_CORE_STRICT",

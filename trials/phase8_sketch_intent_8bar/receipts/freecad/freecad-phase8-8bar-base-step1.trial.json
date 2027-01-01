@@ -1,0 +1,177 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-phase8-8bar-base-step1",
+  "case_id": "phase8_8bar_base:width_d1",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.6.2",
+    "crosscad_ir_package": "1.4.3"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_base.ir.json",
+    "fixture_sha256": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+    "initial_target_file_sha256": "85c06226ce90d1dc56e2033580fc2e65c8c6297fbfc93dcfb134c00d769efb8c",
+    "l3_evidence_ref": "evidence/freecad/20270101-sw_8bar_elevator_assembly_v14-solidworks-freecad.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n1",
+    "parameter": "dimensions[0].value",
+    "expected_before": 0.013,
+    "requested_value": 0.015,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n1.dimensions[0].value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n1",
+      "parameter:dimensions[0].value",
+      "freecad_param:n1.D3_Sketch1_8Bar_Elevator_base_Part"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.013000000000000001
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.015,
+    "post_edit_target_file_sha256": "bfd0302ed204a5abad9a6da1aac3db0e2a545ac1df1dce8e38869fb3f70d6a95",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.4760030657883066e-05,
+        "actual": 2.476122638368916e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.008527298530717957,
+        "actual": 0.008527629608944858,
+        "unit": "m2",
+        "tol": 5e-06,
+        "passed": true
+      },
+      {
+        "name": "outer_signed_area_abs_m2",
+        "expected": 0.0014006900000000002,
+        "actual": 0.0014007564292114504,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "contour_chirality_sign",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_status_preserved",
+        "expected": "under_defined",
+        "actual": "under_defined",
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_dof_preserved",
+        "expected": 7,
+        "actual": 7,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_relations_retained",
+        "expected": 19,
+        "actual": 19,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_driving_dims_retained",
+        "expected": 7,
+        "actual": 7,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n1.dimensions[0].value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 2.306803065788308e-05,
+    "volume_after_m3": 2.476122638368916e-05,
+    "surface_area_before_m2": 0.008339298530717956,
+    "surface_area_after_m2": 0.008527629608944858,
+    "outer_signed_area_before_m2": 0.0013066900000000005,
+    "outer_signed_area_after_m2": 0.0014007564292114504,
+    "chirality_sign_before": 1,
+    "chirality_sign_after": 1,
+    "sketch_dof_before": 7,
+    "sketch_dof_after": 7,
+    "sketch_status_before": "under_defined",
+    "sketch_status_after": "under_defined"
+  },
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 22,
+    "constraints_exported": 19,
+    "constraints_retained": 19,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 10,
+    "dimensions_exported": 7,
+    "dimensions_retained": 7,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 6,
+    "dropped_unsupported_anchors": 3,
+    "auxiliary_added": 4
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-01T23:18:58.700657+00:00",
+  "operator": "MCP_FreeCAD_MechDog:freecad-26.3.0-headless",
+  "notes": "Phase 8 Step 8.4 Wave 2 live FreeCAD 26.3.0 (OCCT 8.0.2) (MCP_FreeCAD_MechDog 0.6.2 @ 8713dd27) native sketch_intent_partdesign L4 edit (n1.D3_Sketch1_8Bar_Elevator_base_Part: 0.013 -> 0.015 m) with cold post_reload verification. Note: FreeCAD Part.sortEdges yields CCW outer signed area (+1 -> +1) vs SW CW (-1 -> -1); chirality sign is strictly preserved across the edit. Slight under-defined slot drift (+1.20e-9 m3, +0.0048%; area +3.31e-7 m2, +0.0039%) reflects PlaneGCS vs SW solver motion under dof=7."
+}
