@@ -3,6 +3,33 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.4.6] - 2027-01-02
+
+> Non-breaking `A-patch` milestone release completing **Phase 8 (`8Bar_Elevator` 4-CAD design-intent interoperability)**, **Phase 8.5 (all 4 CADs & Bench aligned to `@v1.4.5`)**, and **Phase 8.6 (whole-package verification, zero-CAD 6-DOF kinematics audit, AI Skill 2.0, `RFC-004` Draft & `BENCH-M6`)**. **100% backward compatible with `@v1.4.0`–`@v1.4.5`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**
+
+### Added
+- **Official `crosscad-package/1` JSON Schema & Whole-Package Verifier (`schema/crosscad-package.schema.json`, `crosscad_ir/package.py`, PR #135)**:
+  - Registered `crosscad-package.schema.json` (Draft 2020-12) in `crosscad-ir schema selfcheck` (`4/4` schemas OK).
+  - Added `crosscad_ir.verify_package()` / `PackageReport` and CLI `crosscad-ir package verify <path> [--batch] [--strict-export] [--strict-intent] [--strict-fields] [--check-dof] [--json]`, verifying manifest schema, path-escape guards, SHA-256 digests, non-empty IR graphs, part/assembly domain isolation, `component.source.path` closure, counts, baseline completeness, and `compatibility.json` gap sync (**32/32** existing repo packages pass with `0` errors and `0` warnings).
+- **Zero-CAD Offline 6-DOF Assembly Constraint & Null-Space Auditor (`crosscad_ir/dof_audit.py`, PR #135)**:
+  - Pure-stdlib (zero `numpy`) clean-room implementation inspired by MIT `Solidworks_ClashMate_MechDog` (`SparseBasis` full-row-pivoting RREF + spatial-twist projection).
+  - Exposed `crosscad_ir.audit_assembly_dof()`, `DofAuditReport`, CLI `crosscad-ir dof-audit <path> [--exclude-mate ...] [--strict] [--json]`, and `package verify --check-dof`.
+  - Handles recursive nested subassemblies, legacy `1.2` analytical `anchor.dir` fallback from sibling `parts/*.ir.json`, order-independent leave-one-mate-out loop redundancy detection, and name-independent isolated axial spin vs coupled mechanism DOF separation (**10/10** real repo assembly packages pass with `0` inconsistencies, `0` unresolved, `0` unsupported).
+- **AI Authoring Skill Upgraded to 2.0 Dual-Track Sketch Design Intent (`skills/crosscad-ir-author/`, PR #135)**:
+  - Upgraded golden examples `01`, `02`, `03`, `05`, and `06/parts/slide_pin` with `sketch_mode: "hybrid"`, `eid`, `constraints[]`, `dimensions[]`, and `intent_summary` (`verify_export(..., strict_intent=True, strict_fields=True)` clean).
+  - Expanded `SKILL.md` (12 rules + `export-verify` / `package verify` / `dof-audit` commands), `references/node_catalog_1_4.md`, and `scripts/self_heal_check.py`.
+- **`RFC-004` Draft & `BENCH-M6` Empirical Baseline (PR #135 + `CrossCAD-IR-Bench` PR #5)**:
+  - Added `spec/rfc/RFC-004-profile-1.5.md` (`Status: Draft`) and `docs/tasks/任务卡_Phase8.6_BENCH_M6_v145防漏门禁与2.0草图意图千件基线复测.md`.
+  - `CrossCAD-IR-Bench` `BENCH-M6` (`@v1.4.5` + `FreeCAD v0.6.4`): `sample_1000` `930/962 = 96.67%` (`DeepCAD 500/500`, `Fusion 193/195`, `A_protocol_semantic = 0`) and first 1,000-model 2.0 sketch-intent baseline on wild `FreeCAD-library` (`223` models / `400` sketches / `138` FD; constraints retained `95.15%`, dimensions retained **`98.22%` / `0 RB`**, **`SKETCH_INTENT_UNEXPORTED = 0`**).
+- **4-CAD `8Bar_Elevator` Wave 2 & Phase 8.5 Closure (PR #134, PR #136)**:
+  - `FreeCAD v0.6.2` (`PR #134`): `13/13` parts + 23-inst assembly `PASS_CORE_STRICT` (`bbox_abs_m=0.584 nm`), `c=194/205`, `d=37/37`, L4 `2/2 task_satisfied`.
+  - `CATIA v1.23.1` (`PR #136`): `13/13` parts + 23/23 poses (`0.0 m / 0.0°`) + 31/31 mates solved `PASS_CORE_STRICT` (`bbox_abs_m=1.00 nm`), `c=191/205`, `d=37/37`, L4 `base` `task_satisfied` & `joint_arm_big` honest `execution_or_regen_failed`.
+  - Totals: **`186` L3 evidences / `178` deduplicated matrix records / `17` directed links / `235/235` verified L4 receipts / `142/142` unit tests**.
+
+### Changed
+- `crosscad_ir/__init__.py`, `schema/crosscad-{ir,evidence,package}.schema.json`: bumped version / `$id` to `1.4.6`.
+- `README.md`, `skills/crosscad-ir-author/SKILL.md`, `tests/test_freecad_enum_v141.py`, `tests/test_crosscad_ir.py`, `tests/test_v145_scooter_audit_guards.py`: bumped version badge, `@v1.4.6` install/release links, CLI references, and version assertions.
+
 ## [1.4.5] - 2027-01-01
 
 > Non-breaking `A-patch` hardening release prompted by the 34-part + 89-component `dtv_complete` (All-Terrain Tracked Scooter) Layer 1 export & rebuild audit. **100% backward compatible with `@v1.4.0`–`@v1.4.4`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**

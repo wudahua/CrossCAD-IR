@@ -10,7 +10,7 @@ from crosscad_ir.package import PackageReport, verify_package
 from crosscad_ir.profiles import PROFILES_SUPPORTED
 from crosscad_ir.validate import ValidationReport, validate
 
-__version__ = "1.4.5"
+__version__ = "1.4.6"
 
 __all__ = [
     "DofAuditReport",
