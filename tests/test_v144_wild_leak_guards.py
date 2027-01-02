@@ -260,8 +260,8 @@ class TestV144WildLeakGuards(unittest.TestCase):
                 self.assertEqual(undeclared, [], msg=f"{path}: {undeclared}")
 
     def test_version_is_144_or_newer_patch(self) -> None:
-        self.assertTrue(cx.__version__.startswith("1.4."))
-        self.assertGreaterEqual(int(cx.__version__.split(".")[2]), 4)
+        ver = tuple(int(x) for x in cx.__version__.split(".")[:3])
+        self.assertGreaterEqual(ver, (1, 4, 4))
 
 
 if __name__ == "__main__":

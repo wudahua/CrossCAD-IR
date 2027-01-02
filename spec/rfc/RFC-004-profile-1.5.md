@@ -3,9 +3,9 @@
 | 项目 | 内容 |
 | --- | --- |
 | **RFC 编号** | `RFC-004` |
-| **状态** | **Accepted — Stage 2 Draft Implemented（已合入 `profiles/profile-1.5.0.json` 草稿与 12 件 L0 标准测试样件，待四核 Stage 3 实机闭环后冻结发 `v1.5.0`）** |
+| **状态** | **Accepted — Frozen (`v1.5.0`)（四核 Stage 3 实机闭环 `24/24` L3 + `8/8` L4 全绿，已正式冻结）** |
 | **变更分级** | **`change:A-minor`（严格向后兼容；零改动已冻结的 `profiles/profile-1.{0,1,2,3,4}.0.json` 与既有 58 件 L0 标准测试样件）** |
-| **目标契约** | `schema_version: "crosscad-ir/1.5"` · `profiles/profile-1.5.0.json`（`"status": "draft"`，`node_count: 41`） |
+| **目标契约** | `schema_version: "crosscad-ir/1.5"` · `profiles/profile-1.5.0.json`（`"status": "frozen"`，`node_count: 41`） |
 | **关联议题** | [Issue #138](https://github.com/wudahua/CrossCAD-IR/issues/138)（Phase 9 / `RFC-004` 总看板，承接已结项 [Issue #124](https://github.com/wudahua/CrossCAD-IR/issues/124)） |
 | **定稿日期** | 2027-01-02 |
 
@@ -103,7 +103,18 @@
 
 ---
 
-## 5. Stage 2 → Stage 3 冻结门槛
+## 5. Stage 2 → Stage 3 → Stage 4 冻结闭环记录
 
-1. **Stage 2（本 PR 交付）**：`profiles/profile-1.5.0.json`（`"status": "draft"`）、`crosscad-ir.schema.json` / `crosscad-package.schema.json` 扩展、`validate.py` / `normalize.py` / `package.py` / `dof_audit.py` 实现、`12` 件 MIT Clean-Room `conformance/` 新增标准测试样件（`58 → 70`）、`tests/test_profile_15.py` 全绿且 `diff-profile` 判定 `A-minor` 零破坏。
-2. **Stage 3（冻结 `v1.5.0` 门槛）**：四核在适用 `P0` 项取得 `final_reload` L3 `PASS_CORE_STRICT` 证据与至少 `1` 份 L4 原位改参回执（含 `8Bar_Elevator` 找回 `22` 处 `virtual_sharp` 实证），全项通过后切换 `profile-1.5.0.json` 为 `"status": "frozen"` 并发布 **`v1.5.0`**。
+1. **Stage 2 / 2.1（PR #139 / #142 + PR #143）**：落地 `profiles/profile-1.5.0.json`（`41` 节点）、`crosscad-ir/1.5` Schema 与校验/规范化/整包/`dof-audit`（含微倾平面 `>1e-4` 护栏、`omitted_mates_hint`、R3 圆柱表面点轴还原及可选 `faceAnchor.axis_point`）、`12` 件 MIT Clean-Room 新增 L0 标准测试样件（`58 → 70`），以及 `hybrid_brep` 独立矩阵隔离机制。
+2. **Stage 3（4/4 四核实机闭环，`70/70` L0–L2、`24/24` L3 `PASS_CORE_STRICT`、`8/8` L4 `task_satisfied`）**：
+
+| 引擎 | PR / 提交 | 实机环境 | `P0-1a` (`vol_rel`, `767786c2`) | `P1-3` (`hybrid_brep`, `vol_rel`) | L3 / L4 / 独立包 |
+| --- | --- | --- | ---: | ---: | --- |
+| **CATIA** | [#140](https://github.com/wudahua/CrossCAD-IR/pull/140) (`4796525`) | B32 SP6 (`1.23.2`) | `1.03e-8` | `7.11e-10` | `6/6` L3 · `2/2` L4 |
+| **Creo** | [#144](https://github.com/wudahua/CrossCAD-IR/pull/144) (`88449b1`) | Creo 10.0 (`0.157.0+stage3`) | `3.35e-6` | `3.55e-9` | `6/6` L3 · `2/2` L4 |
+| **SolidWorks** | [#145](https://github.com/wudahua/CrossCAD-IR/pull/145) (`1003edc`) | SW2024 SP4 (`0.36.7+stage3`) | `2.14e-7` | `0.0` | `6/6` L3 · `2/2` L4 · `sw_v15_hybrid_base_brep/` |
+| **FreeCAD** | [#141](https://github.com/wudahua/CrossCAD-IR/pull/141) (`a8877f6`) | FreeCAD 26.3.0 (`v0.6.8+`) | `1.17e-10` | `2.20e-16` | `6/6` L3 · `2/2` L4 · `freecad_v15_hybrid_base_brep/` |
+
+   - **实机校准沉淀**：SolidWorks 实测确认 `FeatureCut4` / `FeatureCutThin2` 在 `flip_side_to_cut=true` 时 `DraftOutward` 相对切除空腔侧定义，已在导出/重建双向按 `flipSideToCut ? !draftOutward : draftOutward` 对齐 §3.1 真值表。
+   - **裁判仓复测基线**：`CrossCAD-IR-Bench` **`BENCH-M6.2`**（`@v1.4.6` + `FreeCAD v0.6.8`，`9ce8547`）有效总榜 **`S4 940/962 = 97.71%`**（`DeepCAD 500/500`、`Fusion 193/195`、`FreeCAD-library 247/267 = 92.51%`、`A=0`、`SKETCH_INTENT_UNEXPORTED=0`），并完成 8/8 ISO 4762 螺钉 OCCT `7.8.1` 原位重算审计（`core_strict 1e-4` 未放宽）。
+3. **Stage 4（`v1.5.0` 正式冻结发版）**：切换 `profiles/profile-1.5.0.json` 为 `"status": "frozen"`，统升版本号与 Schema `$id` 至 `1.5.0`；全仓基线 `210/0` L3 证据（主表 `records=198, links=17`、独立隔离 `hybrid_records=4`）、`245/0` L4 回执（看板 `243`）、`34/34` 整包体检、`159/159` 单元测试、`diff-profile any_breaking=false`。
