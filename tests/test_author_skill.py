@@ -110,6 +110,53 @@ class TestAuthorSkillPackage(unittest.TestCase):
         self.assertTrue(batch_sh["ok"], batch_sh)
         self.assertEqual(batch_sh["file_count"], 8)
 
+        # Verify 2.0 dual-track sketch intent across golden examples
+        total_constraints = 0
+        total_dimensions = 0
+        for rel_file in sorted(EXAMPLES_DIR.rglob("*.ir.json")):
+            g = json.loads(rel_file.read_text(encoding="utf-8"))
+            exp = cx.verify_export(g, profile="1.4", strict_intent=True, strict_fields=True)
+            self.assertTrue(exp["ok"], f"{rel_file.name}: {exp}")
+            total_constraints += int(exp["intent_audit"]["constraints_exported"])
+            total_dimensions += int(exp["intent_audit"]["dimensions_exported"])
+        self.assertGreaterEqual(total_constraints, 15)
+        self.assertGreaterEqual(total_dimensions, 9)
+
+        self.assertIn("package_verify", pkg_sh)
+        self.assertTrue(pkg_sh["package_verify"]["ok"], pkg_sh["package_verify"])
+
+    def test_self_heal_detects_sketch_intent_drift_and_mm_dimension(self) -> None:
+        drift_draft = {
+            "schema_version": "crosscad-ir/1.4",
+            "profile_version": "1.4.0",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {
+                    "id": "sk_drift",
+                    "type": "sketch",
+                    "sketch_mode": "hybrid",
+                    "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                    "profile": [{"eid": "e1", "kind": "circle", "cx": 0.0, "cy": 0.0, "diameter": 0.02}],
+                    "dimensions": [
+                        {
+                            "type": "diameter",
+                            "value": 20.0,
+                            "unit": "m",
+                            "refs": [{"eid": "e1", "point": "whole"}],
+                        }
+                    ],
+                }
+            ],
+        }
+        sh = SELF_HEAL.analyze_graph(drift_draft, profile="1.4")
+        self.assertFalse(sh["ok"])
+        codes = {r["code"] for r in sh["repair_plan"]}
+        self.assertIn("SKETCH_INTENT_DRIFT", codes)
+        drift_item = next(r for r in sh["repair_plan"] if r["code"] == "SKETCH_INTENT_DRIFT")
+        self.assertIn("1e-5 m", drift_item["exact_fix"])
+        self.assertIn("ADVISORY_SUSPICIOUS_MM_SCALE", {a["code"] for a in sh["advisories"]})
+
     def test_self_heal_detects_mm_scale_and_normalizes_legacy_draft(self) -> None:
         mm_draft = {
             "schema_version": "crosscad-ir/1.4",

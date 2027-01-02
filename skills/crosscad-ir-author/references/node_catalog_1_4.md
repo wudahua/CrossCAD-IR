@@ -19,8 +19,8 @@
 
 | 节点 | 等级 | 引入 | 必填字段 | 关键约束与注意事项 |
 | --- | --- | --- | --- | --- |
-| `extrude` | Core | 1.0 | `id`, `type`, `sketch`, `operation` | **紧邻**前序 `sketch`；`operation ∈ {boss, cut}`；`1.3/1.4` 统一用 `end`（禁 `end_condition`）；`combine` 工具体必写 `merge_result: false` |
-| `revolve` | Core | 1.0 | `id`, `type`, `sketch`, `operation`, `axis\|axis_ref` | **紧邻**前序 `sketch`；轴线两端不可重合；省略 `angle` 表示整圈 `2π` |
+| `extrude` | Core | 1.0 | `id`, `type`, `sketch`, `operation` | **紧邻**前序 `sketch`；`operation ∈ {boss, cut}`；`1.3/1.4` 统一用 `end`（禁 `end_condition`）；`combine` 工具体必写 `merge_result: false`；`v1.4.4/v1.4.5`：`flip_side_to_cut=true` 与缺 `draft_outward` 的 `draft_angle>0` Fail-Closed；增补 `thin_thickness2` 字段（`thin=true` 与纯净 `region_anchors` 触发 `UNCALIBRATED_EXTRUDE_SUBMODE`） |
+| `revolve` | Core | 1.0 | `id`, `type`, `sketch`, `operation`, `axis\|axis_ref` | **紧邻**前序 `sketch`；轴线两端不可重合；省略 `angle` 表示整圈 `2π`；非默认 `revolve_type` 触发 `GAP_UNSUPPORTED_SUBMODE` |
 | `fillet` | Core | 1.0 | `id`, `type`, `radius\|face_sets`, `edges\|face_sets` | `edges` 与 `face_sets` 互斥；仅几何锚点（禁拓扑索引） |
 | `var_fillet` | Ext | 1.2 | `id`, `type`, `edges` | `control_points`（`≥2` 项，`ratio` XOR `point`）**XOR** `start_radius+end_radius`；禁 `radii` |
 | `chamfer` | Core / Ext | 1.0 | `id`, `type`, `distance`, `edges` | `distance > 0`；等距/角度（Core，`angle` 默认 `π/4`）；不对称 `distance2`（Ext） |
@@ -34,11 +34,11 @@
 
 | 节点 | 等级 | 引入 | 必填字段 | 关键约束与注意事项 |
 | --- | --- | --- | --- | --- |
-| `sweep` | Ext | 1.0 | `id`, `type`, `sketch\|circular_diameter`, `path` | 不强制紧邻；`sketch != path`；`path` 可为 `sketch` / `sketch_3d` / `helix` |
+| `sweep` | Ext | 1.0 | `id`, `type`, `sketch\|circular_diameter`, `path` | 不强制紧邻；`sketch != path`；`path` 可为 `sketch` / `sketch_3d` / `helix`；`v1.4.5`：非零 `twist_angle` 或非恒定 `twist_ctrl`/`orientation` 报 `GAP_UNSUPPORTED_SUBMODE` |
 | `loft` | Ext | 1.0 | `id`, `type`, `profiles` | `profiles` 引用 `≥2` 个前序 `sketch`；MVP 限 2–6 个平行平面截面 |
-| `linear_pattern` | Core | 1.0 | `id`, `type`, `feature\|bodies`, `direction`, `spacing`, `count` | `direction ∈ {x, y, z}`；`spacing > 0`；`count ≥ 2` |
+| `linear_pattern` | Core | 1.0 | `id`, `type`, `feature\|bodies`, `direction`, `spacing`, `count` | `direction ∈ {x, y, z}`；`spacing > 0`；`count ≥ 2`；`flip=true` 报错 |
 | `circular_pattern` | Core | 1.0 | `id`, `type`, `feature\|features\|bodies`, `axis`, `count`, `angle_deg` | **唯一度制例外**：`angle_deg ∈ (0, 360]`；`axis.datums` 含 2 个不同标准基准面 |
-| `curve_pattern` | Ext | 1.0 | `id`, `type`, `curve`, `feature\|features\|bodies`, `count` | `curve` 引用前序 `sketch`/`sketch_3d`/`helix`；`count ≥ 2` |
+| `curve_pattern` | Ext | 1.0 | `id`, `type`, `curve`, `feature\|features\|bodies`, `count` | `curve` 引用前序 `sketch`/`sketch_3d`/`helix`；`count ≥ 2`；`v1.4.5`：`tangent_to_curve`/`align_to_curve`/`offset_curve`/`flip=true` 报 `GAP_UNSUPPORTED_SUBMODE` |
 | `mirror` | Core | 1.0 | `id`, `type`, `plane`, `features\|bodies` | 平面为基准面或已解析平面面锚点 |
 | `mirror_body` | Expanded / Ext | 1.0 | `id`, `type`, `plane`, `bodies` | `plane.datum ∈ {front, top, right}`；注意 `det=-1` 手性规则 |
 | `combine` | Core | 1.0 | `id`, `type`, `main_body`, `tool_bodies` | `combine_type ∈ {add, subtract, common}`；工具体不可含 `main_body`；**前置工具体 `extrude` 必写 `merge_result: false`** |
@@ -100,3 +100,15 @@
 | `front` | `[1, 0, 0]` | `[0, 1, 0]` | `[0, 0, 1]`（`+Z`） |
 | `top` | `[1, 0, 0]` | `[0, 0, -1]` | `[0, 1, 0]`（`+Y`） |
 | `right` | `[0, 0, -1]` | `[0, 1, 0]` | `[1, 0, 0]`（`+X`） |
+
+---
+
+## 4. Phase 8 二维草图设计意图层速查（`sketch_mode: "hybrid"`）
+
+| 字段 | 枚举 / 结构 | 说明 |
+| --- | --- | --- |
+| `profile[i].eid` | `^[a-z][a-z0-9_]{0,27}$` | 图内唯一稳定标识（如 `"e1"`）；锚点引用 `{"eid": "e1", "point": role}` 或 `{"eid": "@origin", "point": "center"}` |
+| `point` 角色（9 种） | `whole`, `start`, `end`, `center`, `mid`, `left_tangent`, `right_tangent`, `top_tangent`, `bottom_tangent` | 精确子点角色；无法表达的 `virtual_sharp` / 外部投影须显式丢弃并计入 `dropped_external_relations` |
+| `constraints[]`（15 类） | `coincident`, `tangent`, `horizontal`, `vertical`, `parallel`, `perpendicular`, `equal_length`, `equal_radius`, `equal`, `concentric`, `collinear`, `midpoint`, `point_on`, `symmetric`, `fix` | 一致性容差：`1e-5 m` / `1e-4 rad`；禁伪造 `fix` |
+| `dimensions[]`（8 类） | `length`, `radius`, `diameter`, `distance`, `horizontal_distance`, `vertical_distance`, `line_distance`, `angle` | 必填正有限 `value` + `unit: "m" \| "rad"`；推荐写 `driving: true` 与可读 `name` 供 L4 `dimensions[i].value` 定位 |
+| `intent_summary` | `source_is_fully_defined`, `source_constraint_count`, `source_dimension_count`, `exported_constraint_count`, `exported_dimension_count`, `dropped_external_relations`, `dropped_drift_constraints`, `dropped_drift_dimensions` | 防静默丢意图对账表；漏账触发 `SKETCH_INTENT_UNEXPORTED` |

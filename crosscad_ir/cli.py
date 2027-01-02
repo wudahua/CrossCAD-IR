@@ -22,6 +22,7 @@ from crosscad_ir.evidence import verify_dir
 from crosscad_ir.export_verify import verify_export
 from crosscad_ir.matrix import build_matrix, build_version_view, render_version_view_markdown
 from crosscad_ir.normalize import normalize
+from crosscad_ir.package import verify_package, verify_packages_batch
 from crosscad_ir.profiles import diff_profile_dicts, load_schema
 from crosscad_ir.validate import validate
 
@@ -275,8 +276,62 @@ def _cmd_export_verify(args: argparse.Namespace) -> int:
     return 0 if res["ok"] else 1
 
 
+def _cmd_package_verify(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    if args.batch:
+        res = verify_packages_batch(
+            target,
+            profile=args.profile,
+            strict_export=bool(args.strict_export),
+            strict_intent=bool(args.strict_intent),
+            strict_fields=bool(args.strict_fields),
+        )
+        if args.json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            st = "OK" if res["ok"] else "FAIL"
+            print(f"PACKAGE VERIFY BATCH {st} | packages={res['package_count']}")
+            for rel, rd in res["packages"].items():
+                pst = "OK" if rd["ok"] else "FAIL"
+                print(
+                    f"  [{pst}] {rel} | kind={rd['kind']} files={len(rd['files_checked'])} "
+                    f"errors={len(rd['errors'])} warnings={len(rd['warnings'])}"
+                )
+                for err in rd["errors"]:
+                    print(f"    ERROR [{err['code']}] {err['path']}: {err['message']}")
+                for warn in rd["warnings"]:
+                    print(f"    WARN  [{warn['code']}] {warn['path']}: {warn['message']}")
+        return 0 if res["ok"] else 1
+
+    rep = verify_package(
+        target,
+        profile=args.profile,
+        strict_export=bool(args.strict_export),
+        strict_intent=bool(args.strict_intent),
+        strict_fields=bool(args.strict_fields),
+    )
+    if args.json:
+        print(json.dumps(rep.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        st = "OK" if rep.ok else "FAIL"
+        print(
+            f"PACKAGE VERIFY {st} | kind={rep.kind} files={len(rep.files_checked)} "
+            f"errors={len(rep.errors)} warnings={len(rep.warnings)}"
+        )
+        for err in rep.errors:
+            print(f"  ERROR [{err['code']}] {err['path']}: {err['message']}")
+        for warn in rep.warnings:
+            print(f"  WARN  [{warn['code']}] {warn['path']}: {warn['message']}")
+    return 0 if rep.ok else 1
+
+
 def _cmd_schema_selfcheck(_args: argparse.Namespace) -> int:
-    for name in ("crosscad-ir.schema.json", "crosscad-evidence.schema.json", "crosscad-edit-trial.schema.json"):
+    for name in (
+        "crosscad-ir.schema.json",
+        "crosscad-evidence.schema.json",
+        "crosscad-edit-trial.schema.json",
+        "crosscad-package.schema.json",
+    ):
         Draft202012Validator.check_schema(load_schema(name))
         print(f"SCHEMA OK | {name}")
     return 0
@@ -399,6 +454,18 @@ def main(argv: list[str] | None = None) -> int:
     p_et_s.add_argument("--out-json", default=None)
     p_et_s.add_argument("--include-examples", action="store_true")
     p_et_s.set_defaults(fn=_cmd_edit_trial_summary)
+
+    p_pkg = sub.add_parser("package", help="crosscad-package/1 directory operations")
+    pkg_sub = p_pkg.add_subparsers(dest="subcmd", required=True)
+    p_pkg_v = pkg_sub.add_parser("verify", help="Verify a crosscad-package/1 directory (or batch of packages)")
+    p_pkg_v.add_argument("path")
+    p_pkg_v.add_argument("--batch", action="store_true")
+    p_pkg_v.add_argument("--profile", default=None)
+    p_pkg_v.add_argument("--strict-export", action="store_true")
+    p_pkg_v.add_argument("--strict-intent", action="store_true")
+    p_pkg_v.add_argument("--strict-fields", action="store_true")
+    p_pkg_v.add_argument("--json", action="store_true")
+    p_pkg_v.set_defaults(fn=_cmd_package_verify)
 
     p_sch = sub.add_parser("schema", help="JSON Schema checks")
     sch_sub = p_sch.add_subparsers(dest="subcmd", required=True)

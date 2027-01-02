@@ -16,15 +16,137 @@
         "xdir": [1.0, 0.0, 0.0],
         "ydir": [0.0, 1.0, 0.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
-          "kind": "rectangle",
-          "cx": 0.0,
-          "cy": 0.0,
-          "width": 0.08,
-          "height": 0.05
+          "eid": "e1",
+          "kind": "line",
+          "x1": -0.04,
+          "y1": -0.025,
+          "x2": 0.04,
+          "y2": -0.025
+        },
+        {
+          "eid": "e2",
+          "kind": "line",
+          "x1": 0.04,
+          "y1": -0.025,
+          "x2": 0.04,
+          "y2": 0.025
+        },
+        {
+          "eid": "e3",
+          "kind": "line",
+          "x1": 0.04,
+          "y1": 0.025,
+          "x2": -0.04,
+          "y2": 0.025
+        },
+        {
+          "eid": "e4",
+          "kind": "line",
+          "x1": -0.04,
+          "y1": 0.025,
+          "x2": -0.04,
+          "y2": -0.025
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e1", "point": "end"},
+            {"eid": "e2", "point": "start"}
+          ]
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e2", "point": "end"},
+            {"eid": "e3", "point": "start"}
+          ]
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e3", "point": "end"},
+            {"eid": "e4", "point": "start"}
+          ]
+        },
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e4", "point": "end"},
+            {"eid": "e1", "point": "start"}
+          ]
+        },
+        {
+          "type": "horizontal",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        },
+        {
+          "type": "vertical",
+          "refs": [{"eid": "e2", "point": "whole"}]
+        },
+        {
+          "type": "horizontal",
+          "refs": [{"eid": "e3", "point": "whole"}]
+        },
+        {
+          "type": "vertical",
+          "refs": [{"eid": "e4", "point": "whole"}]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 0.08,
+          "unit": "m",
+          "driving": true,
+          "name": "plate_width",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        },
+        {
+          "type": "length",
+          "value": 0.05,
+          "unit": "m",
+          "driving": true,
+          "name": "plate_height",
+          "refs": [{"eid": "e2", "point": "whole"}]
+        },
+        {
+          "type": "line_distance",
+          "value": 0.04,
+          "unit": "m",
+          "driving": true,
+          "name": "plate_half_width",
+          "refs": [
+            {"eid": "e2", "point": "whole"},
+            {"eid": "@origin", "point": "center"}
+          ]
+        },
+        {
+          "type": "line_distance",
+          "value": 0.025,
+          "unit": "m",
+          "driving": true,
+          "name": "plate_half_height",
+          "refs": [
+            {"eid": "e3", "point": "whole"},
+            {"eid": "@origin", "point": "center"}
+          ]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": true,
+        "source_constraint_count": 8,
+        "source_dimension_count": 4,
+        "exported_constraint_count": 8,
+        "exported_dimension_count": 4,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "pad_plate",
