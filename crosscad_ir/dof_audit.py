@@ -26,6 +26,7 @@ _ELIM_TOL = 1e-12
 _LOCAL_MATCH_TOL_M = 1.5e-4
 
 _UNSUPPORTED_MATE_TYPES = frozenset({"gear", "width", "cam", "rack_pinion", "screw", "belt"})
+_OMITTED_MATE_KEYWORDS = ("belt_chain", "belt", "lock_to_sketch", "gear", "cam", "rack_pinion", "slot_mate")
 
 
 def _dot(a: list[float] | tuple[float, ...], b: list[float] | tuple[float, ...]) -> float:
@@ -420,6 +421,7 @@ class DofAuditReport:
     geometric_inconsistencies: list[dict[str, Any]] = field(default_factory=list)
     unresolved_mates: list[dict[str, Any]] = field(default_factory=list)
     unsupported_mates: list[dict[str, Any]] = field(default_factory=list)
+    omitted_mates_hint: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     scope: str = "instantaneous_first_order_kinematics"
     finite_motion_certified: bool = False
@@ -446,6 +448,7 @@ class DofAuditReport:
             "geometric_inconsistencies": self.geometric_inconsistencies,
             "unresolved_mates": self.unresolved_mates,
             "unsupported_mates": self.unsupported_mates,
+            "omitted_mates_hint": self.omitted_mates_hint,
             "warnings": self.warnings,
         }
 
@@ -973,6 +976,59 @@ def audit_assembly_dof(
     if unresolved_mates:
         warnings.append(f"UNRESOLVED_MATES: {len(unresolved_mates)} mate(s) could not be linearized (missing anchor dir/component).")
 
+    # Scan manifest.json / compatibility.json for omitted transmission or sketch-lock mates (SW suggestion)
+    omitted_mates_hint: list[dict[str, Any]] = []
+    if pkg_root is not None:
+        manifest_path = pkg_root / "manifest.json"
+        compat_candidates: list[Path] = []
+        if manifest_path.is_file():
+            try:
+                man = _load_json(manifest_path)
+            except Exception:  # noqa: BLE001
+                man = None
+            if isinstance(man, dict):
+                for entry in man.get("omitted_mates") or []:
+                    if isinstance(entry, str) and entry.strip():
+                        omitted_mates_hint.append({"source": "manifest.omitted_mates", "mate_type": entry.strip()})
+                    elif isinstance(entry, dict) and entry.get("mate_type"):
+                        item: dict[str, Any] = {"source": "manifest.omitted_mates", "mate_type": str(entry["mate_type"])}
+                        if isinstance(entry.get("count"), int):
+                            item["count"] = entry["count"]
+                        if isinstance(entry.get("reason"), str):
+                            item["reason"] = entry["reason"]
+                        omitted_mates_hint.append(item)
+                for gap in man.get("gaps") or []:
+                    text = json.dumps(gap, ensure_ascii=False).lower()
+                    for kw in _OMITTED_MATE_KEYWORDS:
+                        if kw in text:
+                            omitted_mates_hint.append({"source": "manifest.gaps", "mate_type": kw, "detail": gap if isinstance(gap, str) else gap.get("code") or gap.get("message") or kw})
+                            break
+                if isinstance(man.get("compatibility_file"), str):
+                    cp = pkg_root / man["compatibility_file"].replace("\\", "/")
+                    if cp.is_file():
+                        compat_candidates.append(cp)
+        default_compat = pkg_root / "compatibility.json"
+        if default_compat.is_file() and default_compat not in compat_candidates:
+            compat_candidates.append(default_compat)
+        for cp in compat_candidates:
+            try:
+                cdoc = _load_json(cp)
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(cdoc, dict):
+                for gap in cdoc.get("gaps") or []:
+                    text = json.dumps(gap, ensure_ascii=False).lower()
+                    for kw in _OMITTED_MATE_KEYWORDS:
+                        if kw in text:
+                            omitted_mates_hint.append({"source": f"{cp.name}.gaps", "mate_type": kw, "detail": gap if isinstance(gap, str) else gap.get("code") or gap.get("message") or kw})
+                            break
+    if omitted_mates_hint and system_dof > 0:
+        kinds = sorted({str(h["mate_type"]) for h in omitted_mates_hint})
+        warnings.append(
+            f"OMITTED_MATES_HINT: {len(omitted_mates_hint)} omitted transmission/lock mate record(s) "
+            f"({', '.join(kinds)}) may explain residual DOF ({system_dof})."
+        )
+
     if not has_ground or floating_components:
         status_cls = "under_constrained_floating"
     elif system_dof == 0 and not redundant_mate_ids:
@@ -1004,5 +1060,6 @@ def audit_assembly_dof(
         geometric_inconsistencies=geometric_inconsistencies,
         unresolved_mates=unresolved_mates,
         unsupported_mates=unsupported_mates,
+        omitted_mates_hint=omitted_mates_hint,
         warnings=warnings,
     )

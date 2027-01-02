@@ -1,0 +1,66 @@
+{
+  "schema_version": "crosscad-ir/1.5",
+  "profile_version": "1.5.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "eid": "e1",
+          "kind": "line",
+          "x1": 0.0,
+          "y1": 0.0,
+          "x2": 0.03,
+          "y2": 0.0
+        },
+        {
+          "eid": "e2",
+          "kind": "line",
+          "x1": 0.04,
+          "y1": 0.01,
+          "x2": 0.04,
+          "y2": 0.03
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "horizontal_distance",
+          "value": 0.05,
+          "unit": "m",
+          "refs": [
+            {
+              "eid": "@origin",
+              "point": "center"
+            },
+            {
+              "virtual_sharp": {
+                "eid1": "e1",
+                "eid2": "e2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

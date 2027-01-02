@@ -1,0 +1,59 @@
+{
+  "schema_version": "crosscad-ir/1.5",
+  "profile_version": "1.5.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "box",
+      "ref": {
+        "datum": "front",
+        "offset": 0.0
+      },
+      "width": 0.02,
+      "depth": 0.02,
+      "height": 0.01
+    },
+    {
+      "id": "sk1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.016
+        }
+      ]
+    },
+    {
+      "id": "cut1",
+      "type": "extrude",
+      "sketch": "sk1",
+      "operation": "cut",
+      "end": "blind",
+      "depth": 0.004,
+      "draft_angle": 0.5235987755982988,
+      "draft_outward": true,
+      "flip_side_to_cut": true
+    }
+  ]
+}

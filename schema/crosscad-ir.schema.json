@@ -14,6 +14,7 @@
         "crosscad-ir/1.2",
         "crosscad-ir/1.3",
         "crosscad-ir/1.4",
+        "crosscad-ir/1.5",
         "0.8.0-mechdog-draft"
       ]
     },
@@ -31,6 +32,10 @@
     "source_cad": {
       "type": "string",
       "enum": ["solidworks", "creo", "catia", "freecad"]
+    },
+    "transfer_tier": {
+      "type": "string",
+      "enum": ["parametric", "hybrid_brep"]
     },
     "extrude_direction_basis": {
       "type": "string",
@@ -69,7 +74,7 @@
   "allOf": [
     {
       "if": {
-        "properties": { "schema_version": { "enum": ["crosscad-ir/1.2", "crosscad-ir/1.3", "crosscad-ir/1.4"] } },
+        "properties": { "schema_version": { "enum": ["crosscad-ir/1.2", "crosscad-ir/1.3", "crosscad-ir/1.4", "crosscad-ir/1.5"] } },
         "required": ["schema_version"]
       },
       "then": {
@@ -79,7 +84,7 @@
         "properties": {
           "nodes": {
             "items": {
-              "properties": { "type": { "not": { "enum": ["surface_cut", "var_fillet", "draft", "cosmetic_thread"] } } }
+              "properties": { "type": { "not": { "enum": ["surface_cut", "var_fillet", "draft", "cosmetic_thread", "base_brep"] } } }
             }
           }
         }
@@ -87,7 +92,7 @@
     },
     {
       "if": {
-        "properties": { "schema_version": { "enum": ["crosscad-ir/1.3", "crosscad-ir/1.4"] } },
+        "properties": { "schema_version": { "enum": ["crosscad-ir/1.3", "crosscad-ir/1.4", "crosscad-ir/1.5"] } },
         "required": ["schema_version"]
       },
       "then": {
@@ -152,7 +157,7 @@
         "properties": {
           "nodes": {
             "items": {
-              "properties": { "type": { "not": { "enum": ["draft", "cosmetic_thread"] } } }
+              "properties": { "type": { "not": { "enum": ["draft", "cosmetic_thread", "base_brep"] } } }
             }
           }
         }
@@ -160,7 +165,7 @@
     },
     {
       "if": {
-        "properties": { "schema_version": { "const": "crosscad-ir/1.4" } },
+        "properties": { "schema_version": { "enum": ["crosscad-ir/1.4", "crosscad-ir/1.5"] } },
         "required": ["schema_version"]
       },
       "else": {
@@ -168,7 +173,7 @@
           "nodes": {
             "items": {
               "allOf": [
-                { "properties": { "type": { "not": { "const": "cosmetic_thread" } } } },
+                { "properties": { "type": { "not": { "enum": ["cosmetic_thread", "base_brep"] } } } },
                 {
                   "if": { "properties": { "type": { "const": "hole" } } },
                   "then": {
@@ -189,6 +194,22 @@
                   }
                 }
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "schema_version": { "const": "crosscad-ir/1.5" } },
+        "required": ["schema_version"]
+      },
+      "else": {
+        "properties": {
+          "transfer_tier": { "not": { "const": "hybrid_brep" } },
+          "nodes": {
+            "items": {
+              "properties": { "type": { "not": { "const": "base_brep" } } }
             }
           }
         }
@@ -265,6 +286,13 @@
         "dir": { "$ref": "#/$defs/vec3" },
         "length": { "type": "number", "exclusiveMinimum": 0 },
         "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "full_loop": { "type": "boolean" },
+        "adjacent_normals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/vec3" }
+        },
         "origin_anchor_verified": { "type": "boolean" },
         "anchor_unresolved": { "type": "boolean" }
       },
@@ -314,20 +342,46 @@
     },
     "sketchEntityRef": {
       "type": "object",
-      "required": ["eid"],
-      "properties": {
-        "eid": {
-          "type": "string",
-          "pattern": "^(@origin|[a-z][a-z0-9_]{0,27})$"
+      "oneOf": [
+        {
+          "required": ["eid"],
+          "not": { "required": ["virtual_sharp"] },
+          "properties": {
+            "eid": {
+              "type": "string",
+              "pattern": "^(@origin|[a-z][a-z0-9_]{0,27})$"
+            },
+            "point": {
+              "type": "string",
+              "enum": [
+                "whole", "start", "end", "center", "mid",
+                "left_tangent", "right_tangent", "top_tangent", "bottom_tangent"
+              ]
+            }
+          }
         },
-        "point": {
-          "type": "string",
-          "enum": [
-            "whole", "start", "end", "center", "mid",
-            "left_tangent", "right_tangent", "top_tangent", "bottom_tangent"
-          ]
+        {
+          "required": ["virtual_sharp"],
+          "not": { "required": ["eid"] },
+          "properties": {
+            "virtual_sharp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["eid1", "eid2"],
+              "properties": {
+                "eid1": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,27}$"
+                },
+                "eid2": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,27}$"
+                }
+              }
+            }
+          }
         }
-      }
+      ]
     },
     "sketchConstraint": {
       "type": "object",
@@ -402,7 +456,9 @@
         "exported_dimension_count": { "type": "integer", "minimum": 0 },
         "dropped_external_relations": { "type": "integer", "minimum": 0 },
         "dropped_drift_constraints": { "type": "integer", "minimum": 0 },
-        "dropped_drift_dimensions": { "type": "integer", "minimum": 0 }
+        "dropped_drift_dimensions": { "type": "integer", "minimum": 0 },
+        "dropped_unsupported_anchors": { "type": "integer", "minimum": 0 },
+        "auxiliary_added": { "type": "integer", "minimum": 0 }
       }
     },
     "nodeBase": {
@@ -423,7 +479,7 @@
             "trim_surface", "mirror_body", "combine", "move_copy_body",
             "component", "mate",
             "surface_revolve", "surface_sweep", "surface_offset", "surface_fill",
-            "surface_cut", "var_fillet", "draft", "cosmetic_thread"
+            "surface_cut", "var_fillet", "draft", "cosmetic_thread", "base_brep"
           ]
         },
         "extensions": { "$ref": "#/$defs/extensionsObject" }
@@ -499,8 +555,30 @@
                 ]
               },
               "depth": { "type": "number", "exclusiveMinimum": 0 },
+              "end2": {
+                "type": "string",
+                "enum": [
+                  "blind", "through_all", "up_to_surface",
+                  "offset_from_surface", "up_to_body", "up_to_next"
+                ]
+              },
+              "depth2": { "type": "number", "exclusiveMinimum": 0 },
               "reversed": { "type": "boolean" },
-              "merge_result": { "type": "boolean" }
+              "merge_result": { "type": "boolean" },
+              "draft_angle": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1.5707963267948966
+              },
+              "draft_outward": { "type": "boolean" },
+              "flip_side_to_cut": { "type": "boolean" },
+              "thin": { "type": "boolean" },
+              "thin_type": {
+                "type": "string",
+                "enum": ["one_direction", "opposite_direction", "mid_plane", "two_direction"]
+              },
+              "thin_thickness": { "type": "number", "exclusiveMinimum": 0 },
+              "thin_thickness2": { "type": "number", "exclusiveMinimum": 0 }
             }
           }
         },
@@ -789,6 +867,31 @@
                   "tangent", "width", "angle", "gear", "lock"
                 ]
               }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "curve_pattern" } } },
+          "then": {
+            "properties": {
+              "alignment": {
+                "type": "string",
+                "enum": ["parallel", "tangent_to_curve"]
+              },
+              "offset_curve": { "type": "boolean" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "base_brep" } } },
+          "then": {
+            "required": ["step_file", "step_sha256", "step_units"],
+            "properties": {
+              "step_file": { "type": "string", "minLength": 1 },
+              "step_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+              "step_units": { "type": "string", "enum": ["meters", "millimeters"] },
+              "body_count": { "type": "integer", "minimum": 1 },
+              "frame_anchor": { "$ref": "#/$defs/frame" }
             }
           }
         }

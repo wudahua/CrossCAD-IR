@@ -1,0 +1,74 @@
+{
+  "schema_version": "crosscad-ir/1.5",
+  "profile_version": "1.5.0",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk1",
+      "type": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "diameter": 0.02
+        }
+      ]
+    },
+    {
+      "id": "cyl1",
+      "type": "extrude",
+      "sketch": "sk1",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.03
+    },
+    {
+      "id": "fil1",
+      "type": "fillet",
+      "radius": 0.002,
+      "edges": [
+        {
+          "kind": "circle",
+          "near": [
+            0.01,
+            0.0,
+            0.03
+          ],
+          "radius": 0.01,
+          "full_loop": true,
+          "adjacent_normals": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

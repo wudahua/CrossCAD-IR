@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.4.6/schema/crosscad-package.schema.json",
   "title": "CrossCAD-IR Exchange Package Manifest (crosscad-package/1)",
-  "description": "Strict manifest schema covering single-part packages (ir_file), full assembly packages (entry + assemblies + parts), and compact authoring packages (assembly + parts).",
+  "description": "Strict manifest schema covering single-part packages (ir_file), full assembly packages (entry + assemblies + parts), and compact authoring packages (assembly + parts). Place vendor/export metadata (generator, build_order, part_key, asm_key, source_name) inside compatibility.json rather than manifest.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["package_schema"],
@@ -43,6 +43,34 @@
     },
     "source_notes": {
       "type": "string"
+    },
+    "transfer_tier": {
+      "type": "string",
+      "enum": ["parametric", "hybrid_brep"]
+    },
+    "base_step_file": {
+      "$ref": "#/$defs/relPath"
+    },
+    "base_step_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "omitted_mates": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "required": ["mate_type"],
+            "properties": {
+              "mate_type": { "type": "string", "minLength": 1 },
+              "count": { "type": "integer", "minimum": 1 },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
     },
     "ir_file": {
       "$ref": "#/$defs/relPath"

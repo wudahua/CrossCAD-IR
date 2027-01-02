@@ -1328,6 +1328,318 @@
       },
       "notes": "sketch.ref.attach curve_normal requires initial frame.origin to match P(at) within 1e-5 m.",
       "sha256": "6159715efefad7d552f5edc6067c6b67bad7744d6b43b6e944cc4b5440873d16"
+    },
+    {
+      "id": "v15_extrude_draft_outer_cut",
+      "path": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+      "profile": "1.5",
+      "tags": [
+        "extrude.draft_outward",
+        "extrude.flip_side_to_cut",
+        "v15"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept",
+          "freecad": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled",
+          "freecad": "compiled"
+        }
+      },
+      "notes": "RFC-004 P0-1a: tapered hex/cylinder boss head trimmed with draft_outward=true and flip_side_to_cut=true.",
+      "sha256": "eae95b46fc680be6a7370db6d9dc3c21003159bc993fe998b7918843d96e3302"
+    },
+    {
+      "id": "v15_extrude_two_sided_thin",
+      "path": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+      "profile": "1.5",
+      "tags": [
+        "extrude.two_sided",
+        "extrude.thin",
+        "v15"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept",
+          "freecad": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled",
+          "freecad": "compiled"
+        }
+      },
+      "notes": "RFC-004 P0-1b: asymmetric two-sided thin-wall extrude with explicit thin_type and thin_thickness2.",
+      "sha256": "79a3404d33f8273f02729c22409dda97ef711d8779d6a96c3a91ba346bc10e13"
+    },
+    {
+      "id": "v15_extrude_region_anchors_2d",
+      "path": "conformance/valid/core/extrude_region_anchors_2d_v15.json",
+      "profile": "1.5",
+      "tags": [
+        "extrude.region_anchors",
+        "v15"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept",
+          "freecad": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled",
+          "freecad": "compiled"
+        }
+      },
+      "notes": "RFC-004 P0-2: pure local 2D region_anchors with excluded_points and expected_area_m2.",
+      "sha256": "b6cece7fdf9c4668ead1ba5d9f0418403427565c4b48d248ba4ee847ae6af392"
+    },
+    {
+      "id": "v15_sketch_virtual_sharp",
+      "path": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+      "profile": "1.5",
+      "tags": [
+        "sketch.intent",
+        "virtual_sharp",
+        "v15"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept",
+          "freecad": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled",
+          "freecad": "compiled"
+        }
+      },
+      "notes": "RFC-004 P0-3: chamfered corner with driving dimension anchored to virtual_sharp intersection.",
+      "sha256": "79529c83240e0892c35019713571a419dcb66def6f9376cb7294043a143c8573"
+    },
+    {
+      "id": "v15_fillet_full_loop_edge_anchor",
+      "path": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+      "profile": "1.5",
+      "tags": [
+        "fillet",
+        "edge_anchor.full_loop",
+        "v15"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept",
+          "freecad": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled",
+          "freecad": "compiled"
+        }
+      },
+      "notes": "RFC-004 P0-4: cylindrical full-loop edge anchor with adjacent outward normals.",
+      "sha256": "a076ad1d67e57d0648b6406e48a148c7c09a3153bc043256e255c14aaf42ef46"
+    },
+    {
+      "id": "v15_hybrid_base_brep_part",
+      "path": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+      "profile": "1.5",
+      "tags": [
+        "ext",
+        "base_brep",
+        "hybrid_brep",
+        "v15"
+      ],
+      "expect": {
+        "L0": "valid",
+        "L1": {
+          "sw": "accept",
+          "creo": "accept",
+          "catia": "accept",
+          "freecad": "accept"
+        },
+        "L2": {
+          "creo": "compiled",
+          "catia": "compiled",
+          "freecad": "compiled"
+        }
+      },
+      "notes": "RFC-004 P1-3: semi-parametric hybrid base_brep node with downstream live parametric hole.",
+      "sha256": "d4a7fed3f5948e4718d1d4d940a0095e1b5f62d5a0e5d69eb22e89ba3b786bf0"
+    },
+    {
+      "id": "invalid_v15_base_brep_in_v14",
+      "path": "conformance/invalid/v15_base_brep_in_v14.json",
+      "profile": "1.4",
+      "tags": [
+        "negative",
+        "base_brep",
+        "v15"
+      ],
+      "expect": {
+        "L0": "invalid:UNKNOWN_NODE_TYPE",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        }
+      },
+      "notes": "base_brep is rejected in crosscad-ir/1.4.",
+      "sha256": "e71595da254baa55ec62d4aac032d5d884831608a3bbe1e61036ef9fb806bda2"
+    },
+    {
+      "id": "invalid_v15_base_brep_missing_hybrid_tier",
+      "path": "conformance/invalid/v15_base_brep_missing_hybrid_tier.json",
+      "profile": "1.5",
+      "tags": [
+        "negative",
+        "base_brep",
+        "v15"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        }
+      },
+      "notes": "Graphs containing base_brep must declare transfer_tier='hybrid_brep'.",
+      "sha256": "569a026a3a872b2b8c01ec45468cdaa1e49d49da98df4011944f4ab9ca9c3c69"
+    },
+    {
+      "id": "invalid_v15_virtual_sharp_parallel_lines",
+      "path": "conformance/invalid/v15_virtual_sharp_parallel_lines.json",
+      "profile": "1.5",
+      "tags": [
+        "negative",
+        "virtual_sharp",
+        "v15"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        }
+      },
+      "notes": "virtual_sharp rejects parallel lines (|sin theta| <= 1e-4).",
+      "sha256": "60999821dd25953d395ae1260f5e0d114fecd1377adb337b2f94793bd754f75d"
+    },
+    {
+      "id": "invalid_v15_virtual_sharp_drift",
+      "path": "conformance/invalid/v15_virtual_sharp_drift.json",
+      "profile": "1.5",
+      "tags": [
+        "negative",
+        "virtual_sharp",
+        "v15"
+      ],
+      "expect": {
+        "L0": "invalid:SKETCH_INTENT_DRIFT",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        }
+      },
+      "notes": "virtual_sharp dimension disagreeing with analytical line intersection triggers SKETCH_INTENT_DRIFT.",
+      "sha256": "d508c3c4855bc0e76848e9fa9dc7f12e83e330b1c50e9a6d822bc65e0db21121"
+    },
+    {
+      "id": "invalid_v15_extrude_draft_missing_outward",
+      "path": "conformance/invalid/v15_extrude_draft_missing_outward.json",
+      "profile": "1.5",
+      "tags": [
+        "negative",
+        "extrude.draft_outward",
+        "v15"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        }
+      },
+      "notes": "Profile 1.5 extrude with draft_angle > 0 requires explicit boolean draft_outward.",
+      "sha256": "f0f36882f3580579828c0ff793beab11a92d27ef17382d4a7c981cec07a78fb6"
+    },
+    {
+      "id": "invalid_v15_sketch_tilted_plane_datum_fold",
+      "path": "conformance/invalid/v15_sketch_tilted_plane_datum_fold.json",
+      "profile": "1.5",
+      "tags": [
+        "negative",
+        "sketch.frame",
+        "v15"
+      ],
+      "expect": {
+        "L0": "invalid:CROSSCAD_PROFILE_INVALID",
+        "L1": {
+          "sw": "reject",
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        },
+        "L2": {
+          "creo": "reject",
+          "catia": "reject",
+          "freecad": "reject"
+        }
+      },
+      "notes": "Profile 1.5 forbids folding a 0.3-deg tilted sketch plane into ref.datum.",
+      "sha256": "3333ec2676f2b9b0a2b210923c4e79ab507d9a1c79bbfd889c8018960578e252"
     }
   ]
 }

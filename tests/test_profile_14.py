@@ -241,7 +241,11 @@ class TestProfile14(unittest.TestCase):
     def test_conformance_58_fixtures_and_r2_04_v14(self) -> None:
         rep = cx.conformance.run_conformance(level="L0")
         self.assertTrue(rep["ok"], msg=json.dumps(rep, indent=2))
-        self.assertEqual((rep["total"], rep["passed"], rep["failed"]), (58, 58, 0))
+        self.assertGreaterEqual(rep["total"], 58)
+        self.assertEqual((rep["passed"], rep["failed"]), (rep["total"], 0))
+        manifest = json.loads((REPO_ROOT / "conformance/manifest.json").read_text(encoding="utf-8"))
+        legacy_count = sum(1 for it in manifest["fixtures"] if it.get("profile") in ("1.0", "1.1", "1.2", "1.3", "1.4") and not it["id"].startswith(("v15_", "invalid_v15_")))
+        self.assertEqual(legacy_count, 58)
 
         # Verify r2_04_v14 benchmark & registry_v14 integrity
         reg_path = REPO_ROOT / "trials/route2_complex_cases/registry_v14.json"
