@@ -1,0 +1,16 @@
+{
+  "package_schema": "crosscad-package/1",
+  "kind": "part",
+  "transfer_tier": "hybrid_brep",
+  "schema_version": "crosscad-ir/1.5",
+  "source_cad": "freecad",
+  "name": "freecad_v15_hybrid_base_brep",
+  "description": "MIT clean-room RFC-004 P1-3 hybrid base_brep sample: STEP box + live L4-editable through hole.",
+  "license": "MIT",
+  "ir_file": "model.ir.json",
+  "ir_sha256": "9bb7edef43c95fc4d5026151b03b31906b7864d2d0a243a685eb424268602135",
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "b3257cf0686ec9b2c6f027b40091105912b0849f39c0188f959880df67207f75",
+  "node_count": 2,
+  "gaps": []
+}

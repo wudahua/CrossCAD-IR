@@ -1,0 +1,129 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-v15-virtual-sharp-step1",
+  "case_id": "phase9_profile15_stage3:v15_sketch_virtual_sharp",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.6.8+stage3.8d2b3ff",
+    "crosscad_ir_package": "1.4.6",
+    "cad_adapter_version": "0.6.8+stage3.8d2b3ff"
+  },
+  "source_baseline": {
+    "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+    "fixture_sha256": "79529c83240e0892c35019713571a419dcb66def6f9376cb7294043a143c8573",
+    "initial_target_file_sha256": "524e5490ce2e25920f76991e0a8c144c7df6541df84081eaa9ad62c7a172b75e",
+    "l3_evidence_ref": "evidence/freecad/20270102-v15_sketch_virtual_sharp-hand_authored-freecad.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk1",
+    "parameter": "sk1.dim_1",
+    "expected_before": 0.04,
+    "requested_value": 0.045,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "sk1.dim_1"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "canonical:sk1.dim_1"
+    ],
+    "resolved_native_target": "sk1.dim_1",
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "34c56858bc0f66ac0d8c56ead77c0493b233856d6e198db2baff98e4c2646177",
+    "readback_after": 0.045
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "sk1.dim_1",
+        "expected": 0.045,
+        "actual": 0.045,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-06
+      }
+    ],
+    "invariants": [
+      {
+        "name": "bbox_x_max_m",
+        "expected": 0.045,
+        "actual": 0.045000000000000005,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-05,
+        "scope": "local_feature"
+      },
+      {
+        "name": "bbox_z_max_m",
+        "expected": 0.008,
+        "actual": 0.008,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-05,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2027-01-02T10:13:21.140341+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "units": "meters",
+    "density_kg_m3": 1000.0,
+    "volume_m3": 1.0200000000000002e-05,
+    "surface_area_m2": 0.0036942220510185596,
+    "center_of_mass_m": [
+      0.02147058823529412,
+      0.01568627450980392,
+      0.004
+    ],
+    "tight_bbox_m": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.045000000000000005,
+        0.03,
+        0.008
+      ]
+    },
+    "bbox_is_conservative": false,
+    "inertia_com_kg_m2": {
+      "Ixx": 7.745960784313735e-07,
+      "Iyy": 1.674841176470588e-06,
+      "Izz": 2.3406372549019604e-06,
+      "Ixy": -1.2720588235294167e-07,
+      "Ixz": -1.1641532182693481e-22,
+      "Iyz": -1.1641532182693481e-22,
+      "inertia_product_sign": "physics"
+    }
+  },
+  "notes": "Cold-start stateless L4 edit on virtual_sharp driving dimension sk1.dim_1 (0.04 -> 0.045 m) in FreeCAD 26.3.0; virtual intersection point and vertical edge e3 moved synchronously post-reload."
+}

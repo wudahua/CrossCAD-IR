@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 193,
+  "evidence_records": 198,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -968,18 +968,50 @@
     "hand_authored -> freecad": {
       "source_cad": "hand_authored",
       "target_cad": "freecad",
-      "total": 6,
+      "total": 11,
       "counts": {
-        "PASS_CORE_STRICT": 6,
+        "PASS_CORE_STRICT": 11,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
         "UNKNOWN": 0
       },
       "servers": [
-        "MCP_FreeCAD_MechDog 0.4.0"
+        "MCP_FreeCAD_MechDog 0.4.0",
+        "MCP_FreeCAD_MechDog 0.6.8+stage3.8d2b3ff",
+        "MCP_FreeCAD_MechDog 0.6.8+stage3.d6662c9"
       ],
       "fixtures": [
+        {
+          "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:03:39.791421+00:00",
+          "notes": "RFC-004 P0-1a (Stage 2.1 @ 0cb6515, reversed=true) L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ d6662c9: 20x20x10 mm box with downward outer-side tapered cut (z=10->6 mm, r=8->10.3094 mm clipped to [-10,10]^2). Compared vs independent Gauss-Legendre analytical baseline: V=3457.867564 mm3, A=1415.831973 mm2, cz=4.478905 mm."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_region_anchors_2d_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:13:21.140341+00:00",
+          "notes": "RFC-004 P0-2 L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ 8d2b3ff: pure local 2D interior_point + excluded_points + expected_area_m2 assertion."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:13:21.140341+00:00",
+          "notes": "RFC-004 P0-1b L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ 8d2b3ff: asymmetric end2/depth2 (15+5 mm) + thin_type=two_direction (3 mm out / 2 mm in) matches analytical 12400 mm3."
+        },
+        {
+          "fixture": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:13:21.140341+00:00",
+          "notes": "RFC-004 P0-4 L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ 8d2b3ff: cylindrical full_loop=true + adjacent_normals edge anchor."
+        },
+        {
+          "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:13:21.140341+00:00",
+          "notes": "RFC-004 P0-3 L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ 8d2b3ff: Construction Part.Point + dual PointOnObject virtual_sharp (auxiliary_added includes 1 pt + 2 constraints = 3, plus endpoint welds)."
+        },
         {
           "fixture": "trials/surface_open_sheet_pilot/cases/s01_planar_sheet.ir.json",
           "result": "PASS_CORE_STRICT",
@@ -1493,8 +1525,31 @@
       ]
     }
   },
-  "hybrid_evidence_records": 3,
+  "hybrid_evidence_records": 4,
   "hybrid_links": {
+    "freecad -> freecad": {
+      "source_cad": "freecad",
+      "target_cad": "freecad",
+      "total": 1,
+      "counts": {
+        "PASS_CORE_STRICT": 1,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_FreeCAD_MechDog 0.6.8+stage3.d6662c9"
+      ],
+      "fixtures": [
+        {
+          "fixture": "handoff/freecad/freecad_v15_hybrid_base_brep/model.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:13:21.140341+00:00",
+          "notes": "RFC-004 P1-3 independent hybrid_brep track L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ d6662c9: SHA-256 verified STEP box via Body.BaseFeature + live L4-editable through hole (transfer_tier=hybrid_brep, isolated into dedicated hybrid_brep matrix per Stage 2.1 @ 0cb6515)."
+        }
+      ]
+    },
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",

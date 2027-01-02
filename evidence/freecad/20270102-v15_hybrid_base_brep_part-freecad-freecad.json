@@ -1,0 +1,33 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/freecad/freecad_v15_hybrid_base_brep/model.ir.json",
+  "fixture_sha256": "9bb7edef43c95fc4d5026151b03b31906b7864d2d0a243a685eb424268602135",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.6.8+stage3.d6662c9",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid_brep",
+  "output_kind": "solid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.1951659364018707e-16,
+    "surface_area_rel": 4.4374698967989485e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 3.469446951953614e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": "b3257cf0686ec9b2c6f027b40091105912b0849f39c0188f959880df67207f75",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T10:13:21.140341+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "RFC-004 P1-3 independent hybrid_brep track L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ d6662c9: SHA-256 verified STEP box via Body.BaseFeature + live L4-editable through hole (transfer_tier=hybrid_brep, isolated into dedicated hybrid_brep matrix per Stage 2.1 @ 0cb6515)."
+}

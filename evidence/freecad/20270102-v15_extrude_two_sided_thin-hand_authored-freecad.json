@@ -1,0 +1,46 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+  "fixture_sha256": "79a3404d33f8273f02729c22409dda97ef711d8779d6a96c3a91ba346bc10e13",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.6.8+stage3.8d2b3ff",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "solid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.366182172990807e-16,
+    "surface_area_rel": 1.3989705451425865e-16,
+    "bbox_abs_m": 5.204170427930421e-18,
+    "cg_dist_m": 1.1753322329725283e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T10:13:21.140341+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "RFC-004 P0-1b L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ 8d2b3ff: asymmetric end2/depth2 (15+5 mm) + thin_type=two_direction (3 mm out / 2 mm in) matches analytical 12400 mm3.",
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 0,
+    "constraints_exported": 0,
+    "constraints_retained": 0,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 0,
+    "dimensions_exported": 0,
+    "dimensions_retained": 0,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 0
+  }
+}
