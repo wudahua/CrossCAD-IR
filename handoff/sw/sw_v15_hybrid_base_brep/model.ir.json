@@ -10,7 +10,7 @@
       "id": "base1",
       "type": "base_brep",
       "step_file": "base/part.step",
-      "step_sha256": "3b57f8d6a73264bb864ef73af61a315c289fecb7933c9bf27046e5965735d7fc",
+      "step_sha256": "2fd7f19eacdd4b8277099657881b068109d2009bc760be6d36b168ffd58e3913",
       "step_units": "millimeters",
       "body_count": 1,
       "frame_anchor": {

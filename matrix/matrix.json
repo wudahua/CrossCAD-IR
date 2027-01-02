@@ -1452,7 +1452,7 @@
           "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2027-01-02T11:12:43+00:00",
-          "notes": "RFC-004 Stage 3 P1-3 independent hybrid_brep track final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): 40x40x20 mm STEP blank (handoff/sw/sw_v15_hybrid_base_brep/base/part.step, sha256=3b57f8d6a73264bb864ef73af61a315c289fecb7933c9bf27046e5965735d7fc, package verify ok=true) imported via LoadFile4 with live Ø6 mm through-hole h1 (driving diameter dim retained for L4 editing)."
+          "notes": "RFC-004 Stage 3 P1-3 independent hybrid_brep track final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): 40x40x20 mm STEP blank (handoff/sw/sw_v15_hybrid_base_brep/base/part.step, sha256=2fd7f19eacdd4b8277099657881b068109d2009bc760be6d36b168ffd58e3913, package verify ok=true) imported via LoadFile4 with live Ø6 mm through-hole h1 (driving diameter dim retained for L4 editing)."
         }
       ]
     }
