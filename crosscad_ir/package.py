@@ -200,7 +200,10 @@ def verify_package(
     if schema_errs:
         for err in schema_errs:
             jpath = "$." + ".".join(str(p) for p in err.absolute_path) if err.absolute_path else "$"
-            errors.append(_issue("PACKAGE_MANIFEST_INVALID", jpath, err.message))
+            msg = err.message
+            if "Additional properties are not allowed" in msg:
+                msg += " (Move vendor/export metadata such as generator, build_order, part_key, asm_key, source_name into compatibility.json.)"
+            errors.append(_issue("PACKAGE_MANIFEST_INVALID", jpath, msg))
         return PackageReport(
             ok=False,
             package_dir=str(root),
@@ -351,7 +354,30 @@ def verify_package(
         if p_bl is not None:
             _check_baseline_file(root, str(p_bl), p_bl_sha, p_graph, f"$.parts[{idx}].baseline_path", errors, warnings)
 
-    # 5. Root baseline_file
+    def _check_base_step_ref(
+        rel_step: str,
+        expected_sha: str | None,
+        field_path: str,
+    ) -> None:
+        target, esc_err = _resolve_safe_rel(root, rel_step)
+        if esc_err or target is None:
+            errors.append(_issue("PACKAGE_PATH_ESCAPE", field_path, esc_err or "invalid base STEP path"))
+            return
+        if not target.is_file():
+            errors.append(_issue("PACKAGE_FILE_MISSING", field_path, f"Hybrid base STEP file not found: {rel_step}"))
+            return
+        if expected_sha is not None:
+            actual_sha = _sha256_file(target)
+            if actual_sha.lower() != expected_sha.lower():
+                errors.append(
+                    _issue(
+                        "PACKAGE_SHA256_MISMATCH",
+                        field_path,
+                        f"SHA-256 mismatch for {rel_step}: declared={expected_sha.lower()} actual={actual_sha.lower()}",
+                    )
+                )
+
+    # 5. Root baseline_file and optional hybrid base_step_file
     if "baseline_file" in manifest:
         _check_baseline_file(
             root,
@@ -362,6 +388,46 @@ def verify_package(
             errors,
             warnings,
         )
+
+    if "base_step_file" in manifest:
+        _check_base_step_ref(
+            str(manifest["base_step_file"]),
+            manifest.get("base_step_sha256"),
+            "$.base_step_file",
+        )
+
+    # 5b. Check base_brep nodes & hybrid_brep transfer_tier consistency across loaded part graphs
+    for p_rel, p_graph in sorted(loaded_graphs.items()):
+        has_base_brep = any(isinstance(n, dict) and n.get("type") == "base_brep" for n in (p_graph.get("nodes") or []))
+        is_hybrid = has_base_brep or p_graph.get("transfer_tier") == "hybrid_brep"
+        if is_hybrid:
+            m_tier = manifest.get("transfer_tier")
+            if m_tier == "parametric":
+                errors.append(
+                    _issue(
+                        "PACKAGE_HYBRID_TIER_MISMATCH",
+                        "$.transfer_tier",
+                        f"IR file {p_rel} uses hybrid_brep/base_brep, but manifest.transfer_tier is 'parametric'.",
+                    )
+                )
+            elif m_tier is None:
+                warnings.append(
+                    _issue(
+                        "PACKAGE_HYBRID_TIER_UNDECLARED",
+                        "$.transfer_tier",
+                        f"IR file {p_rel} uses hybrid_brep/base_brep; declare transfer_tier='hybrid_brep' in manifest.json to keep L3 statistics isolated.",
+                    )
+                )
+        for nidx, node in enumerate(p_graph.get("nodes") or []):
+            if not isinstance(node, dict) or node.get("type") != "base_brep":
+                continue
+            sf = node.get("step_file")
+            if isinstance(sf, str):
+                _check_base_step_ref(
+                    sf,
+                    node.get("step_sha256") if isinstance(node.get("step_sha256"), str) else None,
+                    f"{p_rel}:$.nodes[{nidx}].step_file",
+                )
 
     # 6. Entry assembly top-level component/mate counts
     if entry_rel is not None and entry_graph is not None:

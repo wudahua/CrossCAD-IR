@@ -31,6 +31,7 @@ ALLOWED_SCHEMA_VERSIONS = frozenset(
         "crosscad-ir/1.2",
         "crosscad-ir/1.3",
         "crosscad-ir/1.4",
+        "crosscad-ir/1.5",
     }
 )
 REMOVED_SCHEMA_VERSIONS = frozenset({"creo-ir/1.0"})
@@ -63,6 +64,7 @@ ALLOWED_ROOT_KEYS = frozenset({
     "units",
     "document_type",
     "source_cad",
+    "transfer_tier",
     "extrude_direction_basis",
     "extensions_used",
     "extensions_required",
@@ -80,7 +82,7 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
     "sketch_3d": frozenset({"profile"}),
     "box": frozenset({"width", "depth", "height", "ref"}),
     "extrude": frozenset({
-        "sketch", "operation", "end", "end_condition", "depth", "depth2", "reversed", "both_sides",
+        "sketch", "operation", "end", "end_condition", "end2", "depth", "depth2", "reversed", "both_sides",
         "through", "merge_result", "new_body", "up_to", "up_to_surface", "offset",
         "from_offset", "from_offset_reverse", "draft_angle", "draft_outward",
         "flip_side_to_cut", "region_anchors", "thin", "thin_type", "thin_thickness", "thin_thickness2",
@@ -98,7 +100,7 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
     "mirror": frozenset({"plane", "features", "bodies"}),
     "linear_pattern": frozenset({"feature", "features", "bodies", "direction", "direction2", "spacing", "spacing2", "count", "count2", "flip"}),
     "circular_pattern": frozenset({"feature", "features", "bodies", "axis", "count", "angle_deg", "equal_spacing", "reversed"}),
-    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed", "tangent_to_curve", "align_to_curve", "offset_curve", "flip"}),
+    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed", "alignment", "tangent_to_curve", "align_to_curve", "offset_curve", "flip"}),
     "loft": frozenset({
         "profiles", "guide_curves", "operation", "closed", "merge_result",
         "continuity", "start_continuity", "end_continuity", "boundary_continuity",
@@ -134,6 +136,7 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
     "var_fillet": frozenset({"edges", "control_points", "start_radius", "end_radius", "radii", "propagate_tangent"}),
     "draft": frozenset({"neutral_plane", "pull_direction", "angle", "faces"}),
     "cosmetic_thread": frozenset({"placement", "face", "start_face", "standard", "designation", "major_diameter", "minor_diameter", "pitch", "depth", "through", "handedness"}),
+    "base_brep": frozenset({"step_file", "step_sha256", "step_units", "body_count", "frame_anchor"}),
 }
 EXTRUDE_DIRECTION_BASES = frozenset({"canonical_datum", "sketch_frame"})
 EXTRUDE_END_CONDITIONS = frozenset({
@@ -319,6 +322,14 @@ def _scan_region_anchor_leaks(
 
 
 _TRIVIAL_SWEEP_TWIST_MODES = frozenset({"follow_path", "constant_normal", "keep_normal_constant", "none", ""})
+_EXTRUDE_THIN_TYPES = frozenset({"one_direction", "opposite_direction", "mid_plane", "two_direction"})
+_CURVE_PATTERN_ALIGNMENTS = frozenset({"parallel", "tangent_to_curve"})
+_DATUM_NORMALS: dict[str, list[float]] = {
+    "front": [0.0, 0.0, 1.0],
+    "top": [0.0, 1.0, 0.0],
+    "right": [1.0, 0.0, 0.0],
+}
+_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 _ORIGIN_RADIUS_KINDS = frozenset({"cylinder", "circle", "cone", "sphere"})
 _ORIGIN_AXIS_AND_RADIUS_KINDS = frozenset({"cylinder", "circle", "cone"})
 
@@ -332,6 +343,7 @@ def _check_anchor(
     gaps: list[dict[str, Any]],
     *,
     frame_tol: float = 1e-6,
+    allow_v15_edge_fields: bool = False,
 ) -> None:
     if not isinstance(anchor, dict):
         return
@@ -344,6 +356,43 @@ def _check_anchor(
                 node_id=node_id,
                 message=f"Layer 1 exchange graph forbids topology selector '{bad_key}'.",
             )
+    if "full_loop" in anchor and anchor.get("full_loop") is not None:
+        if not allow_v15_edge_fields:
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.full_loop",
+                node_id=node_id,
+                message="edgeAnchor.full_loop requires crosscad-ir/1.5.",
+            )
+        elif not isinstance(anchor.get("full_loop"), bool):
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.full_loop",
+                node_id=node_id,
+                message="edgeAnchor.full_loop must be a boolean.",
+            )
+    if "adjacent_normals" in anchor and anchor.get("adjacent_normals") is not None:
+        ans = anchor.get("adjacent_normals")
+        if not isinstance(ans, list) or not (1 <= len(ans) <= 2):
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.adjacent_normals",
+                node_id=node_id,
+                message="edgeAnchor.adjacent_normals must contain 1 or 2 unit 3D normal vectors.",
+            )
+        else:
+            for nidx, nvec in enumerate(ans):
+                _check_unit_vec3(
+                    nvec,
+                    f"{path}.adjacent_normals[{nidx}]",
+                    node_id,
+                    frame_tol,
+                    errors,
+                    f"edgeAnchor.adjacent_normals[{nidx}]",
+                )
     if anchor.get("anchor_unresolved") is True:
         _add(
             gaps,
@@ -750,6 +799,8 @@ def _check_sketch_design_intent(
     nid_ok: str | None,
     errors: list[dict[str, Any]],
     warnings: list[dict[str, Any]],
+    *,
+    allow_virtual_sharp: bool = False,
 ) -> None:
     profile = node.get("profile") if isinstance(node.get("profile"), list) else []
     has_eid = any(isinstance(p, dict) and "eid" in p for p in profile)
@@ -818,7 +869,66 @@ def _check_sketch_design_intent(
             ok = True
             for ridx, r in enumerate(raw_refs):
                 rpath = f"{ipath}.refs[{ridx}]"
-                if not isinstance(r, dict) or not isinstance(r.get("eid"), str):
+                if not isinstance(r, dict):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=rpath, node_id=nid_ok,
+                         message="Entity ref must be an object with 'eid' or 'virtual_sharp'.")
+                    ok = False
+                    continue
+                if "virtual_sharp" in r:
+                    if not allow_virtual_sharp:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message="sketch ref 'virtual_sharp' requires crosscad-ir/1.5.")
+                        ok = False
+                        continue
+                    if "eid" in r:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=rpath, node_id=nid_ok,
+                             message="sketch ref cannot combine 'virtual_sharp' and 'eid'.")
+                        ok = False
+                        continue
+                    vs = r.get("virtual_sharp")
+                    if not isinstance(vs, dict) or set(vs.keys()) != {"eid1", "eid2"}:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message="virtual_sharp must be an object with exact keys {'eid1', 'eid2'}.")
+                        ok = False
+                        continue
+                    eid1, eid2 = vs.get("eid1"), vs.get("eid2")
+                    if not isinstance(eid1, str) or not isinstance(eid2, str):
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message="virtual_sharp eid1 and eid2 must be strings.")
+                        ok = False
+                        continue
+                    if eid1 == eid2:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message=f"virtual_sharp requires two distinct line eids (both '{eid1}').")
+                        ok = False
+                        continue
+                    if eid1 not in profile_by_eid or eid2 not in profile_by_eid:
+                        missing = eid1 if eid1 not in profile_by_eid else eid2
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message=f"virtual_sharp references unknown eid '{missing}'.")
+                        ok = False
+                        continue
+                    l1 = _prim_line_geom(profile_by_eid[eid1][1])
+                    l2 = _prim_line_geom(profile_by_eid[eid2][1])
+                    if l1 is None or l2 is None:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message=f"virtual_sharp requires two valid non-degenerate line entities ('{eid1}', '{eid2}').")
+                        ok = False
+                        continue
+                    x1, y1, _x1b, _y1b, u1x, u1y, _len1 = l1
+                    x2, y2, _x2b, _y2b, u2x, u2y, _len2 = l2
+                    denom = u1x * u2y - u1y * u2x
+                    if abs(denom) <= _INTENT_ANGLE_TOL_RAD:
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{rpath}.virtual_sharp", node_id=nid_ok,
+                             message=f"virtual_sharp lines '{eid1}' and '{eid2}' are parallel/near-parallel (|sin(theta)|={abs(denom):.2e} <= 1e-4).")
+                        ok = False
+                        continue
+                    dx, dy = x2 - x1, y2 - y1
+                    t = (dx * u2y - dy * u2x) / denom
+                    vx, vy = x1 + t * u1x, y1 + t * u1y
+                    resolved.append((False, None, {"kind": "point", "x": vx, "y": vy}, "center"))
+                    continue
+                if not isinstance(r.get("eid"), str):
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=rpath, node_id=nid_ok,
                          message="Entity ref requires string 'eid'.")
                     ok = False
@@ -1180,6 +1290,17 @@ def _check_sketch_design_intent(
             _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.intent_summary.exported_dimension_count",
                  node_id=nid_ok,
                  message=f"exported_dimension_count ({summary['exported_dimension_count']}) != len(dimensions) ({n_d}).")
+        for extra_int_key in ("dropped_unsupported_anchors", "auxiliary_added"):
+            if extra_int_key in summary and summary.get(extra_int_key) is not None:
+                ev = summary.get(extra_int_key)
+                if isinstance(ev, bool) or not isinstance(ev, int) or ev < 0:
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.intent_summary.{extra_int_key}",
+                        node_id=nid_ok,
+                        message=f"intent_summary.{extra_int_key} must be a non-negative integer (got {ev!r}).",
+                    )
         src_c = int(summary.get("source_constraint_count") or 0)
         src_d = int(summary.get("source_dimension_count") or 0)
         drop_ext = int(summary.get("dropped_external_relations") or 0)
@@ -1241,6 +1362,9 @@ def validate(
                                 profile_version="1.1.0", errors=errors)
 
     prof_key = resolve_profile_key(profile or str(sv))
+    is_v13_plus = prof_key in ("1.3", "1.4", "1.5")
+    is_v14_plus = prof_key in ("1.4", "1.5")
+    is_v15_plus = prof_key == "1.5"
     prof = load_profile(prof_key)
     prof_ver = prof["profile_version"]
     by_type: dict[str, dict[str, Any]] = prof["by_type"]
@@ -1248,6 +1372,15 @@ def validate(
     frame_tol = float(tols["frame_ortho_tol"])
     tf_tol = float(tols["transform_ortho_tol"])
     zero_tol = float(tols["zero_anchor_tol"])
+
+    transfer_tier = graph.get("transfer_tier")
+    if transfer_tier is not None:
+        if transfer_tier not in ("parametric", "hybrid_brep"):
+            _add(errors, code="INVALID_ENUM", path="$.transfer_tier",
+                 message=f"transfer_tier must be 'parametric' or 'hybrid_brep' (got {transfer_tier!r}).")
+        elif transfer_tier == "hybrid_brep" and not is_v15_plus:
+            _add(errors, code="CROSSCAD_PROFILE_INVALID", path="$.transfer_tier",
+                 message="transfer_tier='hybrid_brep' requires crosscad-ir/1.5.")
 
     # Units & direction basis
     if graph.get("units") != "meters":
@@ -1305,6 +1438,7 @@ def validate(
     seen_nodes: dict[str, dict[str, Any]] = {}
     seen_sketch_normals: dict[str, list[float]] = {}
     seen_mate = False
+    has_base_brep_node = False
 
     for idx, node in enumerate(nodes):
         npath = f"$.nodes[{idx}]"
@@ -1388,7 +1522,7 @@ def validate(
                     if not has_v14_arc_key:
                         continue
                     ppath = f"{npath}.profile[{pidx}]"
-                    if prof_key != "1.4":
+                    if not is_v14_plus:
                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=ppath, node_id=nid_ok,
                              message="Arc driving_radius / lock_center / lock_angles / arc.radius require crosscad-ir/1.4.")
                         continue
@@ -1419,9 +1553,24 @@ def validate(
                                      message=f"arc.radius ({rad}) disagrees with endpoint radii (r1={r1:.8f}, r2={r2:.8f}, tol=1e-6).")
 
             sk_ref_obj = node.get("ref")
+            if is_v15_plus and isinstance(sk_ref_obj, dict) and sk_ref_obj.get("datum") in _DATUM_NORMALS and sk_normal is not None:
+                d_name = str(sk_ref_obj["datum"])
+                d_norm = _DATUM_NORMALS[d_name]
+                tilt_sin = vec_norm(vec_cross(sk_normal, d_norm))
+                if tilt_sin > 1e-4:
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.ref.datum",
+                        node_id=nid_ok,
+                        message=(
+                            f"Tilted sketch plane (|cross(sketch_normal, {d_name}_normal)|={tilt_sin:.2e} > 1e-4) "
+                            "must not be folded into ref.datum; use ref.face or ref.plane."
+                        ),
+                    )
             if isinstance(sk_ref_obj, dict) and "attach" in sk_ref_obj:
                 apath = f"{npath}.ref.attach"
-                if prof_key != "1.4":
+                if not is_v14_plus:
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=apath, node_id=nid_ok,
                          message="sketch.ref.attach requires crosscad-ir/1.4.")
                 else:
@@ -1499,7 +1648,7 @@ def validate(
                                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.frame.origin", node_id=nid_ok,
                                              message=f"point_on_curve frame.origin mismatch with P(at)+normal_offset*normal (dist={dist:.2e} m > 1e-5 m).")
 
-            _check_sketch_design_intent(node, npath, nid_ok, errors, warnings)
+            _check_sketch_design_intent(node, npath, nid_ok, errors, warnings, allow_virtual_sharp=is_v15_plus)
 
         # Adjacent sketch consumption
         if ntype in ADJACENT_SKETCH_CONSUMERS and node.get("sketch") is not None:
@@ -1543,14 +1692,25 @@ def validate(
                     _add(errors, code="INVALID_NUMBER", path=f"{npath}.twist_angle", node_id=nid_ok,
                          message=f"{ntype}.twist_angle must be a finite number in radians (got {ta!r}).")
                 elif abs(float(ta)) > 1e-12:
-                    _add(
-                        gaps,
-                        code="GAP_UNSUPPORTED_SUBMODE",
-                        path=f"{npath}.twist_angle",
-                        node_id=nid_ok,
-                        message=f"{ntype}.twist_angle ({ta} rad) requests a twisted sweep, which falls back to GAP-v1 in Profile {prof_ver}.",
-                        hint="Do not silently strip twist_angle; fail closed or convert to an explicit helix path.",
-                    )
+                    tc_val = str(node.get("twist_ctrl") or "").strip().lower()
+                    if is_v15_plus:
+                        if tc_val != "constant_twist_along_path":
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=f"{npath}.twist_ctrl",
+                                node_id=nid_ok,
+                                message=f"In Profile 1.5, non-zero {ntype}.twist_angle requires twist_ctrl='constant_twist_along_path'.",
+                            )
+                    else:
+                        _add(
+                            gaps,
+                            code="GAP_UNSUPPORTED_SUBMODE",
+                            path=f"{npath}.twist_angle",
+                            node_id=nid_ok,
+                            message=f"{ntype}.twist_angle ({ta} rad) requests a twisted sweep, which falls back to GAP-v1 in Profile {prof_ver}.",
+                            hint="Do not silently strip twist_angle; fail closed or convert to an explicit helix path.",
+                        )
             for tkey in ("twist_ctrl", "twist_control_type", "orientation"):
                 if tkey in node and node.get(tkey) is not None:
                     tval = node.get(tkey)
@@ -1558,14 +1718,24 @@ def validate(
                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{tkey}", node_id=nid_ok,
                              message=f"{ntype}.{tkey} must be a string (got {tval!r}).")
                     elif tval.strip().lower() not in _TRIVIAL_SWEEP_TWIST_MODES:
-                        _add(
-                            gaps,
-                            code="GAP_UNSUPPORTED_SUBMODE",
-                            path=f"{npath}.{tkey}",
-                            node_id=nid_ok,
-                            message=f"{ntype}.{tkey}={tval!r} requests non-constant orientation/twist, which is not calibrated in Profile {prof_ver}.",
-                            hint="Target compilers and exporters must fail closed rather than silently stripping twist controls.",
-                        )
+                        if is_v15_plus and tkey == "twist_ctrl" and tval.strip().lower() == "constant_twist_along_path":
+                            if not is_finite_number(node.get("twist_angle")):
+                                _add(
+                                    errors,
+                                    code="CROSSCAD_PROFILE_INVALID",
+                                    path=f"{npath}.twist_angle",
+                                    node_id=nid_ok,
+                                    message=f"{ntype}.twist_ctrl='constant_twist_along_path' requires finite 'twist_angle' (radians).",
+                                )
+                        else:
+                            _add(
+                                gaps,
+                                code="GAP_UNSUPPORTED_SUBMODE",
+                                path=f"{npath}.{tkey}",
+                                node_id=nid_ok,
+                                message=f"{ntype}.{tkey}={tval!r} requests non-constant orientation/twist, which is not calibrated in Profile {prof_ver}.",
+                                hint="Target compilers and exporters must fail closed rather than silently stripping twist controls.",
+                            )
 
         if ntype == "revolve" and "revolve_type" in node and node.get("revolve_type") is not None:
             rt = node.get("revolve_type")
@@ -1596,6 +1766,18 @@ def validate(
                 )
 
         if ntype == "curve_pattern":
+            cp_align = node.get("alignment")
+            if cp_align is not None:
+                if not is_v15_plus:
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.alignment", node_id=nid_ok,
+                         message="curve_pattern.alignment requires crosscad-ir/1.5.")
+                elif cp_align not in _CURVE_PATTERN_ALIGNMENTS:
+                    _add(errors, code="INVALID_ENUM", path=f"{npath}.alignment", node_id=nid_ok,
+                         message=f"curve_pattern.alignment must be one of {sorted(_CURVE_PATTERN_ALIGNMENTS)} (got {cp_align!r}).")
+                else:
+                    if cp_align == "parallel" and (node.get("tangent_to_curve") is True or node.get("align_to_curve") is True):
+                        _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.alignment", node_id=nid_ok,
+                             message="curve_pattern.alignment='parallel' conflicts with tangent_to_curve/align_to_curve=true.")
             for ckey in ("tangent_to_curve", "align_to_curve", "offset_curve", "flip"):
                 if ckey in node and node.get(ckey) is not None:
                     cval = node.get(ckey)
@@ -1603,6 +1785,8 @@ def validate(
                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{ckey}", node_id=nid_ok,
                              message=f"curve_pattern.{ckey} must be a boolean (got {cval!r}).")
                     elif cval is True:
+                        if is_v15_plus and ckey in ("tangent_to_curve", "align_to_curve", "offset_curve"):
+                            continue
                         _add(
                             gaps,
                             code="GAP_UNSUPPORTED_SUBMODE",
@@ -1611,6 +1795,39 @@ def validate(
                             message=f"curve_pattern.{ckey}=true is not yet calibrated across CAD kernels in Profile {prof_ver}.",
                             hint="Do not silently strip geometry-altering curve_pattern flags; fail closed with GAP_UNSUPPORTED_SUBMODE.",
                         )
+
+        if ntype == "base_brep":
+            has_base_brep_node = True
+            if idx != 0:
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=npath, node_id=nid_ok,
+                     message="base_brep must appear strictly at nodes[0] before any live parametric feature.")
+            sf = node.get("step_file")
+            if not isinstance(sf, str) or not sf.strip():
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.step_file", node_id=nid_ok,
+                     message="base_brep.step_file must be a non-empty relative path to a .step/.stp file.")
+            else:
+                sf_norm = sf.replace("\\", "/")
+                if sf_norm.startswith("/") or (len(sf_norm) >= 2 and sf_norm[1] == ":") or ".." in sf_norm.split("/"):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.step_file", node_id=nid_ok,
+                         message=f"base_brep.step_file must be a safe package-relative path (got {sf!r}).")
+                elif not sf_norm.lower().endswith((".step", ".stp")):
+                    _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.step_file", node_id=nid_ok,
+                         message=f"base_brep.step_file must end with .step or .stp (got {sf!r}).")
+            sha = node.get("step_sha256")
+            if not isinstance(sha, str) or not _SHA256_RE.match(sha):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.step_sha256", node_id=nid_ok,
+                     message="base_brep.step_sha256 must be a 64-character hexadecimal SHA-256 digest.")
+            su = node.get("step_units")
+            if su not in ("meters", "millimeters"):
+                _add(errors, code="INVALID_ENUM", path=f"{npath}.step_units", node_id=nid_ok,
+                     message=f"base_brep.step_units must be 'meters' or 'millimeters' (got {su!r}).")
+            if "body_count" in node and node.get("body_count") is not None:
+                bc = node.get("body_count")
+                if isinstance(bc, bool) or not isinstance(bc, int) or bc < 1:
+                    _add(errors, code="INVALID_NUMBER", path=f"{npath}.body_count", node_id=nid_ok,
+                         message=f"base_brep.body_count must be an integer >= 1 (got {bc!r}).")
+            if "frame_anchor" in node and node.get("frame_anchor") is not None:
+                _check_frame(node.get("frame_anchor"), f"{npath}.frame_anchor", nid_ok, frame_tol, errors)
 
         if ntype == "extrude":
             has_end = "end" in node and node.get("end") is not None
@@ -1626,7 +1843,7 @@ def validate(
                     message=f"extrude.end must be one of {sorted(EXTRUDE_END_CONDITIONS)} (got {end_val!r}).",
                 )
             if has_end_cond:
-                if prof_key in ("1.3", "1.4"):
+                if is_v13_plus:
                     _add(
                         errors,
                         code="CROSSCAD_PROFILE_INVALID",
@@ -1651,6 +1868,44 @@ def validate(
                         message=f"Conflicting extrude termination keys: end={end_val!r} disagrees with legacy end_condition={end_cond_val!r}.",
                     )
 
+            if "end2" in node and node.get("end2") is not None:
+                e2_val = node.get("end2")
+                if not is_v15_plus:
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.end2",
+                        node_id=nid_ok,
+                        message="extrude.end2 requires crosscad-ir/1.5.",
+                    )
+                elif e2_val not in EXTRUDE_END_CONDITIONS or e2_val in ("mid_plane", "through_all_both"):
+                    _add(
+                        errors,
+                        code="INVALID_ENUM",
+                        path=f"{npath}.end2",
+                        node_id=nid_ok,
+                        message=f"extrude.end2 must be a single-side termination condition (got {e2_val!r}).",
+                    )
+                else:
+                    if end_val in ("mid_plane", "through_all_both") or node.get("both_sides") is True:
+                        _add(
+                            errors,
+                            code="CROSSCAD_PROFILE_INVALID",
+                            path=f"{npath}.end2",
+                            node_id=nid_ok,
+                            message="extrude.end2 cannot be combined with end='mid_plane'|'through_all_both' or both_sides=true.",
+                        )
+                    if e2_val == "blind":
+                        d2 = node.get("depth2")
+                        if not is_finite_number(d2) or float(d2) <= 0.0:
+                            _add(
+                                errors,
+                                code="INVALID_NUMBER",
+                                path=f"{npath}.depth2",
+                                node_id=nid_ok,
+                                message=f"extrude.end2='blind' requires positive finite 'depth2' in meters (got {d2!r}).",
+                            )
+
             if "flip_side_to_cut" in node and node.get("flip_side_to_cut") is not None:
                 fsc = node.get("flip_side_to_cut")
                 if not isinstance(fsc, bool):
@@ -1662,14 +1917,24 @@ def validate(
                         message=f"extrude.flip_side_to_cut must be a boolean (got {fsc!r}).",
                     )
                 elif fsc is True:
-                    _add(
-                        gaps,
-                        code="GAP_UNSUPPORTED_SUBMODE",
-                        path=f"{npath}.flip_side_to_cut",
-                        node_id=nid_ok,
-                        message="extrude.flip_side_to_cut=true (outer-side cut) is not yet a calibrated Layer 1 Core/Ext submode across CAD kernels.",
-                        hint="Target compilers must fail closed rather than silently cutting the inside of the profile.",
-                    )
+                    if is_v15_plus:
+                        if node.get("operation") != "cut":
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=f"{npath}.flip_side_to_cut",
+                                node_id=nid_ok,
+                                message="extrude.flip_side_to_cut=true is only valid when operation='cut'.",
+                            )
+                    else:
+                        _add(
+                            gaps,
+                            code="GAP_UNSUPPORTED_SUBMODE",
+                            path=f"{npath}.flip_side_to_cut",
+                            node_id=nid_ok,
+                            message="extrude.flip_side_to_cut=true (outer-side cut) is not yet a calibrated Layer 1 Core/Ext submode across CAD kernels.",
+                            hint="Target compilers must fail closed rather than silently cutting the inside of the profile.",
+                        )
 
             if "thin_thickness2" in node and node.get("thin_thickness2") is not None:
                 tt2 = node.get("thin_thickness2")
@@ -1683,6 +1948,7 @@ def validate(
                     )
             if node.get("thin") is True:
                 tt1 = node.get("thin_thickness")
+                ttype = node.get("thin_type")
                 if not is_finite_number(tt1) or float(tt1) <= 0.0:
                     _add(
                         errors,
@@ -1691,7 +1957,23 @@ def validate(
                         node_id=nid_ok,
                         message=f"extrude.thin=true requires positive finite 'thin_thickness' in meters (got {tt1!r}).",
                     )
-                if node.get("thin_type") == "two_direction":
+                if ttype is not None and ttype not in _EXTRUDE_THIN_TYPES:
+                    _add(
+                        errors,
+                        code="INVALID_ENUM",
+                        path=f"{npath}.thin_type",
+                        node_id=nid_ok,
+                        message=f"extrude.thin_type must be one of {sorted(_EXTRUDE_THIN_TYPES)} (got {ttype!r}).",
+                    )
+                elif is_v15_plus and ttype is None:
+                    _add(
+                        errors,
+                        code="CROSSCAD_PROFILE_INVALID",
+                        path=f"{npath}.thin_type",
+                        node_id=nid_ok,
+                        message="In Profile 1.5, extrude.thin=true requires explicit 'thin_type' in ['mid_plane', 'one_direction', 'opposite_direction', 'two_direction'].",
+                    )
+                if ttype == "two_direction":
                     tt2 = node.get("thin_thickness2")
                     if not is_finite_number(tt2) or float(tt2) <= 0.0:
                         _add(
@@ -1701,14 +1983,15 @@ def validate(
                             node_id=nid_ok,
                             message="extrude thin_type='two_direction' requires positive finite 'thin_thickness2' in meters.",
                         )
-                _add(
-                    warnings,
-                    code="UNCALIBRATED_EXTRUDE_SUBMODE",
-                    path=f"{npath}.thin",
-                    node_id=nid_ok,
-                    message="extrude.thin=true is not yet universally calibrated across all 4 CAD kernels.",
-                    hint="Target compilers without thin extrude support must fail closed with GAP_UNSUPPORTED_SUBMODE.",
-                )
+                if not is_v15_plus:
+                    _add(
+                        warnings,
+                        code="UNCALIBRATED_EXTRUDE_SUBMODE",
+                        path=f"{npath}.thin",
+                        node_id=nid_ok,
+                        message="extrude.thin=true is not yet universally calibrated across all 4 CAD kernels.",
+                        hint="Target compilers without thin extrude support must fail closed with GAP_UNSUPPORTED_SUBMODE.",
+                    )
 
         if ntype in ("extrude", "surface_extrude"):
             if ntype == "surface_extrude" and "flip_side_to_cut" in node:
@@ -1739,15 +2022,24 @@ def validate(
                     )
                 elif float(da) > 1e-12:
                     if "draft_outward" not in node or node.get("draft_outward") is None:
-                        _add(
-                            gaps,
-                            code="GAP_EXT_PRECONDITION_FAILED",
-                            path=f"{npath}.draft_angle",
-                            node_id=nid_ok,
-                            message=f"{ntype}.draft_angle > 0 requires explicit boolean 'draft_outward' to disambiguate taper direction across kernels.",
-                            hint="Export explicit draft_outward=true|false, or rewrite using a standalone calibrated 'draft' node.",
-                        )
-                    else:
+                        if is_v15_plus:
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=f"{npath}.draft_outward",
+                                node_id=nid_ok,
+                                message=f"In Profile 1.5, {ntype}.draft_angle > 0 requires explicit boolean 'draft_outward'.",
+                            )
+                        else:
+                            _add(
+                                gaps,
+                                code="GAP_EXT_PRECONDITION_FAILED",
+                                path=f"{npath}.draft_angle",
+                                node_id=nid_ok,
+                                message=f"{ntype}.draft_angle > 0 requires explicit boolean 'draft_outward' to disambiguate taper direction across kernels.",
+                                hint="Export explicit draft_outward=true|false, or rewrite using a standalone calibrated 'draft' node.",
+                            )
+                    elif not is_v15_plus:
                         _add(
                             warnings,
                             code="UNCALIBRATED_EXTRUDE_SUBMODE",
@@ -1823,7 +2115,7 @@ def validate(
                      message="draft requires a non-empty 'faces' geometric anchor array.")
 
         if ntype == "hole":
-            if prof_key != "1.4":
+            if not is_v14_plus:
                 for v14_key in ("points", "thread"):
                     if v14_key in node:
                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{v14_key}", node_id=nid_ok,
@@ -1831,7 +2123,7 @@ def validate(
             if "point" in node and "points" in node:
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=npath, node_id=nid_ok,
                      message="hole forbids combining 'point' and 'points'; use exactly one.")
-            if prof_key == "1.4" and "points" in node:
+            if is_v14_plus and "points" in node:
                 pts = node.get("points")
                 if not isinstance(pts, list) or len(pts) == 0:
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.points", node_id=nid_ok,
@@ -1859,7 +2151,7 @@ def validate(
                             if off > 1e-5:
                                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.points[{pidx}]", node_id=nid_ok,
                                      message=f"hole.points must be coplanar orthogonal to hole.axis (offset={off:.2e} m > 1e-5 m).")
-            if prof_key == "1.4" and "thread" in node:
+            if is_v14_plus and "thread" in node:
                 th = node.get("thread")
                 tpath = f"{npath}.thread"
                 if not isinstance(th, dict):
@@ -1982,7 +2274,7 @@ def validate(
             if tside is not None and tside not in ("both", "side1", "side2"):
                 _add(errors, code="INVALID_ENUM", path=f"{npath}.thickness_side", node_id=nid_ok,
                      message=f"rib.thickness_side must be one of ['both', 'side1', 'side2'] (got {tside!r}).")
-            if prof_key in ("1.3", "1.4"):
+            if is_v13_plus:
                 for bad_rib_key in ("mode", "flip_material"):
                     if bad_rib_key in node:
                         _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.{bad_rib_key}", node_id=nid_ok,
@@ -2054,13 +2346,13 @@ def validate(
                 elif "reversed" in node and isinstance(node.get("reversed"), bool) and node["reversed"] != rev_alias:
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
                          message=f"Conflicting surface_offset direction keys: reversed={node['reversed']!r} disagrees with legacy reverse={rev_alias!r}.")
-                elif prof_key in ("1.3", "1.4"):
+                elif is_v13_plus:
                     _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
                          message=f"Profile {prof_key} surface_offset forbids legacy 'reverse'; use canonical 'reversed' (or run crosscad-ir normalize --target {prof_key}).")
                 else:
                     _add(warnings, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.reverse", node_id=nid_ok,
                          message="Legacy surface_offset.reverse alias detected; use canonical 'reversed' (run crosscad-ir normalize to migrate cleanly).")
-            if prof_key in ("1.3", "1.4") and node.get("closed") is True:
+            if is_v13_plus and node.get("closed") is True:
                 _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.closed", node_id=nid_ok,
                      message=f"Profile {prof_key} surface_offset represents an open offset surface sheet (closed must be false, not a closed thickened box).")
 
@@ -2092,7 +2384,7 @@ def validate(
         if ntype == "surface_revolve":
             axis_val = node.get("axis")
             if axis_val is None:
-                if prof_key in ("1.3", "1.4"):
+                if is_v13_plus:
                     _add(
                         errors,
                         code="CROSSCAD_PROFILE_INVALID",
@@ -2146,12 +2438,12 @@ def validate(
             arr = node.get(edge_list_key)
             if isinstance(arr, list):
                 for j, anc in enumerate(arr):
-                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
+                    _check_anchor(anc, f"{npath}.{edge_list_key}[{j}]", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol, allow_v15_edge_fields=is_v15_plus)
         if isinstance(node.get("face_sets"), list):
             for j, fset in enumerate(node["face_sets"]):
                 if isinstance(fset, list):
                     for k, anc in enumerate(fset):
-                        _check_anchor(anc, f"{npath}.face_sets[{j}][{k}]", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
+                        _check_anchor(anc, f"{npath}.face_sets[{j}][{k}]", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol, allow_v15_edge_fields=is_v15_plus)
         if isinstance(node.get("region_anchors"), list):
             region_leaked = False
             region_unresolved = False
@@ -2163,7 +2455,7 @@ def validate(
                         region_leaked = True
                     if anc.get("anchor_unresolved") is True:
                         region_unresolved = True
-                _check_anchor(anc, rpath, nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
+                _check_anchor(anc, rpath, nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol, allow_v15_edge_fields=is_v15_plus)
                 if isinstance(anc, dict):
                     for k2d in ("point_2d", "interior_point"):
                         if k2d in anc and anc.get(k2d) is not None and not _is_vec2(anc.get(k2d)):
@@ -2173,6 +2465,26 @@ def validate(
                                 path=f"{rpath}.{k2d}",
                                 node_id=nid_ok,
                                 message=f"region_anchors.{k2d} must be a finite 2D point [u, v] in meters.",
+                            )
+                    if "excluded_points" in anc and anc.get("excluded_points") is not None:
+                        ex_pts = anc.get("excluded_points")
+                        if not isinstance(ex_pts, list) or not all(_is_vec2(ep) for ep in ex_pts):
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=f"{rpath}.excluded_points",
+                                node_id=nid_ok,
+                                message="region_anchors.excluded_points must be an array of finite 2D points [[u, v], ...].",
+                            )
+                    if "expected_area_m2" in anc and anc.get("expected_area_m2") is not None:
+                        ea = anc.get("expected_area_m2")
+                        if not is_finite_number(ea) or float(ea) <= 0.0:
+                            _add(
+                                errors,
+                                code="INVALID_NUMBER",
+                                path=f"{rpath}.expected_area_m2",
+                                node_id=nid_ok,
+                                message=f"region_anchors.expected_area_m2 must be a positive finite number in m^2 (got {ea!r}).",
                             )
                     for k3d in ("point_3d", "interior_point_3d"):
                         if k3d in anc and anc.get(k3d) is not None and not is_vec3(anc.get(k3d)):
@@ -2185,14 +2497,23 @@ def validate(
                             )
                     has_2d_pt = _is_vec2(anc.get("point_2d")) or _is_vec2(anc.get("interior_point"))
                     has_3d_pt = any(is_vec3(anc.get(k3d)) for k3d in ("point_3d", "interior_point_3d", "near", "center"))
-                    if anc.get("anchor_unresolved") is not True and not (has_2d_pt or has_3d_pt):
-                        _add(
-                            errors,
-                            code="CROSSCAD_PROFILE_INVALID",
-                            path=rpath,
-                            node_id=nid_ok,
-                            message="region_anchors entry requires a valid 2D interior point (point_2d/interior_point) or 3D point (point_3d/near/center).",
-                        )
+                    if anc.get("anchor_unresolved") is not True:
+                        if is_v15_plus and not has_2d_pt:
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=rpath,
+                                node_id=nid_ok,
+                                message="In Profile 1.5, region_anchors entry requires a pure local 2D interior point (interior_point or point_2d).",
+                            )
+                        elif not (has_2d_pt or has_3d_pt):
+                            _add(
+                                errors,
+                                code="CROSSCAD_PROFILE_INVALID",
+                                path=rpath,
+                                node_id=nid_ok,
+                                message="region_anchors entry requires a valid 2D interior point (point_2d/interior_point) or 3D point (point_3d/near/center).",
+                            )
                 if (
                     isinstance(anc, dict)
                     and anc.get("anchor_unresolved") is not True
@@ -2207,7 +2528,7 @@ def validate(
                             node_id=nid_ok,
                             message="Anchor center=[0,0,0] rejected without origin_anchor_verified=true.",
                         )
-            if len(node["region_anchors"]) > 0 and not region_leaked and not region_unresolved:
+            if len(node["region_anchors"]) > 0 and not region_leaked and not region_unresolved and not is_v15_plus:
                 _add(
                     warnings,
                     code="UNCALIBRATED_EXTRUDE_SUBMODE",
@@ -2218,7 +2539,7 @@ def validate(
                 )
         for single_anchor_key in ("face", "start_face", "edge", "fixed", "up_to_surface", "target_face"):
             if isinstance(node.get(single_anchor_key), dict):
-                _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol)
+                _check_anchor(node[single_anchor_key], f"{npath}.{single_anchor_key}", nid_ok, zero_tol, errors, gaps, frame_tol=frame_tol, allow_v15_edge_fields=is_v15_plus)
         for nested_parent_key in ("on", "up_to", "ref", "plane"):
             if isinstance(node.get(nested_parent_key), dict) and isinstance(node[nested_parent_key].get("face"), dict):
                 _check_anchor(
@@ -2229,6 +2550,7 @@ def validate(
                     errors,
                     gaps,
                     frame_tol=frame_tol,
+                    allow_v15_edge_fields=is_v15_plus,
                 )
         if isinstance(node.get("sides"), list):
             for j, side_obj in enumerate(node["sides"]):
@@ -2260,6 +2582,14 @@ def validate(
         if nid_ok:
             seen_ids[nid_ok] = (idx, str(ntype))
             seen_nodes[nid_ok] = node
+
+    if has_base_brep_node and transfer_tier != "hybrid_brep":
+        _add(
+            errors,
+            code="CROSSCAD_PROFILE_INVALID",
+            path="$.transfer_tier",
+            message="Graphs containing base_brep must declare transfer_tier='hybrid_brep'.",
+        )
 
     if len(domains) > 1:
         _add(errors, code="MIXED_VOCABULARY", path="$.nodes",

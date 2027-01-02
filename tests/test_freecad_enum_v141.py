@@ -186,7 +186,8 @@ class TestFreeCADEnumV141(unittest.TestCase):
     def test_conformance_freecad_l1_l2_all_58_fixtures_and_cli(self) -> None:
         manifest = json.loads((REPO_ROOT / "conformance/manifest.json").read_text(encoding="utf-8"))
         fixtures = manifest["fixtures"]
-        self.assertEqual(len(fixtures), 58)
+        self.assertGreaterEqual(len(fixtures), 58)
+        total = len(fixtures)
 
         l1_map: dict[str, str] = {}
         l2_map: dict[str, str] = {}
@@ -226,8 +227,8 @@ class TestFreeCADEnumV141(unittest.TestCase):
             expect_path.write_text(json.dumps(l1_map), encoding="utf-8")
             rep_l1 = run_conformance(level="L1", adapter_cmd=adapter_cmd, cad="freecad")
             self.assertTrue(rep_l1["ok"], msg=rep_l1)
-            self.assertEqual(rep_l1["total"], 58)
-            self.assertEqual(rep_l1["passed"], 58)
+            self.assertEqual(rep_l1["total"], total)
+            self.assertEqual(rep_l1["passed"], total)
             self.assertEqual(rep_l1["failed"], 0)
             self.assertEqual(rep_l1["skipped"], 0)
 
@@ -252,8 +253,8 @@ class TestFreeCADEnumV141(unittest.TestCase):
             expect_path.write_text(json.dumps(l2_map), encoding="utf-8")
             rep_l2 = run_conformance(level="L2", adapter_cmd=adapter_cmd, cad="freecad")
             self.assertTrue(rep_l2["ok"], msg=rep_l2)
-            self.assertEqual(rep_l2["total"], 58)
-            self.assertEqual(rep_l2["passed"], 58)
+            self.assertEqual(rep_l2["total"], total)
+            self.assertEqual(rep_l2["passed"], total)
             self.assertEqual(rep_l2["failed"], 0)
             self.assertEqual(rep_l2["skipped"], 0)
 

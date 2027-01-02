@@ -61,21 +61,32 @@ def normalize(
     # 2. Target profile upgrade / extrude_direction_basis inference for >= 1.2
     eff_target = target_profile
     if eff_target is None:
-        if out.get("schema_version") == "crosscad-ir/1.4":
+        if out.get("schema_version") == "crosscad-ir/1.5":
+            eff_target = "1.5"
+        elif out.get("schema_version") == "crosscad-ir/1.4":
             eff_target = "1.4"
         elif out.get("schema_version") == "crosscad-ir/1.3":
             eff_target = "1.3"
         elif out.get("schema_version") == "crosscad-ir/1.2":
             eff_target = "1.2"
+    target_v15 = eff_target in ("1.5", "1.5.0", "crosscad-ir/1.5")
     target_v14 = eff_target in ("1.4", "1.4.0", "crosscad-ir/1.4")
     target_v13 = eff_target in ("1.3", "1.3.0", "crosscad-ir/1.3")
     target_v12 = eff_target in ("1.2", "1.2.0", "crosscad-ir/1.2")
-    if target_v12 or target_v13 or target_v14:
-        desired_sv = "crosscad-ir/1.4" if target_v14 else ("crosscad-ir/1.3" if target_v13 else "crosscad-ir/1.2")
+    if target_v12 or target_v13 or target_v14 or target_v15:
+        desired_sv = (
+            "crosscad-ir/1.5"
+            if target_v15
+            else ("crosscad-ir/1.4" if target_v14 else ("crosscad-ir/1.3" if target_v13 else "crosscad-ir/1.2"))
+        )
         upgradable = (
-            ("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3")
-            if target_v14
-            else (("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2") if target_v13 else ("crosscad-ir/1.0", "crosscad-ir/1.1"))
+            ("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3", "crosscad-ir/1.4")
+            if target_v15
+            else (
+                ("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2", "crosscad-ir/1.3")
+                if target_v14
+                else (("crosscad-ir/1.0", "crosscad-ir/1.1", "crosscad-ir/1.2") if target_v13 else ("crosscad-ir/1.0", "crosscad-ir/1.1"))
+            )
         )
         if out.get("schema_version") in upgradable:
             old_sv = out["schema_version"]
@@ -319,7 +330,7 @@ def normalize(
             # hole single-element points[] -> point (for legacy < 1.4 targets)
             if (
                 ntype == "hole"
-                and (not target_v14)
+                and (not (target_v14 or target_v15))
                 and "point" not in node
                 and isinstance(node.get("points"), list)
                 and len(node["points"]) == 1
@@ -349,7 +360,7 @@ def normalize(
                             "to": {"thickness_side": "both"},
                         }
                     )
-                if (target_v13 or target_v14) and "direction" not in node and "mode" not in node:
+                if (target_v13 or target_v14 or target_v15) and "direction" not in node and "mode" not in node:
                     node["direction"] = "normal_to_sketch"
                     applied.append(
                         {
@@ -407,6 +418,17 @@ def normalize(
                 )
 
             if ntype == "curve_pattern":
+                if target_v15 and node.get("tangent_to_curve") is True and "alignment" not in node:
+                    node.pop("tangent_to_curve")
+                    node["alignment"] = "tangent_to_curve"
+                    applied.append(
+                        {
+                            "rule": "curve_pattern.tangent_to_curve_to_alignment",
+                            "path": f"$.nodes[{idx}].alignment",
+                            "from": {"tangent_to_curve": True},
+                            "to": {"alignment": "tangent_to_curve"},
+                        }
+                    )
                 removed_cp: dict[str, Any] = {}
                 for ckey in ("tangent_to_curve", "align_to_curve", "offset_curve", "flip"):
                     if node.get(ckey) is False:
