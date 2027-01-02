@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.4.5-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
+![version](https://img.shields.io/badge/version-1.4.6-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
 
-当前正式版 **`v1.4.5`**（2027-01-01，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对 `@v1.4.0`–`@v1.4.4` 100% 向后兼容）：在 `v1.4.4` **野生模型防漏护栏**之上补齐 **全地形履带滑板车实测护栏**（`sweep` 非零 `twist_angle` / `twist_ctrl` 与 `curve_pattern` 切向/偏移/翻转及非默认 `revolve_type` 显式报 `GAP_UNSUPPORTED_SUBMODE`、补入 `extrude.thin_thickness2`、`origin_anchor_verified` 几何准入收紧与 **`ORIGIN_ANCHOR_AMBIGUOUS`** 告警、`UNITS_AND_FRAMES §3.1` 偏移基准面换算真值表及 `GOVERNANCE §5.5` 反静默剥离红线），并更新 [Phase 8.5 四端联合整改任务卡](docs/tasks/任务卡_Phase8.5_野生装配体跨核防漏门禁与四端编译器缺陷清零.md)（含 `[TO:SW] v0.36.4` `P1~P7`）；完整涵盖 **四核 $K_4$ 100% 双向完全图（`16` 条有向链：12 条 CAD↔CAD + 4 条 `hand_authored`）**、**四核全列 `L0–L4 ✅` 大满贯**、**AI 建模 Skill**（[`skills/crosscad-ir-author/`](skills/crosscad-ir-author/)）及 **第 1 档曲面卫生护栏与开放片体比较器**（`surface_offset.reverse_to_reversed`、`THICKEN_SIDE_OMITTED`、G1/G2 Fail-Closed、`output_kind` / `open_sheet_metrics`）；基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`186` 份 L3 实机证据 / `178` 条去重矩阵**（6 条商用链 `Profile 1.4` L3 `12/12` + FreeCAD `26/26` 全量商业交接包回放 + `freecad -> solidworks/creo/catia` **`6/6`** + Phase 6.5 开放片体试点四端 **`24/24`** [SW/CATIA/Creo/FreeCAD 各 `6/6`] + Phase 8 `8Bar_Elevator` 装配基准实测）与 **`235`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`49/49`**，含 `r2_04_v14` `80 → 90 mm` 无状态二改三端 `6/6` 及跨端 `1.4` L4 实证 `9/9`，Phase 8 `8Bar_Elevator` 草图意图试验 `8` 份回执 [SW `2/2`、Creo `2` 份、FreeCAD `2/2`、CATIA `1/2`]，FreeCAD 共 `52` 份回执），并经独立压测与中立几何裁判仓 [**CrossCAD-IR-Bench**](https://github.com/wudahua/CrossCAD-IR-Bench) 完成 **1,000 份开源参数化模型无头长尾压测**（有效总通过率 **`931/962 = 96.78%`**、`S1–S3` 合法编译率 **`960/962 = 99.79%`**：`DeepCAD 500/500 = 100%`、`Fusion 360 193/195 = 98.97%`、社区野生 `FreeCAD-library 238/267 = 89.14%`、全量 `A_protocol_semantic = 0` 及 CGM/Parasolid/OCCT 三核几何对拍）。[更新日志](CHANGELOG.md) · [千件压测与裁判仓](https://github.com/wudahua/CrossCAD-IR-Bench) · [GitHub Release v1.4.5](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.5) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.4.6`**（2027-01-02，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件 L0 标准测试样件，对 `@v1.4.0`–`@v1.4.5` 100% 向后兼容）：在 `v1.4.4/v1.4.5` 野生模型与履带滑板车防漏护栏基础上，正式发布 **`crosscad-package/1` 官方 JSON Schema 与 `crosscad-ir package verify` 整包体检器**（32/32 现存包 0 错 0 警）、**纯标准库零 CAD 离线装配 6-DOF 自由度静态体检器 `crosscad-ir dof-audit`**（Clean-Room 借鉴 MIT `Solidworks_ClashMate_MechDog`，10/10 真实装配实证零冲突零未解析）、**AI 建模 Skill 2.0 双轨草图设计意图升级**（[`skills/crosscad-ir-author/`](skills/crosscad-ir-author/)）及 **[RFC-004 (`Profile 1.5`) 草案](spec/rfc/RFC-004-profile-1.5.md)**；至此 **四核六仓全员对齐 `@v1.4.5` 完成 Phase 8 / 8.5 / 8.6 大满贯收官**！基于已冻结的 [RFC-003](spec/rfc/RFC-003-profile-1.4.md) / **`Profile 1.4.0`（40 节点）**，四端已完成 **`58/58`** L0–L2 标准测试样件、**`186` 份 L3 实机证据 / `178` 条去重矩阵**（含 `8Bar_Elevator` 四核 `13/13` 单件 + 总成全 **`PASS_CORE_STRICT`**，SW/Creo/FreeCAD/CATIA 全绿）与 **`235`** 份已验真 L4 回执（Pilot #0–#3 **`92/92`**、MVP-10 **`35/35`** 适用对 [`68` 份回执，非 GAP **`33/33`** 零降级]、Route 2 **`49/49`**、Phase 8 `8Bar_Elevator` `8` 份回执 [SW `2/2`、Creo `2` 份、FreeCAD `2/2`、CATIA `1/2`]），并经独立裁判仓 [**CrossCAD-IR-Bench**](https://github.com/wudahua/CrossCAD-IR-Bench) 完成 **`BENCH-M6`（`@v1.4.5` + `FreeCAD v0.6.4`）千件防漏与 2.0 草图意图覆盖基线复测**（有效总榜 **`930/962 = 96.67%`**、`DeepCAD 500/500 = 100%`、`Fusion 193/195 = 98.97%`、`FreeCAD-library 237/267 = 88.76%`、野生草图约束保留 **`95.15%`** / 驱动尺寸保留 **`98.22% (0 RB)`**、**`SKETCH_INTENT_UNEXPORTED = 0`**、全量 `A_protocol_semantic = 0`）。[更新日志](CHANGELOG.md) · [千件压测与裁判仓](https://github.com/wudahua/CrossCAD-IR-Bench) · [GitHub Release v1.4.6](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.6) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA、FreeCAD 四个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -35,10 +35,10 @@
 | 目录 / 文件 | 说明 |
 | --- | --- |
 | [`spec/`](spec/) | 交换 Profile、两层 IR、单位与坐标架、三方配合真值表、扩展声明、合规分级、治理规则及 ADR-001 ~ ADR-009 |
-| [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`） |
+| [`schema/`](schema/) | Draft 2020-12 JSON Schema（`crosscad-ir.schema.json`、`crosscad-evidence.schema.json`、`crosscad-edit-trial.schema.json`、`crosscad-package.schema.json`） |
 | [`profiles/`](profiles/) | `profile-1.0.0.json`（32 节点，frozen）、`profile-1.1.0.json`（36 节点）、`profile-1.2.0.json`（38 节点，frozen）、`profile-1.3.0.json`（39 节点，frozen，RFC-001）、`profile-1.4.0.json`（40 节点，**frozen**，RFC-003） |
 | [`codes/codes.json`](codes/codes.json) | 39 项统一错误码、GAP 码与告警码注册表 |
-| [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
+| [`crosscad_ir/`](crosscad_ir/) | 纯 Python 核心包（`validate`、`normalize`、`baseline`、`export_verify`、`package`、`dof_audit`、`evidence`、`edit_trial`、`matrix`、`conformance`、`profiles`、`codes`、`units`）与 CLI |
 | [`conformance/`](conformance/) | L0/L1/L2 合规标准测试样件（58 个冻结样件：38 件 `1.0–1.2` + 10 件 `1.3` + 10 件 `1.4`，含 BR-03 翻转帧、RFC-001 与 RFC-003 样板）及 `manifest.json` |
 | [`handoff/`](handoff/) | 跨仓只读外部交接包归档（`crosscad-package/1`，共 29 套，含 7 个装配样板。其中 `handoff/catia/` 13 件（10 零件 + 3 装配）、`handoff/solidworks/` 9 件（6 零件 + 3 装配）、`handoff/creo/` 5 件（4 零件 + 1 装配）、`handoff/freecad/` 2 件（2 零件，Profile 1.4.0）；不计入已冻结 L0 标准测试样件集） |
 | [`evidence/`](evidence/) | 按目标 CAD 归档的 `crosscad-evidence/1` L3 实机证据 JSON（当前 186 份） |
@@ -47,7 +47,7 @@
 | [`examples/minimal_adapter/`](examples/minimal_adapter/) | Hello Plate 最小 L1/L2 黑盒离线适配器示例与快速入门 |
 | [`skills/crosscad-ir-author/`](skills/crosscad-ir-author/) | 面向 AI 建模的 `LLM → CrossCAD-IR 1.4` 编写 Skill（40 节点速查、27 校验码自愈手册、离线修复脚本与 6 套通过 CI 的黄金 Few-Shot 示例） |
 | [`tools/probes/`](tools/probes/) | 独立实机探针与复跑指南（CATIA V5 装配约束探针 + B32 SP6 实测结果；SW-08 翻转帧复跑指南） |
-| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03、[Phase 6.5 曲面试点](docs/tasks/任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md)、[Phase 8 草图约束与驱动尺寸互通](docs/tasks/任务卡_Phase8_草图几何约束与驱动尺寸无损互通及导出自检门禁.md)、[Phase 8.5 野生总成防漏门禁与四端清零](docs/tasks/任务卡_Phase8.5_野生装配体跨核防漏门禁与四端编译器缺陷清零.md)） |
+| [`docs/tasks/`](docs/tasks/) | 面向各 MCP 仓库分发的跨仓实施任务卡（如 SW-03、[Phase 6.5 曲面试点](docs/tasks/任务卡_Phase6.5_四端升锁v1.4.2与曲面P0对齐及开放片体试点.md)、[Phase 8 草图约束与驱动尺寸互通](docs/tasks/任务卡_Phase8_草图几何约束与驱动尺寸无损互通及导出自检门禁.md)、[Phase 8.5 野生总成防漏门禁与四端清零](docs/tasks/任务卡_Phase8.5_野生装配体跨核防漏门禁与四端编译器缺陷清零.md)、[Phase 8.6 `BENCH-M6` 千件复测](docs/tasks/任务卡_Phase8.6_BENCH_M6_v145防漏门禁与2.0草图意图千件基线复测.md)） |
 
 ### 命名约定（ADR-001）
 
@@ -70,7 +70,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.5"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.6"
 # 本地开发：
 pip install -e ".[dev]"
 ```
@@ -83,6 +83,12 @@ crosscad-ir validate conformance/valid/core/dual_verified_plate.json
 
 # 导出器出厂自检（L0 + 草图设计意图审计 + 可选根覆盖率/基线对拍）
 crosscad-ir export-verify input.ir.json --profile 1.4 --strict-intent
+
+# 整包离线体检（Manifest Schema / 路径穿越 / SHA-256 / 断链 / 域隔离 / 6-DOF 预检）
+crosscad-ir package verify path/to/pkg_dir --strict-export --strict-intent --strict-fields --check-dof
+
+# 零 CAD 离线装配 6-DOF 自由度静态体检（支持假设解锁指定配合）
+crosscad-ir dof-audit path/to/pkg_or_assembly.ir.json [--exclude-mate MATE_ID]
 
 # 透明归一化旧方言并输出变更清单（再单独 validate）
 crosscad-ir normalize input.ir.json --out normalized.ir.json --target 1.4
