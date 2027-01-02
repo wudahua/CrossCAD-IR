@@ -51,6 +51,7 @@
       "operation": "cut",
       "end": "blind",
       "depth": 0.004,
+      "reversed": true,
       "draft_angle": 0.5235987755982988,
       "draft_outward": true,
       "flip_side_to_cut": true

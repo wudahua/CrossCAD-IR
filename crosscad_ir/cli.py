@@ -124,7 +124,12 @@ def _cmd_matrix(args: argparse.Namespace) -> int:
         Path(args.out),
         update_readme=Path(args.update_readme) if args.update_readme else None,
     )
-    print(f"MATRIX BUILT | records={m['evidence_records']} links={len(m['links'])}")
+    extra = (
+        f" hybrid_records={m['hybrid_evidence_records']}"
+        if "hybrid_evidence_records" in m
+        else ""
+    )
+    print(f"MATRIX BUILT | records={m['evidence_records']} links={len(m['links'])}{extra}")
     return 0
 
 
