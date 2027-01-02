@@ -6,5 +6,6 @@
   "parts": [
     "parts/base_block.ir.json",
     "parts/slide_pin.ir.json"
-  ]
+  ],
+  "gaps": []
 }

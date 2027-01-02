@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wudahua/CrossCAD-IR/schema/crosscad-package.schema.json",
+  "title": "CrossCAD-IR Exchange Package Manifest (crosscad-package/1)",
+  "description": "Strict manifest schema covering single-part packages (ir_file), full assembly packages (entry + assemblies + parts), and compact authoring packages (assembly + parts).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["package_schema"],
+  "anyOf": [
+    { "required": ["ir_file"] },
+    { "required": ["entry"] },
+    { "required": ["assembly"] }
+  ],
+  "properties": {
+    "package_schema": {
+      "const": "crosscad-package/1"
+    },
+    "package_version": {
+      "const": "crosscad-package/1"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["part", "assembly"]
+    },
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_cad": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_notes": {
+      "type": "string"
+    },
+    "ir_file": {
+      "$ref": "#/$defs/relPath"
+    },
+    "ir_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "entry": {
+      "$ref": "#/$defs/relPath"
+    },
+    "entry_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "assembly": {
+      "$ref": "#/$defs/relPath"
+    },
+    "assemblies": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/relPath" },
+          { "$ref": "#/$defs/assemblyEntry" }
+        ]
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/relPath" },
+          { "$ref": "#/$defs/partEntry" }
+        ]
+      }
+    },
+    "baseline_file": {
+      "$ref": "#/$defs/relPath"
+    },
+    "baseline_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "compatibility_file": {
+      "$ref": "#/$defs/relPath"
+    },
+    "compatibility_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "node_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "component_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "leaf_component_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "subassembly_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mate_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_mate_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "relPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "assemblyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relPath" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "partEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relPath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "baseline_path": { "$ref": "#/$defs/relPath" },
+        "baseline_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

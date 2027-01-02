@@ -43,15 +43,36 @@
         "xdir": [1.0, 0.0, 0.0],
         "ydir": [0.0, 1.0, 0.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
+          "eid": "e1",
           "kind": "rectangle",
           "cx": 0.0,
           "cy": 0.0,
           "width": 0.048,
           "height": 0.028
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e1", "point": "center"},
+            {"eid": "@origin", "point": "center"}
+          ]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": false,
+        "source_constraint_count": 1,
+        "source_dimension_count": 0,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 0,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "cut_pkt",
@@ -74,15 +95,50 @@
         "xdir": [1.0, 0.0, 0.0],
         "ydir": [0.0, 1.0, 0.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
+          "eid": "e1",
           "kind": "line",
           "x1": 0.0,
           "y1": -0.014,
           "x2": 0.0,
           "y2": 0.014
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "vertical",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        },
+        {
+          "type": "midpoint",
+          "refs": [
+            {"eid": "@origin", "point": "center"},
+            {"eid": "e1", "point": "whole"}
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "length",
+          "value": 0.028,
+          "unit": "m",
+          "driving": true,
+          "name": "rib_span",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": true,
+        "source_constraint_count": 2,
+        "source_dimension_count": 1,
+        "exported_constraint_count": 2,
+        "exported_dimension_count": 1,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "rib_center",
@@ -102,15 +158,36 @@
         "xdir": [0.0, 1.0, 0.0],
         "ydir": [0.0, 0.0, 1.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
+          "eid": "e1",
           "kind": "rectangle",
           "cx": 0.0,
           "cy": 0.0,
           "width": 0.014,
           "height": 0.008
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e1", "point": "center"},
+            {"eid": "@origin", "point": "center"}
+          ]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": false,
+        "source_constraint_count": 1,
+        "source_dimension_count": 0,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 0,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "pad_lug",

@@ -43,11 +43,12 @@ description: Author, validate, and offline self-heal CrossCAD-IR 1.4 (Profile 1.
 
 4. **物理量解析复算与四端投递**
    - 对照需求逐项手算核验：**体积量级**、**包围盒正负区间**（确认没拉反）、**对称轴 `COG`/`Ixy`/`Ixz` 归零**、**螺纹大径/底孔径关系**。
+   - **出厂双门禁（`v1.4.4/v1.4.5`）**：单文件必过 `crosscad-ir export-verify draft.ir.json --strict-intent`（默认开启 `strict_fields=True`，拦截 `UNDECLARED_VENDOR_FIELD`）；装配/多文件交换包必过 `crosscad-ir package verify path/to/pkg_dir --strict-export --strict-intent --strict-fields`。
    - 确认通过后，投递至 SolidWorks / Creo / CATIA / FreeCAD 任一 MCP 执行（`final_reload` 保存重载 + `baseline.compare`），并在后续需要时执行 L4 原位参数改写。
 
 ---
 
-## 2. 十条生成即对铁律（对齐 `Profile 1.4.0` 与 `AGENTS.md §4`）
+## 2. 十二条生成即对铁律（对齐 `Profile 1.4.0`、2.0 设计意图层与 `v1.4.5` 护栏）
 
 1. **协议头与小写标识**
    - 新图固定写：`"schema_version": "crosscad-ir/1.4"`、`"profile_version": "1.4.0"`、`"units": "meters"`、`"extrude_direction_basis": "sketch_frame"`。
@@ -108,6 +109,17 @@ description: Author, validate, and offline self-heal CrossCAD-IR 1.4 (Profile 1.
     - 确认草图闭合轮廓无自交、焊缝间隙 `≤ 0.01 mm`（`1e-5 m`）。
     - 确认 `thicken` `side: "both"` 表示单侧 `T`（总厚 `2T`），而非总厚 `T`。
 
+11. **2.0 双轨草图设计意图编写铁律（`sketch_mode: "hybrid"`）**
+    - 对可改参草图，优先同时提供精确 `profile` 几何坐标（剥离后仍可 100% 重建几何）与声明式意图层：`profile[i].eid`（匹配 `^[a-z][a-z0-9_]{0,27}$` 且图内唯一）、`constraints[]`（15 类枚举）、`dimensions[]`（8 类 SI 米/弧度驱动尺寸，`driving: true`）、以及 `intent_summary`（如实对账 `source_*` / `exported_*` / `dropped_*`）。
+    - 严格遵守 **`1e-5 m` / `1e-4 rad`** 几何一致性（失配报 `SKETCH_INTENT_DRIFT`）；**宁丢不假**——无法用 `{eid, point}` 精确表达的锚点（如 `virtual_sharp` 虚拟交点或外部引用）严禁近似改挂邻近端点，必须计入 `dropped_external_relations`（未披露报 `SKETCH_INTENT_UNEXPORTED`）。
+    - **严禁伪造 `fix`**：仅在源模型真实存在固定关系时导出 `fix`，禁止用人工 `fix` 刷高 `fully_defined_sketches`。
+
+12. **`v1.4.4 / v1.4.5` 野生禁区与整包门禁**
+    - 严禁在根级或节点级混入未声明私有键（触发 `UNDECLARED_VENDOR_FIELD`，`export-verify` 默认阻断）；厂商元数据一律收进 `extensions.<cad>` 并在 `extensions_used[]` 声明。
+    - 严禁在无校准前提下发出：`extrude.flip_side_to_cut=true`、缺显式 `draft_outward` 的 `draft_angle > 0`、`sweep`/`surface_sweep` 非零 `twist_angle` 或非恒定 `twist_ctrl`/`orientation`、`curve_pattern.{tangent_to_curve,align_to_curve,offset_curve,flip}=true` 或非默认 `revolve_type`（离线触发 `GAP_UNSUPPORTED_SUBMODE` / `GAP_EXT_PRECONDITION_FAILED`）。
+    - 装配 `mate` 若采用原点 `near: [0,0,0]` 的 `kind: "plane"` 锚点会触发 `ORIGIN_ANCHOR_AMBIGUOUS`，应改为非原点真实面内采样点或标准 `kind: "datum_plane"` + 单位 `dir`。
+    - 多文件交换包禁止手工拼写或漏写 `gaps[]` / `nodes` / SHA-256，提交前必跑 `crosscad-ir package verify <pkg_dir> --strict-export --strict-intent --strict-fields`。
+
 ---
 
 ## 3. 离线自愈命令速查
@@ -115,27 +127,31 @@ description: Author, validate, and offline self-heal CrossCAD-IR 1.4 (Profile 1.
 | 场景 | 命令 |
 | --- | --- |
 | 校验单份 Draft 并生成修复计划 | `python skills/crosscad-ir-author/scripts/self_heal_check.py draft.ir.json --json` |
-| 校验装配包目录（`crosscad-package/1`） | `python skills/crosscad-ir-author/scripts/self_heal_check.py path/to/pkg_dir --json` |
+| 校验装配包目录（含 `crosscad-package/1` 整包体检） | `python skills/crosscad-ir-author/scripts/self_heal_check.py path/to/pkg_dir --json` |
 | 批量校验目录下全部 `*.ir.json` | `python skills/crosscad-ir-author/scripts/self_heal_check.py dir/ --batch --json` |
 | 严格模式（提醒也视作非零退出） | `python skills/crosscad-ir-author/scripts/self_heal_check.py draft.ir.json --strict-advisories` |
 | 显式归一化旧草稿并重验 | `python skills/crosscad-ir-author/scripts/self_heal_check.py old.ir.json --apply-safe-normalize fixed.ir.json --json` |
 | 官方 CLI 校验（零隐式归一化） | `crosscad-ir validate draft.ir.json --profile 1.4 --json` |
+| 出厂自检（L0 + 意图审计 + 禁私有字段） | `crosscad-ir export-verify draft.ir.json --strict-intent` |
+| 整包离线体检（Manifest Schema / SHA-256 / 断链 / 域隔离） | `crosscad-ir package verify path/to/pkg_dir --strict-export --strict-intent --strict-fields --check-dof` |
+| 零 CAD 离线装配 6-DOF 自由度静态体检（可模拟解锁指定配合） | `crosscad-ir dof-audit path/to/pkg_or_assembly.ir.json [--exclude-mate MATE_ID]` |
 | 实机回读几何基线对比 | `crosscad-ir baseline compare expected.baseline.json actual.baseline.json --tier core_strict` |
 
 ---
 
 ## 4. 四端执行与 L4 无状态改参衔接
 
-通过离线自愈后的同一份 `crosscad-ir/1.4` 文件可直接投递至四端 MCP（依赖锁建议 `@v1.4.1`，商用三端 `@v1.4.0` 仍完全兼容）：
+通过离线自愈后的同一份 `crosscad-ir/1.4` 文件可直接投递至四端 MCP（依赖锁建议 **`@v1.4.5`**，商用三端与 FreeCAD 均支持 2.0 双轨草图意图与 `export-verify` 门禁）：
 
 | 目标端 | 仓库 | 适用说明 |
 | --- | --- | --- |
-| SolidWorks | `MCP_Solidworks_Mechdog` | L0/L1/L3/L4 全通（无独立 L2 离线编译阶段）；含原生钣金与 `driving_radius` + `attach` |
-| Creo | `MCP_CREO_MechDog` | L0–L4 全通；含原生钣金与 `driving_radius` + `attach` |
-| CATIA V5 | `MCP_CATIA_MechDog` | L0–L4 全通；钣金显式报 `GAP_NO_SHEET_METAL_GEOMETRY`；含 `driving_radius` + `attach` |
-| FreeCAD | `MCP_FreeCAD_MechDog` | 第 4 端（`v1.4.1` 已放行 `"freecad"` 枚举，见 [Issue #96](https://github.com/wudahua/CrossCAD-IR/issues/96)）；钣金与 `surface_revolve` 显式报 GAP |
+| SolidWorks | `MCP_Solidworks_Mechdog` | L0/L1/L3/L4 全通（`@v1.4.5` 已对齐）；含原生钣金、`driving_radius` + `attach` 与 `180°` 光滑缝源头净化 |
+| Creo | `MCP_CREO_MechDog` | L0–L4 全通（当前锁 `@v1.4.4`）；含原生钣金与 `driving_radius` + `attach` |
+| CATIA V5 | `MCP_CATIA_MechDog` | L0–L4 全通（待直升 `@v1.4.5`）；钣金显式报 `GAP_NO_SHEET_METAL_GEOMETRY`；含 `driving_radius` + `attach` |
+| FreeCAD | `MCP_FreeCAD_MechDog` | 第 4 端（`@v1.4.5` 已对齐）；钣金与 `surface_revolve` 显式报 GAP；支持双轨草图意图与 `180°` 光滑缝预筛 |
 
-**让生成件天然支持 L4 二次改参的 2 个关键习惯**：
+**让生成件天然支持 L4 二次改参的 3 个关键习惯**：
+- 可改参草图统一写 `sketch_mode: "hybrid"` 并为关键几何特征赋予命名 `dimensions[i]`（例如 `plate_width` / `flange_od` / `arm_path_radius`），使 L4 `dimensions[i].value` 原位改参具备唯一明确靶标。
 - 扫掠/曲线路径圆弧一律加 `"driving_radius": true, "lock_center": true, "lock_angles": true`，避免改半径时出现 0 参数或双尺寸歧义。
 - 随动截面与端头凸台草图一律用 `ref.attach`（`curve_normal` / `point_on_curve`）挂靠在前序路径曲线上，而非写死静态坐标。
 

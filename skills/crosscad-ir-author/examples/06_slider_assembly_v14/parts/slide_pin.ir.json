@@ -16,14 +16,45 @@
         "xdir": [1.0, 0.0, 0.0],
         "ydir": [0.0, 1.0, 0.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
+          "eid": "e1",
           "kind": "circle",
           "cx": 0.0,
           "cy": 0.0,
           "diameter": 0.012
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e1", "point": "center"},
+            {"eid": "@origin", "point": "center"}
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "diameter",
+          "value": 0.012,
+          "unit": "m",
+          "driving": true,
+          "name": "pin_od",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": true,
+        "source_constraint_count": 1,
+        "source_dimension_count": 1,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 1,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "pad_pin",

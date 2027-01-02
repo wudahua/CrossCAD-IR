@@ -78,6 +78,14 @@ _EXACT_CODE_FIXES: dict[str, tuple[str, bool]] = {
         "Split part nodes and assembly nodes (component/mate) into separate .ir.json files (crosscad-package/1).",
         False,
     ),
+    "SKETCH_INTENT_DRIFT": (
+        "Align the constraint/dimension value and refs with the exact 2D profile coordinates (tolerances: 1e-5 m / 1e-4 rad), or drop unexpressible items into intent_summary.dropped_drift_*.",
+        False,
+    ),
+    "SKETCH_INTENT_UNEXPORTED": (
+        "Export every expressible constraint/dimension, or explicitly account for dropped external/unsupported items inside intent_summary.dropped_external_relations / dropped_drift_*.",
+        False,
+    ),
     "SKETCH_NOT_PRECEDING": (
         "Move the referenced sketch immediately before this consumer node (index idx - 1).",
         False,
@@ -233,6 +241,21 @@ def _collect_advisories(graph: Any) -> list[dict[str, Any]]:
                                 "message": f"Sketch primitive value {pval} looks like millimeters instead of SI meters (> 10.0 m).",
                             }
                         )
+        if ntype == "sketch" and isinstance(node.get("dimensions"), list):
+            for didx, dim in enumerate(node["dimensions"]):
+                if not isinstance(dim, dict):
+                    continue
+                if dim.get("type") != "angle" and dim.get("unit", "m") == "m":
+                    dval = dim.get("value")
+                    if _is_num(dval) and float(dval) > 10.0:
+                        advisories.append(
+                            {
+                                "code": "ADVISORY_SUSPICIOUS_MM_SCALE",
+                                "path": f"{npath}.dimensions[{didx}].value",
+                                "node_id": nid,
+                                "message": f"Linear sketch dimension {dval} looks like millimeters instead of SI meters (> 10.0 m).",
+                            }
+                        )
 
         # 2. combine tool_bodies referencing extrude without merge_result=false
         if ntype == "combine" and isinstance(node.get("tool_bodies"), list):
@@ -383,7 +406,7 @@ def check_path(target: Path, *, profile: str = "1.4", batch: bool = False) -> di
             all_ok = False
         total_advisories += int(rep["advisory_count"])
 
-    return {
+    out: dict[str, Any] = {
         "ok": all_ok,
         "mode": "batch" if batch else "package",
         "path": str(target),
@@ -391,6 +414,12 @@ def check_path(target: Path, *, profile: str = "1.4", batch: bool = False) -> di
         "advisory_count": total_advisories,
         "files": file_reports,
     }
+    if not batch and (target / "manifest.json").is_file():
+        pkg_rep = cx.verify_package(target, profile=profile)
+        out["package_verify"] = pkg_rep.to_dict()
+        if not pkg_rep.ok:
+            out["ok"] = False
+    return out
 
 
 def _print_text(report: dict[str, Any]) -> None:

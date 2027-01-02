@@ -15,6 +15,7 @@ from crosscad_ir._paths import repo_root_or_cwd
 from crosscad_ir.baseline import compare as compare_baseline
 from crosscad_ir.baseline import infer_graph_output_kind, normalize_baseline_dict
 from crosscad_ir.conformance import run_conformance
+from crosscad_ir.dof_audit import audit_assembly_dof
 from crosscad_ir.edit_trial import render_summary_markdown, summarize_trials
 from crosscad_ir.edit_trial import verify_dir as verify_edit_trial_dir
 from crosscad_ir.edit_trial import verify_file as verify_edit_trial_file
@@ -22,6 +23,7 @@ from crosscad_ir.evidence import verify_dir
 from crosscad_ir.export_verify import verify_export
 from crosscad_ir.matrix import build_matrix, build_version_view, render_version_view_markdown
 from crosscad_ir.normalize import normalize
+from crosscad_ir.package import verify_package, verify_packages_batch
 from crosscad_ir.profiles import diff_profile_dicts, load_schema
 from crosscad_ir.validate import validate
 
@@ -275,8 +277,96 @@ def _cmd_export_verify(args: argparse.Namespace) -> int:
     return 0 if res["ok"] else 1
 
 
+def _cmd_package_verify(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    if args.batch:
+        res = verify_packages_batch(
+            target,
+            profile=args.profile,
+            strict_export=bool(args.strict_export),
+            strict_intent=bool(args.strict_intent),
+            strict_fields=bool(args.strict_fields),
+            check_dof=bool(args.check_dof),
+        )
+        if args.json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            st = "OK" if res["ok"] else "FAIL"
+            print(f"PACKAGE VERIFY BATCH {st} | packages={res['package_count']}")
+            for rel, rd in res["packages"].items():
+                pst = "OK" if rd["ok"] else "FAIL"
+                dof_s = ""
+                if rd.get("dof_audit"):
+                    da = rd["dof_audit"]
+                    dof_s = f" dof={da['system_dof']}(mech={da['coupled_mechanism_dof']},spin={da['isolated_axial_spin_dof']})"
+                print(
+                    f"  [{pst}] {rel} | kind={rd['kind']} files={len(rd['files_checked'])} "
+                    f"errors={len(rd['errors'])} warnings={len(rd['warnings'])}{dof_s}"
+                )
+                for err in rd["errors"]:
+                    print(f"    ERROR [{err['code']}] {err['path']}: {err['message']}")
+                for warn in rd["warnings"]:
+                    print(f"    WARN  [{warn['code']}] {warn['path']}: {warn['message']}")
+        return 0 if res["ok"] else 1
+
+    rep = verify_package(
+        target,
+        profile=args.profile,
+        strict_export=bool(args.strict_export),
+        strict_intent=bool(args.strict_intent),
+        strict_fields=bool(args.strict_fields),
+        check_dof=bool(args.check_dof),
+    )
+    if args.json:
+        print(json.dumps(rep.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        st = "OK" if rep.ok else "FAIL"
+        dof_s = ""
+        if rep.dof_audit is not None:
+            da = rep.dof_audit
+            dof_s = f" dof={da['system_dof']}(mech={da['coupled_mechanism_dof']},spin={da['isolated_axial_spin_dof']})"
+        print(
+            f"PACKAGE VERIFY {st} | kind={rep.kind} files={len(rep.files_checked)} "
+            f"errors={len(rep.errors)} warnings={len(rep.warnings)}{dof_s}"
+        )
+        for err in rep.errors:
+            print(f"  ERROR [{err['code']}] {err['path']}: {err['message']}")
+        for warn in rep.warnings:
+            print(f"  WARN  [{warn['code']}] {warn['path']}: {warn['message']}")
+    return 0 if rep.ok else 1
+
+
+def _cmd_dof_audit(args: argparse.Namespace) -> int:
+    rep = audit_assembly_dof(Path(args.path), exclude_mates=args.exclude_mate or ())
+    if args.json:
+        print(json.dumps(rep.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        st = "OK" if rep.ok else "FAIL"
+        print(
+            f"DOF-AUDIT {st} | status={rep.status_classification} | leaves={rep.leaf_component_count} "
+            f"rank={rep.constraint_rank}/{rep.total_coordinates} | "
+            f"system_dof={rep.system_dof} (mechanism_dof={rep.coupled_mechanism_dof}, "
+            f"isolated_spin_dof={rep.isolated_axial_spin_dof}) | "
+            f"redundant_mates={len(rep.redundant_mate_ids)}"
+        )
+        for w in rep.warnings:
+            print(f"  WARN  {w}")
+        for inc in rep.geometric_inconsistencies:
+            print(f"  ERROR [INCONSISTENT] {inc['id']} ({inc['mate_type']}): {inc['reason']}")
+        for unres in rep.unresolved_mates:
+            print(f"  WARN  [UNRESOLVED] {unres['id']} ({unres['mate_type']}): {unres['reason']}")
+    if args.strict:
+        return 0 if (rep.ok and not rep.floating_components) else 1
+    return 0 if rep.ok else 1
+
+
 def _cmd_schema_selfcheck(_args: argparse.Namespace) -> int:
-    for name in ("crosscad-ir.schema.json", "crosscad-evidence.schema.json", "crosscad-edit-trial.schema.json"):
+    for name in (
+        "crosscad-ir.schema.json",
+        "crosscad-evidence.schema.json",
+        "crosscad-edit-trial.schema.json",
+        "crosscad-package.schema.json",
+    ):
         Draft202012Validator.check_schema(load_schema(name))
         print(f"SCHEMA OK | {name}")
     return 0
@@ -399,6 +489,26 @@ def main(argv: list[str] | None = None) -> int:
     p_et_s.add_argument("--out-json", default=None)
     p_et_s.add_argument("--include-examples", action="store_true")
     p_et_s.set_defaults(fn=_cmd_edit_trial_summary)
+
+    p_pkg = sub.add_parser("package", help="crosscad-package/1 directory operations")
+    pkg_sub = p_pkg.add_subparsers(dest="subcmd", required=True)
+    p_pkg_v = pkg_sub.add_parser("verify", help="Verify a crosscad-package/1 directory (or batch of packages)")
+    p_pkg_v.add_argument("path")
+    p_pkg_v.add_argument("--batch", action="store_true")
+    p_pkg_v.add_argument("--profile", default=None)
+    p_pkg_v.add_argument("--strict-export", action="store_true")
+    p_pkg_v.add_argument("--strict-intent", action="store_true")
+    p_pkg_v.add_argument("--strict-fields", action="store_true")
+    p_pkg_v.add_argument("--check-dof", action="store_true")
+    p_pkg_v.add_argument("--json", action="store_true")
+    p_pkg_v.set_defaults(fn=_cmd_package_verify)
+
+    p_dof = sub.add_parser("dof-audit", help="Zero-CAD instantaneous 6-DOF constraint & null-space audit for an assembly")
+    p_dof.add_argument("path")
+    p_dof.add_argument("--exclude-mate", action="append", default=None, help="Exclude a mate id for what-if unlocking analysis")
+    p_dof.add_argument("--strict", action="store_true", help="Exit non-zero if any component is floating or unconstrained")
+    p_dof.add_argument("--json", action="store_true")
+    p_dof.set_defaults(fn=_cmd_dof_audit)
 
     p_sch = sub.add_parser("schema", help="JSON Schema checks")
     sch_sub = p_sch.add_subparsers(dest="subcmd", required=True)

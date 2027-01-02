@@ -16,8 +16,10 @@
         "xdir": [1.0, 0.0, 0.0],
         "ydir": [0.0, 1.0, 0.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
+          "eid": "e1",
           "kind": "arc_3point",
           "driving_radius": true,
           "lock_center": true,
@@ -29,7 +31,36 @@
           "x2": 0.0,
           "y2": 0.06
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "coincident",
+          "refs": [
+            {"eid": "e1", "point": "center"},
+            {"eid": "@origin", "point": "center"}
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "radius",
+          "value": 0.06,
+          "unit": "m",
+          "driving": true,
+          "name": "arm_path_radius",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": false,
+        "source_constraint_count": 1,
+        "source_dimension_count": 1,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 1,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "sk_prof",
@@ -46,8 +77,10 @@
         "xdir": [0.0, 0.0, 1.0],
         "ydir": [1.0, 0.0, 0.0]
       },
+      "sketch_mode": "hybrid",
       "profile": [
         {
+          "eid": "e1",
           "kind": "arc_3point",
           "x1": -0.012,
           "y1": 0.0,
@@ -56,7 +89,36 @@
           "x2": 0.012,
           "y2": 0.0
         }
-      ]
+      ],
+      "constraints": [
+        {
+          "type": "horizontal",
+          "refs": [
+            {"eid": "e1", "point": "start"},
+            {"eid": "e1", "point": "end"}
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "radius",
+          "value": 0.0255,
+          "unit": "m",
+          "driving": true,
+          "name": "prof_arc_radius",
+          "refs": [{"eid": "e1", "point": "whole"}]
+        }
+      ],
+      "intent_summary": {
+        "source_is_fully_defined": false,
+        "source_constraint_count": 1,
+        "source_dimension_count": 1,
+        "exported_constraint_count": 1,
+        "exported_dimension_count": 1,
+        "dropped_external_relations": 0,
+        "dropped_drift_constraints": 0,
+        "dropped_drift_dimensions": 0
+      }
     },
     {
       "id": "sf_arm",
