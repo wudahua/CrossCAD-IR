@@ -1,0 +1,177 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-phase8-8bar-base-step1",
+  "case_id": "phase8_8bar_base:width_d1",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2022 (B32 SP6)",
+    "server": "MCP_CATIA_MechDog 1.23.1",
+    "crosscad_ir_package": "1.4.5"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_base.ir.json",
+    "fixture_sha256": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+    "initial_target_file_sha256": "eb9d693bd6145443a2c64fcccef13a777c69f8572bc04a606d2ae3a0006d6bd8",
+    "l3_evidence_ref": "evidence/catia/20270102-sw_8bar_elevator_assembly_v14-solidworks-catia.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n1",
+    "parameter": "dimensions[0].value",
+    "expected_before": 0.013,
+    "requested_value": 0.015,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n1.dimensions[0].value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n1",
+      "parameter:dimensions[0].value",
+      "catia_param:Part1\\零件几何体\\凸台.1\\n1\\D3@Sketch1@8Bar_Elevator_base.Part\\Offset"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.013
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.015,
+    "post_edit_target_file_sha256": "ded6b7b0b82601cf507751f3376693073143f03d5df196133d3317bb71b58c2b",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 2.4760030657883066e-05,
+        "actual": 2.47600306e-05,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.008527298530717957,
+        "actual": 0.0085272985,
+        "unit": "m2",
+        "tol": 5e-06,
+        "passed": true
+      },
+      {
+        "name": "outer_signed_area_abs_m2",
+        "expected": 0.0014006900000000002,
+        "actual": 0.0014006899999999996,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "contour_chirality_sign",
+        "expected": -1,
+        "actual": -1,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_status_preserved",
+        "expected": "under_defined",
+        "actual": "under_defined",
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_dof_preserved",
+        "expected": 31,
+        "actual": 31,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_relations_retained",
+        "expected": 19,
+        "actual": 19,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "sketch_driving_dims_retained",
+        "expected": 7,
+        "actual": 7,
+        "measured_on_state": "post_reload",
+        "scope": "local_feature",
+        "passed": true
+      },
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "n1.dimensions[0].value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 2.30680306e-05,
+    "volume_after_m3": 2.47600306e-05,
+    "surface_area_before_m2": 0.0083392985,
+    "surface_area_after_m2": 0.0085272985,
+    "outer_signed_area_before_m2": -0.0013066899999999997,
+    "outer_signed_area_after_m2": -0.0014006899999999996,
+    "chirality_sign_before": -1,
+    "chirality_sign_after": -1,
+    "sketch_constraints_total_post_reload": 40,
+    "sketch_dof_before": 31,
+    "sketch_dof_after": 31,
+    "sketch_status_before": "under_defined",
+    "sketch_status_after": "under_defined",
+    "auxiliary_added": 12
+  },
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 22,
+    "constraints_exported": 19,
+    "constraints_retained": 19,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 10,
+    "dimensions_exported": 7,
+    "dimensions_retained": 7,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 6
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-02T05:28:11.056954+00:00",
+  "operator": "agent:antigravity@catia-b32-sp6",
+  "notes": "Phase 8 Step 8.4 Wave 2 live CATIA V5-6R2022 (B32 SP6) (MCP_CATIA_MechDog 1.23.1) in-place L4 edit (D3@Sketch1@8Bar_Elevator_base.Part: 0.013 -> 0.015 m) with cold post_reload verification. Volume 2.306803060000e-05 -> 2.476003060000e-05 m3 (vs SW 2.476003065788e-05 m3), area 8.339298500000e-03 -> 8.527298500000e-03 m2. All 19/19 exported constraints and 7/7 driving dims retained (0 rolled back, auxiliary_added=12 endpoint closure, zero fabricated fix)."
+}

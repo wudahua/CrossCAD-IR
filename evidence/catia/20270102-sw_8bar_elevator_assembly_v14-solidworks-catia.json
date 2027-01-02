@@ -1,0 +1,422 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
+  "fixture_sha256": "ff828fa76f401f609bef4cebe5b6148fc2016f5970bb23bab4cd96124e5bf054",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2022 (B32 SP6)",
+    "server": "MCP_CATIA_MechDog 1.23.1",
+    "crosscad_ir_package": "1.4.5"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "assembly",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 3.251733572912042e-07,
+    "surface_area_rel": 2.5101591169465694e-08,
+    "bbox_abs_m": 9.999999994736442e-10,
+    "cg_dist_m": 7.925035325825788e-08,
+    "principal_inertia_rel": 1.3489672918263185e-06,
+    "principal_axis_deg": 3.598650211048965e-05
+  },
+  "baseline_sha256": "5b6af824656bb11ac3e0f50a197dbf5dcf358fc2847be857b4e5e97dc53057be",
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T05:00:11Z",
+  "operator": "agent:antigravity@catia-b32-sp6",
+  "assembly_metrics": {
+    "component_pose_errors": [
+      {
+        "component": "base_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.088558286,
+          0.008786805,
+          0.03256444
+        ],
+        "actual_origin_m": [
+          -0.088558286,
+          0.008786805,
+          0.03256444
+        ]
+      },
+      {
+        "component": "joint_arm_small_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.065662679,
+          0.056730986,
+          0.04856444
+        ],
+        "actual_origin_m": [
+          -0.065662679,
+          0.056730986,
+          0.04856444
+        ]
+      },
+      {
+        "component": "platform_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.085776881,
+          0.104394175,
+          0.03656444
+        ],
+        "actual_origin_m": [
+          -0.085776881,
+          0.104394175,
+          0.03656444
+        ]
+      },
+      {
+        "component": "vertical_arm_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.053823191,
+          0.047811757,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.053823191,
+          0.047811757,
+          0.04156444
+        ]
+      },
+      {
+        "component": "joint_arm_big_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.115054008,
+          0.000953312,
+          0.05256444
+        ],
+        "actual_origin_m": [
+          -0.115054008,
+          0.000953312,
+          0.05256444
+        ]
+      },
+      {
+        "component": "joint_arm_actuator_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.083594753,
+          0.077528084,
+          0.05256444
+        ],
+        "actual_origin_m": [
+          -0.083594753,
+          0.077528084,
+          0.05256444
+        ]
+      },
+      {
+        "component": "joint_arm_big2_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.113025054,
+          0.004436519,
+          0.05656444
+        ],
+        "actual_origin_m": [
+          -0.113025054,
+          0.004436519,
+          0.05656444
+        ]
+      },
+      {
+        "component": "joint_arm_triple_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.065667933,
+          0.084233444,
+          0.03456444
+        ],
+        "actual_origin_m": [
+          -0.065667933,
+          0.084233444,
+          0.03456444
+        ]
+      },
+      {
+        "component": "joint_arm_actuator_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.083594753,
+          0.077528084,
+          0.03056444
+        ],
+        "actual_origin_m": [
+          -0.083594753,
+          0.077528084,
+          0.03056444
+        ]
+      },
+      {
+        "component": "washer_5",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.02856444
+        ],
+        "actual_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.02856444
+        ]
+      },
+      {
+        "component": "joint_arm_small_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.065662679,
+          0.056730986,
+          0.03456444
+        ],
+        "actual_origin_m": [
+          -0.065662679,
+          0.056730986,
+          0.03456444
+        ]
+      },
+      {
+        "component": "washer_24",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.05056444
+        ],
+        "actual_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.05056444
+        ]
+      },
+      {
+        "component": "joint_arm_big_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.115054008,
+          0.000953312,
+          0.03056444
+        ],
+        "actual_origin_m": [
+          -0.115054008,
+          0.000953312,
+          0.03056444
+        ]
+      },
+      {
+        "component": "joint_arm_triple_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.065667933,
+          0.084233444,
+          0.04856444
+        ],
+        "actual_origin_m": [
+          -0.065667933,
+          0.084233444,
+          0.04856444
+        ]
+      },
+      {
+        "component": "joint_arm_big2_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.113025054,
+          0.004436519,
+          0.02656444
+        ],
+        "actual_origin_m": [
+          -0.113025054,
+          0.004436519,
+          0.02656444
+        ]
+      },
+      {
+        "component": "pivot_18_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.085768796,
+          0.053393176,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.085768796,
+          0.053393176,
+          0.04156444
+        ]
+      },
+      {
+        "component": "pivot_26_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.069415972,
+          0.066937438,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.069415972,
+          0.066937438,
+          0.04156444
+        ]
+      },
+      {
+        "component": "pivot_34_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.129232286,
+          0.011544632,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.129232286,
+          0.011544632,
+          0.04156444
+        ]
+      },
+      {
+        "component": "pivot_18_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.085773642,
+          0.080893175,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.085773642,
+          0.080893175,
+          0.04156444
+        ]
+      },
+      {
+        "component": "pivot_26_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.129232286,
+          0.039044632,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.129232286,
+          0.039044632,
+          0.04156444
+        ]
+      },
+      {
+        "component": "pivot_26_3",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.069412833,
+          0.039435438,
+          0.04156444
+        ],
+        "actual_origin_m": [
+          -0.069412833,
+          0.039435438,
+          0.04156444
+        ]
+      },
+      {
+        "component": "pivot_12_1",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.05256444
+        ],
+        "actual_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.05256444
+        ]
+      },
+      {
+        "component": "pivot_12_2",
+        "translation_abs_m": 0.0,
+        "rotation_deg": 0.0,
+        "expected_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.03056444
+        ],
+        "actual_origin_m": [
+          -0.06924678,
+          0.058539142,
+          0.03056444
+        ]
+      }
+    ],
+    "constraint_summary": {
+      "total": 31,
+      "solved": 31,
+      "failed": 0,
+      "gapped": 0,
+      "mate_types": [
+        "coincident",
+        "concentric",
+        "angle"
+      ]
+    },
+    "part_sha256_map": {
+      "parts/8bar_elevator_base.ir.json": "268aa4fe6a8f1a2be16b9433b5deef4088ce04652b7040573d768f5816c0c118",
+      "parts/8bar_elevator_joint_arm_actuator.ir.json": "35c5c779252890ded2b650d372229cb4f3fc0ba448a3de433428b27d9b76abb0",
+      "parts/8bar_elevator_joint_arm_big.ir.json": "d8509e16f5778952af1f46afda5bd172d9f6b789f123bc8efd956b5fcfabd3b3",
+      "parts/8bar_elevator_joint_arm_big2.ir.json": "53bc48932f6898ada4c93e3b0b3c9d22b263a21858ddb46549d5b58495f158bd",
+      "parts/8bar_elevator_joint_arm_small.ir.json": "fcd35277b3aa7b2dc9b809a06808ac76979edf3604bf2b39c0ff046eaebfe201",
+      "parts/8bar_elevator_joint_arm_triple.ir.json": "2c8471595d8ce05a0d432fc89e72119114fe3c9fa274f48a25c0638be65dcf36",
+      "parts/8bar_elevator_pivot_12.ir.json": "9c93f3ddfc1c7e89eeadba012711f2e6ffb3d8aa627e06a14c31afc95b4368d2",
+      "parts/8bar_elevator_pivot_18.ir.json": "48ee9a0fdefcebc91d29d4ff6acea39d3abd0a74f259e134eee978fb3c12a62b",
+      "parts/8bar_elevator_pivot_26.ir.json": "61e97c1c028759c5e92c863193aefb943daeed2fcca792f3a5395fa96acdc6d6",
+      "parts/8bar_elevator_pivot_34.ir.json": "29f6efe747b86d1fe8f9e4ff65b933582685c8f64c8bdfcd54ae34f54b926a49",
+      "parts/8bar_elevator_platform.ir.json": "6f22c808820d0b8d0cb5b0eea0a838b56e8cd40e8e96a6b4f3d5a8fde332839a",
+      "parts/8bar_elevator_vertical_arm.ir.json": "440271a7f8ccc3261949f3bc7eec6e87a94cf04f6b0163c2e0e57f1a4c0a0a31",
+      "parts/8bar_elevator_washer.ir.json": "f201e76103945ed1470f85d1f323267df8466c418b5c5a223831dd15972a1b93"
+    }
+  },
+  "design_intent_metrics": {
+    "sketches_total": 19,
+    "fully_defined_sketches": 5,
+    "constraints_source": 227,
+    "constraints_exported": 205,
+    "constraints_retained": 191,
+    "constraints_rolled_back": 14,
+    "dimensions_source": 44,
+    "dimensions_exported": 37,
+    "dimensions_retained": 37,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 28,
+    "auxiliary_added": 122
+  },
+  "notes": "Phase 8 Step 8.4 Wave 2 live CATIA V5-6R2022 (B32 SP6) (MCP_CATIA_MechDog 1.23.1 @ 150949ad, crosscad-ir @ v1.4.5) final_reload replay of sw_8bar_elevator_assembly_v14 against calibrated tight bbox baseline (baseline_sha256=5b6af824656b). 13/13 unique parts PASS_CORE_STRICT (volume_rel 2.65e-11..2.64e-6, bbox_abs_m <= 5.0e-7 m). 23/23 instances placed (max_pose_trans=0.0 m, max_pose_rot=0.0 deg), 31/31 mates solved (stage 0: 1 fix, stage 1: 30 concentric, stage 4: 1 angle; failed=0, gapped=0). Assembly tight bbox measured directly across placed solid BRep faces via AddNewPlaneEquation exterior plane-gap subtraction on standalone candidate parts (zero mesh chording error); assembly inertia aggregated via Steiner parallel-axis theorem from part inertia tensors at solved world poses. 19 unique sketches aggregated: 191/205 constraints retained (rb=14), 37/37 dimensions retained (rb=0), 5/19 fully defined, dropped_external=28, auxiliary_added=122 (0.5 um endpoint closure, zero fabricated fix)."
+}

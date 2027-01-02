@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 177,
+  "evidence_records": 178,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -1130,9 +1130,9 @@
     "solidworks -> catia": {
       "source_cad": "solidworks",
       "target_cad": "catia",
-      "total": 10,
+      "total": 11,
       "counts": {
-        "PASS_CORE_STRICT": 10,
+        "PASS_CORE_STRICT": 11,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -1141,6 +1141,7 @@
       "servers": [
         "MCP_CATIA_MechDog 1.1.0",
         "MCP_CATIA_MechDog 1.19.0",
+        "MCP_CATIA_MechDog 1.23.1",
         "MCP_CATIA_MechDog 1.4.1",
         "MCP_CATIA_MechDog 1.4.2",
         "MCP_CATIA_MechDog 1.8.1",
@@ -1158,6 +1159,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T07:30:37.637518+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/assemblies/8bar_elevator_assembly.ir.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T05:00:11Z",
+          "notes": "Phase 8 Step 8.4 Wave 2 live CATIA V5-6R2022 (B32 SP6) (MCP_CATIA_MechDog 1.23.1 @ 150949ad, crosscad-ir @ v1.4.5) final_reload replay of sw_8bar_elevator_assembly_v14 against calibrated tight bbox baseline (baseline_sha256=5b6af824656b). 13/13 unique parts PASS_CORE_STRICT (volume_rel 2.65e-11..2.64e-6, bbox_abs_m <= 5.0e-7 m). 23/23 instances placed (max_pose_trans=0.0 m, max_pose_rot=0.0 deg), 31/31 mates solved (stage 0: 1 fix, stage 1: 30 concentric, stage 4: 1 angle; failed=0, gapped=0). Assembly tight bbox measured directly across placed solid BRep faces via AddNewPlaneEquation exterior plane-gap subtraction on standalone candidate parts (zero mesh chording error); assembly inertia aggregated via Steiner parallel-axis theorem from part inertia tensors at solved world poses. 19 unique sketches aggregated: 191/205 constraints retained (rb=14), 37/37 dimensions retained (rb=0), 5/19 fully defined, dropped_external=28, auxiliary_added=122 (0.5 um endpoint closure, zero fabricated fix)."
         },
         {
           "fixture": "handoff/solidworks/sw_assoc_curved_bracket_v14/model.ir.json",
