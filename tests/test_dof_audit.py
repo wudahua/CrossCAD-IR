@@ -206,6 +206,271 @@ class TestDofAuditFaultInjection(unittest.TestCase):
         self.assertEqual([u["id"] for u in rep.unresolved_mates], ["m_nodir"])
         self.assertEqual([u["id"] for u in rep.unsupported_mates], ["m_gear"])
 
+    def _make_cylinder_part(self, radius: float = 0.022, height: float = 0.1) -> dict:
+        return {
+            "schema_version": "crosscad-ir/1.4",
+            "document_type": "part",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {
+                    "id": "sk1",
+                    "type": "sketch",
+                    "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                    "profile": [{"kind": "circle", "cx": 0.0, "cy": 0.0, "radius": radius}],
+                },
+                {"id": "ext1", "type": "extrude", "sketch": "sk1", "operation": "boss", "end": "blind", "depth": height},
+            ],
+        }
+
+    def test_sw_r3_surface_point_recovered_from_part_graph(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            part_a = self._make_cylinder_part(radius=0.022, height=0.1)
+            part_b = self._make_cylinder_part(radius=0.022, height=0.08)
+            _write_json(root / "parts/a.ir.json", part_a)
+            _write_json(root / "parts/b.ir.json", part_b)
+            asm = {
+                "schema_version": "crosscad-ir/1.4",
+                "document_type": "assembly",
+                "units": "meters",
+                "extrude_direction_basis": "sketch_frame",
+                "nodes": [
+                    {"id": "c1", "type": "component", "source": {"path": "parts/a.ir.json"}, "transform": _identity_t(), "fixed": True},
+                    {"id": "c2", "type": "component", "source": {"path": "parts/b.ir.json"}, "transform": _identity_t()},
+                    {
+                        "id": "m_conc",
+                        "type": "mate",
+                        "mate_type": "concentric",
+                        "sides": [
+                            {"component": "c1", "kind": "face", "anchor": {"kind": "cylinder", "near": [0.022, 0.0, 0.05], "dir": [0.0, 0.0, 1.0], "radius": 0.022}},
+                            {"component": "c2", "kind": "face", "anchor": {"kind": "cylinder", "near": [-0.022, 0.0, 0.02], "dir": [0.0, 0.0, 1.0], "radius": 0.022}},
+                        ],
+                    },
+                    {
+                        "id": "m_z",
+                        "type": "mate",
+                        "mate_type": "coincident",
+                        "sides": [
+                            {"component": "c1", "kind": "face", "anchor": {"kind": "plane", "near": [0.0, 0.0, 0.05], "dir": [0.0, 0.0, 1.0]}},
+                            {"component": "c2", "kind": "point", "anchor": {"kind": "point", "near": [0.0, 0.0, 0.05], "dir": [0.0, 0.0, 1.0]}},
+                        ],
+                    },
+                ],
+            }
+            asm_path = root / "asm.ir.json"
+            _write_json(asm_path, asm)
+            rep = cx.audit_assembly_dof(asm_path, base_dir=root)
+            self.assertTrue(rep.ok, rep.to_dict())
+            self.assertEqual(rep.geometric_inconsistencies, [])
+            self.assertEqual(rep.unresolved_mates, [])
+            self.assertEqual(rep.system_dof, 1)
+            self.assertEqual(rep.isolated_axial_spin_dof, 1)
+            self.assertEqual(rep.redundant_mate_ids, [])
+
+    def test_explicit_axis_point_without_part_graph(self) -> None:
+        doc = {
+            "schema_version": "crosscad-ir/1.4",
+            "document_type": "assembly",
+            "units": "meters",
+            "nodes": [
+                {"id": "c1", "type": "component", "source": {"path": "parts/missing_a.ir.json"}, "transform": _identity_t(), "fixed": True},
+                {"id": "c2", "type": "component", "source": {"path": "parts/missing_b.ir.json"}, "transform": _identity_t()},
+                {
+                    "id": "m_conc",
+                    "type": "mate",
+                    "mate_type": "concentric",
+                    "sides": [
+                        {
+                            "component": "c1",
+                            "kind": "face",
+                            "anchor": {"kind": "cylinder", "near": [0.022, 0.0, 0.05], "axis_point": [0.0, 0.0, 0.05], "dir": [0.0, 0.0, 1.0], "radius": 0.022},
+                        },
+                        {
+                            "component": "c2",
+                            "kind": "face",
+                            "anchor": {"kind": "cylinder", "near": [-0.022, 0.0, 0.02], "axis_point": [0.0, 0.0, 0.02], "dir": [0.0, 0.0, 1.0], "radius": 0.022},
+                        },
+                    ],
+                },
+                {
+                    "id": "m_z",
+                    "type": "mate",
+                    "mate_type": "coincident",
+                    "sides": [
+                        {"component": "c1", "kind": "face", "anchor": {"kind": "plane", "near": [0.0, 0.0, 0.05], "dir": [0.0, 0.0, 1.0]}},
+                        {"component": "c2", "kind": "point", "anchor": {"kind": "point", "near": [0.0, 0.0, 0.05], "dir": [0.0, 0.0, 1.0]}},
+                    ],
+                },
+            ],
+        }
+        rep = cx.audit_assembly_dof(doc)
+        self.assertTrue(rep.ok, rep.to_dict())
+        self.assertEqual(rep.geometric_inconsistencies, [])
+        self.assertEqual(rep.unresolved_mates, [])
+        self.assertEqual(rep.system_dof, 1)
+        self.assertEqual(rep.isolated_axial_spin_dof, 1)
+
+    def test_surface_point_without_part_graph_or_axis_point(self) -> None:
+        def _build(near1: list[float]) -> dict:
+            return {
+                "schema_version": "crosscad-ir/1.4",
+                "document_type": "assembly",
+                "units": "meters",
+                "nodes": [
+                    {"id": "c1", "type": "component", "source": {"path": "parts/missing_a.ir.json"}, "transform": _identity_t(), "fixed": True},
+                    {"id": "c2", "type": "component", "source": {"path": "parts/missing_b.ir.json"}, "transform": _identity_t()},
+                    {
+                        "id": "m_conc",
+                        "type": "mate",
+                        "mate_type": "concentric",
+                        "sides": [
+                            {"component": "c1", "kind": "face", "anchor": {"kind": "cylinder", "near": [0.022, 0.0, 0.05], "dir": [0.0, 0.0, 1.0], "radius": 0.022}},
+                            {"component": "c2", "kind": "face", "anchor": {"kind": "cylinder", "near": near1, "dir": [0.0, 0.0, 1.0], "radius": 0.022}},
+                        ],
+                    },
+                ],
+            }
+
+        # Within r0 + r1 = 0.044 -> classified as unresolved (no fake radial gap)
+        rep_wall = cx.audit_assembly_dof(_build([-0.022, 0.0, 0.02]))
+        self.assertFalse(rep_wall.ok)
+        self.assertEqual(rep_wall.geometric_inconsistencies, [])
+        self.assertEqual(len(rep_wall.unresolved_mates), 1)
+        self.assertEqual(rep_wall.unresolved_mates[0]["reason"], "cylinder_surface_point_missing_axis_point")
+
+        # Beyond r0 + r1 = 0.044 -> real concentric_radial_gap
+        rep_real_gap = cx.audit_assembly_dof(_build([-0.04, 0.0, 0.02]))
+        self.assertFalse(rep_real_gap.ok)
+        self.assertEqual(rep_real_gap.unresolved_mates, [])
+        self.assertEqual(len(rep_real_gap.geometric_inconsistencies), 1)
+        self.assertEqual(rep_real_gap.geometric_inconsistencies[0]["reason"], "concentric_radial_gap")
+
+    def test_extrude_arc_and_slot_cylinder_extraction(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            part_arc = {
+                "schema_version": "crosscad-ir/1.4",
+                "document_type": "part",
+                "units": "meters",
+                "extrude_direction_basis": "sketch_frame",
+                "nodes": [
+                    {
+                        "id": "sk_arc",
+                        "type": "sketch",
+                        "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                        "profile": [{"kind": "arc", "cx": 0.0, "cy": 0.0, "x1": 0.015, "y1": 0.0, "x2": 0.0, "y2": 0.015, "dir": 1}],
+                    },
+                    {"id": "ext_arc", "type": "extrude", "sketch": "sk_arc", "operation": "boss", "end": "blind", "depth": 0.05},
+                ],
+            }
+            part_slot = {
+                "schema_version": "crosscad-ir/1.4",
+                "document_type": "part",
+                "units": "meters",
+                "extrude_direction_basis": "sketch_frame",
+                "nodes": [
+                    {
+                        "id": "sk_slot",
+                        "type": "sketch",
+                        "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+                        "profile": [{"kind": "slot", "x1": 0.0, "y1": 0.0, "x2": 0.04, "y2": 0.0, "width": 0.02}],
+                    },
+                    {"id": "ext_slot", "type": "extrude", "sketch": "sk_slot", "operation": "boss", "end": "blind", "depth": 0.05},
+                ],
+            }
+            _write_json(root / "parts/arc.ir.json", part_arc)
+            _write_json(root / "parts/slot.ir.json", part_slot)
+            asm = {
+                "schema_version": "crosscad-ir/1.4",
+                "document_type": "assembly",
+                "units": "meters",
+                "extrude_direction_basis": "sketch_frame",
+                "nodes": [
+                    {"id": "c1", "type": "component", "source": {"path": "parts/arc.ir.json"}, "transform": _identity_t(), "fixed": True},
+                    {"id": "c2", "type": "component", "source": {"path": "parts/slot.ir.json"}, "transform": _identity_t()},
+                    {
+                        "id": "m_conc",
+                        "type": "mate",
+                        "mate_type": "concentric",
+                        "sides": [
+                            {"component": "c1", "kind": "face", "anchor": {"kind": "cylinder", "near": [0.015, 0.0, 0.02], "dir": [0.0, 0.0, 1.0], "radius": 0.015}},
+                            {"component": "c2", "kind": "face", "anchor": {"kind": "cylinder", "near": [-0.01, 0.0, 0.02], "dir": [0.0, 0.0, 1.0], "radius": 0.01}},
+                        ],
+                    },
+                ],
+            }
+            asm_path = root / "asm.ir.json"
+            _write_json(asm_path, asm)
+            rep = cx.audit_assembly_dof(asm_path, base_dir=root)
+            self.assertTrue(rep.ok, rep.to_dict())
+            self.assertEqual(rep.geometric_inconsistencies, [])
+            self.assertEqual(rep.unresolved_mates, [])
+
+    def test_verify_package_emits_diagnostic_dof_audit_with_broken_ref(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            part_a = self._make_cylinder_part()
+            _write_json(root / "parts/a.ir.json", part_a)
+            asm = {
+                "schema_version": "crosscad-ir/1.4",
+                "document_type": "assembly",
+                "units": "meters",
+                "extrude_direction_basis": "sketch_frame",
+                "nodes": [
+                    {"id": "c1", "type": "component", "source": {"path": "parts/a.ir.json"}, "transform": _identity_t(), "fixed": True},
+                    {"id": "c2", "type": "component", "source": {"path": "parts/missing_b.ir.json"}, "transform": _identity_t(0.1, 0.0, 0.0)},
+                ],
+            }
+            _write_json(root / "assemblies/asm.ir.json", asm)
+            _write_json(
+                root / "manifest.json",
+                {
+                    "package_schema": "crosscad-package/1",
+                    "package_version": "crosscad-package/1",
+                    "kind": "assembly",
+                    "schema_version": "crosscad-ir/1.4",
+                    "entry": "assemblies/asm.ir.json",
+                    "parts": [{"path": "parts/a.ir.json"}],
+                },
+            )
+            rep = cx.verify_package(root, check_dof=True)
+            self.assertFalse(rep.ok)
+            self.assertTrue(any(e["code"] == "PACKAGE_COMPONENT_REF_BROKEN" for e in rep.errors))
+            self.assertIsNotNone(rep.dof_audit)
+            assert rep.dof_audit is not None
+            self.assertEqual(rep.dof_audit["leaf_component_count"], 2)
+            self.assertEqual(rep.dof_audit["floating_components"], ["c2"])
+
+    def test_validate_face_anchor_axis_point_schema(self) -> None:
+        base_doc = {
+            "schema_version": "crosscad-ir/1.4",
+            "document_type": "assembly",
+            "units": "meters",
+            "extrude_direction_basis": "sketch_frame",
+            "nodes": [
+                {"id": "c1", "type": "component", "source": {"path": "parts/a.ir.json"}, "transform": _identity_t(), "fixed": True},
+                {"id": "c2", "type": "component", "source": {"path": "parts/b.ir.json"}, "transform": _identity_t()},
+                {
+                    "id": "m1",
+                    "type": "mate",
+                    "mate_type": "concentric",
+                    "sides": [
+                        {"component": "c1", "kind": "face", "anchor": {"kind": "cylinder", "near": [0.022, 0.0, 0.05], "axis_point": [0.0, 0.0, 0.05], "dir": [0.0, 0.0, 1.0]}},
+                        {"component": "c2", "kind": "face", "anchor": {"kind": "cylinder", "near": [-0.022, 0.0, 0.02], "dir": [0.0, 0.0, 1.0]}},
+                    ],
+                },
+            ],
+        }
+        rep_ok = cx.validate(base_doc)
+        self.assertTrue(rep_ok.ok, rep_ok.to_dict())
+
+        bad_doc = json.loads(json.dumps(base_doc))
+        bad_doc["nodes"][2]["sides"][0]["anchor"]["axis_point"] = [0.0, 0.0]
+        rep_bad = cx.validate(bad_doc)
+        self.assertFalse(rep_bad.ok)
+        self.assertTrue(any(e["code"] == "CROSSCAD_PROFILE_INVALID" for e in rep_bad.errors), rep_bad.errors)
+
 
 if __name__ == "__main__":
     unittest.main()
