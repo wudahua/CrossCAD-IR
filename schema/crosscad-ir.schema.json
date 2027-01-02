@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.5.0/schema/crosscad-ir.schema.json",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.5.1/schema/crosscad-ir.schema.json",
   "title": "CrossCAD-IR Exchange Feature Graph",
   "description": "Layer 1 cross-CAD feature-graph exchange schema (MIT, MechDog Project Contributors).",
   "type": "object",

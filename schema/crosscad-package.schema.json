@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.5.0/schema/crosscad-package.schema.json",
+  "$id": "https://raw.githubusercontent.com/wudahua/CrossCAD-IR/v1.5.1/schema/crosscad-package.schema.json",
   "title": "CrossCAD-IR Exchange Package Manifest (crosscad-package/1)",
   "description": "Strict manifest schema covering single-part packages (ir_file), full assembly packages (entry + assemblies + parts), and compact authoring packages (assembly + parts). Place vendor/export metadata (generator, build_order, part_key, asm_key, source_name) inside compatibility.json rather than manifest.json.",
   "type": "object",

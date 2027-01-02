@@ -3,6 +3,32 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.5.1] - 2027-01-02
+
+> Non-breaking `change:A-minor` patch release fixing **F1–F4 & C6** surfaced by the 34-part / 89-component `dtv_complete` (All-Terrain Tracked Scooter) production audit (PR #147). **100% backward compatible with `@v1.5.0` and `@v1.4.x`. Zero changes to frozen `profiles/profile-1.{0,1,2,3,4}.0.json`, 70 `conformance/` models, `evidence/`, `matrix/`, or `trials/`.**
+
+### Fixed
+- **F1 — `Profile 1.5.0` self-consistency & machine-readable rules (`profiles/profile-1.5.0.json`, `crosscad_ir/normalize.py`)**:
+  - Removed legacy `"non-twisted"` / `"twisted sweep falls back to GAP-v1"` contradictions from `sweep` and `surface_sweep`.
+  - Documented both canonical `curve_pattern.alignment` and equivalent boolean aliases (`tangent_to_curve` / `align_to_curve`), and extended `normalize(..., target_profile="1.5")` to canonicalize `align_to_curve=true` → `alignment="tangent_to_curve"`.
+  - Added optional machine-readable `conditional_rules` on `sweep`, `surface_sweep`, and `curve_pattern`.
+- **F2 — Strict kinematic redundancy vs partial closed-loop overlap (`crosscad_ir/dof_audit.py`, `crosscad_ir/cli.py`)**:
+  - Restricted `redundant_mate_ids` / `is_redundant` / `is_redundant_in_loop` strictly to **`drop == 0`** (true zero-DOF-impact removal).
+  - Added `partially_redundant_mate_ids` / `is_partially_redundant_in_loop` for parallel closed-loop mates with `0 < drop < raw_row_count` (removing them increases `system_dof` by `drop`).
+  - Updated `status_classification` and `dof-audit` CLI summary (`partially_redundant_mates=...`).
+- **F3 — Deduplicated, structured-first `omitted_mates_hint` (`crosscad_ir/dof_audit.py`)**:
+  - Prioritized structured `omitted_mates` across `manifest.json`, `compatibility.json`, and nested `compatibility.json.assemblies.*.omitted_mates` (accepting `mate_type` or `type`), deduplicated across mirrored files and against structured entries.
+  - Separated omitted feature nodes (`belt_chain`) from omitted mates via `entry_kind`.
+  - Replaced blind `json.dumps` substring matching with exact `mate_type`/`type` lookup and word-boundary patterns on `code`/`message` only (never `reason`, preventing `derived_from_belt` from hijacking `gear`).
+- **F4 — `omitted_mates` sync check & DOF warning forwarding (`crosscad_ir/package.py`)**:
+  - Added `PACKAGE_OMITTED_MATES_OUT_OF_SYNC` warning when `omitted_mates` is missing from `manifest.json` or disagrees with `compatibility.json` / transmission-mate `gaps[]`.
+  - Forwarded every `dof_rep.warnings` item into `PackageReport.warnings` as `PACKAGE_DOF_AUDIT_DETAIL` regardless of `dof_rep.ok`.
+- **C6 — Pattern `geometry_pattern=true` Fail-Closed directly in `validate()` (`crosscad_ir/validate.py`, `crosscad_ir/normalize.py`)**:
+  - Added `geometry_pattern` to `KNOWN_NODE_KEYS` for `linear_pattern`, `circular_pattern`, and `curve_pattern`: `true` emits `GAP_UNSUPPORTED_SUBMODE` in `validate()`; `false` is transparently stripped by `normalize()`.
+
+### Changed
+- `crosscad_ir/__init__.py`, `schema/crosscad-{ir,evidence,package}.schema.json`, `README.md`, `skills/crosscad-ir-author/SKILL.md`, `tests/test_freecad_enum_v141.py`, `tests/test_crosscad_ir.py`: bumped version / `$id` / `@v1.5.1` references (`unittest 163/163`).
+
 ## [1.5.0] - 2027-01-02
 
 > Non-breaking `change:A-minor` milestone release freezing **`Profile 1.5.0` (`crosscad-ir/1.5`, `41` nodes)** after **4/4 CAD engine Stage 3 closure** (CATIA #140, Creo #144, SolidWorks #145, FreeCAD #141) and **`BENCH-M6.2`** (`940/962 = 97.71%`). **100% backward compatible with `@v1.4.x`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 legacy `conformance/` fixtures remain completely untouched.**
