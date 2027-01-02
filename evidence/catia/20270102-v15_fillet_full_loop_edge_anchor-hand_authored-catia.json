@@ -1,0 +1,31 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+  "fixture_sha256": "a076ad1d67e57d0648b6406e48a148c7c09a3153bc043256e255c14aaf42ef46",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2022 (B32 SP6)",
+    "server": "MCP_CATIA_MechDog 1.23.2",
+    "crosscad_ir_package": "1.4.6-draft (fd06ae3)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.510478121202527e-09,
+    "surface_area_rel": 2.845648265885257e-09,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.665244609028396e-08,
+    "principal_inertia_rel": 5.370909453763501e-07,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T10:09:21.673194+00:00",
+  "operator": "agent:antigravity@catia-b32-sp6",
+  "notes": "Profile 1.5.0 (RFC-004 Stage 3 P0-4) final_reload replay on CATIA V5-6R2022 (B32 SP6): Ø20x30 mm cylinder top circular edge filleted R2 mm full 360-deg loop using full_loop=true + adjacent_normals=[[0,0,1],[1,0,0]] and tangency propagation across the 180-deg seam."
+}
