@@ -17,6 +17,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from crosscad_ir.baseline import infer_graph_output_kind, normalize_baseline_dict
+from crosscad_ir.dof_audit import audit_assembly_dof
 from crosscad_ir.export_verify import verify_export
 from crosscad_ir.profiles import load_schema
 from crosscad_ir.validate import ASSEMBLY_NODE_TYPES, validate
@@ -141,9 +142,10 @@ class PackageReport:
     errors: list[dict[str, str]] = field(default_factory=list)
     warnings: list[dict[str, str]] = field(default_factory=list)
     files_checked: list[str] = field(default_factory=list)
+    dof_audit: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "ok": self.ok,
             "package_dir": self.package_dir,
             "kind": self.kind,
@@ -151,6 +153,9 @@ class PackageReport:
             "warnings": self.warnings,
             "files_checked": self.files_checked,
         }
+        if self.dof_audit is not None:
+            out["dof_audit"] = self.dof_audit
+        return out
 
 
 def verify_package(
@@ -160,6 +165,7 @@ def verify_package(
     strict_export: bool = False,
     strict_intent: bool = False,
     strict_fields: bool = False,
+    check_dof: bool = False,
 ) -> PackageReport:
     """Validate a ``crosscad-package/1`` directory offline."""
     root = Path(pkg_dir)
@@ -460,6 +466,21 @@ def verify_package(
                     )
                 )
 
+    dof_dict: dict[str, Any] | None = None
+    if check_dof and pkg_kind == "assembly" and entry_rel is not None and len(errors) == 0:
+        dof_rep = audit_assembly_dof(root)
+        dof_dict = dof_rep.to_dict()
+        if not dof_rep.ok:
+            warnings.append(
+                _issue(
+                    "PACKAGE_DOF_AUDIT_WARN",
+                    entry_rel,
+                    f"DOF audit flagged status={dof_rep.status_classification}, "
+                    f"inconsistencies={len(dof_rep.geometric_inconsistencies)}, "
+                    f"unresolved={len(dof_rep.unresolved_mates)}.",
+                )
+            )
+
     return PackageReport(
         ok=len(errors) == 0,
         package_dir=str(root),
@@ -467,6 +488,7 @@ def verify_package(
         errors=errors,
         warnings=warnings,
         files_checked=files_checked,
+        dof_audit=dof_dict,
     )
 
 
@@ -477,6 +499,7 @@ def verify_packages_batch(
     strict_export: bool = False,
     strict_intent: bool = False,
     strict_fields: bool = False,
+    check_dof: bool = False,
     exclude_dirs: frozenset[str] = frozenset({"conformance"}),
 ) -> dict[str, Any]:
     """Discover and verify all ``crosscad-package/1`` directories under ``root_dir``."""
@@ -495,6 +518,7 @@ def verify_packages_batch(
             strict_export=strict_export,
             strict_intent=strict_intent,
             strict_fields=strict_fields,
+            check_dof=check_dof,
         )
         reports[rel] = rep.to_dict()
         if not rep.ok:

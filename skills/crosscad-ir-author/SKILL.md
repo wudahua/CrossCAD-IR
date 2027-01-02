@@ -133,7 +133,8 @@ description: Author, validate, and offline self-heal CrossCAD-IR 1.4 (Profile 1.
 | 显式归一化旧草稿并重验 | `python skills/crosscad-ir-author/scripts/self_heal_check.py old.ir.json --apply-safe-normalize fixed.ir.json --json` |
 | 官方 CLI 校验（零隐式归一化） | `crosscad-ir validate draft.ir.json --profile 1.4 --json` |
 | 出厂自检（L0 + 意图审计 + 禁私有字段） | `crosscad-ir export-verify draft.ir.json --strict-intent` |
-| 整包离线体检（Manifest Schema / SHA-256 / 断链 / 域隔离） | `crosscad-ir package verify path/to/pkg_dir --strict-export --strict-intent --strict-fields` |
+| 整包离线体检（Manifest Schema / SHA-256 / 断链 / 域隔离） | `crosscad-ir package verify path/to/pkg_dir --strict-export --strict-intent --strict-fields --check-dof` |
+| 零 CAD 离线装配 6-DOF 自由度静态体检（可模拟解锁指定配合） | `crosscad-ir dof-audit path/to/pkg_or_assembly.ir.json [--exclude-mate MATE_ID]` |
 | 实机回读几何基线对比 | `crosscad-ir baseline compare expected.baseline.json actual.baseline.json --tier core_strict` |
 
 ---
