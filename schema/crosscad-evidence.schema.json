@@ -40,7 +40,7 @@
     },
     "level": { "const": "L3" },
     "verify_mode": { "type": "string", "enum": ["final_reload", "memory", "every_step_reload"] },
-    "transfer_tier": { "type": "string", "enum": ["feature", "hybrid", "brep"] },
+    "transfer_tier": { "type": "string", "enum": ["feature", "hybrid", "hybrid_brep", "brep"] },
     "output_kind": { "type": "string", "enum": ["solid", "open_sheet", "assembly"] },
     "result": {
       "type": "string",

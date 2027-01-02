@@ -225,15 +225,19 @@ def render_version_view_markdown(view: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build_matrix(
-    evidence_dir: Path,
-    out_dir: Path,
-    *,
-    update_readme: Path | None = None,
-) -> dict[str, Any]:
-    entries = _load_latest_evidence(evidence_dir)
-    by_link: dict[str, dict[str, Any]] = {}
+def _is_hybrid_brep_entry(entry: dict[str, Any]) -> bool:
+    """Distinguish RFC-004 base_brep hybrid records from legacy FreeCAD transfer_tier='hybrid' records."""
+    if entry.get("transfer_tier") == "hybrid_brep":
+        return True
+    if entry.get("transfer_tier") == "hybrid":
+        fixture_str = str(entry.get("fixture") or "")
+        if "hybrid_base_brep" in fixture_str or "base_brep" in fixture_str:
+            return True
+    return False
 
+
+def _aggregate_links(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    by_link: dict[str, dict[str, Any]] = {}
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for e in entries:
         grouped[(e["link"]["source_cad"], e["link"]["target_cad"])].append(e)
@@ -260,18 +264,12 @@ def build_matrix(
                 for it in sorted(items, key=lambda x: x["fixture"])
             ],
         }
+    return by_link
 
-    matrix = {
-        "matrix_schema": "crosscad-matrix/1",
-        "evidence_records": len(entries),
-        "links": by_link,
-    }
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "matrix.json").write_text(json.dumps(matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
+def _render_link_table(by_link: dict[str, dict[str, Any]], *, count_header: str = "夹具数") -> str:
     lines = [
-        "| 链路（源 → 目标） | 夹具数 | 严格通过 | 近似通过 | GAP | 失败 | 未知 | 目标版本 |",
+        f"| 链路（源 → 目标） | {count_header} | 严格通过 | 近似通过 | GAP | 失败 | 未知 | 目标版本 |",
         "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     if not by_link:
@@ -284,7 +282,40 @@ def build_matrix(
                 f"| `{link_name}` | {info['total']} | {c['PASS_CORE_STRICT']} | {c['PASS_APPROXIMATED']} "
                 f"| {c['GAP']} | {c['FAIL']} | {c['UNKNOWN']} | {srvs} |"
             )
-    md_table = "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n"
+
+
+def build_matrix(
+    evidence_dir: Path,
+    out_dir: Path,
+    *,
+    update_readme: Path | None = None,
+) -> dict[str, Any]:
+    entries = _load_latest_evidence(evidence_dir)
+    parametric_entries = [e for e in entries if not _is_hybrid_brep_entry(e)]
+    hybrid_entries = [e for e in entries if _is_hybrid_brep_entry(e)]
+
+    by_link = _aggregate_links(parametric_entries)
+    matrix: dict[str, Any] = {
+        "matrix_schema": "crosscad-matrix/1",
+        "evidence_records": len(parametric_entries),
+        "links": by_link,
+    }
+
+    md_table = _render_link_table(by_link)
+    if hybrid_entries:
+        hybrid_by_link = _aggregate_links(hybrid_entries)
+        matrix["hybrid_evidence_records"] = len(hybrid_entries)
+        matrix["hybrid_links"] = hybrid_by_link
+        hybrid_section = (
+            "\n### 半参数化混合基座独立矩阵（`transfer_tier: hybrid_brep`，与纯参数化 L3 统计严格隔离）\n\n"
+            + _render_link_table(hybrid_by_link, count_header="样件数")
+        )
+        md_table = md_table + hybrid_section
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "matrix.json").write_text(json.dumps(matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     md_full = "# CrossCAD-IR 实机互通能力矩阵（L3）\n\n" + md_table
     (out_dir / "matrix.md").write_text(md_full, encoding="utf-8")
 
