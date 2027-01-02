@@ -266,12 +266,12 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
     def test_evidence_verify_and_matrix_build(self) -> None:
         count, errors = cx.evidence.verify_dir(REPO_ROOT / "evidence", repo_root=REPO_ROOT)
-        self.assertEqual(count, 186)
+        self.assertEqual(count, 192)
         self.assertEqual(errors, [])
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 178)
+            self.assertEqual(m["evidence_records"], 183)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["GAP"], 0)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -800,7 +800,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["PASS_CORE_STRICT"], 9)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["FAIL"], 0)
             self.assertEqual(m["links"]["creo -> solidworks"]["counts"]["UNKNOWN"], 0)
-            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 25)
+            self.assertEqual(m["links"]["hand_authored -> solidworks"]["counts"]["PASS_CORE_STRICT"], 30)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             for fname, pkg_name in (
                 (

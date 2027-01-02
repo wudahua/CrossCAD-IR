@@ -2,7 +2,7 @@
 
 > 本文件由 `crosscad-ir edit-trial summary trials/ --out-md trials/SUMMARY.md` 自动生成（零时钟漂移、确定性排序，独立于冻结 L0–L3 `matrix/`）。
 
-- **总回执数**：`235`（合法 `235` / 校验错误 `0`）
+- **总回执数**：`237`（合法 `237` / 校验错误 `0`）
 - **静默丢失拦截数**：`8`
 - **去重特征替代声明**：`54`
 - **三分类待证条目**：`20`（`A_protocol_semantic`: `1` / `B_adapter_codec`: `14` / `verification_gap`: `5`）
@@ -31,6 +31,10 @@
 | `phase8_sketch_intent_8bar` | `creo` | 2 | 0/2 | 0/0 | 0 | 0 | `MCP_CREO_MechDog 0.149.0` |
 | `phase8_sketch_intent_8bar` | `solidworks` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_Solidworks_Mechdog 0.36.0` |
 | `phase8_sketch_intent_8bar` | `freecad` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_FreeCAD_MechDog 0.6.2` |
+| `phase9_profile15_stage3` | `catia` | 未测 | — | — | — | — | — |
+| `phase9_profile15_stage3` | `creo` | 未测 | — | — | — | — | — |
+| `phase9_profile15_stage3` | `solidworks` | 2 | 2/2 | 0/0 | 0 | 0 | `MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c` |
+| `phase9_profile15_stage3` | `freecad` | 未测 | — | — | — | — | — |
 | `route2_complex_cases` | `catia` | 15 | 13/15 | 0/0 | 6 | 0 | `MCP_CATIA_MechDog 1.17.1`、`MCP_CATIA_MechDog 1.18.0`、`MCP_CATIA_MechDog 1.19.0`、`MCP_CATIA_MechDog 1.20.1` |
 | `route2_complex_cases` | `creo` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_CREO_MechDog 0.135.0`、`MCP_CREO_MechDog 0.135.1`、`MCP_CREO_MechDog 0.141.1` |
 | `route2_complex_cases` | `solidworks` | 16 | 15/16 | 0/0 | 8 | 0 | `MCP_Solidworks_Mechdog 0.34.1`、`MCP_Solidworks_Mechdog 0.34.5`、`MCP_Solidworks_Mechdog 0.35.1`、`MCP_Solidworks_Mechdog 0.35.2` |
@@ -56,7 +60,7 @@
 | `hand_authored -> catia` | 44 | 38 | 35 | 6 | 6 | 2 |
 | `hand_authored -> creo` | 53 | 47 | 46 | 6 | 6 | 2 |
 | `hand_authored -> freecad` | 38 | 32 | 31 | 6 | 6 | 2 |
-| `hand_authored -> solidworks` | 53 | 47 | 46 | 6 | 6 | 2 |
+| `hand_authored -> solidworks` | 55 | 49 | 48 | 6 | 6 | 2 |
 | `solidworks -> catia` | 5 | 5 | 4 | 0 | 0 | 0 |
 | `solidworks -> creo` | 5 | 5 | 3 | 0 | 0 | 0 |
 | `solidworks -> freecad` | 5 | 5 | 5 | 0 | 0 | 0 |

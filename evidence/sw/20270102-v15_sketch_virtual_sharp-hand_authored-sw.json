@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+  "fixture_sha256": "79529c83240e0892c35019713571a419dcb66def6f9376cb7294043a143c8573",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0 (SW2024 SP4)",
+    "server": "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c",
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "solid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 3.878959614448864e-18,
+    "principal_inertia_rel": 3.4851549099234103e-16,
+    "principal_axis_deg": 4.770832022195275e-15
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T11:12:43+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "RFC-004 Stage 3 P0-3 final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): virtual_sharp(e1,e3) materialized as 1 construction point + 2 sgCOINCIDENT relations (auxiliary_added=3), driving horizontal_distance=0.04 m retained (intent=c:2/2,d:1/1); conflicting 0.05 m probe rolled back cleanly with 0 stray points/relations."
+}
