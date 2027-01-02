@@ -123,11 +123,20 @@ class TestV145ScooterAuditGuards(unittest.TestCase):
             self.assertNotIn(flag, norm_g["nodes"][2])
             self.assertIn("curve_pattern.strip_noop_false_flags", {a["rule"] for a in applied})
 
-        # geometry_pattern remains undeclared -> blocked by strict export-verify
+        # geometry_pattern=true now fails closed directly in validate() with GAP_UNSUPPORTED_SUBMODE (C6)
         g_gp = {**cp_base, "nodes": [cp_base["nodes"][0], cp_base["nodes"][1], {**cp_base["nodes"][2], "geometry_pattern": True}]}
+        rep_gp = validate(g_gp, profile="1.4")
+        self.assertFalse(rep_gp.ok)
+        self.assertIn("GAP_UNSUPPORTED_SUBMODE", {g["code"] for g in rep_gp.gaps})
         ev_gp = verify_export(g_gp, profile="1.4", strict_fields=True)
         self.assertFalse(ev_gp["ok"])
-        self.assertEqual(ev_gp["code"], "EXPORT_UNDECLARED_VENDOR_FIELD")
+        self.assertEqual(ev_gp["code"], "L0_EXPORT_INVALID:GAP_UNSUPPORTED_SUBMODE")
+
+        # Truly undeclared vendor field remains blocked by strict export-verify
+        g_uv = {**cp_base, "nodes": [cp_base["nodes"][0], cp_base["nodes"][1], {**cp_base["nodes"][2], "vendor_extra_pattern_mode": "fast"}]}
+        ev_uv = verify_export(g_uv, profile="1.4", strict_fields=True)
+        self.assertFalse(ev_uv["ok"])
+        self.assertEqual(ev_uv["code"], "EXPORT_UNDECLARED_VENDOR_FIELD")
 
         # revolve_type guards & normalize
         rev_base = {

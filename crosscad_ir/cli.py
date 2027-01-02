@@ -352,7 +352,8 @@ def _cmd_dof_audit(args: argparse.Namespace) -> int:
             f"rank={rep.constraint_rank}/{rep.total_coordinates} | "
             f"system_dof={rep.system_dof} (mechanism_dof={rep.coupled_mechanism_dof}, "
             f"isolated_spin_dof={rep.isolated_axial_spin_dof}) | "
-            f"redundant_mates={len(rep.redundant_mate_ids)}"
+            f"redundant_mates={len(rep.redundant_mate_ids)} "
+            f"partially_redundant_mates={len(rep.partially_redundant_mate_ids)}"
         )
         for w in rep.warnings:
             print(f"  WARN  {w}")

@@ -17,7 +17,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from crosscad_ir.baseline import infer_graph_output_kind, normalize_baseline_dict
-from crosscad_ir.dof_audit import audit_assembly_dof
+from crosscad_ir.dof_audit import _classify_gap_omitted_type, audit_assembly_dof
 from crosscad_ir.export_verify import verify_export
 from crosscad_ir.profiles import load_schema
 from crosscad_ir.validate import ASSEMBLY_NODE_TYPES, validate
@@ -76,6 +76,38 @@ def _infer_graph_domain(graph: dict[str, Any]) -> str:
         if node_types & ASSEMBLY_NODE_TYPES:
             return "assembly"
     return "part"
+
+
+def _collect_compat_omitted_mates(compat_doc: dict[str, Any]) -> list[Any]:
+    out: list[Any] = []
+    if isinstance(compat_doc.get("omitted_mates"), list):
+        out.extend(compat_doc["omitted_mates"])
+    asms = compat_doc.get("assemblies")
+    if isinstance(asms, dict):
+        for akey in sorted(asms.keys()):
+            ainfo = asms[akey]
+            if isinstance(ainfo, dict) and isinstance(ainfo.get("omitted_mates"), list):
+                out.extend(ainfo["omitted_mates"])
+    return out
+
+
+def _summarize_omitted_entries(entries: list[Any]) -> tuple[int, set[str]]:
+    total = 0
+    types: set[str] = set()
+    for entry in entries:
+        if isinstance(entry, str) and entry.strip():
+            total += 1
+            types.add(entry.strip().lower())
+        elif isinstance(entry, dict):
+            raw_t = entry.get("mate_type") or entry.get("type")
+            if isinstance(raw_t, str) and raw_t.strip():
+                types.add(raw_t.strip().lower())
+            cnt = entry.get("count")
+            total += cnt if isinstance(cnt, int) and cnt > 0 else 1
+    return total, types
+
+
+_OMITTED_MATE_SYNC_TYPES = frozenset({"belt", "lock_to_sketch", "gear", "cam", "rack_pinion", "slot_mate"})
 
 
 def _check_baseline_file(
@@ -531,6 +563,64 @@ def verify_package(
                         f"{compat_path.name} records {len(compat_gaps)} gap(s) while manifest.json gaps[] is empty.",
                     )
                 )
+            manifest_omitted = list(manifest.get("omitted_mates") or [])
+            compat_omitted = _collect_compat_omitted_mates(compat_doc)
+            if compat_omitted and not manifest_omitted:
+                warnings.append(
+                    _issue(
+                        "PACKAGE_OMITTED_MATES_OUT_OF_SYNC",
+                        "$.omitted_mates",
+                        f"{compat_path.name} records {len(compat_omitted)} omitted_mates entry/entries while manifest.json omitted_mates[] is empty "
+                        f"(canonical location is manifest.json omitted_mates[] using 'mate_type').",
+                    )
+                )
+            elif compat_omitted and manifest_omitted:
+                m_cnt, m_types = _summarize_omitted_entries(manifest_omitted)
+                c_cnt, c_types = _summarize_omitted_entries(compat_omitted)
+                if m_cnt != c_cnt or m_types != c_types:
+                    warnings.append(
+                        _issue(
+                            "PACKAGE_OMITTED_MATES_OUT_OF_SYNC",
+                            "$.omitted_mates",
+                            f"manifest.json omitted_mates (count={m_cnt}, types={sorted(m_types)}) disagrees with "
+                            f"{compat_path.name} omitted_mates (count={c_cnt}, types={sorted(c_types)}).",
+                        )
+                    )
+            elif not manifest_omitted and not compat_omitted:
+                gap_mate_types = {
+                    t
+                    for g in (list(manifest_gaps) + (compat_gaps if isinstance(compat_gaps, list) else []))
+                    for t in [_classify_gap_omitted_type(g)]
+                    if t in _OMITTED_MATE_SYNC_TYPES
+                }
+                if gap_mate_types:
+                    warnings.append(
+                        _issue(
+                            "PACKAGE_OMITTED_MATES_OUT_OF_SYNC",
+                            "$.omitted_mates",
+                            f"gaps[] records omitted transmission/lock mate type(s) {sorted(gap_mate_types)} "
+                            f"while manifest.json omitted_mates[] is empty.",
+                        )
+                    )
+    else:
+        manifest_omitted = list(manifest.get("omitted_mates") or [])
+        manifest_gaps = list(manifest.get("gaps") or [])
+        if not manifest_omitted:
+            gap_mate_types = {
+                t
+                for g in manifest_gaps
+                for t in [_classify_gap_omitted_type(g)]
+                if t in _OMITTED_MATE_SYNC_TYPES
+            }
+            if gap_mate_types:
+                warnings.append(
+                    _issue(
+                        "PACKAGE_OMITTED_MATES_OUT_OF_SYNC",
+                        "$.omitted_mates",
+                        f"manifest.json gaps[] records omitted transmission/lock mate type(s) {sorted(gap_mate_types)} "
+                        f"while manifest.json omitted_mates[] is empty.",
+                    )
+                )
 
     dof_dict: dict[str, Any] | None = None
     if check_dof and pkg_kind == "assembly" and entry_rel is not None and entry_graph is not None:
@@ -547,6 +637,8 @@ def verify_package(
                         f"unresolved={len(dof_rep.unresolved_mates)}.",
                     )
                 )
+            for dof_warn in dof_rep.warnings:
+                warnings.append(_issue("PACKAGE_DOF_AUDIT_DETAIL", entry_rel, dof_warn))
         except Exception as exc:  # noqa: BLE001
             warnings.append(
                 _issue(
