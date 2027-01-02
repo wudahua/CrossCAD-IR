@@ -9,11 +9,11 @@
   "target": {
     "cad_version": "CATIA V5-6R2022 (B32 SP6)",
     "server": "MCP_CATIA_MechDog 1.23.2",
-    "crosscad_ir_package": "1.4.6-draft (fd06ae3)"
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
   },
   "level": "L3",
   "verify_mode": "final_reload",
-  "transfer_tier": "hybrid",
+  "transfer_tier": "hybrid_brep",
   "result": "PASS_CORE_STRICT",
   "metrics": {
     "volume_rel": 7.111242026828053e-10,

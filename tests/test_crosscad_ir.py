@@ -271,7 +271,8 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             m = cx.matrix.build_matrix(REPO_ROOT / "evidence", Path(td))
-            self.assertEqual(m["evidence_records"], 184)
+            self.assertEqual(m["evidence_records"], 183)
+            self.assertEqual(m["hybrid_evidence_records"], 1)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["solidworks -> creo"]["counts"]["GAP"], 0)
             self.assertEqual(m["links"]["freecad -> creo"]["counts"]["PASS_CORE_STRICT"], 2)
@@ -301,7 +302,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
                         baseline_path = baseline_path.parent
                     baseline_path = baseline_path / "baseline.json"
                 self.assertEqual(frec["baseline_sha256"], cx.evidence.sha256_file(baseline_path))
-            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 30)
+            self.assertEqual(m["links"]["hand_authored -> catia"]["counts"]["PASS_CORE_STRICT"], 29)
             self.assertEqual(m["links"]["solidworks -> catia"]["counts"]["PASS_CORE_STRICT"], 11)
             self.assertEqual(m["links"]["creo -> catia"]["counts"]["PASS_CORE_STRICT"], 5)
             catia_files = sorted((REPO_ROOT / "evidence/catia").glob("*.json"))
