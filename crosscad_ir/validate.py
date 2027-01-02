@@ -402,6 +402,15 @@ def _check_anchor(
             message="Anchor marked anchor_unresolved=true.",
         )
         return
+    if "axis_point" in anchor and anchor.get("axis_point") is not None:
+        if not is_vec3(anchor.get("axis_point")):
+            _add(
+                errors,
+                code="CROSSCAD_PROFILE_INVALID",
+                path=f"{path}.axis_point",
+                node_id=node_id,
+                message="faceAnchor.axis_point must be a finite 3D vector [x, y, z].",
+            )
     if "origin_anchor_verified" in anchor and anchor.get("origin_anchor_verified") is not None:
         if not isinstance(anchor.get("origin_anchor_verified"), bool):
             _add(

@@ -533,17 +533,26 @@ def verify_package(
                 )
 
     dof_dict: dict[str, Any] | None = None
-    if check_dof and pkg_kind == "assembly" and entry_rel is not None and len(errors) == 0:
-        dof_rep = audit_assembly_dof(root)
-        dof_dict = dof_rep.to_dict()
-        if not dof_rep.ok:
+    if check_dof and pkg_kind == "assembly" and entry_rel is not None and entry_graph is not None:
+        try:
+            dof_rep = audit_assembly_dof(root)
+            dof_dict = dof_rep.to_dict()
+            if not dof_rep.ok:
+                warnings.append(
+                    _issue(
+                        "PACKAGE_DOF_AUDIT_WARN",
+                        entry_rel,
+                        f"DOF audit flagged status={dof_rep.status_classification}, "
+                        f"inconsistencies={len(dof_rep.geometric_inconsistencies)}, "
+                        f"unresolved={len(dof_rep.unresolved_mates)}.",
+                    )
+                )
+        except Exception as exc:  # noqa: BLE001
             warnings.append(
                 _issue(
-                    "PACKAGE_DOF_AUDIT_WARN",
+                    "PACKAGE_DOF_AUDIT_SKIPPED",
                     entry_rel,
-                    f"DOF audit flagged status={dof_rep.status_classification}, "
-                    f"inconsistencies={len(dof_rep.geometric_inconsistencies)}, "
-                    f"unresolved={len(dof_rep.unresolved_mates)}.",
+                    f"Diagnostic DOF audit skipped due to package error: {exc}",
                 )
             )
 

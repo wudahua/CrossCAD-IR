@@ -201,6 +201,11 @@ def _pt_line_dist(pt: list[float], line_pt: list[float], line_dir: list[float]) 
     return _norm(_cross(delta, line_dir))
 
 
+def _project_pt_to_line(pt: list[float], line_pt: list[float], line_dir: list[float]) -> list[float]:
+    t = _dot([pt[i] - line_pt[i] for i in range(3)], line_dir)
+    return [line_pt[i] + t * line_dir[i] for i in range(3)]
+
+
 def _datum_frame(datum: str, offset: float = 0.0) -> tuple[list[float], list[float], list[float], list[float]]:
     if datum == "top":
         xdir, ydir = [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]
@@ -272,6 +277,37 @@ def _extract_part_primitives(part_graph: dict[str, Any]) -> tuple[list[tuple[lis
                     rad = float(prim["radius"]) if "radius" in prim else (float(prim["diameter"]) * 0.5 if "diameter" in prim else None)
                     c_pt = [mid_orig[i] + cx * xdir[i] + cy * ydir[i] for i in range(3)]
                     cylinders.append((c_pt, nf, rad))
+                elif pk == "arc":
+                    if all(isinstance(prim.get(k), (int, float)) for k in ("cx", "cy", "x1", "y1")):
+                        cx = float(prim["cx"])
+                        cy = float(prim["cy"])
+                        rad = math.hypot(float(prim["x1"]) - cx, float(prim["y1"]) - cy)
+                        if rad > 1e-12:
+                            c_pt = [mid_orig[i] + cx * xdir[i] + cy * ydir[i] for i in range(3)]
+                            cylinders.append((c_pt, nf, rad))
+                elif pk == "arc_3point":
+                    if all(isinstance(prim.get(k), (int, float)) for k in ("x1", "y1", "xm", "ym", "x2", "y2")):
+                        x1, y1 = float(prim["x1"]), float(prim["y1"])
+                        xm, ym = float(prim["xm"]), float(prim["ym"])
+                        x2, y2 = float(prim["x2"]), float(prim["y2"])
+                        denom = 2.0 * (x1 * (ym - y2) + xm * (y2 - y1) + x2 * (y1 - ym))
+                        if abs(denom) > 1e-12:
+                            a1 = x1 * x1 + y1 * y1
+                            am = xm * xm + ym * ym
+                            a2 = x2 * x2 + y2 * y2
+                            cx = (a1 * (ym - y2) + am * (y2 - y1) + a2 * (y1 - ym)) / denom
+                            cy = (a1 * (x2 - xm) + am * (x1 - x2) + a2 * (xm - x1)) / denom
+                            rad = math.hypot(x1 - cx, y1 - cy)
+                            if rad > 1e-12:
+                                c_pt = [mid_orig[i] + cx * xdir[i] + cy * ydir[i] for i in range(3)]
+                                cylinders.append((c_pt, nf, rad))
+                elif pk == "slot":
+                    if all(isinstance(prim.get(k), (int, float)) for k in ("x1", "y1", "x2", "y2", "width")):
+                        rad = float(prim["width"]) * 0.5
+                        if rad > 1e-12:
+                            for sx, sy in ((float(prim["x1"]), float(prim["y1"])), (float(prim["x2"]), float(prim["y2"]))):
+                                c_pt = [mid_orig[i] + sx * xdir[i] + sy * ydir[i] for i in range(3)]
+                                cylinders.append((c_pt, nf, rad))
                 elif pk == "rectangle":
                     cx = float(prim.get("cx") or 0.0)
                     cy = float(prim.get("cy") or 0.0)
@@ -343,8 +379,8 @@ def _infer_local_anchor(
     anchor: dict[str, Any],
     side_kind: str | None,
     part_graph: dict[str, Any] | None,
-) -> tuple[list[float], list[float], float | None] | None:
-    """Resolve ``(local_ref_point, local_dir, radius)`` from anchor or analytical part fallback."""
+) -> tuple[list[float], list[float], float | None, bool] | None:
+    """Resolve ``(local_ref_point, local_dir, radius, axis_verified)`` from anchor or analytical part fallback."""
     near = anchor.get("near")
     if not isinstance(near, list) or len(near) != 3:
         return None
@@ -352,18 +388,72 @@ def _infer_local_anchor(
     ak = str(anchor.get("kind") or side_kind or "")
     radius = float(anchor["radius"]) if isinstance(anchor.get("radius"), (int, float)) else None
 
+    u_hint: list[float] | None = None
     raw_dir = anchor.get("dir")
     if isinstance(raw_dir, list) and len(raw_dir) == 3:
         try:
-            u = _unit([float(x) for x in raw_dir])
+            u_hint = _unit([float(x) for x in raw_dir])
         except ValueError:
             return None
-        return p_near, u, radius
+
+    # Prefer explicit analytical axis_point when supplied (e.g., ISurface.CylinderParams[0..2])
+    raw_ax_pt = anchor.get("axis_point")
+    if isinstance(raw_ax_pt, list) and len(raw_ax_pt) == 3:
+        ax_pt = [float(x) for x in raw_ax_pt]
+        if u_hint is not None:
+            return ax_pt, u_hint, radius, True
+        if part_graph is not None:
+            _, cylinders = _extract_part_primitives(part_graph)
+            matches: list[tuple[list[float], list[float], float | None]] = []
+            for cp, ca, cr in cylinders:
+                if _pt_line_dist(ax_pt, cp, ca) <= _LOCAL_MATCH_TOL_M:
+                    if not any(abs(_dot(ca, m[1])) >= 1.0 - _ALIGN_TOL and _pt_line_dist(cp, m[0], m[1]) <= _LOCAL_MATCH_TOL_M for m in matches):
+                        matches.append((cp, ca, cr))
+            if len(matches) == 1:
+                _, ca, cr = matches[0]
+                return ax_pt, ca, (radius if radius is not None else cr), True
+        return None
+
+    planes: list[tuple[list[float], list[float]]] = []
+    cylinders: list[tuple[list[float], list[float], float | None]] = []
+    if part_graph is not None:
+        planes, cylinders = _extract_part_primitives(part_graph)
+
+    # Always attempt analytical cylinder recovery even when anchor["dir"] is present,
+    # because some CAD exporters emit a cylinder *surface* point in `near` rather than an axis point.
+    if ak in ("cylinder", "cone", "axis", "circle") and part_graph is not None:
+        axis_matches: list[tuple[list[float], list[float], float | None]] = []
+        wall_matches: list[tuple[list[float], list[float], float | None]] = []
+        for cp, ca, cr in cylinders:
+            if u_hint is not None and abs(_dot(ca, u_hint)) < 1.0 - _ALIGN_TOL:
+                continue
+            d_axis = _pt_line_dist(p_near, cp, ca)
+            if d_axis <= _LOCAL_MATCH_TOL_M:
+                if not any(abs(_dot(ca, m[1])) >= 1.0 - _ALIGN_TOL and _pt_line_dist(cp, m[0], m[1]) <= _LOCAL_MATCH_TOL_M for m in axis_matches):
+                    axis_matches.append((cp, ca, cr))
+            else:
+                match_r = cr if cr is not None else radius
+                if match_r is not None and abs(d_axis - match_r) <= _LOCAL_MATCH_TOL_M:
+                    if not any(abs(_dot(ca, m[1])) >= 1.0 - _ALIGN_TOL and _pt_line_dist(cp, m[0], m[1]) <= _LOCAL_MATCH_TOL_M for m in wall_matches):
+                        wall_matches.append((cp, ca, cr))
+        if len(axis_matches) == 1:
+            cp, ca, cr = axis_matches[0]
+            out_dir = u_hint if u_hint is not None else ca
+            out_pt = _project_pt_to_line(p_near, cp, ca)
+            return out_pt, out_dir, (radius if radius is not None else cr), True
+        if not axis_matches and len(wall_matches) == 1:
+            cp, ca, cr = wall_matches[0]
+            out_dir = u_hint if u_hint is not None else ca
+            out_pt = _project_pt_to_line(p_near, cp, ca)
+            return out_pt, out_dir, (radius if radius is not None else cr), True
+
+    if u_hint is not None:
+        if ak in ("cylinder", "cone") and radius is not None and radius > _DIST_TOL_M:
+            return p_near, u_hint, radius, False
+        return p_near, u_hint, radius, True
 
     if part_graph is None:
         return None
-
-    planes, cylinders = _extract_part_primitives(part_graph)
 
     if ak in ("plane", "datum_plane"):
         matched_dirs: list[list[float]] = []
@@ -373,27 +463,7 @@ def _infer_local_anchor(
                 if not any(abs(_dot(pn, md)) >= 1.0 - _ALIGN_TOL for md in matched_dirs):
                     matched_dirs.append(pn)
         if len(matched_dirs) == 1:
-            return p_near, matched_dirs[0], radius
-        return None
-
-    if ak in ("cylinder", "axis", "cone"):
-        # First match points lying ON the cylinder axis (common for axis anchors)
-        axis_matches: list[tuple[list[float], list[float], float | None]] = []
-        wall_matches: list[tuple[list[float], list[float], float | None]] = []
-        for cp, ca, cr in cylinders:
-            d_axis = _pt_line_dist(p_near, cp, ca)
-            if d_axis <= _LOCAL_MATCH_TOL_M:
-                if not any(abs(_dot(ca, m[1])) >= 1.0 - _ALIGN_TOL and _pt_line_dist(cp, m[0], m[1]) <= _LOCAL_MATCH_TOL_M for m in axis_matches):
-                    axis_matches.append((cp, ca, cr))
-            elif cr is not None and abs(d_axis - cr) <= _LOCAL_MATCH_TOL_M:
-                if not any(abs(_dot(ca, m[1])) >= 1.0 - _ALIGN_TOL and _pt_line_dist(cp, m[0], m[1]) <= _LOCAL_MATCH_TOL_M for m in wall_matches):
-                    wall_matches.append((cp, ca, cr))
-        if len(axis_matches) == 1:
-            cp, ca, cr = axis_matches[0]
-            return cp, ca, radius if radius is not None else cr
-        if not axis_matches and len(wall_matches) == 1:
-            cp, ca, cr = wall_matches[0]
-            return cp, ca, radius if radius is not None else cr
+            return p_near, matched_dirs[0], radius, True
         return None
 
     return None
@@ -643,25 +713,25 @@ def audit_assembly_dof(
             return subasm_local_locks[sub_pref][0]
         return None
 
-    def _world_side(cid: str, side: dict[str, Any]) -> tuple[list[float], list[float], float | None, str, str] | None:
+    def _world_side(cid: str, side: dict[str, Any]) -> tuple[list[float], list[float], float | None, str, str, bool] | None:
         sk = str(side.get("kind") or "")
         anc = side.get("anchor")
         if not isinstance(anc, dict):
             return None
         ak = str(anc.get("kind") or sk)
         if cid == "@assembly":
-            near = anc.get("near")
+            pt_src = anc.get("axis_point") if isinstance(anc.get("axis_point"), list) and len(anc["axis_point"]) == 3 else anc.get("near")
             raw_dir = anc.get("dir")
-            if not isinstance(near, list) or len(near) != 3 or not isinstance(raw_dir, list) or len(raw_dir) != 3:
+            if not isinstance(pt_src, list) or len(pt_src) != 3 or not isinstance(raw_dir, list) or len(raw_dir) != 3:
                 return None
             rad = float(anc["radius"]) if isinstance(anc.get("radius"), (int, float)) else None
-            return [float(x) for x in near], _unit([float(x) for x in raw_dir]), rad, sk, ak
+            return [float(x) for x in pt_src], _unit([float(x) for x in raw_dir]), rad, sk, ak, True
         info = leaves[cid]
         res = _infer_local_anchor(anc, sk, info["part_graph"])
         if res is None:
             return None
-        loc_pt, loc_dir, rad = res
-        return _apply_pt(info["rot"], info["trans"], loc_pt), _apply_dir(info["rot"], loc_dir), rad, sk, ak
+        loc_pt, loc_dir, rad, ax_ok = res
+        return _apply_pt(info["rot"], info["trans"], loc_pt), _apply_dir(info["rot"], loc_dir), rad, sk, ak, ax_ok
 
     for prefix, is_root, mate in collected_mates:
         mid = str(mate.get("id") or "<unnamed>")
@@ -731,15 +801,8 @@ def audit_assembly_dof(
         if ws0 is None or ws1 is None:
             unresolved_mates.append({"id": mid, "mate_type": mt, "reason": "missing_anchor_dir"})
             continue
-        p0, u0, r0, sk0, ak0 = ws0
-        p1, u1, r1, sk1, ak1 = ws1
-
-        # Record axial/circle anchor points for pitch calculation in isolated-spin detection
-        if mt == "concentric" or (ak0 == "circle" and ak1 == "circle"):
-            if c0 != "@assembly":
-                leaves[c0]["axial_points"].append(p0)
-            if c1 != "@assembly":
-                leaves[c1]["axial_points"].append(p1)
+        p0, u0, r0, sk0, ak0, ax_ok0 = ws0
+        p1, u1, r1, sk1, ak1, ax_ok1 = ws1
 
         def _ps(pt: list[float]) -> list[float]:
             return [(pt[i] - origin[i]) / scale for i in range(3)]
@@ -756,12 +819,31 @@ def audit_assembly_dof(
             else:
                 rad_err = _pt_line_dist(p1, p0, u0)
                 if rad_err > _DIST_TOL_M:
+                    if not (ax_ok0 and ax_ok1):
+                        r_bound = (r0 or 0.0) + (r1 or 0.0)
+                        if rad_err <= r_bound + _DIST_TOL_M:
+                            unresolved_mates.append({
+                                "id": mid,
+                                "mate_type": mt,
+                                "reason": "cylinder_surface_point_missing_axis_point",
+                                "gap_m": rad_err,
+                                "radius_bound_m": r_bound,
+                            })
+                            continue
                     geometric_inconsistencies.append({"id": mid, "mate_type": mt, "reason": "concentric_radial_gap", "gap_m": rad_err})
+            if c0 != "@assembly":
+                leaves[c0]["axial_points"].append(p0)
+            if c1 != "@assembly":
+                leaves[c1]["axial_points"].append(p1)
             e1, e2 = _perpendiculars(u0)
             rows6 = [[0.0, 0.0, 0.0] + e1, [0.0, 0.0, 0.0] + e2, _loc(e1, p_mid), _loc(e2, p_mid)]
 
         elif mt == "coincident":
             if ak0 == "circle" and ak1 == "circle":
+                if c0 != "@assembly":
+                    leaves[c0]["axial_points"].append(p0)
+                if c1 != "@assembly":
+                    leaves[c1]["axial_points"].append(p1)
                 if abs(_dot(u0, u1)) < 1.0 - _ALIGN_TOL:
                     geometric_inconsistencies.append({"id": mid, "mate_type": mt, "reason": "circles_not_coplanar_orientation", "abs_dot": abs(_dot(u0, u1))})
                 gap = math.dist(p0, p1)
