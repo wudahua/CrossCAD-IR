@@ -22,7 +22,7 @@ class TestPhase3Foundation(unittest.TestCase):
         ev_dir = REPO_ROOT / "evidence"
         full_view = cx.matrix.build_version_view(ev_dir)
         self.assertEqual(full_view["view_schema"], "crosscad-matrix-view/1")
-        self.assertEqual(full_view["total_matched_records"], 190)
+        self.assertEqual(full_view["total_matched_records"], 196)
         self.assertEqual(len(full_view["links"]), 17)
         for info in full_view["links"].values():
             self.assertEqual(info["untested_fixtures_count"], 0)
@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 239)
-        self.assertEqual(summary["valid_receipts"], 239)
+        self.assertEqual(summary["total_receipts"], 241)
+        self.assertEqual(summary["valid_receipts"], 241)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 

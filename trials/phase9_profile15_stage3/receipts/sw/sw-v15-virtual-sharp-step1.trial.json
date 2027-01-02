@@ -1,0 +1,108 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-v15-virtual-sharp-step1",
+  "case_id": "v15_sketch_virtual_sharp:horizontal_distance",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0 (SW2024 SP4)",
+    "server": "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c",
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
+  },
+  "source_baseline": {
+    "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+    "fixture_sha256": "79529c83240e0892c35019713571a419dcb66def6f9376cb7294043a143c8573",
+    "initial_target_file_sha256": "775b458a29edf575bebeffcf9527ef43ed8905da7ebb07963b6b26a944a7d754",
+    "l3_evidence_ref": "evidence/sw/20270102-v15_sketch_virtual_sharp-hand_authored-sw.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "sk1",
+    "parameter": "dimensions[0].value",
+    "expected_before": 0.04,
+    "requested_value": 0.045,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "sk1.dimensions[0].value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:sk1",
+      "parameter:dimensions[0].value",
+      "sw_dim:D1@草图1"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.045,
+    "post_edit_target_file_sha256": "fb813962f73f9e31c24f8843d7007f53837d372b9fe6a04ec3905646a77f2591",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "center_of_mass_x_m",
+        "expected": 0.024275362318840577,
+        "actual": 0.024275362318840577,
+        "unit": "m",
+        "tol": 1e-06,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_preserved_m3",
+        "expected": 9.2e-06,
+        "actual": 9.2e-06,
+        "measured_on_state": "post_reload",
+        "scope": "global_mass",
+        "passed": true
+      },
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk1.dimensions[0].value"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 9.2e-06,
+    "volume_after_m3": 9.2e-06,
+    "surface_area_before_m2": 0.0033731370849898476,
+    "surface_area_after_m2": 0.0033731370849898476,
+    "cg_x_before_m": 0.01927536231884058,
+    "cg_x_after_m": 0.024275362318840577
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-02T11:16:18+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "RFC-004 Stage 3 live L4 in-place edit on v15_sketch_virtual_sharp (SW2024 SP4): edited virtual_sharp(e1,e3)-driven horizontal_distance 0.04 -> 0.045 m with cold reload. Welded closed polygon translates cleanly +5.0 mm along +X (cg_x: 0.019275362319 -> 0.024275362319 m, V=9.2e-6 m3 preserved, A=3.3731370850e-3 m2 preserved, bodies=1)."
+}

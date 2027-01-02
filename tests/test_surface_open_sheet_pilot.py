@@ -94,7 +94,7 @@ class TestSurfaceOpenSheetPilot(unittest.TestCase):
 
     def test_trials_summary_unchanged(self) -> None:
         cnt, errs = cx.edit_trial.verify_dir(REPO_ROOT / "trials", repo_root=REPO_ROOT)
-        self.assertEqual((cnt, errs), (241, []))
+        self.assertEqual((cnt, errs), (243, []))
 
     def test_phase65_sw_open_sheet_evidence_strict_completeness(self) -> None:
         sw_dir = REPO_ROOT / "evidence" / "sw"

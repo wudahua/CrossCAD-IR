@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+  "fixture_sha256": "767786c2b023520e775fb668fdb61fc17880a7c107224249486df64de3d2c8f3",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0 (SW2024 SP4)",
+    "server": "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c",
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "solid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 2.142035384510327e-07,
+    "surface_area_rel": 1.6253258224641367e-07,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.1336234695064662e-09,
+    "principal_inertia_rel": 3.888944610955181e-07,
+    "principal_axis_deg": 1.1271385708249884e-05
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T11:12:43+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "RFC-004 Stage 3 P0-1a final_reload replay on SolidWorks 32.4.0 (SW2024 SP4). Calibrated FeatureCut4 SDK trap: when flip_side_to_cut=true, SW defines DraftOutward relative to cut void; inverted swCutDraftOutward in SolidWorksService.Features.cs and mirrored on readback in SolidWorksService.Analyze.cs."
+}

@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 188,
+  "evidence_records": 193,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -1021,9 +1021,9 @@
     "hand_authored -> solidworks": {
       "source_cad": "hand_authored",
       "target_cad": "solidworks",
-      "total": 25,
+      "total": 30,
       "counts": {
-        "PASS_CORE_STRICT": 25,
+        "PASS_CORE_STRICT": 30,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -1034,7 +1034,8 @@
         "MCP_Solidworks_Mechdog 0.31.0",
         "MCP_Solidworks_Mechdog 0.34.0+dev (60173fd)",
         "MCP_Solidworks_Mechdog 0.35.0",
-        "MCP_Solidworks_Mechdog 0.35.4"
+        "MCP_Solidworks_Mechdog 0.35.4",
+        "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c"
       ],
       "fixtures": [
         {
@@ -1068,6 +1069,30 @@
           "notes": "Analytic SI baseline (density=1000.0); final_reload verified on SolidWorks 32.4.0."
         },
         {
+          "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:12:43+00:00",
+          "notes": "RFC-004 Stage 3 P0-1a final_reload replay on SolidWorks 32.4.0 (SW2024 SP4). Calibrated FeatureCut4 SDK trap: when flip_side_to_cut=true, SW defines DraftOutward relative to cut void; inverted swCutDraftOutward in SolidWorksService.Features.cs and mirrored on readback in SolidWorksService.Analyze.cs."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_region_anchors_2d_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:12:43+00:00",
+          "notes": "RFC-004 Stage 3 P0-2 final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): pure 2D interior_point + excluded_points + expected_area_m2 region selection."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:12:43+00:00",
+          "notes": "RFC-004 Stage 3 P0-1b final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): native FeatureExtrusionThin2 asymmetric end2/depth2 (15/5 mm) + two_direction thin wall (3/2 mm)."
+        },
+        {
+          "fixture": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:12:43+00:00",
+          "notes": "RFC-004 Stage 3 P0-4 final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): edgeAnchor full_loop=true + adjacent_normals collects full closed circular rim loop without ambiguity."
+        },
+        {
           "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T04:56:17.183395+00:00",
@@ -1096,6 +1121,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T15:32:00.769418+00:00",
           "notes": "Profile 1.3 sheet_metal_edge_flange_v13 (material_outside, 82 mm total length, R=2 mm, t=2 mm, k=0.5) analytic SI baseline (V=1.0371238898e-05, A=1.0986088454e-02); SW consumer normalizes sketch_frame base flange reverse_thickness=true so thickness grows along +sketch_normal (z in [0, 0.002]); final_reload verified on SolidWorks 2024 SP4 (32.4.0) (12 plane + 2 cylinder faces, 1 solid body)."
+        },
+        {
+          "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:12:43+00:00",
+          "notes": "RFC-004 Stage 3 P0-3 final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): virtual_sharp(e1,e3) materialized as 1 construction point + 2 sgCOINCIDENT relations (auxiliary_added=3), driving horizontal_distance=0.04 m retained (intent=c:2/2,d:1/1); conflicting 0.05 m probe rolled back cleanly with 0 stray points/relations."
         },
         {
           "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
@@ -1462,7 +1493,7 @@
       ]
     }
   },
-  "hybrid_evidence_records": 2,
+  "hybrid_evidence_records": 3,
   "hybrid_links": {
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
@@ -1507,6 +1538,29 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2027-01-02T11:11:01.820374+00:00",
           "notes": "Creo job b2fa5c45a6864668bdb5aa505c171bd8 (model b937b027f6bf49a586e32a77ab4f4cab rev 1). Real read-only STEP blank 40x40x20 mm (x,y in [-20,20], z in [0,20]) step_sha256=0dfac7706464be84e56622f4e8a419611df32beb845dfe231fd99ab1fa9665b8 imported via ProImportfeatCreate (mode=add) followed by live through hole h1 (D6 mm at [10,10,20], axis [0,0,-1])."
+        }
+      ]
+    },
+    "hand_authored -> solidworks": {
+      "source_cad": "hand_authored",
+      "target_cad": "solidworks",
+      "total": 1,
+      "counts": {
+        "PASS_CORE_STRICT": 1,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:12:43+00:00",
+          "notes": "RFC-004 Stage 3 P1-3 independent hybrid_brep track final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): 40x40x20 mm STEP blank (handoff/sw/sw_v15_hybrid_base_brep/base/part.step, sha256=2fd7f19eacdd4b8277099657881b068109d2009bc760be6d36b168ffd58e3913, package verify ok=true) imported via LoadFile4 with live Ø6 mm through-hole h1 (driving diameter dim retained for L4 editing)."
         }
       ]
     }

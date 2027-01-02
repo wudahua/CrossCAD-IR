@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+  "fixture_sha256": "d4a7fed3f5948e4718d1d4d940a0095e1b5f62d5a0e5d69eb22e89ba3b786bf0",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0 (SW2024 SP4)",
+    "server": "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c",
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "hybrid_brep",
+  "output_kind": "solid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 2.581263791351794e-16,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 1.734723475976807e-18,
+    "principal_inertia_rel": 2.012993094818177e-16,
+    "principal_axis_deg": 4.166526632717208e-13
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T11:12:43+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "RFC-004 Stage 3 P1-3 independent hybrid_brep track final_reload replay on SolidWorks 32.4.0 (SW2024 SP4): 40x40x20 mm STEP blank (handoff/sw/sw_v15_hybrid_base_brep/base/part.step, sha256=2fd7f19eacdd4b8277099657881b068109d2009bc760be6d36b168ffd58e3913, package verify ok=true) imported via LoadFile4 with live Ø6 mm through-hole h1 (driving diameter dim retained for L4 editing)."
+}

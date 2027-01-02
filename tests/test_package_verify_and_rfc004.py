@@ -75,7 +75,7 @@ class TestPackageVerify(unittest.TestCase):
 
     def test_all_32_repo_packages_pass_verify_package(self) -> None:
         batch = cx.package.verify_packages_batch(REPO_ROOT)
-        self.assertEqual(batch["package_count"], 32)
+        self.assertEqual(batch["package_count"], 33)
         failing = {k: v["errors"] for k, v in batch["packages"].items() if not v["ok"]}
         self.assertTrue(batch["ok"], f"Packages failed: {failing}")
         for rel, rep in batch["packages"].items():

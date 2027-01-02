@@ -1,0 +1,98 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "sw-v15-hybrid-base-brep-step1",
+  "case_id": "v15_hybrid_base_brep_part:h1.diameter",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "solidworks"
+  },
+  "target": {
+    "cad_version": "SolidWorks 32.4.0 (SW2024 SP4)",
+    "server": "MCP_Solidworks_Mechdog 0.36.7+stage3.98b100c",
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
+  },
+  "source_baseline": {
+    "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+    "fixture_sha256": "d4a7fed3f5948e4718d1d4d940a0095e1b5f62d5a0e5d69eb22e89ba3b786bf0",
+    "initial_target_file_sha256": "4b8c105a660a1382e42c01d4e8dbc066250d158e06b7015c8e60a0f3d1ab6b83",
+    "l3_evidence_ref": "evidence/sw/20270102-v15_hybrid_base_brep_part-hand_authored-sw.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "h1",
+    "parameter": "diameter",
+    "expected_before": 0.006,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "h1.diameter"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:h1",
+      "parameter:diameter",
+      "sw_dim:D1@草图2"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.006
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "readback_after": 0.008,
+    "post_edit_target_file_sha256": "a142ff176370b7407f5f8639b5bd7cb517251bc28a58822857aaf53d6ac53210",
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "volume_after_m3",
+        "expected": 3.099469035085094e-05,
+        "actual": 3.099469035085127e-05,
+        "unit": "m3",
+        "tol": 1e-09,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": 1,
+        "measured_on_state": "post_reload",
+        "scope": "topology_count",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "h1.diameter"
+    ],
+    "issue_class": null
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 3.1434513322353846e-05,
+    "volume_after_m3": 3.099469035085127e-05,
+    "surface_area_before_m2": 0.006720442450666161,
+    "surface_area_after_m2": 0.006802123859659495
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-02T11:16:18+00:00",
+  "operator": "agent:antigravity@sw2024-sp4",
+  "notes": "RFC-004 Stage 3 live L4 in-place edit on v15_hybrid_base_brep_part (SW2024 SP4): edited live hole h1 diameter on read-only STEP blank 0.006 -> 0.008 m with cold reload (V: 3.1434513322e-5 -> 3.0994690351e-5 m3, A: 6.7204424507e-3 -> 6.8021238597e-3 m2, bodies=1)."
+}

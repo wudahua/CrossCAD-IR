@@ -1,0 +1,16 @@
+{
+  "package_schema": "crosscad-package/1",
+  "kind": "part",
+  "transfer_tier": "hybrid_brep",
+  "schema_version": "crosscad-ir/1.5",
+  "source_cad": "solidworks",
+  "name": "sw_v15_hybrid_base_brep",
+  "description": "MIT clean-room RFC-004 P1-3 hybrid base_brep sample: 40x40x20 mm STEP box + live L4-editable Ø6 mm through hole.",
+  "license": "MIT",
+  "ir_file": "model.ir.json",
+  "ir_sha256": "d4a38eaa97b8042f73dcb653d0d5436d615ab790b6c994d3477427e91f3ab5f3",
+  "baseline_file": "baseline.json",
+  "baseline_sha256": "faa7f0f84df7f35f6a56d9a82ad05edf6bf3882d4eb9ab4df007f05349399ec8",
+  "node_count": 2,
+  "gaps": []
+}

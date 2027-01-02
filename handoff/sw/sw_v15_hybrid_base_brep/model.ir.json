@@ -1,0 +1,51 @@
+{
+  "schema_version": "crosscad-ir/1.5",
+  "profile_version": "1.5.0",
+  "transfer_tier": "hybrid_brep",
+  "source_cad": "solidworks",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "base1",
+      "type": "base_brep",
+      "step_file": "base/part.step",
+      "step_sha256": "2fd7f19eacdd4b8277099657881b068109d2009bc760be6d36b168ffd58e3913",
+      "step_units": "millimeters",
+      "body_count": 1,
+      "frame_anchor": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "h1",
+      "type": "hole",
+      "point": [
+        0.01,
+        0.01,
+        0.02
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.006,
+      "through": true
+    }
+  ]
+}
