@@ -1352,8 +1352,8 @@
           "freecad": "compiled"
         }
       },
-      "notes": "RFC-004 P0-1a: tapered hex/cylinder boss head trimmed with draft_outward=true and flip_side_to_cut=true.",
-      "sha256": "eae95b46fc680be6a7370db6d9dc3c21003159bc993fe998b7918843d96e3302"
+      "notes": "RFC-004 P0-1a: tapered boss head trimmed downward (reversed=true, v_ext=-Z) with draft_angle=30deg, draft_outward=true, and flip_side_to_cut=true.",
+      "sha256": "767786c2b023520e775fb668fdb61fc17880a7c107224249486df64de3d2c8f3"
     },
     {
       "id": "v15_extrude_two_sided_thin",

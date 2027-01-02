@@ -56,6 +56,7 @@ class TestProfile15Stage2(unittest.TestCase):
 
     def test_p0_1a_extrude_draft_and_flip_side_to_cut(self) -> None:
         g = json.loads((REPO_ROOT / "conformance/valid/core/extrude_draft_outer_cut_v15.json").read_text(encoding="utf-8"))
+        self.assertIs(g["nodes"][2].get("reversed"), True)
         rep = validate(g, profile="1.5")
         self.assertTrue(rep.ok, msg=rep.to_dict())
         self.assertEqual(rep.warnings, [])
@@ -313,6 +314,57 @@ class TestProfile15Stage2(unittest.TestCase):
         text = raw.decode("utf-8")
         self.assertNotIn("\ufffd", text)
         self.assertNotIn("\u5939\u5177", text)
+
+    def test_matrix_isolates_hybrid_brep_from_pure_parametric(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ev_dir = Path(td) / "evidence"
+            out_dir = Path(td) / "matrix"
+            common = {
+                "evidence_schema": "crosscad-evidence/1",
+                "link": {"source_cad": "hand_authored", "target_cad": "catia"},
+                "target": {"cad_version": "V5", "server": "MCP_CATIA_MechDog 1.23.2", "crosscad_ir_package": "1.4.6"},
+                "level": "L3",
+                "verify_mode": "final_reload",
+                "result": "PASS_CORE_STRICT",
+                "metrics": {
+                    "volume_rel": 0.0,
+                    "surface_area_rel": 0.0,
+                    "bbox_abs_m": 0.0,
+                    "cg_dist_m": 0.0,
+                    "principal_inertia_rel": 0.0,
+                    "principal_axis_deg": 0.0,
+                },
+                "gaps": [],
+                "warnings": [],
+                "run_at": "2027-01-02T10:00:00+00:00",
+                "operator": "test",
+            }
+            _write_json(
+                ev_dir / "feat.json",
+                {**common, "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json", "transfer_tier": "feature"},
+            )
+            _write_json(
+                ev_dir / "legacy_hybrid.json",
+                {**common, "fixture": "handoff/catia/catia_plate_with_hole_fillet/model.ir.json", "transfer_tier": "hybrid"},
+            )
+            _write_json(
+                ev_dir / "hybrid_brep_fixture.json",
+                {**common, "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json", "transfer_tier": "hybrid"},
+            )
+            _write_json(
+                ev_dir / "hybrid_brep_explicit.json",
+                {**common, "fixture": "handoff/freecad/custom_part/model.ir.json", "transfer_tier": "hybrid_brep"},
+            )
+            mat = cx.matrix.build_matrix(ev_dir, out_dir)
+            # Legacy non-base_brep 'hybrid' stays with 'feature' in parametric main table
+            self.assertEqual(mat["evidence_records"], 2)
+            self.assertEqual(len(mat["links"]), 1)
+            # Both explicit hybrid_brep and hybrid+base_brep fixture are isolated
+            self.assertEqual(mat["hybrid_evidence_records"], 2)
+            self.assertEqual(len(mat["hybrid_links"]), 1)
+            md = (out_dir / "matrix.md").read_text(encoding="utf-8")
+            self.assertIn("hybrid_brep", md)
+            self.assertNotIn("\u5939\u5177", md.split("hybrid_brep", 1)[1])
 
 
 if __name__ == "__main__":
