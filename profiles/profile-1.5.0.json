@@ -311,11 +311,22 @@
       "preconditions": [
         "when sketch is given it references an earlier sketch node and differs from path (does not need to immediately precede this node)",
         "path references an earlier sketch, sketch_3d, or helix node",
-        "MVP admission: constant normal / non-twisted simple trajectory",
+        "when twist_angle is absent or zero: constant normal orientation along simple trajectory is admitted",
         "In crosscad-ir/1.5 (P1-1 optional Ext): paired twist_ctrl='constant_twist_along_path' with finite non-zero twist_angle (rad, right-hand rule along forward path tangent) is permitted; adapters without native SDK support fail closed with GAP_UNSUPPORTED_SUBMODE."
       ],
+      "conditional_rules": [
+        {
+          "id": "sweep.constant_twist_pair",
+          "if_field": "twist_angle",
+          "when": "abs(value) > 1e-12",
+          "requires": {
+            "twist_ctrl": "constant_twist_along_path"
+          },
+          "mutual": true
+        }
+      ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
-      "notes": "variable-section or twisted sweep falls back to GAP-v1."
+      "notes": "variable-section sweep and non-constant twist modes fall back to GAP-v1; constant twist along path with twist_ctrl='constant_twist_along_path' and finite twist_angle is permitted in crosscad-ir/1.5 (P1-1 optional Ext)."
     },
     {
       "node_type": "rib",
@@ -358,7 +369,25 @@
         "curve references an earlier sketch, sketch_3d, or helix node",
         "count integer >= 2",
         "spacing (when provided) > 0 (meters)",
-        "In crosscad-ir/1.5 (P1-2b optional Ext): optional alignment in {parallel, tangent_to_curve} and offset_curve (boolean) are permitted; adapters without native SDK support fail closed with GAP_UNSUPPORTED_SUBMODE."
+        "In crosscad-ir/1.5 (P1-2b optional Ext): canonical alignment in {parallel, tangent_to_curve} OR equivalent boolean aliases tangent_to_curve / align_to_curve (mutually exclusive with alignment='parallel'), plus optional offset_curve (boolean), are permitted; normalize --target 1.5 canonicalizes boolean tangent_to_curve/align_to_curve=true to alignment='tangent_to_curve'; adapters without native SDK support fail closed with GAP_UNSUPPORTED_SUBMODE."
+      ],
+      "conditional_rules": [
+        {
+          "id": "curve_pattern.alignment_aliases",
+          "canonical_field": "alignment",
+          "allowed_values": [
+            "parallel",
+            "tangent_to_curve"
+          ],
+          "boolean_aliases": [
+            "tangent_to_curve",
+            "align_to_curve"
+          ],
+          "mutually_exclusive_when": {
+            "alignment": "parallel",
+            "boolean_aliases_true": true
+          }
+        }
       ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
       "notes": "curve reference must resolve to a Creo datum curve or sampled point chain."
@@ -743,8 +772,19 @@
       ],
       "preconditions": [
         "sketch and path reference strictly earlier distinct nodes (sketch in {sketch, sketch_3d}; path in {sketch, sketch_3d, helix})",
-        "calibrated Ext covers straight or coplanar arc/line open paths with open or closed planar profile sections (arc, arc_3point, circle, line); non-coplanar 3D twisted trajectories remain adapter GAP",
+        "calibrated Ext covers straight or coplanar arc/line open paths with open or closed planar profile sections (arc, arc_3point, circle, line); non-coplanar 3D variable/non-constant twisted trajectories remain adapter GAP",
         "In crosscad-ir/1.5 (P1-1 optional Ext): paired twist_ctrl='constant_twist_along_path' with finite non-zero twist_angle (rad, right-hand rule along forward path tangent) is permitted; adapters without native SDK support fail closed with GAP_UNSUPPORTED_SUBMODE."
+      ],
+      "conditional_rules": [
+        {
+          "id": "surface_sweep.constant_twist_pair",
+          "if_field": "twist_angle",
+          "when": "abs(value) > 1e-12",
+          "requires": {
+            "twist_ctrl": "constant_twist_along_path"
+          },
+          "mutual": true
+        }
       ],
       "default_gap_code": "GAP_EXT_PRECONDITION_FAILED",
       "notes": "RFC-003 P0-A5 tri-CAD calibrated (r2_04 Pappus 16-digit match): uncapped constant section along straight or coplanar arc/line open path."

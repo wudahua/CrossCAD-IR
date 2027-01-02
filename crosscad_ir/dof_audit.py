@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -26,7 +27,37 @@ _ELIM_TOL = 1e-12
 _LOCAL_MATCH_TOL_M = 1.5e-4
 
 _UNSUPPORTED_MATE_TYPES = frozenset({"gear", "width", "cam", "rack_pinion", "screw", "belt"})
-_OMITTED_MATE_KEYWORDS = ("belt_chain", "belt", "lock_to_sketch", "gear", "cam", "rack_pinion", "slot_mate")
+_OMITTED_MATE_TYPES = frozenset({"belt_chain", "belt", "lock_to_sketch", "gear", "cam", "rack_pinion", "slot_mate"})
+_OMITTED_NODE_TYPES = frozenset({"belt_chain"})
+_OMITTED_KEYWORD_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("belt_chain", re.compile(r"\bbelt_chain\b")),
+    ("lock_to_sketch", re.compile(r"\block_to_sketch\b")),
+    ("rack_pinion", re.compile(r"\brack_pinion\b")),
+    ("slot_mate", re.compile(r"\bslot_mate\b")),
+    ("gear", re.compile(r"\bgear\b")),
+    ("cam", re.compile(r"\bcam\b")),
+    ("belt", re.compile(r"\bbelt\b")),
+)
+
+
+def _classify_gap_omitted_type(gap: Any) -> str | None:
+    """Classify an omitted transmission/lock type without letting ``reason`` (e.g. ``derived_from_belt``) hijack ``gear``."""
+    if isinstance(gap, dict):
+        for key in ("mate_type", "type"):
+            raw = gap.get(key)
+            if isinstance(raw, str):
+                norm = raw.strip().lower()
+                if norm in _OMITTED_MATE_TYPES:
+                    return norm
+        fields = " ".join(str(gap.get(k) or "") for k in ("code", "message")).lower()
+    elif isinstance(gap, str):
+        fields = gap.lower()
+    else:
+        return None
+    for mtype, pat in _OMITTED_KEYWORD_PATTERNS:
+        if pat.search(fields):
+            return mtype
+    return None
 
 
 def _dot(a: list[float] | tuple[float, ...], b: list[float] | tuple[float, ...]) -> float:
@@ -486,6 +517,7 @@ class DofAuditReport:
     floating_components: list[str] = field(default_factory=list)
     isolated_spin_components: list[str] = field(default_factory=list)
     redundant_mate_ids: list[str] = field(default_factory=list)
+    partially_redundant_mate_ids: list[str] = field(default_factory=list)
     components: list[dict[str, Any]] = field(default_factory=list)
     mates: list[dict[str, Any]] = field(default_factory=list)
     geometric_inconsistencies: list[dict[str, Any]] = field(default_factory=list)
@@ -513,6 +545,7 @@ class DofAuditReport:
             "floating_components": self.floating_components,
             "isolated_spin_components": self.isolated_spin_components,
             "redundant_mate_ids": self.redundant_mate_ids,
+            "partially_redundant_mate_ids": self.partially_redundant_mate_ids,
             "components": self.components,
             "mates": self.mates,
             "geometric_inconsistencies": self.geometric_inconsistencies,
@@ -988,27 +1021,34 @@ def audit_assembly_dof(
     full_rank = sb_full.rank
     system_dof = total_coords - full_rank
 
-    # Order-independent leave-one-mate-out redundancy check
+    # Order-independent leave-one-mate-out redundancy check.
+    # Strictly redundant (safe to remove without changing system_dof): drop == 0.
+    # Partially overlapping in a closed/parallel loop (removing increases system_dof by drop): 0 < drop < raw_row_count.
     redundant_mate_ids: list[str] = []
+    partially_redundant_mate_ids: list[str] = []
     mate_reports: list[dict[str, Any]] = []
     for bidx, blk in enumerate(mate_blocks):
-        entry = {
+        entry: dict[str, Any] = {
             "id": blk["id"],
             "mate_type": blk["mate_type"],
             "status": blk["status"],
             "raw_row_count": blk["raw_row_count"],
             "added_rank": added_counts[bidx],
+            "is_redundant": False,
             "is_redundant_in_loop": False,
+            "is_partially_redundant_in_loop": False,
         }
         if blk["status"] == "resolved" and blk["raw_row_count"] > 0:
             sb_wo, _ = _build_basis(skip_block_idx=bidx)
             drop = full_rank - sb_wo.rank
-            if drop < blk["raw_row_count"]:
+            entry["rank_contribution_alone"] = drop
+            if drop == 0:
+                entry["is_redundant"] = True
                 entry["is_redundant_in_loop"] = True
-                entry["rank_contribution_alone"] = drop
                 redundant_mate_ids.append(blk["id"])
-            else:
-                entry["rank_contribution_alone"] = drop
+            elif drop < blk["raw_row_count"]:
+                entry["is_partially_redundant_in_loop"] = True
+                partially_redundant_mate_ids.append(blk["id"])
         mate_reports.append(entry)
 
     # Per-component remaining DOF & name-independent isolated axial spin detection
@@ -1058,11 +1098,108 @@ def audit_assembly_dof(
     if unresolved_mates:
         warnings.append(f"UNRESOLVED_MATES: {len(unresolved_mates)} mate(s) could not be linearized (missing anchor dir/component).")
 
-    # Scan manifest.json / compatibility.json for omitted transmission or sketch-lock mates (SW suggestion)
+    # Scan manifest.json / compatibility.json for omitted transmission or sketch-lock mates/nodes.
+    # Structured omitted_mates entries take precedence over fallback gaps[], with full deduplication.
     omitted_mates_hint: list[dict[str, Any]] = []
+    seen_struct_keys: set[tuple[str, str, str]] = set()
+    seen_struct_name_keys: set[tuple[str, str]] = set()
+    seen_struct_types: set[str] = set()
+    seen_gap_keys: set[tuple[str, str, str]] = set()
+
+    def _add_structured_omitted(entry: Any, source: str) -> None:
+        if isinstance(entry, str) and entry.strip():
+            mtype = entry.strip().lower()
+            key = (mtype, "", "")
+            if key in seen_struct_keys:
+                return
+            seen_struct_keys.add(key)
+            seen_struct_types.add(mtype)
+            omitted_mates_hint.append(
+                {
+                    "source": source,
+                    "mate_type": mtype,
+                    "entry_kind": "node" if mtype in _OMITTED_NODE_TYPES else "mate",
+                }
+            )
+            return
+        if not isinstance(entry, dict):
+            return
+        raw_t = entry.get("mate_type") or entry.get("type")
+        if not isinstance(raw_t, str) or not raw_t.strip():
+            return
+        mtype = raw_t.strip().lower()
+        name_val = str(entry.get("name") or entry.get("node_id") or entry.get("id") or "").strip()
+        reason_val = str(entry.get("reason") or "").strip()
+        key = (mtype, name_val.lower(), reason_val.lower())
+        if key in seen_struct_keys:
+            return
+        seen_struct_keys.add(key)
+        seen_struct_types.add(mtype)
+        if name_val:
+            seen_struct_name_keys.add((mtype, name_val.lower()))
+        raw_ek = str(entry.get("kind") or "").strip().lower()
+        ek = "node" if (mtype in _OMITTED_NODE_TYPES or raw_ek in ("node", "feature")) else "mate"
+        item: dict[str, Any] = {"source": source, "mate_type": mtype, "entry_kind": ek}
+        if name_val:
+            item["name"] = name_val
+        if isinstance(entry.get("count"), int):
+            item["count"] = entry["count"]
+        if reason_val:
+            item["reason"] = reason_val
+        omitted_mates_hint.append(item)
+
+    def _add_gap_omitted(gap: Any, source: str) -> None:
+        mtype = _classify_gap_omitted_type(gap)
+        if mtype is None:
+            return
+        if isinstance(gap, dict):
+            name_val = str(gap.get("node_id") or gap.get("name") or gap.get("id") or "").strip()
+            scope_val = str(gap.get("scope") or "").strip()
+            code_val = str(gap.get("code") or "").strip()
+            if name_val:
+                if (mtype, name_val.lower()) in seen_struct_name_keys:
+                    return
+                gkey = (mtype, name_val.lower(), scope_val.lower())
+            else:
+                if mtype in seen_struct_types:
+                    return
+                gkey = (mtype, code_val.lower(), scope_val.lower())
+            if gkey in seen_gap_keys:
+                return
+            seen_gap_keys.add(gkey)
+            raw_ek = str(gap.get("kind") or "").strip().lower()
+            ek = "node" if (mtype in _OMITTED_NODE_TYPES or raw_ek in ("node", "feature")) else "mate"
+            item: dict[str, Any] = {
+                "source": source,
+                "mate_type": mtype,
+                "entry_kind": ek,
+                "detail": code_val or str(gap.get("message") or mtype),
+            }
+            if name_val:
+                item["name"] = name_val
+            if isinstance(gap.get("reason"), str) and gap["reason"].strip():
+                item["reason"] = gap["reason"].strip()
+            omitted_mates_hint.append(item)
+        else:
+            if mtype in seen_struct_types:
+                return
+            gkey = (mtype, str(gap).strip().lower(), "")
+            if gkey in seen_gap_keys:
+                return
+            seen_gap_keys.add(gkey)
+            omitted_mates_hint.append(
+                {
+                    "source": source,
+                    "mate_type": mtype,
+                    "entry_kind": "node" if mtype in _OMITTED_NODE_TYPES else "mate",
+                    "detail": str(gap),
+                }
+            )
+
     if pkg_root is not None:
         manifest_path = pkg_root / "manifest.json"
         compat_candidates: list[Path] = []
+        man_gaps: list[Any] = []
         if manifest_path.is_file():
             try:
                 man = _load_json(manifest_path)
@@ -1070,21 +1207,8 @@ def audit_assembly_dof(
                 man = None
             if isinstance(man, dict):
                 for entry in man.get("omitted_mates") or []:
-                    if isinstance(entry, str) and entry.strip():
-                        omitted_mates_hint.append({"source": "manifest.omitted_mates", "mate_type": entry.strip()})
-                    elif isinstance(entry, dict) and entry.get("mate_type"):
-                        item: dict[str, Any] = {"source": "manifest.omitted_mates", "mate_type": str(entry["mate_type"])}
-                        if isinstance(entry.get("count"), int):
-                            item["count"] = entry["count"]
-                        if isinstance(entry.get("reason"), str):
-                            item["reason"] = entry["reason"]
-                        omitted_mates_hint.append(item)
-                for gap in man.get("gaps") or []:
-                    text = json.dumps(gap, ensure_ascii=False).lower()
-                    for kw in _OMITTED_MATE_KEYWORDS:
-                        if kw in text:
-                            omitted_mates_hint.append({"source": "manifest.gaps", "mate_type": kw, "detail": gap if isinstance(gap, str) else gap.get("code") or gap.get("message") or kw})
-                            break
+                    _add_structured_omitted(entry, "manifest.omitted_mates")
+                man_gaps = list(man.get("gaps") or [])
                 if isinstance(man.get("compatibility_file"), str):
                     cp = pkg_root / man["compatibility_file"].replace("\\", "/")
                     if cp.is_file():
@@ -1092,30 +1216,44 @@ def audit_assembly_dof(
         default_compat = pkg_root / "compatibility.json"
         if default_compat.is_file() and default_compat not in compat_candidates:
             compat_candidates.append(default_compat)
+        compat_docs: list[tuple[Path, dict[str, Any]]] = []
         for cp in compat_candidates:
             try:
                 cdoc = _load_json(cp)
             except Exception:  # noqa: BLE001
                 continue
             if isinstance(cdoc, dict):
-                for gap in cdoc.get("gaps") or []:
-                    text = json.dumps(gap, ensure_ascii=False).lower()
-                    for kw in _OMITTED_MATE_KEYWORDS:
-                        if kw in text:
-                            omitted_mates_hint.append({"source": f"{cp.name}.gaps", "mate_type": kw, "detail": gap if isinstance(gap, str) else gap.get("code") or gap.get("message") or kw})
-                            break
+                compat_docs.append((cp, cdoc))
+                for entry in cdoc.get("omitted_mates") or []:
+                    _add_structured_omitted(entry, f"{cp.name}.omitted_mates")
+                asms = cdoc.get("assemblies")
+                if isinstance(asms, dict):
+                    for akey in sorted(asms.keys()):
+                        ainfo = asms[akey]
+                        if isinstance(ainfo, dict):
+                            for entry in ainfo.get("omitted_mates") or []:
+                                _add_structured_omitted(entry, f"{cp.name}.assemblies.{akey}.omitted_mates")
+        # Fallback gaps scan (deduplicated against structured omitted_mates and across manifest/compatibility mirrors)
+        for gap in man_gaps:
+            _add_gap_omitted(gap, "manifest.gaps")
+        for cp, cdoc in compat_docs:
+            for gap in cdoc.get("gaps") or []:
+                _add_gap_omitted(gap, f"{cp.name}.gaps")
+
     if omitted_mates_hint and system_dof > 0:
         kinds = sorted({str(h["mate_type"]) for h in omitted_mates_hint})
+        mate_cnt = sum(int(h.get("count", 1)) for h in omitted_mates_hint if h.get("entry_kind") != "node")
+        node_cnt = sum(int(h.get("count", 1)) for h in omitted_mates_hint if h.get("entry_kind") == "node")
         warnings.append(
-            f"OMITTED_MATES_HINT: {len(omitted_mates_hint)} omitted transmission/lock mate record(s) "
+            f"OMITTED_MATES_HINT: {mate_cnt} omitted mate(s) and {node_cnt} omitted feature node(s) "
             f"({', '.join(kinds)}) may explain residual DOF ({system_dof})."
         )
 
     if not has_ground or floating_components:
         status_cls = "under_constrained_floating"
-    elif system_dof == 0 and not redundant_mate_ids:
+    elif system_dof == 0 and not redundant_mate_ids and not partially_redundant_mate_ids:
         status_cls = "fully_constrained_exact"
-    elif system_dof == 0 and redundant_mate_ids:
+    elif system_dof == 0 and (redundant_mate_ids or partially_redundant_mate_ids):
         status_cls = "fully_constrained_over_constrained"
     elif coupled_mechanism_dof == 0 and isolated_spin_dof > 0:
         status_cls = "locked_with_isolated_spin"
@@ -1137,6 +1275,7 @@ def audit_assembly_dof(
         floating_components=floating_components,
         isolated_spin_components=isolated_spin_components,
         redundant_mate_ids=redundant_mate_ids,
+        partially_redundant_mate_ids=partially_redundant_mate_ids,
         components=component_reports,
         mates=mate_reports,
         geometric_inconsistencies=geometric_inconsistencies,

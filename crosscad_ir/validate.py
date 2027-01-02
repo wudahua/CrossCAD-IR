@@ -98,9 +98,9 @@ KNOWN_NODE_KEYS: dict[str, frozenset[str]] = {
     }),
     "shell": frozenset({"thickness", "remove_faces", "outward"}),
     "mirror": frozenset({"plane", "features", "bodies"}),
-    "linear_pattern": frozenset({"feature", "features", "bodies", "direction", "direction2", "spacing", "spacing2", "count", "count2", "flip"}),
-    "circular_pattern": frozenset({"feature", "features", "bodies", "axis", "count", "angle_deg", "equal_spacing", "reversed"}),
-    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed", "alignment", "tangent_to_curve", "align_to_curve", "offset_curve", "flip"}),
+    "linear_pattern": frozenset({"feature", "features", "bodies", "direction", "direction2", "spacing", "spacing2", "count", "count2", "flip", "geometry_pattern"}),
+    "circular_pattern": frozenset({"feature", "features", "bodies", "axis", "count", "angle_deg", "equal_spacing", "reversed", "geometry_pattern"}),
+    "curve_pattern": frozenset({"curve", "feature", "features", "bodies", "count", "spacing", "equal_spacing", "align_to_seed", "alignment", "tangent_to_curve", "align_to_curve", "offset_curve", "flip", "geometry_pattern"}),
     "loft": frozenset({
         "profiles", "guide_curves", "operation", "closed", "merge_result",
         "continuity", "start_continuity", "end_continuity", "boundary_continuity",
@@ -1758,6 +1758,21 @@ def validate(
                     path=f"{npath}.revolve_type",
                     node_id=nid_ok,
                     message=f"revolve.revolve_type={rt!r} is not calibrated in Profile {prof_ver}; use explicit 'angle'/'angle2' or fail closed.",
+                )
+
+        if ntype in ("linear_pattern", "circular_pattern", "curve_pattern") and "geometry_pattern" in node and node.get("geometry_pattern") is not None:
+            gp_val = node.get("geometry_pattern")
+            if not isinstance(gp_val, bool):
+                _add(errors, code="CROSSCAD_PROFILE_INVALID", path=f"{npath}.geometry_pattern", node_id=nid_ok,
+                     message=f"{ntype}.geometry_pattern must be a boolean (got {gp_val!r}).")
+            elif gp_val is True:
+                _add(
+                    gaps,
+                    code="GAP_UNSUPPORTED_SUBMODE",
+                    path=f"{npath}.geometry_pattern",
+                    node_id=nid_ok,
+                    message=f"{ntype}.geometry_pattern=true alters pattern rebuild semantics and is not calibrated in Profile {prof_ver}.",
+                    hint="Do not silently strip geometry_pattern=true; fail closed with GAP_UNSUPPORTED_SUBMODE.",
                 )
 
         if ntype == "linear_pattern" and "flip" in node and node.get("flip") is not None:

@@ -417,18 +417,41 @@ def normalize(
                     }
                 )
 
+            if ntype in ("linear_pattern", "circular_pattern", "curve_pattern") and node.get("geometry_pattern") is False:
+                node.pop("geometry_pattern")
+                applied.append(
+                    {
+                        "rule": f"{ntype}.strip_noop_geometry_pattern_false",
+                        "path": f"$.nodes[{idx}].geometry_pattern",
+                        "from": {"geometry_pattern": False},
+                        "to": None,
+                    }
+                )
+
             if ntype == "curve_pattern":
-                if target_v15 and node.get("tangent_to_curve") is True and "alignment" not in node:
-                    node.pop("tangent_to_curve")
-                    node["alignment"] = "tangent_to_curve"
-                    applied.append(
-                        {
-                            "rule": "curve_pattern.tangent_to_curve_to_alignment",
-                            "path": f"$.nodes[{idx}].alignment",
-                            "from": {"tangent_to_curve": True},
-                            "to": {"alignment": "tangent_to_curve"},
-                        }
-                    )
+                if target_v15 and "alignment" not in node:
+                    if node.get("tangent_to_curve") is True:
+                        node.pop("tangent_to_curve")
+                        node["alignment"] = "tangent_to_curve"
+                        applied.append(
+                            {
+                                "rule": "curve_pattern.tangent_to_curve_to_alignment",
+                                "path": f"$.nodes[{idx}].alignment",
+                                "from": {"tangent_to_curve": True},
+                                "to": {"alignment": "tangent_to_curve"},
+                            }
+                        )
+                    elif node.get("align_to_curve") is True:
+                        node.pop("align_to_curve")
+                        node["alignment"] = "tangent_to_curve"
+                        applied.append(
+                            {
+                                "rule": "curve_pattern.align_to_curve_to_alignment",
+                                "path": f"$.nodes[{idx}].alignment",
+                                "from": {"align_to_curve": True},
+                                "to": {"alignment": "tangent_to_curve"},
+                            }
+                        )
                 removed_cp: dict[str, Any] = {}
                 for ckey in ("tangent_to_curve", "align_to_curve", "offset_curve", "flip"):
                     if node.get(ckey) is False:
