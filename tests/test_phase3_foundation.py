@@ -22,7 +22,7 @@ class TestPhase3Foundation(unittest.TestCase):
         ev_dir = REPO_ROOT / "evidence"
         full_view = cx.matrix.build_version_view(ev_dir)
         self.assertEqual(full_view["view_schema"], "crosscad-matrix-view/1")
-        self.assertEqual(full_view["total_matched_records"], 184)
+        self.assertEqual(full_view["total_matched_records"], 190)
         self.assertEqual(len(full_view["links"]), 17)
         for info in full_view["links"].values():
             self.assertEqual(info["untested_fixtures_count"], 0)
@@ -32,12 +32,12 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(creo_v13["total_matched_records"], 5)
         hc = creo_v13["links"]["hand_authored -> creo"]
         self.assertEqual(hc["tested_fixtures_count"], 5)
-        self.assertEqual(hc["untested_fixtures_count"], 22)
-        self.assertEqual(hc["total_known_fixtures"], 27)
+        self.assertEqual(hc["untested_fixtures_count"], 28)
+        self.assertEqual(hc["total_known_fixtures"], 33)
 
         md = cx.matrix.render_version_view_markdown(creo_v13)
         self.assertIn("hand_authored -> creo", md)
-        self.assertIn("| 27 | 5 | 22 |", md)
+        self.assertIn("| 33 | 5 | 28 |", md)
 
         # 3-state metric classification
         open_states = cx.matrix.classify_metric_states(
@@ -733,8 +733,8 @@ class TestPhase3Foundation(unittest.TestCase):
         trials_dir = REPO_ROOT / "trials"
         summary = cx.edit_trial.summarize_trials(trials_dir, repo_root=REPO_ROOT)
         self.assertEqual(summary["summary_schema"], "crosscad-edit-trial-summary/0")
-        self.assertEqual(summary["total_receipts"], 237)
-        self.assertEqual(summary["valid_receipts"], 237)
+        self.assertEqual(summary["total_receipts"], 239)
+        self.assertEqual(summary["valid_receipts"], 239)
         self.assertEqual(summary["invalid_receipts"], 0)
         self.assertEqual(summary["verification_errors"], [])
 
@@ -774,6 +774,8 @@ class TestPhase3Foundation(unittest.TestCase):
         self.assertEqual(suites["phase8_sketch_intent_8bar"]["solidworks"]["total"], 2)
         self.assertEqual(suites["phase8_sketch_intent_8bar"]["freecad"]["total"], 2)
         self.assertEqual(suites["phase8_sketch_intent_8bar"]["freecad"]["task_satisfied"], 2)
+        self.assertEqual(suites["phase9_profile15_stage3"]["creo"]["total"], 2)
+        self.assertEqual(suites["phase9_profile15_stage3"]["creo"]["task_satisfied"], 2)
 
         sub_nodes = {s["source_node_id"] for s in summary["feature_substitutions"]}
         self.assertIn("mir_row2", sub_nodes)

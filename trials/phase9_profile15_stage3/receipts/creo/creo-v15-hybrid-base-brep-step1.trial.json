@@ -1,0 +1,164 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-v15-hybrid-base-brep-step1",
+  "case_id": "phase9_profile15_stage3:v15_hybrid_base_brep",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.157.0+stage3",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "source_baseline": {
+    "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+    "fixture_sha256": "d4a7fed3f5948e4718d1d4d940a0095e1b5f62d5a0e5d69eb22e89ba3b786bf0",
+    "initial_target_file_sha256": "8c79e95da25fb2bb989ae1e818d104f7d973151388030429e843f6e10ab866a9",
+    "l3_evidence_ref": "evidence/creo/20270102-v15_hybrid_base_brep_part-hand_authored-creo.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "h1",
+    "parameter": "diameter",
+    "expected_before": 0.006,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "h1.diameter",
+      "h1_sk.coord_c1_radius"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "owner:H1_SK (feature_id=110) driving H1 (feature_id=117)",
+      "sketch_dim_alias:coord_c1_radius (dimension_id=6, radius 3.0->4.0 mm = diameter 6->8 mm)",
+      "base_brep_preserved:base1 (feature_id=40, ProImportfeatCreate)"
+    ],
+    "resolved_native_target": "H1_SK.coord_c1_radius (id=6)",
+    "readback_before": 0.006
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "f6a27f89841bfa973f2749f5ae070b7d95358b4fba748096024c36b37b6c9331",
+    "readback_after": 0.008
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "h1.diameter_m",
+        "expected": 0.008,
+        "actual": 0.008,
+        "unit": "m",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 3.099469035085127e-05,
+        "actual": 3.099469035085126e-05,
+        "unit": "m^3",
+        "tol": 1e-09,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.006802123859659494,
+        "actual": 0.006802123859659494,
+        "unit": "m^2",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "base_brep_bbox_min_x_m",
+        "expected": -0.02,
+        "actual": -0.02,
+        "unit": "m",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "base_brep_bbox_max_x_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "m",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "base_brep_height_z_m",
+        "expected": 0.02,
+        "actual": 0.02,
+        "unit": "m",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "base_brep_feature_preserved",
+        "expected": 40,
+        "actual": 40,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "topology_count"
+      },
+      {
+        "name": "volume_rel",
+        "expected": 0.0,
+        "actual": 2.1862659382394162e-16,
+        "tol": 0.0001,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "surface_area_rel",
+        "expected": 0.0,
+        "actual": 0.0,
+        "tol": 0.0001,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "h1_sk.coord_c1_radius",
+      "h1_sk.coord_c1_center_x",
+      "h1_sk.coord_c1_center_y"
+    ]
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_rel": 2.1862659382394162e-16,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 4.902520910553961e-10,
+    "principal_inertia_rel": 4.24802197189877e-08,
+    "principal_axis_deg": 1.6430555045548646e-05
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-02T11:12:42.239868+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Creo job 946dca1f4c8941bcbec17bbb0f90eabe (model b937b027f6bf49a586e32a77ab4f4cab rev 1->2, v15_hybrid_brep.prt.2->.3, saved_file_reloaded_and_verified=true). In-place edit of live hole sketch radius H1_SK.coord_c1_radius 3.0->4.0 mm (diameter 0.006->0.008 m) while imported STEP base1 (feature_id=40, 40x40x20 mm) remained untouched (volume_rel=2.19e-16, surface_area_rel=0.0, bbox_abs_m=0.0)."
+}

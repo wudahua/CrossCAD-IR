@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+  "fixture_sha256": "79a3404d33f8273f02729c22409dda97ef711d8779d6a96c3a91ba346bc10e13",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.157.0+stage3",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 4.0985465189724203e-16,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 1.734723475976807e-18,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": 2.0783704457263799e-16,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "run_at": "2027-01-02T11:10:03.111356+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Creo job 4c506feb1f35430a81c64151fdd0ce28 (model 6ed91de61fbf4c399acad5da69c516eb rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
+}

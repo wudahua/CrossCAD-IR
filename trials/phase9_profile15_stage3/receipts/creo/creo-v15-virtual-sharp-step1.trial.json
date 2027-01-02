@@ -1,0 +1,168 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "creo-v15-virtual-sharp-step1",
+  "case_id": "phase9_profile15_stage3:v15_virtual_sharp",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.157.0+stage3",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "source_baseline": {
+    "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+    "fixture_sha256": "79529c83240e0892c35019713571a419dcb66def6f9376cb7294043a143c8573",
+    "initial_target_file_sha256": "9e02feca77020c6a82a21b1a055dc784cef9b05abe3f1808d7c01251480c2954",
+    "l3_evidence_ref": "evidence/creo/20270102-v15_sketch_virtual_sharp-hand_authored-creo.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": false,
+  "edit_request": {
+    "target_node_id": "sk1",
+    "parameter": "dimensions[0].value (horizontal_distance @origin to virtual_sharp(e1,e3))",
+    "expected_before": 0.04,
+    "requested_value": 0.045,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "sk1.dimensions[0].value"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "owner:SK1 (feature_id=40)",
+      "sketch_dim_alias:d_1 (dimension_id=6)",
+      "virtual_sharp_entity:vs_1 (PRO_2D_POINT id=10, parents=[e1,e3])"
+    ],
+    "resolved_native_target": "SK1.d_1 (id=6)",
+    "readback_before": 0.04
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "d8de8cb2ca7a3ee143f1e9cd007145469f59be51df7a208b464600c87277429b",
+    "readback_after": 0.045
+  },
+  "dependency_audit": {
+    "feature_substitutions": [],
+    "expected_changes": [
+      {
+        "name": "bbox_max_x_m",
+        "expected": 0.045,
+        "actual": 0.045,
+        "unit": "m",
+        "tol": 1e-06,
+        "passed": true
+      },
+      {
+        "name": "volume_m3",
+        "expected": 1.02e-05,
+        "actual": 1.02e-05,
+        "unit": "m^3",
+        "tol": 1e-09,
+        "passed": true
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0036942220510185596,
+        "actual": 0.003694222051018559,
+        "unit": "m^2",
+        "tol": 1e-08,
+        "passed": true
+      }
+    ],
+    "invariants": [
+      {
+        "name": "sketch_thickness_z_m",
+        "expected": 0.008,
+        "actual": 0.008,
+        "unit": "m",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "sketch_height_y_m",
+        "expected": 0.03,
+        "actual": 0.029999999999999995,
+        "unit": "m",
+        "tol": 1e-06,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "local_feature"
+      },
+      {
+        "name": "volume_rel",
+        "expected": 0.0,
+        "actual": 0.0,
+        "tol": 0.0001,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "surface_area_rel",
+        "expected": 0.0,
+        "actual": 1.1739436964126957e-16,
+        "tol": 0.0001,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      },
+      {
+        "name": "cg_dist_m",
+        "expected": 0.0,
+        "actual": 0.0,
+        "unit": "m",
+        "tol": 1e-05,
+        "measured_on_state": "post_reload",
+        "passed": true,
+        "scope": "global_mass"
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [
+      "sk1.d_1",
+      "e1_pad.depth"
+    ]
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 1.1739436964126957e-16,
+    "bbox_abs_m": 3.0616168932349035e-18,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": 3.618813404257204e-16,
+    "principal_axis_deg": 2.7034714792439894e-14
+  },
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 2,
+    "constraints_exported": 2,
+    "constraints_retained": 2,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 1,
+    "dimensions_exported": 1,
+    "dimensions_retained": 1,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 0,
+    "auxiliary_added": 3
+  },
+  "diagnostics": [],
+  "run_at": "2027-01-02T11:12:42.239868+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Creo job bad60d0a3c3b488fbd0d2089fe7135e1 (model 34008ee655c74830926153e94613e864 rev 1->2, v15_vsharp.prt.2->.3, saved_file_reloaded_and_verified=true). In-place edit of SK1.d_1 (horizontal_distance @origin->vs_1) 40->45 mm shifted e3 & vs_1 by +5 mm while e1 stayed [0,30] mm, yielding exact polygon (0,0)-(30,0)-(45,10)-(45,30)-(0,30) x 8 mm (V=10200 mm^3, volume_rel=0.0, cg_dist_m=0.0)."
+}

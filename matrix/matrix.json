@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 183,
+  "evidence_records": 188,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -753,9 +753,9 @@
     "hand_authored -> creo": {
       "source_cad": "hand_authored",
       "target_cad": "creo",
-      "total": 27,
+      "total": 32,
       "counts": {
-        "PASS_CORE_STRICT": 27,
+        "PASS_CORE_STRICT": 32,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -767,7 +767,8 @@
         "MCP_CREO_MechDog 0.128.2",
         "MCP_CREO_MechDog 0.128.9+dev (999394ba)",
         "MCP_CREO_MechDog 0.135.1",
-        "MCP_CREO_MechDog 0.143.0"
+        "MCP_CREO_MechDog 0.143.0",
+        "MCP_CREO_MechDog 0.157.0+stage3"
       ],
       "fixtures": [
         {
@@ -801,6 +802,30 @@
           "notes": "Creo job 9891d36246f14ca6b17ff652255945c5. Analytic reference, uniform density 1000 kg/m³."
         },
         {
+          "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:08:33.063916+00:00",
+          "notes": "Creo job 3d94d87dc6aa4c60a744c5b045a27510 (model d339d4fe3e5541d599e30a144267b18a rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_region_anchors_2d_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:08:48.479242+00:00",
+          "notes": "Creo job 077a6904103e450191320332d64662a3 (model 442348a8dc4d4144bc4c1990bedc08c5 rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:10:03.111356+00:00",
+          "notes": "Creo job 4c506feb1f35430a81c64151fdd0ce28 (model 6ed91de61fbf4c399acad5da69c516eb rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
+        },
+        {
+          "fixture": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:10:19.111637+00:00",
+          "notes": "Creo job a0bf864a7c364eb68f403ec4a8b0e586 (model 0b67084a94934e87b60b5e30c492f9b5 rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
+        },
+        {
           "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-30T02:50:36.776735+00:00",
@@ -829,6 +854,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-29T01:22:35.608558+00:00",
           "notes": "Profile 1.3 Stage 3. job_id=41abf3f5a2a343acbadb7e61c7a45bf0, saved_file_reloaded_and_verified=true. Outer apex shifted by t=2 mm, overall length 82 mm. Reference section: 78 x 2 + 21 x 2 + quarter annulus R2..4 mm. Reloaded area=10986.088453961607 mm2, centroid=[9.366326664422006, 0.0, 3.7798398601845857] mm. Volume=10371.238898151185 mm3. Compared central inertia with analytic section integrals at unit density."
+        },
+        {
+          "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:10:11.313074+00:00",
+          "notes": "Creo job 8c903a48746e42acaa67ad62edf24820 (model 34008ee655c74830926153e94613e864 rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
         },
         {
           "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
@@ -1431,7 +1462,7 @@
       ]
     }
   },
-  "hybrid_evidence_records": 1,
+  "hybrid_evidence_records": 2,
   "hybrid_links": {
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
@@ -1453,6 +1484,29 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2027-01-02T10:09:21.673194+00:00",
           "notes": "Profile 1.5.0 (RFC-004 Stage 3 P1-3, independent hybrid_brep track) final_reload replay on CATIA V5-6R2022 (B32 SP6): 40x40x20 mm STEP blank (base/part.step, sha256=a38cd70e1dc02312a19aa7077a25b0a2c970820710d053f4d30fce51a664dc86, crosscad-ir package verify ok=true) imported via Documents.Open with live Ø6 mm through-hole h1."
+        }
+      ]
+    },
+    "hand_authored -> creo": {
+      "source_cad": "hand_authored",
+      "target_cad": "creo",
+      "total": 1,
+      "counts": {
+        "PASS_CORE_STRICT": 1,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CREO_MechDog 0.157.0+stage3"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:11:01.820374+00:00",
+          "notes": "Creo job b2fa5c45a6864668bdb5aa505c171bd8 (model b937b027f6bf49a586e32a77ab4f4cab rev 1). Real read-only STEP blank 40x40x20 mm (x,y in [-20,20], z in [0,20]) step_sha256=0dfac7706464be84e56622f4e8a419611df32beb845dfe231fd99ab1fa9665b8 imported via ProImportfeatCreate (mode=add) followed by live through hole h1 (D6 mm at [10,10,20], axis [0,0,-1])."
         }
       ]
     }
