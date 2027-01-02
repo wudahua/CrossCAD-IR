@@ -1,0 +1,32 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+  "fixture_sha256": "a076ad1d67e57d0648b6406e48a148c7c09a3153bc043256e255c14aaf42ef46",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "creo"
+  },
+  "target": {
+    "cad_version": "Creo 10.0.0.0",
+    "server": "MCP_CREO_MechDog 0.157.0+stage3",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.9436030372865276e-09,
+    "surface_area_rel": 8.393991338469998e-10,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 2.6884317688713466e-11,
+    "principal_inertia_rel": 2.889125529193238e-07,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "baseline_sha256": null,
+  "warnings": [],
+  "run_at": "2027-01-02T11:10:19.111637+00:00",
+  "operator": "MCP_CREO_MechDog:creo-10.0.0.0-live",
+  "notes": "Creo job a0bf864a7c364eb68f403ec4a8b0e586 (model 0b67084a94934e87b60b5e30c492f9b5 rev 1). Exact analytic SI baseline comparison at density=1000 kg/m^3."
+}
