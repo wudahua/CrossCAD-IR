@@ -1,0 +1,129 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "freecad-v15-hybrid-base-brep-step1",
+  "case_id": "phase9_profile15_stage3:v15_hybrid_base_brep_part",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "freecad",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.6.8+stage3.8d2b3ff",
+    "crosscad_ir_package": "1.4.6",
+    "cad_adapter_version": "0.6.8+stage3.8d2b3ff"
+  },
+  "source_baseline": {
+    "fixture": "handoff/freecad/freecad_v15_hybrid_base_brep/model.ir.json",
+    "fixture_sha256": "9bb7edef43c95fc4d5026151b03b31906b7864d2d0a243a685eb424268602135",
+    "initial_target_file_sha256": "59da5106087fd00e3799d41ba97bedd3aff9b12b0c02a69fe1868f50557c34ca",
+    "l3_evidence_ref": "evidence/freecad/20270102-v15_hybrid_base_brep_part-freecad-freecad.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "h1",
+    "parameter": "h1_sk.diameter",
+    "expected_before": 0.006,
+    "requested_value": 0.008,
+    "unit": "meters",
+    "binding_mode": "parameter",
+    "allowed_write_scope": [
+      "h1_sk.diameter"
+    ]
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "canonical:h1_sk.diameter"
+    ],
+    "resolved_native_target": "h1_sk.diameter",
+    "readback_before": 0.006
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "current",
+    "saved_reloaded": true,
+    "previous_file_preserved": true,
+    "post_edit_target_file_sha256": "62513e7e0cad6f6d3d4c0a318f62e3f0d19bb852883305e02c7a89d86a7bf88f",
+    "readback_after": 0.008
+  },
+  "dependency_audit": {
+    "expected_changes": [
+      {
+        "name": "h1_sk.diameter",
+        "expected": 0.008,
+        "actual": 0.008,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-06
+      }
+    ],
+    "invariants": [
+      {
+        "name": "volume_m3",
+        "expected": 7.4973451754256335e-06,
+        "actual": 7.497345175425632e-06,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-09,
+        "scope": "local_feature"
+      },
+      {
+        "name": "bbox_x_max_m",
+        "expected": 0.04,
+        "actual": 0.04,
+        "passed": true,
+        "measured_on_state": "post_reload",
+        "tolerance": 1e-05,
+        "scope": "local_feature"
+      }
+    ],
+    "lost_relations": [],
+    "feature_substitutions": [],
+    "writable_next": []
+  },
+  "verdict": "task_satisfied",
+  "silent_loss_detected": false,
+  "diagnostics": [],
+  "run_at": "2027-01-02T10:13:21.140341+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "metrics": {
+    "units": "meters",
+    "density_kg_m3": 1000.0,
+    "volume_m3": 7.497345175425632e-06,
+    "surface_area_m2": 0.0029507964473723092,
+    "center_of_mass_m": [
+      0.020000000000000004,
+      0.010000000000000002,
+      0.005000000000000001
+    ],
+    "tight_bbox_m": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.04,
+        0.02,
+        0.01
+      ]
+    },
+    "bbox_is_conservative": false,
+    "inertia_com_kg_m2": {
+      "Ixx": 3.2713392383024897e-07,
+      "Iyy": 1.1271339238302485e-06,
+      "Izz": 1.3293120947367367e-06,
+      "Ixy": 4.6566128730773925e-22,
+      "Ixz": 2.3283064365386962e-22,
+      "Iyz": 1.1641532182693481e-22,
+      "inertia_product_sign": "physics"
+    }
+  },
+  "notes": "Cold-start stateless L4 edit on hybrid_brep live through hole h1_sk.diameter (0.006 -> 0.008 m) mounted on Body.BaseFeature imported from SHA-256 verified base/part.step."
+}

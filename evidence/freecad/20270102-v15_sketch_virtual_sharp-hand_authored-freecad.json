@@ -1,0 +1,46 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+  "fixture_sha256": "79529c83240e0892c35019713571a419dcb66def6f9376cb7294043a143c8573",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "freecad"
+  },
+  "target": {
+    "cad_version": "FreeCAD 26.3.0 (OCCT 8.0.2)",
+    "server": "MCP_FreeCAD_MechDog 0.6.8+stage3.8d2b3ff",
+    "crosscad_ir_package": "1.4.6"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "output_kind": "solid",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 0.0,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 7.152448122690996e-18,
+    "principal_inertia_rel": null,
+    "principal_axis_deg": null
+  },
+  "baseline_sha256": null,
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T10:13:21.140341+00:00",
+  "operator": "agent:antigravity@freecad26.3",
+  "notes": "RFC-004 P0-3 L3 final_reload on FreeCAD 26.3.0 (OCCT 8.0.2), feat/profile-1.5-stage3 @ 8d2b3ff: Construction Part.Point + dual PointOnObject virtual_sharp (auxiliary_added includes 1 pt + 2 constraints = 3, plus endpoint welds).",
+  "design_intent_metrics": {
+    "sketches_total": 1,
+    "fully_defined_sketches": 0,
+    "constraints_source": 2,
+    "constraints_exported": 2,
+    "constraints_retained": 2,
+    "constraints_rolled_back": 0,
+    "dimensions_source": 1,
+    "dimensions_exported": 1,
+    "dimensions_retained": 1,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 0
+  }
+}
