@@ -1,0 +1,140 @@
+{
+  "trial_schema": "crosscad-edit-trial/1",
+  "trial_id": "catia-phase8-8bar-joint-arm-big-step1",
+  "case_id": "phase8_8bar_joint_arm_big:radius_r1",
+  "trial_kind": "main_edit",
+  "edit_track": "in_place_l4",
+  "link": {
+    "source_cad": "solidworks",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2022 (B32 SP6)",
+    "server": "MCP_CATIA_MechDog 1.23.1",
+    "crosscad_ir_package": "1.4.5"
+  },
+  "source_baseline": {
+    "fixture": "handoff/solidworks/sw_8bar_elevator_assembly_v14/parts/8bar_elevator_joint_arm_big.ir.json",
+    "fixture_sha256": "d8509e16f5778952af1f46afda5bd172d9f6b789f123bc8efd956b5fcfabd3b3",
+    "initial_target_file_sha256": "08007e9269a3f7e673e7962aa7c418bf3b2db97560d94f13c7ed4d494e877b4c",
+    "l3_evidence_ref": "evidence/catia/20270102-sw_8bar_elevator_assembly_v14-solidworks-catia.json"
+  },
+  "step_index": 1,
+  "previous_trial_id": null,
+  "session_cleared": true,
+  "edit_request": {
+    "target_node_id": "n1",
+    "parameter": "dimensions[0].value",
+    "expected_before": 0.004,
+    "requested_value": 0.0045,
+    "unit": "meters",
+    "allowed_write_scope": [
+      "n1.dimensions[0].value"
+    ],
+    "instance_path": null,
+    "configuration": "Default",
+    "binding_mode": "literal"
+  },
+  "targeting": {
+    "anchor_state": "current",
+    "candidate_count": 1,
+    "match_basis": [
+      "node_id:n1",
+      "parameter:dimensions[0].value",
+      "catia_param:Part1\\零件几何体\\凸台.1\\n1\\D3@Sketch1@8Bar_Elevator_joint_arm_big.Part\\半径"
+    ],
+    "unresolved_reason": null,
+    "readback_before": 0.004
+  },
+  "native_write": {
+    "write_called": true,
+    "write_call_count": 1,
+    "regen_status": "failed",
+    "saved_reloaded": false,
+    "readback_after": null,
+    "post_edit_target_file_sha256": null,
+    "previous_file_preserved": true
+  },
+  "dependency_audit": {
+    "feature_substitutions": [
+      {
+        "source_node_id": "n5",
+        "source_type": "mirror",
+        "target_op": "mirrored_sketch_plus_pocket",
+        "valid_edit_domain": "radius edits keeping outer contour non-self-intersecting",
+        "breaks_on": "under-defined DCM inversion of 2 um segments e7/e9"
+      }
+    ],
+    "expected_changes": [
+      {
+        "name": "volume_m3",
+        "expected": 1.9867255344833365e-06,
+        "actual": null,
+        "unit": "m3",
+        "tol": 1e-08,
+        "passed": false
+      },
+      {
+        "name": "surface_area_m2",
+        "expected": 0.0019020980696857737,
+        "actual": null,
+        "unit": "m2",
+        "tol": 1e-06,
+        "passed": false
+      }
+    ],
+    "invariants": [
+      {
+        "name": "solid_body_count",
+        "expected": 1,
+        "actual": null,
+        "measured_on_state": "unmeasured",
+        "scope": "topology_count",
+        "passed": false
+      },
+      {
+        "name": "previous_file_preserved",
+        "expected": true,
+        "actual": true,
+        "measured_on_state": "unmeasured",
+        "scope": "local_feature",
+        "passed": true
+      }
+    ],
+    "lost_relations": [],
+    "writable_next": [],
+    "issue_class": "B_adapter_codec"
+  },
+  "verdict": "execution_or_regen_failed",
+  "silent_loss_detected": false,
+  "metrics": {
+    "volume_before_m3": 1.7353045000000002e-06,
+    "volume_after_m3": null,
+    "surface_area_before_m2": 0.0017288202000000001,
+    "surface_area_after_m2": null,
+    "sketch_status_before": "under_defined",
+    "sketch_status_after": "regen_failed",
+    "auxiliary_added": 16
+  },
+  "design_intent_metrics": {
+    "sketches_total": 2,
+    "fully_defined_sketches": 0,
+    "constraints_source": 29,
+    "constraints_exported": 26,
+    "constraints_retained": 24,
+    "constraints_rolled_back": 2,
+    "dimensions_source": 3,
+    "dimensions_exported": 3,
+    "dimensions_retained": 3,
+    "dimensions_rolled_back": 0,
+    "dropped_external_relations": 3
+  },
+  "diagnostics": [
+    "L4_REGEN_FAILED: Regeneration failed after writing ['Part1\\\\零件几何体\\\\凸台.1\\\\n1\\\\D3@Sketch1@8Bar_Elevator_joint_arm_big.Part\\\\半径']: (-2147352567, '发生意外。', (0, 'CATIAPart', '方法 Update 失败', None, 0, -2147467259), None) (dirty document closed; previous file preserved).",
+    "equal_radius Knowledgeware formulas updated all 4 arcs (e1..e4) to 4.5 mm with status=0, but under-defined sketch n1 (3 SW external relations dropped, zero fabricated fix/concentric) caused CATIA DCM to keep left/top/bottom edges stationary and invert the 2 um micro-segments e7/e9 backwards (~0.498 mm reversed), producing a self-intersecting outer loop so Pad.1 Update failed.",
+    "Dirty document closed and rolled back in memory; previous verified .CATPart preserved unchanged."
+  ],
+  "run_at": "2027-01-02T05:28:11.056954+00:00",
+  "operator": "agent:antigravity@catia-b32-sp6",
+  "notes": "Honest Phase 8 Step 8.4 Wave 2 live CATIA V5-6R2022 (B32 SP6) (MCP_CATIA_MechDog 1.23.1) L4 edit attempt (D3@Sketch1@8Bar_Elevator_joint_arm_big.Part: 0.004 -> 0.0045 m). L3 build passes PASS_CORE_STRICT (V=1735.3045 mm3, volume_rel=2.34e-8, 24/26 csts, 3/3 dims). During L4 edit, CATIA's DCM solver inverted the 2 um horizontal segments e7/e9 under dof=4 (even after removing redundant auto-generated Radius.1/Radius.2 on fixed holes, BAD_CSTS=[]), causing Pad.1 Update failure; rolled back cleanly without silent loss or fabricated constraints."
+}
