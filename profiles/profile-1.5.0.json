@@ -11,7 +11,7 @@
     "0.8.0-mechdog-draft"
   ],
   "license": "MIT",
-  "status": "draft",
+  "status": "frozen",
   "required_graph_fields": [
     "schema_version",
     "units",

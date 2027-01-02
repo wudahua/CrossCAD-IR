@@ -141,7 +141,7 @@ description: Author, validate, and offline self-heal CrossCAD-IR 1.4 (Profile 1.
 
 ## 4. 四端执行与 L4 无状态改参衔接
 
-通过离线自愈后的同一份 `crosscad-ir/1.4` 文件可直接投递至四端 MCP（依赖锁建议 **`@v1.4.6`**，100% 向后兼容 `@v1.4.5`；商用三端与 FreeCAD 均支持 2.0 双轨草图意图与 `export-verify` 门禁）：
+通过离线自愈后的同一份 `crosscad-ir/1.4` / `1.5` 文件可直接投递至四端 MCP（依赖锁建议 **`@v1.5.0`**，100% 向后兼容 `@v1.4.x`；商用三端与 FreeCAD 均支持 2.0 双轨草图意图与 `export-verify` 门禁）：
 
 | 目标端 | 仓库 | 适用说明 |
 | --- | --- | --- |

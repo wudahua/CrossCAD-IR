@@ -3,6 +3,35 @@
 All notable changes to **CrossCAD-IR** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.5.0] - 2027-01-02
+
+> Non-breaking `change:A-minor` milestone release freezing **`Profile 1.5.0` (`crosscad-ir/1.5`, `41` nodes)** after **4/4 CAD engine Stage 3 closure** (CATIA #140, Creo #144, SolidWorks #145, FreeCAD #141) and **`BENCH-M6.2`** (`940/962 = 97.71%`). **100% backward compatible with `@v1.4.x`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 legacy `conformance/` fixtures remain completely untouched.**
+
+### Added
+- **Frozen `Profile 1.5.0` (`crosscad-ir/1.5`, `41` nodes, `profiles/profile-1.5.0.json`, `RFC-004`, PR #139 / #142)**:
+  - Core **`P0-1a`**: explicit `extrude.draft_outward` when `draft_angle > 0` and calibrated four-quadrant `flip_side_to_cut=true` (cut-only) semantics.
+  - Core **`P0-1b`**: asymmetric two-sided extrude (`end2` / `depth2`) and explicit bidirectional thin-wall extrude (`thin_type` / `thin_thickness2`).
+  - Core **`P0-2`**: pure local 2D `extrude.region_anchors[]` (`interior_point` / `point_2d`, optional `excluded_points`, `expected_area_m2`) with strict Layer-0 topology-key rejection.
+  - Core **`P0-3`**: `virtual_sharp` virtual intersection anchor inside sketch `constraints[]` / `dimensions[]` `refs[]` with `intent_summary.auxiliary_added` accounting and rollback hygiene.
+  - Core **`P0-4`**: `edgeAnchor.full_loop` (boolean) and `adjacent_normals` (`1–2` outward unit 3D normals, backward-compatible across legacy `1.1`/`1.2` packages) to disambiguate 180-degree cylindrical seam splits.
+  - Optional `Ext` **`P1-1`** (`sweep.twist_angle` paired with `twist_ctrl: "constant_twist_along_path"`) and **`P1-2b`** (`curve_pattern.alignment` + `offset_curve`).
+  - Independent **`hybrid_brep` track `P1-3`**: new node type **`base_brep`** (`nodes[0]` only, root `transfer_tier: "hybrid_brep"`, STEP path/SHA-256/units checks in `package verify`) isolated from the pure-parametric L3 matrix (`hybrid_evidence_records`).
+  - Tilted-plane datum guard (`|cross(sketch_normal, datum_normal)| > 1e-4` forbidden when pairing `ref.datum` + `frame`) and `dof-audit` `omitted_mates_hint` scanning `manifest.omitted_mates` / `compatibility.json`.
+  - Added 12 MIT Clean-Room L0 conformance test models (`58 → 70`).
+- **Offline `dof-audit` Cylinder Axis Recovery & Optional `faceAnchor.axis_point` (PR #143)**:
+  - Added optional backward-compatible `faceAnchor.axis_point` (`vec3`) in `schema/crosscad-ir.schema.json` and `crosscad_ir/validate.py`.
+  - Updated `crosscad_ir/dof_audit.py` to extract analytical cylinder axes from `extrude(arc / arc_3point / slot)` and recover true axis points from `part_graph` or explicit `axis_point` even when `anchor["dir"]` is present; prevents fake `concentric_radial_gap`s and spurious spin locking when CAD exporters emit cylinder surface points.
+  - Updated `crosscad_ir/package.py` so `verify_package(..., check_dof=True)` emits diagnostic `dof_audit` output even when `len(errors) > 0` (keeping `ok=False` Fail-Closed).
+- **4/4 Stage 3 Real-Machine Closure & `BENCH-M6.2` (PR #140, #141, #144, #145)**:
+  - **CATIA** B32 SP6 (#140, `4796525`), **Creo** 10.0 (#144, `88449b1`), **SolidWorks** 2024 SP4 (#145, `1003edc`, incl. `sw_v15_hybrid_base_brep/` & `FeatureCut4` `flip_side_to_cut` draft-flip calibration), **FreeCAD** 26.3.0 (#141, `a8877f6`, incl. `freecad_v15_hybrid_base_brep/`): **`24/24` L3 `PASS_CORE_STRICT`**, **`8/8` L4 `task_satisfied`**, **`70/70` L0–L2**.
+  - Repo totals: **`210` L3 evidences / `198` pure-parametric matrix records (`17` directed links) + `4` isolated `hybrid_brep` records**, **`245` verified L4 receipts (`243` summary)**, **`34/34` packages**, **`159/159` unit tests**.
+  - **`CrossCAD-IR-Bench` `BENCH-M6.2`** (`@v1.4.6` + `FreeCAD v0.6.8`, `9ce8547`): `S4 940/962 = 97.71%` (`DeepCAD 500/500`, `Fusion 193/195`, `FreeCAD-library 247/267 = 92.51%`, `A=0`, `SKETCH_INTENT_UNEXPORTED=0`, `EXPORT_UNDECLARED_VENDOR_FIELD=0`) + 8/8 ISO 4762 OCCT `7.8.1` recompute audit (`core_strict 1e-4` unchanged).
+
+### Changed
+- `profiles/profile-1.5.0.json`: switched `"status"` from `"draft"` to `"frozen"`.
+- `crosscad_ir/__init__.py`, `schema/crosscad-{ir,evidence,package}.schema.json`: bumped version / `$id` to `1.5.0`.
+- `spec/rfc/RFC-004-profile-1.5.md`, `README.md`, `skills/crosscad-ir-author/SKILL.md`, `tests/test_freecad_enum_v141.py`, `tests/test_profile_15.py`, `tests/test_crosscad_ir.py`: finalized status, Stage 3 closure table, `@v1.5.0` badge/install/release links, and version assertions.
+
 ## [1.4.6] - 2027-01-02
 
 > Non-breaking `A-patch` milestone release completing **Phase 8 (`8Bar_Elevator` 4-CAD design-intent interoperability)**, **Phase 8.5 (all 4 CADs & Bench aligned to `@v1.4.5`)**, and **Phase 8.6 (whole-package verification, zero-CAD 6-DOF kinematics audit, AI Skill 2.0, `RFC-004` Draft & `BENCH-M6`)**. **100% backward compatible with `@v1.4.0`–`@v1.4.5`. All frozen `profiles/profile-1.{0,1,2,3,4}.0.json` and 58 `conformance/` fixtures remain completely untouched.**

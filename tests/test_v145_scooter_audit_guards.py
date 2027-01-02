@@ -222,8 +222,8 @@ class TestV145ScooterAuditGuards(unittest.TestCase):
         self.assertEqual(rep_dp.warnings, [])
 
     def test_version_is_145(self) -> None:
-        self.assertTrue(cx.__version__.startswith("1.4."))
-        self.assertGreaterEqual(int(cx.__version__.split(".")[2]), 5)
+        ver = tuple(int(x) for x in cx.__version__.split(".")[:3])
+        self.assertGreaterEqual(ver, (1, 4, 5))
 
 
 if __name__ == "__main__":

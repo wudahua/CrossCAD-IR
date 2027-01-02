@@ -41,7 +41,7 @@ class TestProfile15Stage2(unittest.TestCase):
         p15 = cx.profiles.load("1.5")
         self.assertEqual(p15["profile_version"], "1.5.0")
         self.assertEqual(p15["schema_version"], "crosscad-ir/1.5")
-        self.assertEqual(p15["status"], "draft")
+        self.assertEqual(p15["status"], "frozen")
         self.assertEqual(p15["node_count"], 41)
         self.assertEqual(len(p15["by_type"]), 41)
         self.assertEqual(set(p15["by_type"]) - set(p14["by_type"]), {"base_brep"})
