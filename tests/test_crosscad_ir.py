@@ -286,7 +286,7 @@ class TestConformanceEvidenceAndCLI(unittest.TestCase):
             self.assertEqual(len(freecad_files), 39)
             for ff in freecad_files:
                 frec = json.loads(ff.read_text(encoding="utf-8"))
-                self.assertIn(frec["target"]["crosscad_ir_package"], {"1.4.1", "1.4.2", "1.4.3", "1.4.4", "1.4.5", "1.4.6", "1.5.0"})
+                self.assertIn(frec["target"]["crosscad_ir_package"], {"1.4.1", "1.4.2", "1.4.3", "1.4.4", "1.4.5", "1.4.6", "1.5.0", "1.5.1"})
                 self.assertEqual(frec["verify_mode"], "final_reload")
                 self.assertIn(frec["result"], {"PASS_CORE_STRICT", "PASS_APPROXIMATED"})
                 if "s06b_knit_gap_0p02_fail_closed" in ff.name:

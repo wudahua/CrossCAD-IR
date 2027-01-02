@@ -1,8 +1,8 @@
 # CrossCAD-IR
 
-![version](https://img.shields.io/badge/version-1.5.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
+![version](https://img.shields.io/badge/version-1.5.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-informational) ![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20Creo%20%7C%20CATIA%20%7C%20FreeCAD-orange)
 
-当前正式版 **`v1.5.0`**（2027-01-02，`change:A-minor`，零触碰历史冻结 Profile `1.0.0–1.4.0` 与 58 件存量 L0 标准测试样件，对 `@v1.4.x` 100% 向后兼容）：正式冻结 **[RFC-004 (`Profile 1.5.0` / `crosscad-ir/1.5`，41 节点)](spec/rfc/RFC-004-profile-1.5.md)**，完成四核 Stage 3 实机全绿收官（`P0-1a` 拔模外切、`P0-1b` 非对称双侧/双向薄壁、`P0-2` 纯 2D `region_anchors[]`、`P0-3` `virtual_sharp`、`P0-4` `edgeAnchor.full_loop + adjacent_normals`、可选 `Ext` `P1-1`/`P1-2b` 及独立隔离 **`hybrid_brep`** 赛道 `P1-3 base_brep`），并同步合入 **`dof-audit` R3 圆柱表面点轴线还原与可选 `faceAnchor.axis_point`（PR #143）**、`crosscad-package/1` 整包体检器（**`34/34`** 现存包 0 错 0 警）与 AI 建模 Skill 2.0（[`skills/crosscad-ir-author/`](skills/crosscad-ir-author/)）。当前全仓已完成 **`70/70`** L0–L2 标准测试样件、**`210` 份 L3 实机证据 / `198` 条纯参数化矩阵（`17` 方向链路，另 `4` 条独立 `hybrid_brep` 矩阵）** 与 **`245` 份已验真 L4 回执（看板 `243` 条）**——其中 `Phase 9 RFC-004 Stage 3` 四端 **`24/24` L3 `PASS_CORE_STRICT` + `8/8` L4 `task_satisfied`**（CATIA #140 / Creo #144 / SW #145 / FreeCAD #141），并经独立裁判仓 [**CrossCAD-IR-Bench**](https://github.com/wudahua/CrossCAD-IR-Bench) 完成 **`BENCH-M6.2`（`@v1.4.6` + `FreeCAD v0.6.8`）千件复测**（有效总榜 **`S4 940/962 = 97.71%`**、`DeepCAD 500/500 = 100%`、`Fusion 193/195 = 98.97%`、`FreeCAD-library 247/267 = 92.51%`、野生草图约束保留 **`98.54%`** / 驱动尺寸保留 **`99.62%`**、**`SKETCH_INTENT_UNEXPORTED = 0`**、全量 `A_protocol_semantic = 0`）。[更新日志](CHANGELOG.md) · [千件压测与裁判仓](https://github.com/wudahua/CrossCAD-IR-Bench) · [GitHub Release v1.5.0](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.5.0) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
+当前正式版 **`v1.5.1`**（2027-01-02，`change:A-minor`，对 `@v1.5.0` / `@v1.4.x` 100% 向后兼容；零触碰历史冻结 Profile `1.0.0–1.4.0` 与 70 件 L0 标准测试样件）：在 `v1.5.0` 正式冻结 **[RFC-004 (`Profile 1.5.0` / `crosscad-ir/1.5`，41 节点)](spec/rfc/RFC-004-profile-1.5.md)** 与四核 Stage 3 全绿收官基础上，合入 **PR #147（`dtv_complete` 34 件 / 89 组件滑板车实测反馈 F1–F4 + C6）**——消除 `sweep`/`curve_pattern` 规范描述矛盾并补齐 `conditional_rules`、`dof-audit` 严格按 `drop==0` 判定真冗余（分离 `partially_redundant_mate_ids`）、重构结构化去重且精确分类 `omitted_mates_hint`、`package verify` 补齐 `PACKAGE_OMITTED_MATES_OUT_OF_SYNC` 与透传 `PACKAGE_DOF_AUDIT_DETAIL`，并将三类阵列 `geometry_pattern=true` 升级为 `GAP_UNSUPPORTED_SUBMODE`。当前全仓已完成 **`70/70`** L0–L2 标准测试样件、**`210` 份 L3 实机证据 / `198` 条纯参数化矩阵（`17` 方向链路，另 `4` 条独立 `hybrid_brep` 矩阵）**、**`245` 份已验真 L4 回执（看板 `243` 条）**、**`34/34`** 整包体检与 **`163/163`** 单元测试；**六仓已 `6/6` 齐锁 `@v1.5.0+`** 并完成独立裁判仓 [**CrossCAD-IR-Bench**](https://github.com/wudahua/CrossCAD-IR-Bench) `BENCH-M6.2`（`S4 940/962 = 97.71%`）与 `BENCH-M7`（`S4 937/962 = 97.40%`、`circular_pattern 8→10/11`、`A=0`）。[更新日志](CHANGELOG.md) · [千件压测与裁判仓](https://github.com/wudahua/CrossCAD-IR-Bench) · [GitHub Release v1.5.1](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.5.1) · [L4 认证看板](trials/SUMMARY.md) · [合规分级 L0–L4](spec/CONFORMANCE.md) · [交换 Profile 规范](spec/EXCHANGE_PROFILE.md)
 
 > 让 SolidWorks、Creo、CATIA、FreeCAD 四个建模 MCP 说同一种「特征图普通话」——实现**可编辑参数化特征互通**，而不是只能看的死网格。
 
@@ -70,7 +70,7 @@
 - **锁定正式版安装**（推荐各 MCP 仓使用 PEP 508 git tag 直链，本期不上 PyPI）：
 
 ```bash
-pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.5.0"
+pip install "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.5.1"
 # 本地开发：
 pip install -e ".[dev]"
 ```
