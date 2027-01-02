@@ -1,0 +1,31 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+  "fixture_sha256": "767786c2b023520e775fb668fdb61fc17880a7c107224249486df64de3d2c8f3",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2022 (B32 SP6)",
+    "server": "MCP_CATIA_MechDog 1.23.2",
+    "crosscad_ir_package": "1.4.6-draft (0cb6515)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 1.031012435141945e-08,
+    "surface_area_rel": 2.147449269121678e-08,
+    "bbox_abs_m": 0.0,
+    "cg_dist_m": 5.07971759534237e-09,
+    "principal_inertia_rel": 2.0542482305839043e-06,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T11:02:30.149146+00:00",
+  "operator": "agent:antigravity@catia-b32-sp6",
+  "notes": "Profile 1.5.0 (RFC-004 Stage 2.1 P0-1a @ 0cb6515) final_reload replay on CATIA V5-6R2022 (B32 SP6): 20x20x10 mm box + Ø16 mm outer-side cut with explicit reversed=true (strict v_ext=-n_sk=-Z, zero auto-flip heuristic; depth=4 mm, draft_angle=30 deg, draft_outward=true, flip_side_to_cut=true) lowered via real Plane3Points support + conical frustum Body + Boolean Remove."
+}

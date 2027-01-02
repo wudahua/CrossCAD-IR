@@ -1,6 +1,6 @@
 {
   "matrix_schema": "crosscad-matrix/1",
-  "evidence_records": 178,
+  "evidence_records": 183,
   "links": {
     "catia -> creo": {
       "source_cad": "catia",
@@ -557,9 +557,9 @@
     "hand_authored -> catia": {
       "source_cad": "hand_authored",
       "target_cad": "catia",
-      "total": 24,
+      "total": 29,
       "counts": {
-        "PASS_CORE_STRICT": 24,
+        "PASS_CORE_STRICT": 29,
         "PASS_APPROXIMATED": 0,
         "GAP": 0,
         "FAIL": 0,
@@ -570,6 +570,7 @@
         "MCP_CATIA_MechDog 1.10.0",
         "MCP_CATIA_MechDog 1.18.0",
         "MCP_CATIA_MechDog 1.21.0",
+        "MCP_CATIA_MechDog 1.23.2",
         "MCP_CATIA_MechDog 1.3.0"
       ],
       "fixtures": [
@@ -590,6 +591,30 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-27T07:28:33.051839+00:00",
           "notes": "Analytic reference baseline (SI meters); final_reload verified on CATIA V5-6R2020 (B30 SP0)."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_draft_outer_cut_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T11:02:30.149146+00:00",
+          "notes": "Profile 1.5.0 (RFC-004 Stage 2.1 P0-1a @ 0cb6515) final_reload replay on CATIA V5-6R2022 (B32 SP6): 20x20x10 mm box + Ø16 mm outer-side cut with explicit reversed=true (strict v_ext=-n_sk=-Z, zero auto-flip heuristic; depth=4 mm, draft_angle=30 deg, draft_outward=true, flip_side_to_cut=true) lowered via real Plane3Points support + conical frustum Body + Boolean Remove."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_region_anchors_2d_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:09:21.673194+00:00",
+          "notes": "Profile 1.5.0 (RFC-004 Stage 3 P0-2) final_reload replay on CATIA V5-6R2022 (B32 SP6): concentric Ø40/Ø20 annulus selected via pure 2D interior_point=[0.015,0], excluded_points=[[0,0]], and expected_area_m2 check (exact analytical area validated offline before COM)."
+        },
+        {
+          "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:09:21.673194+00:00",
+          "notes": "Profile 1.5.0 (RFC-004 Stage 3 P0-1b) final_reload replay on CATIA V5-6R2022 (B32 SP6): 40x20 mm rect, depth=15 mm (+Z), depth2=5 mm (-Z), thin_type=two_direction (t1=3 mm outward, t2=2 mm inward). Outer 46x26x20 mm, inner 36x16x20 mm, exact V=12400 mm3, A=6200 mm2."
+        },
+        {
+          "fixture": "conformance/valid/core/fillet_full_loop_edge_anchor_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:09:21.673194+00:00",
+          "notes": "Profile 1.5.0 (RFC-004 Stage 3 P0-4) final_reload replay on CATIA V5-6R2022 (B32 SP6): Ø20x30 mm cylinder top circular edge filleted R2 mm full 360-deg loop using full_loop=true + adjacent_normals=[[0,0,1],[1,0,0]] and tangency propagation across the 180-deg seam."
         },
         {
           "fixture": "conformance/valid/core/hole_multipoint_plate_v14.json",
@@ -614,6 +639,12 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2026-12-28T15:37:40.829762+00:00",
           "notes": "Profile 1.3 Stage-3 final_reload replay on CATIA V5-6R2020 (B30 SP0): L-bracket + parallel_to_sketch diagonal rib with explicit world material_direction and symmetric thickness_side='both'. Compared against exact analytic baseline."
+        },
+        {
+          "fixture": "conformance/valid/core/sketch_virtual_sharp_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:09:21.673194+00:00",
+          "notes": "Profile 1.5.0 (RFC-004 Stage 3 P0-3) final_reload replay on CATIA V5-6R2022 (B32 SP6): chamfered polygon with virtual_sharp(e1,e3) realized as Construction Point2D + 2 CST_COINCIDENT constraints (counted in auxiliary_added) driving horizontal_distance=0.04 m with zero approximation."
         },
         {
           "fixture": "conformance/valid/core/surface_cut_var_fillet.json",
@@ -1396,6 +1427,32 @@
           "result": "PASS_CORE_STRICT",
           "run_at": "2027-01-01T01:56:15+00:00",
           "notes": "Phase 8 Step 8.4 Wave 1 live SolidWorks 32.4.0 (SW2024 SP4) final_reload assembly rebuild from pure Layer 1 handoff/solidworks/sw_8bar_elevator_assembly_v14 (13 parts / 19 sketches / 23 instances / 31 mates: 29 coincident circle-circle, 1 concentric, 1 angle 25 deg). 54/54 nodes COMPLETED in 273.45s; max_pose_trans=1.0e-9 m, max_pose_rot=0.00252 deg; 19-sketch design_intent_metrics aggregated from MCP_Solidworks_Mechdog v0.36.0. World-space tight bbox calibrated via live SW2024 IBody2.GetExtremePoint (component_extreme_point_world_tight, 23/23 leaves, fallback=0); rebuilt vs source bbox_abs_m=1.0e-9 m."
+        }
+      ]
+    }
+  },
+  "hybrid_evidence_records": 1,
+  "hybrid_links": {
+    "hand_authored -> catia": {
+      "source_cad": "hand_authored",
+      "target_cad": "catia",
+      "total": 1,
+      "counts": {
+        "PASS_CORE_STRICT": 1,
+        "PASS_APPROXIMATED": 0,
+        "GAP": 0,
+        "FAIL": 0,
+        "UNKNOWN": 0
+      },
+      "servers": [
+        "MCP_CATIA_MechDog 1.23.2"
+      ],
+      "fixtures": [
+        {
+          "fixture": "conformance/valid/core/hybrid_base_brep_part_v15.json",
+          "result": "PASS_CORE_STRICT",
+          "run_at": "2027-01-02T10:09:21.673194+00:00",
+          "notes": "Profile 1.5.0 (RFC-004 Stage 3 P1-3, independent hybrid_brep track) final_reload replay on CATIA V5-6R2022 (B32 SP6): 40x40x20 mm STEP blank (base/part.step, sha256=a38cd70e1dc02312a19aa7077a25b0a2c970820710d053f4d30fce51a664dc86, crosscad-ir package verify ok=true) imported via Documents.Open with live Ø6 mm through-hole h1."
         }
       ]
     }

@@ -1,0 +1,31 @@
+{
+  "evidence_schema": "crosscad-evidence/1",
+  "fixture": "conformance/valid/core/extrude_two_sided_thin_v15.json",
+  "fixture_sha256": "79a3404d33f8273f02729c22409dda97ef711d8779d6a96c3a91ba346bc10e13",
+  "link": {
+    "source_cad": "hand_authored",
+    "target_cad": "catia"
+  },
+  "target": {
+    "cad_version": "CATIA V5-6R2022 (B32 SP6)",
+    "server": "MCP_CATIA_MechDog 1.23.2",
+    "crosscad_ir_package": "1.4.6-draft (fd06ae3)"
+  },
+  "level": "L3",
+  "verify_mode": "final_reload",
+  "transfer_tier": "feature",
+  "result": "PASS_CORE_STRICT",
+  "metrics": {
+    "volume_rel": 0.0,
+    "surface_area_rel": 1.3989705451425865e-16,
+    "bbox_abs_m": 1.734723475976807e-18,
+    "cg_dist_m": 0.0,
+    "principal_inertia_rel": 8.179022443982948e-07,
+    "principal_axis_deg": 0.0
+  },
+  "gaps": [],
+  "warnings": [],
+  "run_at": "2027-01-02T10:09:21.673194+00:00",
+  "operator": "agent:antigravity@catia-b32-sp6",
+  "notes": "Profile 1.5.0 (RFC-004 Stage 3 P0-1b) final_reload replay on CATIA V5-6R2022 (B32 SP6): 40x20 mm rect, depth=15 mm (+Z), depth2=5 mm (-Z), thin_type=two_direction (t1=3 mm outward, t2=2 mm inward). Outer 46x26x20 mm, inner 36x16x20 mm, exact V=12400 mm3, A=6200 mm2."
+}
