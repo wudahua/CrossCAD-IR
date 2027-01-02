@@ -11,7 +11,7 @@
 | `freecad -> catia` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.20.1 |
 | `freecad -> creo` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.141.0, MCP_CREO_MechDog 0.141.1 |
 | `freecad -> solidworks` | 2 | 2 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.35.2 |
-| `hand_authored -> catia` | 24 | 24 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.10.0, MCP_CATIA_MechDog 1.18.0, MCP_CATIA_MechDog 1.21.0, MCP_CATIA_MechDog 1.3.0 |
+| `hand_authored -> catia` | 30 | 30 | 0 | 0 | 0 | 0 | MCP_CATIA_MechDog 1.1.0, MCP_CATIA_MechDog 1.10.0, MCP_CATIA_MechDog 1.18.0, MCP_CATIA_MechDog 1.21.0, MCP_CATIA_MechDog 1.23.2, MCP_CATIA_MechDog 1.3.0 |
 | `hand_authored -> creo` | 27 | 27 | 0 | 0 | 0 | 0 | MCP_CREO_MechDog 0.125.0, MCP_CREO_MechDog 0.127.0, MCP_CREO_MechDog 0.128.2, MCP_CREO_MechDog 0.128.9+dev (999394ba), MCP_CREO_MechDog 0.135.1, MCP_CREO_MechDog 0.143.0 |
 | `hand_authored -> freecad` | 6 | 6 | 0 | 0 | 0 | 0 | MCP_FreeCAD_MechDog 0.4.0 |
 | `hand_authored -> solidworks` | 25 | 25 | 0 | 0 | 0 | 0 | MCP_Solidworks_Mechdog 0.30.0, MCP_Solidworks_Mechdog 0.31.0, MCP_Solidworks_Mechdog 0.34.0+dev (60173fd), MCP_Solidworks_Mechdog 0.35.0, MCP_Solidworks_Mechdog 0.35.4 |
